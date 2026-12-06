@@ -1,4 +1,4 @@
-name: Publish Proof Atlas
+name: Publish Proof Rosetta
 on:
   push:
     branches: [main]

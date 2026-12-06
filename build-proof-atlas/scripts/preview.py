@@ -72,7 +72,7 @@ def main():
     build_local(root)
     with ThreadingHTTPServer(("127.0.0.1", args.port), partial(Handler, directory=str(root / "dist"))) as server:
         base = f"http://127.0.0.1:{server.server_port}/"
-        print(f"Proof Atlas: {base}proofs/index.html\nDashboard: {base}progress.html", flush=True)
+        print(f"Proof Rosetta: {base}proofs/index.html\nDashboard: {base}progress.html", flush=True)
         stop = threading.Event()
         watcher = threading.Thread(target=watch, args=(root, stop, initial), daemon=True)
         watcher.start()

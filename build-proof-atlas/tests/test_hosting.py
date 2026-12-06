@@ -60,7 +60,7 @@ class IncrementalRelease(unittest.TestCase):
 
             git("init", "-q", "-b", "main")
             (root / ".github/workflows").mkdir(parents=True)
-            (root / ".github/workflows/pages.yml").write_text("name: Publish Proof Atlas\n", encoding="utf-8")
+            (root / ".github/workflows/pages.yml").write_text("name: Publish Proof Rosetta\n", encoding="utf-8")
             choice = {
                 "repository": "https://github.com/example/atlas",
                 "visibility": "public",

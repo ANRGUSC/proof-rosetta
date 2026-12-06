@@ -171,7 +171,7 @@ def claim_url(label):
 def masthead(project, first):
     claim = claim_url(first)
     graph = "proofs/index.html#/graph/" + quote(first, safe="")
-    return (f'<header class="mast"><a class="wordmark" href="index.html">Proof Atlas<span>.</span></a>'
+    return (f'<header class="mast"><a class="wordmark" href="index.html">Proof Rosetta<span>.</span></a>'
             f'<nav aria-label="Project"><a data-nav="home" href="index.html">Overview</a>'
             f'<a data-nav="reader" href="{claim}">Claim reader</a><a data-nav="graph" id="graph-nav" href="{graph}">Dependency graph</a>'
             '<a data-nav="progress" href="progress.html">Dashboard</a> <a href="review.html">Author review</a> <a href="edits.html">Manuscript edits</a></nav>'
@@ -214,7 +214,7 @@ def featured_result(root, output, folio, entries):
 
 def page(title, mast, body, watch=""):
     return (f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" '
-            f'content="width=device-width,initial-scale=1"><title>{esc(title)} | Proof Atlas</title>'
+            f'content="width=device-width,initial-scale=1"><title>{esc(title)} | Proof Rosetta</title>'
             '<link rel="stylesheet" href="style.css"><body class="dashboard">'
             + mast + '<main>' + body + '</main>' + watch + '</body></html>').encode()
 
@@ -243,7 +243,7 @@ def workflow_settings(project, generation=None, timing=None, *, prompt=False):
     if prompt and generation is None and timing is None and sys.stdin.isatty():
         options = (("thorough", "batched"), ("thorough", "interactive"),
                    ("quick", "batched"), ("quick", "interactive"))
-        print("How would you like Proof Atlas to work on this paper?", file=sys.stderr)
+        print("How would you like Proof Rosetta to work on this paper?", file=sys.stderr)
         print("Thorough pursues full proofs and compares the arguments. Quick attempts tractable proofs first.\n"
               "Batched collects mathematical questions. Interactive raises them as they arise.", file=sys.stderr)
         for i, (depth, review) in enumerate(options, 1):
@@ -1869,7 +1869,7 @@ def _render_manifest_latex(project, summary, caveats, backlog, pinned):
     if not tier_clauses:
         tier_clauses.append("no stated results inventoried yet")
     coverage = (
-        f"We formalized results from this manuscript in Lean~4 using Proof Atlas"
+        f"We formalized results from this manuscript in Lean~4 using Proof Rosetta"
         f"{' (currently in \\texttt{quick} triage profile)' if profile == 'quick' else ''}: "
         + "; and ".join(tier_clauses)
     )
@@ -1999,9 +1999,9 @@ def _render_manifest_latex(project, summary, caveats, backlog, pinned):
         env_bits.append(f"statement digest \\texttt{{{_latex_escape(pinned['aggregate_statement_digest'][:12])}}}")
     provenance = "Pinned verification artifacts: " + "; ".join(env_bits) + "."
     if pinned["atlas_url"]:
-        provenance += f" The interactive Proof Atlas and full audit logs are available at \\url{{{pinned['atlas_url']}}}."
+        provenance += f" The interactive Proof Rosetta site and full audit logs are available at \\url{{{pinned['atlas_url']}}}."
     else:
-        provenance += " The Proof Atlas is currently maintained locally."
+        provenance += " The Proof Rosetta site is currently maintained locally."
     sentences.append(provenance)
     sentences.append("Plain-English and structured explanations, as well as any external numerical scripts, are outside Lean's kernel check.")
     return "\\paragraph{Formal Verification and Scope.}\n" + " ".join(sentences) + "\n"
@@ -2020,9 +2020,9 @@ def _render_manifest_markdown(project, records, summary, caveats, backlog, pinne
         lines.append(f"- **Authors:** {', '.join(project['authors'])}")
     lines.append(f"- **Resolution profile:** `{profile}`")
     if pinned["atlas_url"]:
-        lines.append(f"- **Proof Atlas URL:** {pinned['atlas_url']}")
+        lines.append(f"- **Proof Rosetta URL:** {pinned['atlas_url']}")
     else:
-        lines.append("- **Proof Atlas URL:** Local-only (not publicly hosted)")
+        lines.append("- **Proof Rosetta URL:** Local-only (not publicly hosted)")
     if pinned["repository_url"] and pinned["repository_url"] != pinned["atlas_url"]:
         lines.append(f"- **Repository:** {pinned['repository_url']}")
     if pinned.get("cleansheet_url"):
@@ -2346,7 +2346,7 @@ def manifest(root, *, ci_receipt=None, commit=None, write=True, propose_edit=Fal
     edit_result = None
     if propose_edit:
         reason = edit_reason or (
-            "Synchronize manuscript verification statement with Proof Atlas scope caveats, "
+            "Synchronize manuscript verification statement with Proof Rosetta scope caveats, "
             "headline/supporting counts, deferred checks, and pinned Lean digests."
         )
         key, entry, changed = manuscript_edits.propose(
@@ -3075,7 +3075,7 @@ def generate_challenge_harness(root, *, package=None, write=True, check_only=Fal
             ))
 
         header = (
-            "/- Generated by Proof Atlas (`atlas.py challenge`). Do not edit by hand.\n"
+            "/- Generated by Proof Rosetta (`atlas.py challenge`). Do not edit by hand.\n"
             f"   Statements digest (SHA-256): {statements_sha256}\n"
             f"   Targets: {len(targets_meta)} -/\n"
         )
@@ -3385,7 +3385,7 @@ def generate_handoff(root, *, write=False):
     scope_desc = proof_work_description(project, claims)
     focus_label = project.get("focus") or (next_targets[0].split(":")[0] if next_targets else "final verification & release")
     resume_prompt = (
-        f"Resume Proof Atlas formalization in `{root}` for *{project['title']}* ({project.get('edition', 'local')}). "
+        f"Resume Proof Rosetta formalization in `{root}` for *{project['title']}* ({project.get('edition', 'local')}). "
         f"Read `HANDOFF.md`, `project.json`, and run `atlas.py review-work .` first. "
         f"Authorized scope: {scope_desc} (profile: `{profile}`, lean_ci_level: `{ci_lvl}`). "
         f"Current state: {status_line}. "
@@ -3440,8 +3440,8 @@ def release_check(root):
     site_url = hosting.get("site", "")
     if site_url:
         add("readme_atlas_url", site_url.rstrip("/") in readme_text,
-            f"README links live Proof Atlas URL ({site_url})" if site_url.rstrip("/") in readme_text
-            else f"README does not mention live Proof Atlas URL ({site_url})")
+            f"README links live Proof Rosetta URL ({site_url})" if site_url.rstrip("/") in readme_text
+            else f"README does not mention live Proof Rosetta URL ({site_url})")
 
     has_repro = bool(re.search(r"\blake\s+build\b", readme_text))
     add("readme_repro_steps", has_repro,
@@ -3473,7 +3473,7 @@ def release_check(root):
     lessons_found = next((name for name in lessons_candidates if (root / name).is_file()), None)
     add("lessons_learned", bool(lessons_found),
         f"{lessons_found} present" if lessons_found
-        else "No lessons-learned.md present (recommended by default to capture corrective feedback for Proof Atlas)",
+        else "No lessons-learned.md present (recommended by default to capture corrective feedback for Proof Rosetta)",
         required=False)
 
     tags = []
@@ -4163,4 +4163,4 @@ if __name__ == "__main__":
         else:
             build(args.project.resolve(), ci_receipt=args.ci_receipt, commit=args.commit, artifact_id=args.artifact_id)
     except (ValueError, KeyError, OSError) as exc:
-        sys.exit(f"Proof Atlas: {exc}")
+        sys.exit(f"Proof Rosetta: {exc}")

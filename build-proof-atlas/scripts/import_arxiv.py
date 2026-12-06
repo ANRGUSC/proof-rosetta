@@ -31,7 +31,7 @@ def read_bounded(stream):
 
 
 def fetch(url):
-    request = Request(url, headers={"User-Agent": "ProofAtlas/1.0 (paper import)"})
+    request = Request(url, headers={"User-Agent": "ProofRosetta/1.0 (paper import)"})
     with urlopen(request, timeout=90) as response:
         return read_bounded(response)
 
@@ -442,7 +442,7 @@ def main():
     parser.add_argument("--source-map", action="append", default=[],
                         help="Stable mapping PATH:LINE=CLAIM_ID for an unlabeled theorem environment (repeatable)")
     parser.add_argument("--init-existing", action="store_true",
-                        help="Initialize Proof Atlas inside an existing directory (fails if project.json already exists)")
+                        help="Initialize Proof Rosetta inside an existing directory (fails if project.json already exists)")
     add_workflow_options(parser)
     args = parser.parse_args()
     target = args.project.resolve()

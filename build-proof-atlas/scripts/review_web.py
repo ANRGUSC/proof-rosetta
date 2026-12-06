@@ -18,8 +18,8 @@ import manuscript_edits
 def document(title,body,base="../"):
     from atlas import esc
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-            f'<title>{esc(title)} · Proof Atlas</title><link rel="stylesheet" href="{base}review.css"></head><body>'
-            f'<header><a href="{base}index.html">Proof Atlas<span>.</span></a><nav><a href="{base}review.html">Review queue</a> '
+            f'<title>{esc(title)} · Proof Rosetta</title><link rel="stylesheet" href="{base}review.css"></head><body>'
+            f'<header><a href="{base}index.html">Proof Rosetta<span>.</span></a><nav><a href="{base}review.html">Review queue</a> '
             f'<a href="{base}edits.html">Manuscript edits</a> <a href="{base}progress.html">Dashboard</a> <a href="{base}guide.html">How to use this atlas</a></nav></header>'
             f'<main>{body}</main></body></html>').encode()
 
