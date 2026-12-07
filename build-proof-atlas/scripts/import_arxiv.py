@@ -414,7 +414,7 @@ def prepare(args, root, *, workflow=None):
          candidate_extra_claims=algo_candidates,
          unmatched_pages=[c["id"] for c in claims if c["id"] not in notes],
          source_order_to_review=order, unvisited_tex=sorted(set(files)-set(order))))
-    project_doc = dict(schema_version=1, title=" ".join(title.split()),
+    project_doc = dict(schema_version=1, require_faithfulness_audit=True, title=" ".join(title.split()),
          authors=args.author or parser.authors, citation_details=args.citation_details or parser.year,
          edition="arXiv:"+edition, revision=edition, publication="https://arxiv.org/abs/"+edition,
          tex=sources, pdf=pdf_info, source_archive=archive_info, environments=sorted(names),

@@ -54,6 +54,22 @@ class AuditMetadataHelpers(unittest.TestCase):
             forked = {p["name"]: p for p in audit_lean.external_packages(root)}
             self.assertTrue(forked["mathlib"]["third_party"])
 
+    def test_definition_metrics_and_explicit_axiom_policy(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            (root/"A.lean").write_text("/- def fake := True -/\ndef localRate := 1\nstructure Pair where\n  a : Nat\n")
+            (root/"B.lean").write_text("abbrev local_rate := 1\nclass Metric where\n  size : Nat\n")
+            (root/"Unused.lean").write_text("def extra := 10\n")
+            info = audit_lean.definition_metrics(root, ["A.lean", "B.lean"])
+            self.assertEqual(info["count"], 4)
+            self.assertEqual(info["declarations"][0]["line"], 2)
+            self.assertEqual(len(info["warnings"]), 2)
+            (root/"Many.lean").write_text("".join(f"def item{i} := {i}\n" for i in range(13)))
+            self.assertIn("threshold 12", audit_lean.definition_metrics(root, ["Many.lean"])["warnings"][0])
+        for name in ("sorryAx", "internal", "ExternalCited."):
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                audit_lean.external_policy(dict(external_axiom_mode="cited", external_axioms={name: "Citation"}))
+
     def test_expected_claim_type_and_theorem_info_report(self):
         self.assertEqual(audit_lean.expected_claim_type("Statements.Main"), "Statements.Main")
         self.assertEqual(
@@ -253,6 +269,42 @@ class StaticHygieneScan(unittest.TestCase):
 
 @unittest.skipUnless(os.environ.get("ELAN_TOOLCHAIN"), "requires an installed pinned Lean toolchain")
 class AuditClosure(unittest.TestCase):
+    def test_transitive_external_citation_requires_opt_in(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            pin = os.environ["ELAN_TOOLCHAIN"]
+            (root/"lean-toolchain").write_text(pin)
+            (root/"lakefile.toml").write_text('name = "Example"\n[[lean_lib]]\nname = "Pkg"\n')
+            (root/"Pkg.lean").write_text(
+                "axiom ExternalCited.prior : 0 = (0 : Nat)\n"
+                "theorem helper : 0 = (0 : Nat) := ExternalCited.prior\n"
+                "theorem claim : 0 = (0 : Nat) := helper\n")
+            (root/"Contract.lean").write_text("import Pkg\ndef Statement : Prop := 0 = (0 : Nat)\n")
+            lake = audit_lean.select_lake(root, pin, os.environ.copy(), sys.stderr, offline=True)
+            subprocess.run([*lake, "update"], cwd=root, check=True)
+            spec = dict(contract="Contract.lean", expected="Statement", declaration="claim", target=["Pkg"])
+            with self.assertRaisesRegex(ValueError, "additional axioms"):
+                audit_lean.audit_batch(root, [spec])
+            ledger = {"ExternalCited.prior": "Example, Lemma 2", "ExternalCited.unused": "Example, Lemma 7"}
+            spec["project_policy"] = dict(external_axiom_mode="cited", external_axioms=ledger)
+            receipt, = audit_lean.audit_batch(root, [spec])
+            self.assertEqual(receipt["axiom_ledger"], [dict(name="ExternalCited.prior", kind="external_cited",
+                                                           citation="Example, Lemma 2")])
+            self.assertTrue(receipt["theorem_info"])
+            import verify_ci
+            closure = dict(package=".", audit="audit.json", declaration="claim", expected="Statement")
+            work = dict(status="closed", closure=closure, checked_inputs=receipt["checked_inputs"])
+            (root/"project.json").write_text(json.dumps(dict(spec["project_policy"], work={"claim": work})))
+            (root/"audit.json").write_text(json.dumps(receipt))
+            with patch.object(verify_ci, "_verify_git_and_hosting", return_value=("example/paper", "test")), \
+                    patch.dict(os.environ, {"GITHUB_RUN_ID": "1", "GITHUB_RUN_ATTEMPT": "1"}):
+                record = verify_ci.verify(root, offline=True, level="standard")
+            self.assertEqual(record["claims"]["claim"]["axiom_ledger"], receipt["axiom_ledger"])
+            (root/"Pkg.lean").write_text("axiom ExternalCited.prior : Nat\n"
+                                        "theorem claim : 0 = (0 : Nat) := Nat.rec rfl (fun _ h => h) ExternalCited.prior\n")
+            with self.assertRaisesRegex(ValueError, "must be a proposition"):
+                audit_lean.audit_batch(root, [spec])
+
     def test_local_dependency_stability(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

@@ -24,7 +24,7 @@ from atlas import (
 from audit_lean import (
     _pure_external_prelude,
     audit_batch,
-    axiom_report,
+    axiom_report, external_policy, receipt_policy_matches,
     import_headers,
     scan_lean_hygiene,
     scan_no_sorry,
@@ -238,7 +238,7 @@ def verify_challenge_solution_lean(package, pkg_harness, env, lake):
         if ax_res.returncode or re.search(r"\bwarning:", ax_out, re.I):
             raise ValueError("Solution.lean axiom verification failed:\n" + ax_out)
         for t in targets:
-            axiom_report(ax_out, t["theorem"])
+            axiom_report(ax_out, t["theorem"], pkg_harness.get("external_axioms", {}))
         for exp in unique_expected:
             axiom_report(ax_out, exp)
     else:
@@ -267,7 +267,7 @@ def verify_challenge_solution_lean(package, pkg_harness, env, lake):
         if sol_res.returncode or re.search(r"\bwarning:", sol_out, re.I):
             raise ValueError("Solution.lean verification failed:\n" + sol_out)
         for t in targets:
-            axiom_report(sol_out, t["theorem"])
+            axiom_report(sol_out, t["theorem"], pkg_harness.get("external_axioms", {}))
         for exp in unique_expected:
             axiom_report(sol_out, exp)
 
@@ -300,7 +300,7 @@ def run_comparator(package, pkg_harness, env, lake):
         "challenge_module": "Challenge",
         "solution_module": "Solution",
         "theorem_names": [t["theorem"] for t in pkg_harness["targets"]],
-        "permitted_axioms": sorted(STANDARD_AXIOMS),
+        "permitted_axioms": sorted(STANDARD_AXIOMS.union(pkg_harness.get("external_axioms", {}))),
     }
     with tempfile.NamedTemporaryFile("w", suffix=".json", encoding="utf-8", delete=False) as cfg:
         json.dump(config, cfg, indent=2)
@@ -635,7 +635,7 @@ def verify(root, *, offline=False, level=None):
                 )
             batch_items.append((label, work, prior, digest, statements, routine, targets, step_map_info))
             batch_specs.append(SimpleNamespace(
-                package=package,
+                package=package, project_policy=project,
                 contract=prior["contract"],
                 target=targets,
                 expected=prior["expected"],
@@ -666,8 +666,8 @@ def verify(root, *, offline=False, level=None):
                 raise ValueError(f"{label}: closed claim cannot carry unresolved conditional assumptions")
             if checked["declaration"].startswith("Assembly.") and "Assembly.lean" not in checked.get("checked_inputs", {}):
                 raise ValueError(f"{label}: Assembly declaration is missing Assembly.lean from checked_inputs")
-            if set(checked["axioms"]) - STANDARD_AXIOMS:
-                raise ValueError(f"{label}: non-standard axioms detected in CI")
+            if not all(receipt_policy_matches(r, project) for r in (checked, prior)):
+                raise ValueError(f"{label}: external axiom ledger differs from project citations")
             if set(checked["axioms"]) != set(prior["axioms"]):
                 raise ValueError(f"{label}: CI axiom profile differs from local receipt")
 
@@ -721,6 +721,7 @@ def verify(root, *, offline=False, level=None):
                 declaration=checked["declaration"],
                 expected=checked["expected"],
                 axioms=checked["axioms"],
+                **({"axiom_ledger": checked["axiom_ledger"]} if checked.get("axiom_ledger") else {}),
                 toolchain=checked["toolchain"],
                 theorem_info=bool(checked["theorem_info"]),
                 hygiene=hygiene,
@@ -737,6 +738,7 @@ def verify(root, *, offline=False, level=None):
             pkg_rel = package.relative_to(root).as_posix()
             harness = generate_challenge_harness(root, package=pkg_rel, write=False)
             pkg_harness = harness["packages"][pkg_rel]
+            pkg_harness["external_axioms"] = external_policy(project)
             created_temp = []
             try:
                 for fname, expected_bytes in (

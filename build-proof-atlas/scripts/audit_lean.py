@@ -584,11 +584,45 @@ def external_packages(root):
     return result
 
 
+def definition_metrics(package, checked_inputs):
+    """Source-level declarations in the audited file slice, including shared imports."""
+    from collections import defaultdict
+    from atlas import local
+    start = re.compile(r"(?m)^[ \t]*(?:@\[[^\n]*?\]\s*)*(?:(?:private|protected|noncomputable|public|scoped)\s+)*"
+                       r"(?P<kind>def|structure|abbrev|class)\s+(?P<name>[\w.']+)")
+    boundary = re.compile(r"(?m)^(?:\S|[ \t]*(?:theorem|lemma|end|namespace|section|instance)\b)")
+    declarations = []
+    groups = defaultdict(list)
+    for path in sorted(checked_inputs):
+        if not path.endswith(".lean") or path == "lakefile.lean":
+            continue
+        raw = local(package, path).read_text(encoding="utf-8-sig")
+        source = strip_lean_comments_and_strings(raw)
+        for match in start.finditer(source):
+            line = source.count("\n", 0, match.start("kind")) + 1
+            name = match["name"]
+            location = f"{name} ({path}:{line})"
+            declarations.append(dict(name=name, kind=match["kind"], file=path, line=line))
+            groups["similar name", name.split(".")[-1].casefold().replace("_", "")].append(location)
+            end = boundary.search(source, match.end())
+            stop = end.start() if end else len(source)
+            # Keep literal values distinct; suppress structural hints for literal-bearing declarations.
+            body = " ".join(source[match.end():stop].split())
+            if body and '"' not in body and "\'" not in raw[match.end():stop]:
+                groups["same declaration shape", body].append(location)
+    warnings = [reason + ": " + ", ".join(items) for (reason, _), items in groups.items() if len(items) > 1]
+    if len(declarations) > 12:
+        warnings.append(f"{len(declarations)} custom declarations in the checked source slice (threshold 12)")
+    return dict(count=len(declarations), declarations=declarations, warnings=warnings)
+
+
 def axiom_profile(axioms):
     """Human-readable summary of a declaration's standard Lean axiom profile."""
     if not axioms:
         return "Constructive (0 axioms)"
     ordered = sorted(axioms)
+    if set(axioms) - STANDARD_AXIOMS:
+        return "Uses cited external axioms (" + ", ".join(ordered) + ")"
     if "Classical.choice" in ordered:
         return "Standard classical axioms (" + ", ".join(ordered) + ")"
     return "Standard Lean axioms (" + ", ".join(ordered) + ")"
@@ -727,6 +761,22 @@ DECL_KIND_QUERY = r'''
     | none => "missing"
   IO.println s!"PROOF-ATLAS-DECL-KIND {kind}"
 '''
+
+
+def proof_kind_query(declaration, expected, policy):
+    query = DECL_KIND_QUERY.replace("__DECL__", json.dumps(declaration))
+    if policy:
+        query += f"\n#print axioms _root_.{expected}\n"
+        query += r'''
+#eval show Lean.MetaM Unit from do
+  let used ← Lean.collectAxioms (__DECL__ : String).toName
+  for n in used do
+    if (__CITED__ : List String).contains n.toString then
+      let ci ← Lean.getConstInfo n
+      unless ← Lean.Meta.isProp ci.type do
+        throwError "Cited literature assumption {n} must be a proposition"
+'''.replace("__DECL__", json.dumps(declaration)).replace("__CITED__", json.dumps(sorted(policy)))
+    return query
 
 
 # Walks the audited proof declaration's transitive local constant closure in Lean.Environment
@@ -1096,7 +1146,7 @@ def normalize_step_map(raw, *, declaration=None, root=None):
     return normalized
 
 
-def parse_step_audit(output, normalized_step_map, declaration, local_modules=None):
+def parse_step_audit(output, normalized_step_map, declaration, local_modules=None, permitted=()):
     """Parse STEP_AUDIT_QUERY output and enforce exact step_deps and forbidden-main invariants."""
     step_rows = [json.loads(line.split(" ", 1)[1]) for line in output.splitlines()
                  if line.startswith("PROOF-ATLAS-STEP-AUDIT ")]
@@ -1114,7 +1164,7 @@ def parse_step_audit(output, normalized_step_map, declaration, local_modules=Non
         raise ValueError(
             f"Audited declaration {declaration} does not use step-mapped main declaration {main_decl}"
         )
-    extra_main_axioms = sorted(set(main_row.get("axioms") or []) - STANDARD_AXIOMS)
+    extra_main_axioms = sorted(set(main_row.get("axioms") or []) - STANDARD_AXIOMS - set(permitted))
     if extra_main_axioms:
         raise ValueError(f"{main_decl} uses additional axioms: {', '.join(extra_main_axioms)}")
     if main_row.get("forbidden_mains"):
@@ -1139,7 +1189,7 @@ def parse_step_audit(output, normalized_step_map, declaration, local_modules=Non
         if not row.get("theorem_info"):
             raise ValueError(f"Step '{sid}' declaration {lemma} must be a Lean theorem (.thmInfo)")
         axioms = sorted(row.get("axioms") or [])
-        extra_ax = sorted(set(axioms) - STANDARD_AXIOMS)
+        extra_ax = sorted(set(axioms) - STANDARD_AXIOMS - set(permitted))
         if extra_ax:
             raise ValueError(f"Step '{sid}' ({lemma}) uses additional axioms: {', '.join(extra_ax)}")
         if row.get("forbidden_mains"):
@@ -1243,7 +1293,7 @@ def parse_step_audit(output, normalized_step_map, declaration, local_modules=Non
 
 
 def step_audit_record(lake, root, env, contract, declaration, expected, normalized_step_map,
-                      statement_modules=(), *, local_modules=None):
+                      statement_modules=(), *, local_modules=None, permitted=()):
     """Run compiled-Expr `auditUses` over all declared step lemmas and the claim's main theorem."""
     modules = _local_lean_modules(root) if local_modules is None else local_modules
     main_decl = normalized_step_map["main_declaration"] or declaration
@@ -1266,7 +1316,7 @@ def step_audit_record(lake, root, env, contract, declaration, expected, normaliz
     output = result.stdout.decode("utf-8-sig", errors="replace")
     if result.returncode:
         raise ValueError(f"Compiled-Expr step audit failed for {declaration}:\n" + output)
-    return parse_step_audit(output, normalized_step_map, declaration, local_modules=modules)
+    return parse_step_audit(output, normalized_step_map, declaration, local_modules=modules, permitted=permitted)
 
 
 def is_compiler_aux(name):
@@ -1344,14 +1394,42 @@ def theorem_info_report(output, declaration):
     return True
 
 
-def axiom_report(output, declaration):
-    """The axioms `#print axioms` lists for one declaration, refusing any beyond Lean's standard three."""
+def external_policy(project):
+    """Only the explicitly enabled, named literature results may extend the proof basis."""
+    mode = project.get("external_axiom_mode", "strict")
+    if mode not in ("strict", "cited"):
+        raise ValueError("external_axiom_mode must be strict or cited")
+    if mode == "strict":
+        return {}
+    ledger = project.get("external_axioms", {})
+    if not isinstance(ledger, dict):
+        raise ValueError("external_axioms must map ExternalCited names to citations")
+    for name, citation in ledger.items():
+        if (not re.fullmatch(r"ExternalCited(?:\.[A-Za-z_][\w']*)+", name)
+                or not isinstance(citation, str) or not citation.strip()):
+            raise ValueError("Supply an ExternalCited declaration and a paper/theorem citation")
+    return ledger
+
+
+def axiom_ledger(axioms, policy):
+    extra = set(axioms) - STANDARD_AXIOMS
+    if unknown := extra - policy.keys():
+        raise ValueError("Unregistered additional axioms: " + ", ".join(sorted(unknown)))
+    return [dict(name=name, kind="external_cited", citation=policy[name]) for name in sorted(extra)]
+
+
+def receipt_policy_matches(receipt, project):
+    return axiom_ledger(receipt["axioms"], external_policy(project)) == receipt.get("axiom_ledger", [])
+
+
+def axiom_report(output, declaration, permitted=()):
+    """Read one kernel report and enforce the permitted axiom basis."""
     quoted = re.escape("'"+declaration+"'")
     reports = re.findall(quoted + r" (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", output)
     if len(reports) != 1:
         raise ValueError("Could not identify one axiom report for the requested declaration:\n"+output)
     axioms = [a.strip() for a in reports[0].split(",") if a.strip()]
-    additional = set(axioms) - {"propext", "Classical.choice", "Quot.sound"}
+    additional = set(axioms) - STANDARD_AXIOMS - set(permitted)
     if additional:
         raise ValueError(f"{declaration} uses additional axioms: "+", ".join(sorted(additional)))
     return axioms
@@ -1474,6 +1552,7 @@ def _normalize_audit_spec(spec, root):
     step_map = (normalize_step_map(raw_step_map, declaration=declaration, root=root)
                 if raw_step_map is not None else None)
     return dict(
+        policy=external_policy(getattr(item, "project_policy", {})),
         contract=contract,
         contract_path=contract.relative_to(root).as_posix(),
         expected=expected,
@@ -1609,7 +1688,7 @@ def _run_contract_reflection_batch(lake, root, run_env, contract_path, group_ent
             claim_type = expected_claim_type(expected, assumes)
             parts.append(f"example : {claim_type} := {declaration}\n#print axioms {declaration}\n")
             parts.append(f"namespace _ProofAtlasBatch_{local_idx}_main\n")
-            parts.append(DECL_KIND_QUERY.replace("__DECL__", json.dumps(declaration)))
+            parts.append(proof_kind_query(declaration, expected, item["policy"]))
             parts.append(f"\nend _ProofAtlasBatch_{local_idx}_main\n")
         parts.append(f'#eval IO.println "PROOF-ATLAS-BATCH-END {local_idx} main"\n')
 
@@ -1724,7 +1803,9 @@ def _run_contract_reflection_batch(lake, root, run_env, contract_path, group_ent
             if ew_rows:
                 expected_witness_prop = ew_rows[-1]["needed"]
         else:
-            axioms = axiom_report(main_out, declaration)
+            if item["policy"]:
+                axiom_report(main_out, expected)
+            axioms = axiom_report(main_out, declaration, item["policy"])
             theorem_info = theorem_info_report(main_out, declaration)
 
         if witness:
@@ -1771,7 +1852,7 @@ def _run_contract_reflection_batch(lake, root, run_env, contract_path, group_ent
             step_out = sections.get((local_idx, "step_audit"), "")
             if re.search(r"\berror:", step_out, re.I):
                 raise ValueError(f"Compiled-Expr step audit failed for {declaration}:\n" + step_out)
-            step_audit = parse_step_audit(step_out, item["step_map"], declaration, local_modules=local_modules)
+            step_audit = parse_step_audit(step_out, item["step_map"], declaration, local_modules=local_modules, permitted=item["policy"])
         else:
             step_audit = None
 
@@ -1978,13 +2059,15 @@ def audit_batch(package, specs, *, lake=None, env=None):
                 claim_type = expected_claim_type(expected, assumes)
                 program = ("import Lean\n" + contract.read_text(encoding="utf-8-sig") + "\n" +
                            f"example : {claim_type} := {declaration}\n#print axioms {declaration}\n" +
-                           DECL_KIND_QUERY.replace("__DECL__", json.dumps(declaration)))
+                           proof_kind_query(declaration, expected, item["policy"]))
                 result = subprocess.run([*lake, "env", "lean", "--stdin"], input=program.encode(),
                                         cwd=root, env=run_env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
                 output = result.stdout.decode("utf-8-sig", errors="replace")
                 if result.returncode or re.search(r"\bwarning:", output, re.I):
                     raise ValueError("Lean contract check did not pass cleanly:\n" + output)
-                axioms = axiom_report(output, declaration)
+                if item["policy"]:
+                    axiom_report(output, expected)
+                axioms = axiom_report(output, declaration, item["policy"])
                 theorem_info = theorem_info_report(output, declaration)
 
             if witness:
@@ -2012,7 +2095,7 @@ def audit_batch(package, specs, *, lake=None, env=None):
                              if (not statement_only and (scoped or statements)) else None)
             step_audit = (step_audit_record(lake, root, run_env, contract_path, declaration, expected,
                                             item["step_map"], statement_modules=stmt_modules,
-                                            local_modules=local_modules)
+                                            local_modules=local_modules, permitted=item["policy"])
                           if (not statement_only and item["step_map"] is not None) else None)
             reachable_mods = proof_closure.pop("_reachable_modules", None) if proof_closure else None
             if reachable_mods:
@@ -2039,6 +2122,8 @@ def audit_batch(package, specs, *, lake=None, env=None):
     post_module_cache = {}
     post_full_inputs = None
     for item in prepared:
+        if not item["statement_only"]:
+            item["minimality"] = definition_metrics(root, item["initial"])
         if item["scoped"] is None:
             if post_full_inputs is None:
                 post_full_inputs = inputs(root)
@@ -2060,6 +2145,7 @@ def audit_batch(package, specs, *, lake=None, env=None):
     for item, chk in checked_items:
         ext_pkgs = external_packages(root)
         axioms = chk["axioms"]
+        ledger = axiom_ledger(axioms, item["policy"])
         profile = axiom_profile(axioms)
         statement = chk["statement"]
         defaults = chk["defaults"]
@@ -2084,7 +2170,9 @@ def audit_batch(package, specs, *, lake=None, env=None):
         else:
             receipts.append(dict(
                 declaration=item["declaration"], contract=item["contract_path"],
+                require_faithfulness_audit=True, minimality=item["minimality"],
                 expected=item["expected"], toolchain=pin, axioms=axioms, axiom_profile=profile,
+                **({"axiom_ledger": ledger} if ledger else {}),
                 external_packages=ext_pkgs, theorem_info=chk["theorem_info"],
                 targets=list(item["targets"]),
                 input_scope="module-closure" if item["scoped"] is not None else "full-package",
@@ -2122,7 +2210,7 @@ def run_batch_cli(args):
     for idx, entry in enumerate(items):
         if not isinstance(entry, dict):
             raise ValueError(f"--batch entry #{idx + 1} must be a JSON object")
-        merged = {**defaults, **entry}
+        merged = {**defaults, **entry, "project_policy": getattr(args, "project_policy", {})}
         if args.statement_only:
             merged["statement_only"] = True
         if args.statements and not merged.get("statements"):
@@ -2163,6 +2251,7 @@ if __name__ == "__main__":
     parser.add_argument("contract", nargs="?", help="File importing the target and defining the expected proposition")
     parser.add_argument("expected", nargs="?", help="Name of the independent proposition")
     parser.add_argument("declaration", nargs="?", help="Name of the proof to check (omit with --statement-only)")
+    parser.add_argument("--project-config", type=Path, help="Project JSON authorizing explicit cited axioms for proofs")
     parser.add_argument("--statement-only", action="store_true",
                         help="Audit only the expected proposition, definitions, defaults and optional --witness without checking a proof")
     parser.add_argument("--print-witness-type", action="store_true",
@@ -2182,6 +2271,7 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, help="New evidence file to create on success")
     args = parser.parse_args()
     try:
+        args.project_policy = json.loads(args.project_config.read_bytes()) if args.project_config else {}
         if args.batch:
             if args.print_witness_type:
                 raise ValueError("--batch cannot be combined with --print-witness-type")

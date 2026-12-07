@@ -41,19 +41,27 @@ function smoothEdge(points) {
 }
 
 function graphView(selected) {
+  const nodes=new Map(claims), dependencies=[...data.dependencies];
+  for(const c of claims.values()){
+    for(const ax of c.verification?.axiom_ledger || []){
+      const id="\0external_cited:"+ax.name;
+      nodes.set(id,{id,reference:"Cited external axiom",title:ax.name,citation:ax.citation});
+      dependencies.push({claim:c.id,prerequisite:id,kind:"external_cited",reason:ax.citation});
+    }
+  }
   const parents=new Map(), children=new Map();
-  for(const id of claims.keys()){parents.set(id,[]);children.set(id,[]);}
-  for(const e of data.dependencies){
+  for(const id of nodes.keys()){parents.set(id,[]);children.set(id,[]);}
+  for(const e of dependencies){
     parents.get(e.claim).push(e.prerequisite);children.get(e.prerequisite).push(e.claim);
   }
   const up=reachable(selected.id,parents), down=reachable(selected.id,children);
   const trace=new Set([selected.id,...up,...down]);
-  const shown=[...claims.values()].filter(c=>!graphState.chainOnly || trace.has(c.id));
+  const shown=[...nodes.values()].filter(c=>!graphState.chainOnly || trace.has(c.id));
   const ids=new Set(shown.map(c=>c.id));
-  const edges=data.dependencies.filter(e=>ids.has(e.claim)&&ids.has(e.prerequisite));
+  const edges=dependencies.filter(e=>ids.has(e.claim)&&ids.has(e.prerequisite));
 
   const head=el("div",null,"graph-head"), title=el("div");
-  title.append(el("h2","Dependency graph"),el("p","Showing "+shown.length+" of "+claims.size+" paper claims  ·  "+edges.length+" recorded "+(edges.length===1?"dependency":"dependencies")));
+  title.append(el("h2","Dependency graph"),el("p","Showing "+shown.length+" of "+nodes.size+" nodes  ·  "+edges.length+" recorded "+(edges.length===1?"dependency":"dependencies")));
   const picker=el("select");picker.setAttribute("aria-label","Select a claim in the graph");
   for(const c of claims.values()){const option=el("option",c.reference+" · "+c.title);option.value=c.id;picker.append(option);}
   picker.value=selected.id;picker.onchange=()=>{location.href=route(picker.value,"english",true);};
@@ -104,14 +112,15 @@ function graphView(selected) {
       (down.has(e.prerequisite)||e.prerequisite===selected.id) && (down.has(e.claim)||e.claim===selected.id)?"descendant":"other";
     const path=graphSVG("path",{class:"graph-edge "+kind,d:smoothEdge(graph.edge(e.prerequisite,e.claim,String(i)).points),
       "marker-end":"url("+docURL+"#arrow-"+kind+")"});
+    if(e.kind) path.dataset.kind=e.kind;
     const tip=graphSVG("title");tip.textContent=e.reason;path.append(tip);svg.append(path);
   });
   for(const c of shown){
     const g=graph.node(c.id);
     const relation=c.id===selected.id?"selected":up.has(c.id)?"ancestor":down.has(c.id)?"descendant":"other";
-    const a=graphSVG("a",{href:route(c.id,"english",true),class:"graph-node "+relation,transform:"translate("+(g.x-g.width/2)+" "+(g.y-g.height/2)+")","aria-label":c.reference+" · "+c.title});
+    const a=graphSVG(c.citation?"g":"a",{...(c.citation?{}:{href:route(c.id,"english",true)}),class:"graph-node "+relation,transform:"translate("+(g.x-g.width/2)+" "+(g.y-g.height/2)+")","aria-label":c.reference+" · "+c.title});
     if(c.id===selected.id)a.setAttribute("aria-current","true");
-    const tooltip=graphSVG("title");tooltip.textContent=c.reference+" · "+c.title;
+    const tooltip=graphSVG("title");tooltip.textContent=[c.reference,c.title,c.citation].filter(Boolean).join(" · ");
     a.append(tooltip,graphSVG("rect",{class:"tile",width:g.width,height:g.height,rx:8}),graphSVG("circle",{class:"node-dot",cx:14,cy:16,r:3.5}));
     const ref=graphSVG("text",{class:"tile-ref",x:25,y:20});ref.textContent=c.reference;a.append(ref);
     nodeTitle(c.title,25).forEach((line,i)=>{
@@ -186,9 +195,10 @@ function graphView(selected) {
   inspector.append(el("small",selected.reference),el("h3",selected.title),rich(selected.summary||"No English summary recorded."),link("All proofs →",route(selected.id),"graph-read"));
   for(const [reverse,label] of [[false,"Depends on"],[true,"Used by"]]){
     const section=el("div",null,"graph-relation");
-    const items=relations(selected,reverse);section.append(el("h4",label+" ("+items.length+")"));
+    const items=dependencies.filter(e=>reverse?e.prerequisite===selected.id:e.claim===selected.id);section.append(el("h4",label+" ("+items.length+")"));
     for(const e of items){
-      const c=claims.get(reverse?e.claim:e.prerequisite);
+      const c=nodes.get(reverse?e.claim:e.prerequisite);
+      if(c.citation){section.append(el("b",c.reference+" · "+c.title),el("p",c.citation));continue;}
       section.append(link(c.reference+" · "+c.title,route(c.id,"english",true)),el("p",e.reason));
     }
     if(!items.length)section.append(el("p","No recorded links."));
