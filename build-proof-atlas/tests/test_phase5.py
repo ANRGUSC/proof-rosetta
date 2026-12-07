@@ -5,12 +5,13 @@ import io
 import json
 import os
 from pathlib import Path
-import stat
 import subprocess
 import sys
 import tempfile
 import unittest
 from unittest.mock import patch
+
+from checker_stubs import checker_launcher
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import atlas
@@ -603,7 +604,6 @@ class Phase5LeanIntegration(unittest.TestCase):
                 f"pathlib.Path({str(comp_log)!r}).write_text(json.dumps(cfg))\n",
                 encoding="utf-8",
             )
-            comp_bin.chmod(comp_bin.stat().st_mode | stat.S_IXUSR)
 
             l4c_bin = stub_dir / "fake_lean4checker.py"
             l4c_bin.write_text(
@@ -614,12 +614,11 @@ class Phase5LeanIntegration(unittest.TestCase):
                 f"pathlib.Path({str(l4c_log)!r}).write_text(' '.join(sys.argv[1:]))\n",
                 encoding="utf-8",
             )
-            l4c_bin.chmod(l4c_bin.stat().st_mode | stat.S_IXUSR)
 
             p_env = dict(
                 ci_env,
-                COMPARATOR_BIN=str(comp_bin),
-                LEAN4CHECKER_BIN=str(l4c_bin),
+                COMPARATOR_BIN=str(checker_launcher(comp_bin)),
+                LEAN4CHECKER_BIN=str(checker_launcher(l4c_bin)),
                 PROOF_ATLAS_NETWORK_ISOLATED="1",
             )
             with patch.dict(os.environ, p_env, clear=False):

@@ -329,7 +329,8 @@ def _find_builtin_leanchecker(package, env, lake):
     prefix = res.stdout.strip()
     if not prefix:
         return None
-    candidate = Path(prefix) / "bin" / "leanchecker"
+    name = "leanchecker.exe" if os.name == "nt" else "leanchecker"
+    candidate = Path(prefix) / "bin" / name
     return str(candidate) if candidate.is_file() else None
 
 

@@ -315,9 +315,8 @@ class LessonsAuditManifestAndCITests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp).resolve()
             fake_prefix = root / "sysroot"
-            bin_path = fake_prefix / "bin" / "leanchecker"
+            bin_path = fake_prefix / "bin" / ("leanchecker.exe" if sys.platform == "win32" else "leanchecker")
             bin_path.parent.mkdir(parents=True)
-            bin_path.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
 
             calls = []
 
@@ -331,6 +330,8 @@ class LessonsAuditManifestAndCITests(unittest.TestCase):
                  patch.object(verify_ci.shutil, "which", return_value=None), \
                  patch.object(verify_ci, "_manifest_has_package", return_value=False), \
                  patch.object(verify_ci.subprocess, "run", side_effect=fake_run):
+                self.assertIsNone(verify_ci.run_lean4checker(root, ["Solution"], {}, ["lake"]))
+                bin_path.touch()
                 kernels = verify_ci.run_lean4checker(root, ["Solution"], {}, ["lake"])
             self.assertEqual(kernels, ["leanchecker"])
             self.assertTrue(any(str(bin_path) in c for c in calls))
