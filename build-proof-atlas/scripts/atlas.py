@@ -330,6 +330,7 @@ def _ci_claim_status(audit, receipt_bytes, ci, cid):
             and (not audit.get("statement") or record.get("statement_sha256") == audit["statement"]["sha256"])
             and (not audit.get("hypotheses") or record.get("hypotheses") == audit["hypotheses"]["proposition"])
             and (not audit.get("step_audit") or record.get("step_map_sha256") == audit["step_audit"].get("step_map_sha256"))
+            and record.get("axiom_ledger", []) == audit.get("axiom_ledger", [])
             and set(record.get("axioms", [])) == set(audit.get("axioms", []))
             and record.get("theorem_info") is not False
             and not record.get("assumes")):
@@ -404,6 +405,7 @@ def manuscript_claims(root, p):
 
 def current_audit(root, cid, w, *, allow_conditional=False):
     """The closure's receipt, provided the audited sources are unchanged."""
+    from audit_lean import receipt_policy_matches
     status = w.get("status")
     allowed = ("closed", "conditional") if allow_conditional else ("closed",)
     if status not in allowed:
@@ -416,7 +418,7 @@ def current_audit(root, cid, w, *, allow_conditional=False):
     expected = {(Path(closure["package"])/name).as_posix(): h for name,h in audit["checked_inputs"].items()}
     if (not expected or expected != w.get("checked_inputs") or
         any(audit[k] != closure[k] for k in ("expected","declaration")) or
-        set(audit["axioms"]) - {"propext","Classical.choice","Quot.sound"}):
+        not receipt_policy_matches(audit, reviews.read(root / "project.json", {}))):
         raise ValueError("Inconsistent audit receipt")
     if status == "closed" and (audit.get("assumes") or w.get("assumes")):
         raise ValueError(f"{cid}: closed claim cannot carry unresolved assumptions; use status 'conditional'")
@@ -539,10 +541,10 @@ def resolve_detached_proof(root, note):
     return loc, excerpt
 
 
-def claim_resolution(checked, is_conditional, disputed, has_parts):
+def claim_resolution(checked, is_conditional, disputed, has_parts, cited=False):
     """Return the multi-resolution verification state of a claim."""
     if checked and not disputed:
-        return "unconditionally_closed"
+        return "closed_with_cited_axioms" if cited else "unconditionally_closed"
     if checked and disputed:
         return "closed_with_difference"
     if is_conditional and not disputed:
@@ -1046,6 +1048,7 @@ def render_supplement_markdown(project, records):
     ])
     res_labels = {
         "unconditionally_closed": SUPPLIED_BADGE,
+        "closed_with_cited_axioms": "Supplied proof using cited external axioms",
         "conditional": "Conditional (proof supplied outside manuscript)",
         "subproofs_checked": "Subproofs checked (proof supplied outside manuscript)",
         "open": "Open (proof supplied outside manuscript)",
@@ -1179,6 +1182,7 @@ def _empty_bucket():
     return dict(
         total=0,
         unconditionally_closed=0,
+        closed_with_cited_axioms=0,
         closed_with_difference=0,
         conditional=0,
         subproofs_checked=0,
@@ -1486,7 +1490,7 @@ def _collect_claim_states(root, project, claims, *, ci=None, load_lamport=True):
         if checked and project.get("hosting", {}).get("lean_ci") == "enabled":
             machine_verified, _, _, _ = _ci_claim_status(audit, receipt_bytes, ci, cid)
 
-        res = claim_resolution(checked, is_conditional, rd["disputed"], has_parts)
+        res = claim_resolution(checked, is_conditional, rd["disputed"], has_parts, rd["verification"].get("axiom_ledger"))
         entry["resolution"] = res
         records.append(dict(
             claim=c,
@@ -1644,6 +1648,7 @@ def _collect_pinned_metadata(root, project, records, ci):
     pkg_dirs = set()
     ext_by_key = {}
     axioms_union = set()
+    ledger = {}
     axiom_profiles = set()
     statement_digests = []
     stmt_files = {}
@@ -1663,6 +1668,7 @@ def _collect_pinned_metadata(root, project, records, ci):
             ext_by_key.setdefault(key, dict(pkg))
         if "axioms" in audit:
             axioms_union.update(audit["axioms"])
+            ledger.update((row["name"], row) for row in audit.get("axiom_ledger", []))
             axiom_profiles.add(rec["rd"].get("axiom_profile") or format_axiom_profile(audit["axioms"]))
         stmt = audit.get("statement") or {}
         if stmt.get("sha256"):
@@ -1741,6 +1747,7 @@ def _collect_pinned_metadata(root, project, records, ci):
         external_packages=ext_list,
         third_party_packages=third_party,
         axioms=sorted(axioms_union),
+        axiom_ledger=[ledger[name] for name in sorted(ledger)],
         axiom_profiles=sorted(axiom_profiles),
         aggregate_axiom_profile=format_axiom_profile(sorted(axioms_union)) if axiom_profiles else "Not yet audited",
         statement_digests=statement_digests,
@@ -1850,6 +1857,8 @@ def _render_manifest_latex(project, summary, caveats, backlog, pinned):
 
     def state_phrase(b, noun):
         parts = [f"{b['unconditionally_closed']}/{b['total']} {noun} unconditionally closed"]
+        if b.get("closed_with_cited_axioms"):
+            parts.append(f"{b['closed_with_cited_axioms']} closed using cited external axioms")
         if b["closed_with_difference"]:
             parts.append(f"{b['closed_with_difference']} closed with recorded difference")
         if b["conditional"]:
@@ -1909,13 +1918,13 @@ def _render_manifest_latex(project, summary, caveats, backlog, pinned):
         if paranoid_ci:
             kernels_tex = ", ".join(f"\\texttt{{{_latex_escape(k)}}}" for k in pinned["kernels_checked"])
             ci_note = (
-                f"Of {a['unconditionally_closed']} unconditionally closed results, "
+                f"Of {a['total']} stated results, "
                 f"{a['machine_verified']} {'was' if a['machine_verified'] == 1 else 'were'} "
                 f"independently rebuilt and re-verified in GitHub Actions paranoid CI (kernels: {kernels_tex})"
             )
         else:
             ci_note = (
-                f"Of {a['unconditionally_closed']} unconditionally closed results, "
+                f"Of {a['total']} stated results, "
                 f"{a['machine_verified']} {'was' if a['machine_verified'] == 1 else 'were'} "
                 f"independently rebuilt in GitHub Actions CI"
             )
@@ -1923,7 +1932,7 @@ def _render_manifest_latex(project, summary, caveats, backlog, pinned):
             ci_note += f" at commit \\texttt{{{_latex_escape(pinned['ci_commit'][:12])}}}"
         ci_note += "."
         sentences.append(ci_note)
-    elif a["unconditionally_closed"] or a["conditional"]:
+    elif a["unconditionally_closed"] or a["conditional"] or a.get("closed_with_cited_axioms"):
         sentences.append("Current Lean checks were audited locally (no GitHub Actions CI verification receipt is attached to this revision).")
 
     # Active scope caveats.
@@ -2045,9 +2054,12 @@ def _render_manifest_markdown(project, records, summary, caveats, backlog, pinne
         )
 
     show_supplied = any(b["supplied_proof"] for b in summary.values())
+    show_cited = any(b.get("closed_with_cited_axioms") for b in summary.values())
     show_closed_diff = any(b["closed_with_difference"] for b in summary.values())
     lines.extend(["", "## Verification Summary", ""])
     hdr = ["Category", "Total", "Unconditionally closed"]
+    if show_cited:
+        hdr.append("Closed using cited axioms")
     if show_closed_diff:
         hdr.append("Closed (with difference)")
     hdr.extend(["Conditional", "Subproofs checked"])
@@ -2059,6 +2071,8 @@ def _render_manifest_markdown(project, records, summary, caveats, backlog, pinne
 
     def md_row(label, b):
         cols = [label, str(b["total"]), str(b["unconditionally_closed"])]
+        if show_cited:
+            cols.append(str(b["closed_with_cited_axioms"]))
         if show_closed_diff:
             cols.append(str(b["closed_with_difference"]))
         cols.extend([str(b["conditional"]), str(b["subproofs_checked"])])
@@ -2169,6 +2183,8 @@ def _render_manifest_markdown(project, records, summary, caveats, backlog, pinne
     else:
         lines.append("- **Third-party external packages:** None")
     lines.append(f"- **Aggregate axiom profile:** {pinned['aggregate_axiom_profile']}")
+    for row in pinned.get("axiom_ledger", []):
+        lines.append(f"- **Cited external axiom** (`external_cited`): `{row['name']}` — {row['citation']}")
     if pinned["aggregate_statement_digest"]:
         lines.append(f"- **Aggregate statement digest (SHA-256):** `{pinned['aggregate_statement_digest']}`")
     if pinned["statements_files_digests"]:
@@ -2182,6 +2198,7 @@ def _render_manifest_markdown(project, records, summary, caveats, backlog, pinne
     ])
     state_labels = {
         "unconditionally_closed": "Unconditionally closed",
+        "closed_with_cited_axioms": "Closed using cited external axioms",
         "closed_with_difference": "Closed (with difference)",
         "conditional": "Conditional",
         "subproofs_checked": "Subproofs checked",
@@ -2484,12 +2501,15 @@ def review_work(root, labels=(), *, require_ci=False, ci_receipt=None):
         proof_checked = work.get("status") in ("closed", "conditional")
         needs_gate1_review = (not proof_checked and packet["statement_checked"]
                               and not packet["disputed"] and "analysis" not in packet["view"])
-        if (packet["disputed"] or (proof_checked and packet["actor"]=="Proof agent")
+        if (packet["disputed"] or (proof_checked and packet["actor"]=="Proof agent"
+                                  and not (packet["proof_binding"] and (packet["retry_proof"] or packet["audit_pending"])))
                 or needs_gate1_review or packet.get("needs_author_confirmation")):
             key = "author_questions" if packet["actor"]=="Author" else "agent_tasks"
             report[key].append(dict(claim=cid, issue=packet["issue"], next=packet["next"]))
         proof = packet["proof_alignment"]
-        if packet["proof_binding"] and proof is None and report["profile"] == "thorough":
+        if packet["retry_proof"]:
+            report["proof_review_tasks"].append(dict(claim=cid, next=reviews.RETRY_PROOF))
+        elif packet["proof_binding"] and proof is None and (packet["audit_pending"] or report["profile"] == "thorough"):
             report["proof_review_tasks"].append(dict(claim=cid, next="Compare the manuscript argument with the audited proof."))
         elif proof and proof["route"] == "unresolved" and proof["actor"] == "Proof agent":
             report["proof_review_tasks"].append(dict(claim=cid, next=proof["next"]))
@@ -2832,7 +2852,7 @@ def assemble(root, *, package=None, run_audit=False):
                         ],
                     )
                 batch_specs.append(SimpleNamespace(
-                    package=pkg_root,
+                    package=pkg_root, project_policy=p,
                     contract=contract_rel,
                     expected=item["expected"],
                     declaration=item["declaration"],
@@ -3290,6 +3310,7 @@ def init_project(root, *, tex_paths, pdf_path, title, edition="", publication=""
         unvisited_tex=[],
     )
     project_doc = dict(
+        require_faithfulness_audit=True,
         schema_version=1,
         title=" ".join(title.split()),
         authors=list(authors),
@@ -3400,7 +3421,7 @@ def generate_handoff(root, *, write=False):
         + (f", {head_res['closed_with_difference']} closed with difference" if head_res["closed_with_difference"] else "")
         + (f", {head_res['conditional']} conditional" if head_res["conditional"] else "")
         + (f", {head_res['open']} open" if head_res["open"] else "")
-        + f" · All results {all_res['unconditionally_closed'] + all_res['closed_with_difference']}/{all_res['total']} proved"
+        + f" · All results {all_res['unconditionally_closed'] + all_res['closed_with_difference'] + all_res['closed_with_cited_axioms']}/{all_res['total']} proved"
         + f" · Witnesses {all_res['with_witness']}/{all_res['total']}"
         + f" · Profile `{profile}` · Review `{review_timing(project)}` · CI `{ci_lvl}`"
     )
@@ -3630,6 +3651,7 @@ def build(root, *, ci_receipt=None, commit=None, artifact_id=None):
         if status in ("closed", "conditional"):
             closure = w["closure"]
             receipt = local(root, closure["audit"]).read_bytes()
+            from audit_lean import receipt_policy_matches
             audit = json.loads(receipt)
             package = local(root, closure["package"])
             relative = package.relative_to(root)
@@ -3637,7 +3659,7 @@ def build(root, *, ci_receipt=None, commit=None, artifact_id=None):
             if (not inputs or inputs != w.get("checked_inputs") or not w.get("run_log") or
                 not w.get("scope") or not closure.get("correspondence") or
                 audit["expected"] != closure["expected"] or audit["declaration"] != closure["declaration"] or
-                set(audit["axioms"]) - {"propext", "Classical.choice", "Quot.sound"} or
+                not receipt_policy_matches(audit, p) or
                 (status == "closed" and any(part["status"] != "checked" for part in w.get("subproofs", [])))):
                 raise ValueError(f"{cid}: closure requires matching audit evidence, correspondence and resolved obligations")
             if status == "closed" and (audit.get("assumes") or w.get("assumes")):
@@ -3747,7 +3769,7 @@ def build(root, *, ci_receipt=None, commit=None, artifact_id=None):
         entry["subproofs"] = subproofs
         checked = status == "closed"
         has_parts = any(part["status"] == "checked" for part in subproofs)
-        res = claim_resolution(checked, is_conditional, rd["disputed"], has_parts)
+        res = claim_resolution(checked, is_conditional, rd["disputed"], has_parts, rd["verification"].get("axiom_ledger"))
         entry["resolution"] = res
         unres_defaults = unresolved_defaults(rd)
         if unres_defaults:
@@ -3764,7 +3786,14 @@ def build(root, *, ci_receipt=None, commit=None, artifact_id=None):
                  cond_label if is_conditional else
                  "Subproofs checked" if has_parts else
                  "Statement drafted (proof in progress)" if statement_checked else "No completed Lean check")
-        verification = {"label": label}
+        if rd["verification"].get("strategy_badge"):
+            label = rd["verification"]["strategy_badge"]
+        if rd["verification"].get("axiom_ledger"):
+            label += " · Uses cited external axioms"
+        verification = {"label": label, **rd["verification"]}
+        entry["needs_attention"] = rd["needs_attention"]
+        if rd["minimality"] is not None:
+            entry["minimality"] = rd["minimality"]
         if basis is not None:
             verification["basis"] = basis
         if basis == "supplied":
@@ -3962,7 +3991,7 @@ def build(root, *, ci_receipt=None, commit=None, artifact_id=None):
         link = claim_url(entry["id"])
         v = entry["verification"]
         mark = (f'<a class="verified-badge" href="{esc(v["url"])}">✓ {esc(v["remote"])}</a>'
-                if v.get("evidence") else f'<a class="status" href="{link}?view=lean">{esc(v["label"])}</a>')
+                if v.get("evidence") and not (v.get("strategy_badge") or v.get("axiom_ledger")) else f'<a class="status" href="{link}?view=lean">{esc(v["label"])}</a>')
         if "approval" in v:
             mark = f'<span class="marks">{mark}<a class="status approval approved" href="{esc(v["review_url"])}">{esc(v["approval"])}</a></span>'
         contents.append(f'<li><a class="toc-claim" href="{link}"><small>{esc(entry["reference"])}</small>'
@@ -4014,7 +4043,7 @@ def build(root, *, ci_receipt=None, commit=None, artifact_id=None):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("operation", choices=["init", "configure", "build", "assemble", "challenge", "manifest", "handoff", "release-check", "approve", "review", "review-inputs", "compare", "review-work", "add-edit"])
+    parser.add_argument("operation", choices=["init", "configure", "build", "assemble", "challenge", "manifest", "handoff", "release-check", "approve", "review", "review-inputs", "compare", "review-work", "minimality", "add-edit"])
     parser.add_argument("project", type=Path)
     parser.add_argument("claims", nargs="*", help="approve: claim labels (default: every closed claim awaiting approval)")
     parser.add_argument("--by", help="approve: the author approving the statements. Only the author runs approve")
@@ -4037,6 +4066,7 @@ if __name__ == "__main__":
     parser.add_argument("--artifact-id", type=int, help="ID of the GitHub artifact containing the supplied CI receipt")
     parser.add_argument("--no-open", action="store_true")
     parser.add_argument("--port", type=int, default=0)
+    parser.add_argument("--external-axiom-mode", choices=("strict", "cited"), help="configure: policy for registered literature theorems")
     parser.add_argument("--side",choices=["paper","lean"],help="Limit the independent reader to one source")
     parser.add_argument("--readings",type=Path,help="Agent comparison record for one claim")
     parser.add_argument("--check",action="store_true",help="review-work/challenge/release-check: exit nonzero when required checks fail")
@@ -4082,7 +4112,11 @@ if __name__ == "__main__":
                 path = root / "project.json"
                 project = json.loads(path.read_text(encoding="utf-8-sig"))
                 settings = workflow_settings(project, args.lean_proof_generation, args.lean_proof_review)
-                if args.lean_proof_generation or args.lean_proof_review:
+                if args.external_axiom_mode:
+                    from audit_lean import external_policy
+                    settings["external_axiom_mode"] = args.external_axiom_mode
+                    external_policy({**project, **settings})
+                if args.lean_proof_generation or args.lean_proof_review or args.external_axiom_mode:
                     project.update(settings)
                     atomic(path, (json.dumps(project, ensure_ascii=False, indent=2) + "\n").encode())
             print(json.dumps(settings))
@@ -4141,6 +4175,11 @@ if __name__ == "__main__":
                     print(f"Manuscript edit '{result['manuscript_edit']['key']}': {status}")
                 print()
                 print(result["latex"], end="")
+        elif args.operation == "minimality":
+            root = args.project.resolve()
+            project = reviews.read(root / "project.json", {})
+            ids = args.claims or [c["id"] for c in manuscript_claims(root, project)]
+            print(json.dumps({cid: reviews.get_packet(root, cid)["minimality"] for cid in ids}, indent=2))
         elif args.operation == "review-work":
             report = review_work(args.project.resolve(),args.claims,require_ci=args.require_ci,ci_receipt=args.ci_receipt)
             print(json.dumps(report,ensure_ascii=False,indent=2))
@@ -4164,6 +4203,8 @@ if __name__ == "__main__":
                 if data["detached_proof"]:
                     packet["detached_proof"] = data["detached_proof"]
             if args.side != "paper":
+                if data["verification"].get("axiom_ledger"):
+                    packet["axiom_ledger"] = data["verification"]["axiom_ledger"]
                 packet["lean"] = data["sources"]
                 packet["defaults"] = data["defaults"]
                 if data.get("witness"):

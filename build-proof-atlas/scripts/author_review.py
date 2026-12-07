@@ -77,6 +77,11 @@ def history(root, cid):
     return book["claims"].get(cid, [])
 
 
+DIVERGENCE_BADGE = "Statement Verified · Proof Diverges"
+DIVERGENCE_NOTE = ("The Lean proof establishes the same theorem statement, but does not follow the manuscript's proof. "
+                   "This could mean the agent took a Lean/Mathlib shortcut on a valid paper argument, or that it "
+                   "encountered an unstated assumption or gap in the manuscript's proof.")
+RETRY_PROOF = "Re-formalize this claim following the manuscript’s actual argument and repeat the independent audit."
 PROOF_ROUTES = ("aligned", "different route", "supplied", "unresolved")
 
 
@@ -102,6 +107,13 @@ def validate_proof_alignment(finding, binding):
         raise ValueError("Supply proof findings and references for both arguments")
     if "author_decision" in finding:
         validate_author_decision(finding["author_decision"])
+    if "strategy_diff" in finding:
+        diff = finding["strategy_diff"]
+        if (finding["route"] != "different route" or not isinstance(diff, dict)
+                or any(not isinstance(diff.get(k), str) or not diff[k].strip()
+                       for k in ("manuscript_approach", "lean_approach"))
+                or ("pivot_point" in diff and (not isinstance(diff["pivot_point"], str) or not diff["pivot_point"].strip()))):
+            raise ValueError("A divergent strategy diff requires both approaches and an optional pivot point")
     steps = finding.get("steps")
     if not isinstance(steps, list) or not steps or any(
         not isinstance(step, dict) or any(not isinstance(step.get(k), str) or not step[k].strip()
@@ -129,7 +141,8 @@ def packet(root, project, claim, work, audit, comparison, events, checked, state
     proof_binding = None
     if (checked or conditional) and has_statement:
         proof_binding = digest([keys, audit["declaration"], audit["checked_inputs"], audit.get("assumes", []),
-                                (work.get("closure") or {}).get("package"), detached_proof])
+                                (work.get("closure") or {}).get("package"), detached_proof]
+                               + ([audit["axiom_ledger"]] if audit.get("axiom_ledger") else []))
     proof = (comparison or {}).get("proof_alignment") if current else None
     if proof is not None:
         if not isinstance(proof, dict):
@@ -161,7 +174,12 @@ def packet(root, project, claim, work, audit, comparison, events, checked, state
     if "stronger_result" in comp and (comp["result"] != "match" or not isinstance(stronger,str) or not stronger.strip()):
         raise ValueError("Use a stronger-result note only for a match and describe the extra conclusion")
     version = digest(view)
-    last = events[-1] if events else {}
+    latest = events[-1] if events else {}
+    strategy_key = digest([version, proof]) if proof else None
+    strategy_event = next((e for e in reversed(events) if e.get("strategy_key") == strategy_key
+                           and strategy_key and e["decision"] in ("accept_statement", "retry_proof")), {})
+    last = next((e for e in reversed(events) if e["decision"] in ("approve", "difference")
+                 or (e["decision"] == "accept_statement" and e == strategy_event)), {})
     resolved = comp.get("resolves", []) if comp.get("resolution") else []
     outstanding = [e for e in events if e["decision"] == "difference" and e["id"] not in resolved]
     machine_issue = (comparison or {}).get("result") in ("difference", "unsure")
@@ -170,7 +188,7 @@ def packet(root, project, claim, work, audit, comparison, events, checked, state
     prior_readings = ("analysis" in view and last.get("view") == original_view and
                       last.get("version") == digest(original_view))
     statement_approved = (has_statement and comp.get("result") == "match" and not disputed
-                          and last.get("decision") == "approve" and (last.get("version") == version or prior_readings))
+                          and last.get("decision") in ("approve", "accept_statement") and (last.get("version") == version or prior_readings))
     approved = bool(checked and statement_approved)
     preapproved = bool((statement_checked or conditional) and not checked and statement_approved)
     raw_confirmation = bool(
@@ -211,8 +229,52 @@ def packet(root, project, claim, work, audit, comparison, events, checked, state
             issue, actor, step = "", "Author (optional)", "Review the drafted statement whenever convenient while proof work continues."
     else:
         issue, actor, step = "", "Author (optional)", "Review the comparison whenever convenient."
+    attention = []
+    for row in differences(comp.get("analysis")) or []:
+        attention.append(dict(axis="statement", finding=row["case"] + " · " + row["why"]))
+    if machine_issue or outstanding:
+        attention.append(dict(axis="statement", finding=issue))
+    verification = {}
+    if proof and proof["route"] == "aligned":
+        verification["proof_alignment"] = "aligned"
+    if proof and proof["route"] == "different route":
+        diff = proof.get("strategy_diff") or dict(manuscript_approach=proof["steps"][0]["paper"],
+                                                 lean_approach=proof["steps"][0]["lean"])
+        diff = {k: diff[k] for k in ("manuscript_approach", "lean_approach", "pivot_point") if k in diff}
+        accepted = statement_approved and strategy_event.get("decision") == "accept_statement"
+        verification.update(proof_alignment="statement_only_accepted" if accepted else "diverges", strategy_diff=diff)
+        scope_changes = {"added hypothesis", "restriction", "weaker conclusion", "stronger"}
+        if (checked and not disputed and comp.get("result") == "match" and not stronger
+                and not any(row.get("kind") in scope_changes for row in comp.get("analysis", {}).get("cases", []))):
+            verification.update(strategy_badge=DIVERGENCE_BADGE, strategy_note=DIVERGENCE_NOTE)
+        if not accepted:
+            attention.append(dict(axis="proof strategy", finding=proof["summary"]))
+    if audit and has_audit and audit.get("axiom_ledger"):
+        verification["axiom_ledger"] = audit["axiom_ledger"]
+    minimality = None
+    if has_audit and audit and work.get("closure") and (checked or conditional):
+        from atlas import local
+        from audit_lean import definition_metrics
+        minimality = audit.get("minimality") or definition_metrics(local(root, _audit_package(work)), audit["checked_inputs"])
+        attention.extend(dict(axis="definitions", finding=w) for w in minimality["warnings"])
+    require_faithfulness = (project.get("require_faithfulness_audit", False)
+                            or (audit or {}).get("require_faithfulness_audit", False))
+    audit_pending = bool(require_faithfulness and (checked or conditional) and not proof)
+    last_strategy = next((e for e in reversed(events) if e["decision"] in ("retry_proof", "accept_statement")), {})
+    retry = bool(last_strategy.get("decision") == "retry_proof" and
+                 not (proof and proof["route"] == "aligned" and proof_binding != last_strategy.get("proof_binding")))
+    if proof and proof["route"] == "unresolved":
+        attention.append(dict(axis="proof strategy", finding=proof["summary"]))
+    if audit_pending or retry:
+        task = RETRY_PROOF if retry else "Complete the fresh-context statement and proof audit."
+        if not disputed and not needs_author_confirmation and proof_binding:
+            actor, step = "Proof agent", task
+        attention.append(dict(axis="proof strategy", finding=task))
     return dict(id=claim["id"], title=claim["title"], view=view, version=version,
-                token=digest([version, comparison, last.get("id"), checked, bool(conditional), list(assumes),
+                verification=verification, needs_attention=attention, minimality=minimality, strategy_key=strategy_key,
+                approved_by=last.get("by", ""), audit_pending=audit_pending,
+                require_faithfulness_audit=require_faithfulness, retry_proof=retry,
+                token=digest([version, comparison, proof_binding, verification, audit_pending, latest.get("id"), checked, bool(conditional), list(assumes),
                               bool(statement_checked), needs_author_confirmation, defaults]),
                 proof_binding=proof_binding, proof_alignment=proof,
                 events=events, defaults=defaults,
@@ -226,7 +288,7 @@ def packet(root, project, claim, work, audit, comparison, events, checked, state
                 approved=approved, preapproved=preapproved, disputed=disputed,
                 needs_author_confirmation=needs_author_confirmation,
                 needs_author_confirmation_via=[],
-                ready=bool("analysis" in view and comp.get("result")=="match" and not disputed),
+                ready=bool("analysis" in view and comp.get("result")=="match" and not disputed and not audit_pending),
                 feedback_open=bool(outstanding), approved_before_analysis=bool((approved or preapproved) and prior_readings),
                 stronger_result=stronger if not disputed else "",
                 author_scope=last.get("scope_note","") if (approved or preapproved) else "",
@@ -392,7 +454,7 @@ def project_lock(root):
 
 def decide(root,cid,token,decision,by,comment="",paper_edit="",scope_note=""):
     from atlas import atomic
-    if decision not in ("approve","difference","skip"):
+    if decision not in ("approve","difference","skip","accept_statement","retry_proof"):
         raise ValueError("Unknown decision")
     with project_lock(root):
         data = get_packet(root,cid)
@@ -402,10 +464,16 @@ def decide(root,cid,token,decision,by,comment="",paper_edit="",scope_note=""):
             return
         if not by.strip() or (decision=="difference" and not comment.strip()):
             raise ValueError("Enter your name and describe any difference.")
+        if decision in ("accept_statement", "retry_proof") and not (data["ready"] and data["verification"].get("strategy_badge")):
+            raise ValueError("This action requires a current matching statement with a divergent proof")
         if decision=="approve" and not data["ready"]:
             raise ValueError("Approval requires a current checked comparison with no outstanding difference.")
         event = dict(by=by.strip(), decision=decision, comment=comment.strip(), version=data["version"],
                      at=datetime.now(timezone.utc).isoformat(), view=data["view"], sources=data["sources"])
+        if decision in ("accept_statement", "retry_proof"):
+            event.update(strategy_key=data["strategy_key"], proof_binding=data["proof_binding"], strategy_diff=data["verification"]["strategy_diff"])
+            if decision == "retry_proof":
+                event["next"] = RETRY_PROOF
         if data["defaults"]:
             event["defaults"] = data["defaults"]
         if paper_edit.strip():
@@ -448,6 +516,9 @@ def save_comparison(root,cid,record):
                 )
         if "proof_alignment" in record:
             validate_proof_alignment(record["proof_alignment"], data["proof_binding"])
+            if (data["require_faithfulness_audit"] and record["proof_alignment"]["route"] == "different route"
+                    and not record["proof_alignment"].get("strategy_diff")):
+                raise ValueError("Supply a concise strategy_diff for the different proof route")
         if "author_decision" in record:
             validate_author_decision(record["author_decision"])
         assessments = record["analysis"].get("default_assessments", {})
@@ -488,7 +559,7 @@ def terminal(root,labels,by,ask=input):
     project = read(root/"project.json", {})
     for cid in labels or [c["id"] for c in manuscript_claims(root,project)]:
         data=get_packet(root,cid)
-        if not labels and (data["approved"] or data.get("preapproved") or not data["statement_checked"]):
+        if not labels and (data["approved"] or data.get("preapproved") or not data["statement_checked"]) and data["verification"].get("proof_alignment") != "diverges":
             continue
         print(cid, data["view"]["edition"], data["view"]["excerpt"], sep="\n")
         if data["stronger_result"]:
@@ -527,8 +598,15 @@ def terminal(root,labels,by,ask=input):
         for event in data["events"]:
             print(event["at"],event["by"],event["decision"],event["comment"])
         options = f"Type {cid} to approve, " if data["ready"] else ""
+        if data["verification"].get("strategy_badge"):
+            print(DIVERGENCE_BADGE, DIVERGENCE_NOTE, sep="\n")
+            for name, value in data["verification"]["strategy_diff"].items():
+                print(name.replace("_", " ").capitalize(), value)
+            options += "A to accept as statement-verified, R to retry with the manuscript's proof, "
         answer=ask(options+"! to report a difference, or Enter to skip: ").strip()
         if answer=="!":
             decide(root,cid,data["token"],"difference",by,ask("What differs? "))
+        elif answer in ("A", "R") and data["verification"].get("strategy_badge"):
+            decide(root,cid,data["token"],"accept_statement" if answer=="A" else "retry_proof",by)
         elif answer==cid and data["ready"]:
             decide(root,cid,data["token"],"approve",by,scope_note=ask("Optional scope note for this approval (Enter to omit): "))

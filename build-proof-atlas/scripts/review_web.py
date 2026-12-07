@@ -88,6 +88,23 @@ def render(data,secret=None,notice=""):
     if data.get("statement_checked") and not data["checked"]:
         body+='<p><strong>Statement drafted (proof in progress)</strong> · Lean checked the statement definitions; the proof is not closed yet.</p>'
     body+=para(notice)+para(data["assessment"])
+    verification = data.get("verification", {})
+    if verification.get("strategy_diff"):
+        body += '<aside><strong>' + esc(verification.get("strategy_badge", "Proof strategy differs")) + '</strong>'
+        body += para(verification.get("strategy_note"))
+        for key, value in verification["strategy_diff"].items():
+            body += '<p><b>' + esc(key.replace("_", " ").capitalize()) + '</b> · ' + esc(value) + '</p>'
+        if verification["proof_alignment"] == "statement_only_accepted":
+            body += para("Author accepted statement verification with the divergent strategy recorded.")
+        body += '</aside>'
+    if data.get("needs_attention"):
+        body += '<section><h2>Needs attention</h2><ul>' + ''.join(
+            '<li><b>' + esc(row["axis"]) + '</b> · ' + esc(row["finding"]) + '</li>'
+            for row in data["needs_attention"]) + '</ul></section>'
+    if data.get("minimality") is not None:
+        body += para(f'Custom definitions in checked source files · {data["minimality"]["count"]}')
+    for row in verification.get("axiom_ledger", []):
+        body += para(f'Cited external axiom · {row["name"]} · {row["citation"]}')
     body+=default_panel(data.get("defaults", []), v)
     if data["stronger_result"]:
         body+='<aside id="scope-note"><h2>Lean proves more</h2>'+para(data["stronger_result"])+'</aside>'
@@ -104,11 +121,11 @@ def render(data,secret=None,notice=""):
     elif data.get("proof_binding"):
         body += '<h2>How the proofs compare</h2><p>Proof argument comparison pending.</p>'
     if data["approved"]:
-        body+=para(BADGE+" · "+data["events"][-1]["by"])
+        body+=para(BADGE+" · "+data["approved_by"])
         if data["approved_before_analysis"]:
             body+=para("The author approved these same two readings before the case-by-case analysis was added.")
     elif data.get("preapproved"):
-        body+=para("Statement approved (proof in progress) · "+data["events"][-1]["by"]+" · Carries over automatically at closure if Statements/ is unchanged.")
+        body+=para("Statement approved (proof in progress) · "+data["approved_by"]+" · Carries over automatically at closure if Statements/ is unchanged.")
     elif any(e["decision"]=="approve" for e in data["events"]):
         body+=para("The earlier approval is historical. A fresh review is available after the current comparison is ready.")
     page = data.get("page")
@@ -135,6 +152,9 @@ def render(data,secret=None,notice=""):
                '<p>A suggestion saved with an approval or difference appears in <a href="../edits.html">Manuscript edits</a>.</p><div class="buttons">')
         if data["ready"]:
             body+='<button name="decision" value="approve">Yes, these match</button>'
+        if data["ready"] and verification.get("strategy_badge"):
+            body += ('<button name="decision" value="accept_statement">Accept as statement-verified</button>'
+                     '<button name="decision" value="retry_proof">Retry with manuscript’s proof</button>')
         body+=('<button name="decision" value="difference">I see a difference</button>'
                '<button name="decision" value="skip">Skip for now</button></div>'
                '<p>Decisions save to this local project. Publishing the project shares the reviewer’s name and feedback.</p></form>')
@@ -143,7 +163,8 @@ def render(data,secret=None,notice=""):
     if data["events"]:
         body+='<h2>Review history</h2>'
     for e in reversed(data["events"]):
-        label=BADGE if e["decision"]=="approve" else "Difference reported"
+        label = {"approve": BADGE, "accept_statement": "Accepted as statement-verified",
+                 "retry_proof": "Requested manuscript proof", "difference": "Difference reported"}[e["decision"]]
         body+=(f'<details><summary>{esc(label)} · {esc(e["by"])} · {esc(e["at"])}</summary>'+para(e["comment"])+
                (para("Author’s scope note · "+e["scope_note"]) if e.get("scope_note") else "")+
                (para("Lean proves more · "+e["stronger_result_seen"]) if e.get("stronger_result_seen") else "")+
@@ -155,6 +176,10 @@ def render(data,secret=None,notice=""):
 def queue(entries):
     from atlas import esc
     def status_label(d):
+        if badge := d.get("verification", {}).get("strategy_badge"):
+            return badge
+        if d.get("audit_pending"):
+            return "Proof faithfulness audit pending"
         if d["approved"]:
             return BADGE
         if d.get("preapproved"):

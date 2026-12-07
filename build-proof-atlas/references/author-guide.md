@@ -65,6 +65,18 @@ Read “Scope of the conclusion” and “Agent recommendation” before decidin
 
 Read the paper passage and the mathematical interpretation under What Lean proved. Compare the objects, assumptions, ranges, and conclusions. Expand a definition or open the paper PDF and exact Lean evidence if helpful. Select Yes, these match to approve. Select I see a difference and describe it in your own words to flag a discrepancy or ask a question. Skip for now leaves the decision open. An author may review as many or as few claims as they wish.
 
+## Why does a verified statement say “Proof Diverges”?
+
+A fresh reviewer reads the pinned paper and Lean sources independently. Needs attention lists possible differences in hypotheses, quantifiers, boundary cases, conclusions and proof strategy. **Statement Verified · Proof Diverges** means that the Lean theorem passed the statement comparison and its derivation takes a different route. Compare the two approaches and the pivot point where available. The flag alone cannot tell whether a shortcut or a gap explains the difference.
+
+Choose **Accept as statement-verified** to keep the divergent proof and publish that choice. Choose **Retry with manuscript’s proof** to send a repair request to the proof agent. Both actions are available in local web review and terminal approval. A new proof needs a new strategy comparison.
+
+## How many definitions and cited results does this proof use?
+
+The Folio Lean view and local audit list custom definitions in the claim’s checked source files. Shared imports can contribute to several claims. Similar names and declaration shapes are prompts to inspect the definitions. The agent can run `atlas.py minimality PROJECT CLAIM` to find each location.
+
+During pre-proof review, you may authorize named theorems from prior literature as explicit external axioms. Each theorem needs a source and theorem reference. In cited mode the dependency graph and public record show which citations the proof actually uses. The project continues to prove its own results. Strict axiom checking is the default.
+
 ## What if the two sides differ?
 
 If a display says “all dimensions” but the formal declaration says “dimension at least two,” the agent corrects the display and compares again. If the paper actually claims all dimensions, the agent investigates dimension one. It may prove that case, combine the cases, and return with the corrected theorem. If the agent finds a counterexample instead, it shows the counterexample and asks the author how to address it. Only the author decides whether to revise the paper.

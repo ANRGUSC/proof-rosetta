@@ -179,6 +179,71 @@ class StatementApproval(unittest.TestCase):
         with self.assertRaises(FileNotFoundError):
             atlas.build_local(self.root)
 
+    def test_pre_review_gate_and_divergence_decisions(self):
+        from review_web import queue, render
+        self.compare()
+        self.assertTrue(self.packet()["ready"])  # Existing project, no audit setting.
+        receipt_path = self.root / "audit.json"
+        old_receipt = receipt_path.read_bytes()
+        receipt_path.write_text(json.dumps({**json.loads(old_receipt), "require_faithfulness_audit": True}))
+        self.assertTrue(self.packet()["audit_pending"])
+        receipt_path.write_bytes(old_receipt)
+        self.project["require_faithfulness_audit"] = True
+        (self.root / "project.json").write_text(json.dumps(self.project))
+        self.assertFalse(self.packet()["ready"])
+        self.assertTrue(self.packet()["audit_pending"])
+        proof = dict(binding=self.packet()["proof_binding"], route="different route",
+                     summary="The paper uses induction.", paper_refs="paper.tex", lean_refs="T.lean",
+                     steps=[dict(paper="Induct", lean="Use lemma", finding="Different route")])
+        with self.assertRaisesRegex(ValueError, "strategy_diff"):
+            self.compare(proof_alignment=proof)
+        proof["strategy_diff"] = dict(manuscript_approach="Induction", lean_approach="Library lemma", pivot_point="Base case")
+        self.compare(proof_alignment=proof)
+        data = self.packet()
+        self.assertTrue(data["ready"])
+        self.assertEqual(data["verification"]["proof_alignment"], "diverges")
+        self.assertEqual(data["minimality"]["count"], 2)
+        self.assertIn("proof strategy", [r["axis"] for r in data["needs_attention"]])
+        for text in (review.DIVERGENCE_BADGE, "Manuscript approach", "Base case", "Accept as statement-verified", "Retry with manuscript"):
+            self.assertIn(text, render(data, secret="token").decode())
+        self.assertIn(review.DIVERGENCE_BADGE, queue([data]).decode())
+        review.decide(self.root, "t", data["token"], "retry_proof", "Author")
+        self.assertIn(review.RETRY_PROOF, [r["next"] for r in atlas.review_work(self.root)["proof_review_tasks"]])
+        with self.assertRaisesRegex(ValueError, "Reload"):
+            review.decide(self.root, "t", data["token"], "accept_statement", "Author")
+        review.decide(self.root, "t", self.packet()["token"], "accept_statement", "Author")
+        self.assertTrue(self.packet()["approved"])
+        self.assertFalse(self.packet()["retry_proof"])
+        with redirect_stdout(io.StringIO()):
+            atlas.build(self.root)
+        self.assertIn(review.DIVERGENCE_BADGE, (self.root/"dist/progress.html").read_text(encoding="utf-8"))
+        folio = (self.root/"dist/proofs/index.html").read_text(encoding="utf-8")
+        self.assertIn('"proof_alignment": "statement_only_accepted"', folio)
+        self.assertIn(review.DIVERGENCE_BADGE, folio)
+        with (self.root/self.lean["path"]).open("ab") as lean:
+            lean.write(b"-- proof changed\n")
+        self.assertFalse(self.packet()["approved"])
+        self.assertNotIn("proof_alignment", self.packet()["verification"])
+
+    def test_policy_bound_citations_in_published_claim(self):
+        name, citation = "ExternalCited.positivity", "Example (1980), Theorem 5"
+        self.project.update(external_axiom_mode="cited", external_axioms={name: citation})
+        (self.root/"project.json").write_text(json.dumps(self.project))
+        path = self.root/"audit.json"
+        receipt = json.loads(path.read_bytes())
+        row = dict(name=name, kind="external_cited", citation=citation)
+        receipt.update(axioms=[name], axiom_ledger=[row])
+        path.write_text(json.dumps(receipt))
+        self.assertEqual(self.packet()["verification"]["axiom_ledger"], [row])
+        with redirect_stdout(io.StringIO()):
+            atlas.build(self.root)
+        folio = (self.root/"dist/proofs/index.html").read_text(encoding="utf-8")
+        self.assertIn('"kind": "external_cited"', folio)
+        self.assertIn('"closed_with_cited_axioms": 1', folio)
+        self.project["external_axioms"][name] = "Another reference"
+        (self.root/"project.json").write_text(json.dumps(self.project))
+        self.assertFalse(self.packet()["checked"])
+
     def test_proof_alignment_reopens_when_only_proof_changes(self):
         from review_web import render
         self.compare()

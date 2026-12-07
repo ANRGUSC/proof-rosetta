@@ -37,7 +37,8 @@ function fillList(selected) {
     if (!(c.reference+" "+c.title+" "+c.id).toLowerCase().includes(term)) continue;
     const a=link("",route(c.id),"claim-choice");
     a.append(el("small",c.reference),el("span",c.title));
-    if(c.verification.evidence) a.append(el("small","✓ Machine verified on GitHub","verified-badge"));
+    if(c.verification.strategy_badge || c.verification.axiom_ledger?.length) a.append(el("small",c.verification.label,"status"));
+    else if(c.verification.evidence) a.append(el("small","✓ Machine verified on GitHub","verified-badge"));
     else a.append(el("small", [c.verification.label, c.verification.remote].filter(Boolean).join(" · ")));
     if(c.verification.approval) a.append(el("small",c.verification.approval,c.verification.approved?"approval approved":"approval"));
     if(c.id===selected) a.setAttribute("aria-current","page");
@@ -58,6 +59,19 @@ function proofView(c,view) {
       note.append(el("strong",title),el("p",v[key]));
       pane.append(note);
     }
+  }
+  if(v.strategy_badge){
+    const note=el("aside",null,"scope-note");
+    note.append(el("strong",v.strategy_badge),el("p",v.strategy_note));
+    for(const [key,label] of [["manuscript_approach","Manuscript approach"],["lean_approach","Lean approach"],["pivot_point","Pivot point"]]){
+      if(v.strategy_diff[key]) note.append(el("b",label),el("p",v.strategy_diff[key]));
+    }
+    if(v.proof_alignment==="statement_only_accepted") note.append(el("p","Author accepted as statement-verified."));
+    pane.append(note);
+  }
+  if(v.axiom_ledger?.length){
+    pane.append(el("h3","Cited external axioms"));
+    for(const row of v.axiom_ledger) pane.append(el("p",row.name+" · "+row.citation));
   }
   if(v.approval){
     // Two separate claims: Lean proved the formal statement; the author approved it as the paper's.
@@ -139,6 +153,13 @@ function proofView(c,view) {
         list.append(item);
       }
       pane.append(el("h3","Subproofs"),list);
+    }
+    if(c.minimality){
+      const defs=el("details");
+      defs.append(el("summary","Custom definitions in checked source files · "+c.minimality.count));
+      for(const d of c.minimality.declarations) defs.append(el("p",d.kind+" "+d.name+" · "+d.file+":"+d.line));
+      for(const w of c.minimality.warnings) defs.append(el("p",w));
+      pane.append(defs);
     }
     if(c.defaults?.length){
       // Lean makes every function total; the comparison should account for each use.
