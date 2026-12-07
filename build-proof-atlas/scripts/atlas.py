@@ -1215,7 +1215,7 @@ def summarize_records(records):
         any_confirm = direct_confirm or bool(rd.get("needs_author_confirmation_via"))
         machine_ok = bool(rec["machine_verified"])
         approved = bool(rd.get("approved"))
-        supplied = bool(res == "unconditionally_closed" and rec["entry"].get("basis") == "supplied")
+        supplied = res in ("unconditionally_closed", "closed_with_cited_axioms") and rec["entry"].get("basis") == "supplied"
         sv = rec.get("step_verification")
         step_mode = sv.get("mode") if (sv and sv.get("verified")) else None
         targets = (buckets["conjectures"],) if tier == "conjecture" else (buckets[tier], buckets["all_results"])

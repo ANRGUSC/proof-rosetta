@@ -225,7 +225,73 @@ class StatementApproval(unittest.TestCase):
         self.assertFalse(self.packet()["approved"])
         self.assertNotIn("proof_alignment", self.packet()["verification"])
 
+    def test_divergence_badge_waits_for_confirmation_of_the_reading(self):
+        from review_web import queue, render
+        proof = dict(binding=self.packet()["proof_binding"], route="different route", summary="Different route",
+                     paper_refs="paper.tex", lean_refs="T.lean", strategy_diff=dict(manuscript_approach="Induct", lean_approach="Apply lemma"),
+                     steps=[dict(paper="Induct", lean="Apply lemma", finding="Different route")])
+        self.compare()
+        analysis = self.packet()["view"]["analysis"]
+        analysis["cases"][0].update(kind="chosen reading", needs_author_confirmation=True)
+        self.compare(analysis=analysis, proof_alignment=proof)
+        pending = self.packet()
+        self.assertTrue(pending["needs_author_confirmation"])
+        badge = pending["verification"]["strategy_badge"]
+        self.assertIn("awaits author confirmation", badge)
+        self.assertEqual(pending["verification"]["proof_alignment"], "diverges")
+        with redirect_stdout(io.StringIO()):
+            atlas.build(self.root)
+        for page in (queue([pending]).decode(), render(pending, secret="token").decode(),
+                     (self.root/"dist/progress.html").read_text(encoding="utf-8"),
+                     (self.root/"dist/proofs/index.html").read_text(encoding="utf-8")):
+            self.assertIn(badge, page)
+            self.assertNotIn(review.DIVERGENCE_BADGE, page)
+        review.decide(self.root, "t", pending["token"], "retry_proof", "Author")
+        self.assertTrue(self.packet()["needs_author_confirmation"])
+        review.decide(self.root, "t", self.packet()["token"], "accept_statement", "Author")
+        confirmed = self.packet()
+        self.assertEqual(confirmed["verification"]["strategy_badge"], review.DIVERGENCE_BADGE)
+        self.assertFalse(confirmed["needs_author_confirmation"])
+        self.assertEqual(confirmed["verification"]["proof_alignment"], "statement_only_accepted")
+
+    def test_completed_retry_survives_a_later_proof_edit(self):
+        def compare_route(route, **extras):
+            proof = dict(binding=self.packet()["proof_binding"], route=route, summary="Compared the routes",
+                         paper_refs="paper.tex", lean_refs="T.lean", steps=[dict(paper="Induct", lean="Derive", finding=route)])
+            self.compare(proof_alignment=proof, **extras)
+
+        def refresh_lean(source):
+            path = self.root/self.lean["path"]
+            path.write_bytes(source)
+            self.lean["sha256"] = hashlib.sha256(source).hexdigest()
+            self.receipt({"rate": "a" * 64, "Statement": "b" * 64})
+            self.project["work"]["t"]["checked_inputs"][self.lean["path"]] = self.lean["sha256"]
+            (self.root/"project.json").write_text(json.dumps(self.project))
+
+        compare_route("different route")
+        review.decide(self.root, "t", self.packet()["token"], "retry_proof", "Author")
+        first = self.packet()["events"][-1]["id"]
+        compare_route("aligned", completed_retry_id=first)
+        self.assertTrue(self.packet()["retry_proof"])  # Same proof; a self-reported ID cannot close a request.
+        revised = (self.root/self.lean["path"]).read_bytes().replace(b":= Nat.zero_lt_one", b":= by decide")
+        refresh_lean(revised)
+        self.assertTrue(self.packet()["retry_proof"])
+        compare_route("aligned")
+        self.assertFalse(self.packet()["retry_proof"])
+        refresh_lean(revised + b"-- comment only\n")
+        self.assertIsNone(self.packet()["proof_alignment"])
+        self.assertFalse(self.packet()["retry_proof"])
+        tasks = atlas.review_work(self.root)["proof_review_tasks"]
+        self.assertEqual([task["claim"] for task in tasks], ["t"])
+        self.assertNotIn(review.RETRY_PROOF, [task["next"] for task in tasks])
+        self.compare()  # A statement-only comparison must preserve completion.
+        self.assertFalse(self.packet()["retry_proof"])
+        compare_route("different route")
+        review.decide(self.root, "t", self.packet()["token"], "retry_proof", "Author")
+        self.assertTrue(self.packet()["retry_proof"])
+
     def test_policy_bound_citations_in_published_claim(self):
+        self.project["work"]["t"]["basis"] = "supplied"
         name, citation = "ExternalCited.positivity", "Example (1980), Theorem 5"
         self.project.update(external_axiom_mode="cited", external_axioms={name: citation})
         (self.root/"project.json").write_text(json.dumps(self.project))
@@ -240,6 +306,11 @@ class StatementApproval(unittest.TestCase):
         folio = (self.root/"dist/proofs/index.html").read_text(encoding="utf-8")
         self.assertIn('"kind": "external_cited"', folio)
         self.assertIn('"closed_with_cited_axioms": 1', folio)
+        counts = atlas.manifest(self.root, write=False)["summary"]["all_results"]
+        self.assertEqual(counts["total"], 1)
+        self.assertEqual(counts["closed_with_cited_axioms"], 1)
+        self.assertEqual(counts["supplied_proof"], 1)
+        self.assertEqual(counts["unconditionally_closed"], 0)
         self.project["external_axioms"][name] = "Another reference"
         (self.root/"project.json").write_text(json.dumps(self.project))
         self.assertFalse(self.packet()["checked"])

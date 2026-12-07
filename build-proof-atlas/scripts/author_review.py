@@ -122,6 +122,24 @@ def validate_proof_alignment(finding, binding):
         raise ValueError("Describe the paper step, Lean derivation and finding for each consequential inference")
 
 
+def latest_retry(events):
+    for event in reversed(events):
+        if event["decision"] == "accept_statement":
+            return None
+        if event["decision"] == "retry_proof":
+            return event
+    return None
+
+
+def retry_completed(request, comparison):
+    if comparison.get("completed_retry_id") == request["id"]:
+        return True
+    # Also recognize an aligned comparison saved before completion IDs were recorded.
+    proof = comparison.get("proof_alignment") or {}
+    return (proof.get("route") == "aligned" and bool(proof.get("binding"))
+            and proof["binding"] != request.get("proof_binding"))
+
+
 def packet(root, project, claim, work, audit, comparison, events, checked, statement_checked=False,
            *, conditional=False, assumes=(), basis=None, proof_metrics=None,
            distilled=None, undistilled=False, supplement_url="", step_verification=None, detached_proof=(None, None)):
@@ -246,7 +264,11 @@ def packet(root, project, claim, work, audit, comparison, events, checked, state
         scope_changes = {"added hypothesis", "restriction", "weaker conclusion", "stronger"}
         if (checked and not disputed and comp.get("result") == "match" and not stronger
                 and not any(row.get("kind") in scope_changes for row in comp.get("analysis", {}).get("cases", []))):
-            verification.update(strategy_badge=DIVERGENCE_BADGE, strategy_note=DIVERGENCE_NOTE)
+            if needs_author_confirmation:
+                verification.update(strategy_badge="Statement awaits author confirmation · Proof Diverges",
+                                    strategy_note="The proof takes a different route. Accepting statement verification confirms the selected manuscript interpretation.")
+            else:
+                verification.update(strategy_badge=DIVERGENCE_BADGE, strategy_note=DIVERGENCE_NOTE)
         if not accepted:
             attention.append(dict(axis="proof strategy", finding=proof["summary"]))
     if audit and has_audit and audit.get("axiom_ledger"):
@@ -260,9 +282,8 @@ def packet(root, project, claim, work, audit, comparison, events, checked, state
     require_faithfulness = (project.get("require_faithfulness_audit", False)
                             or (audit or {}).get("require_faithfulness_audit", False))
     audit_pending = bool(require_faithfulness and (checked or conditional) and not proof)
-    last_strategy = next((e for e in reversed(events) if e["decision"] in ("retry_proof", "accept_statement")), {})
-    retry = bool(last_strategy.get("decision") == "retry_proof" and
-                 not (proof and proof["route"] == "aligned" and proof_binding != last_strategy.get("proof_binding")))
+    request = latest_retry(events)
+    retry = bool(request and not retry_completed(request, comparison or {}))
     if proof and proof["route"] == "unresolved":
         attention.append(dict(axis="proof strategy", finding=proof["summary"]))
     if audit_pending or retry:
@@ -547,6 +568,12 @@ def save_comparison(root,cid,record):
         # Repeating a statement comparison alone need not discard a current proof comparison.
         if "proof_alignment" not in record and data.get("proof_alignment"):
             record = dict(record, proof_alignment=data["proof_alignment"])
+        # Completion belongs to a specific request and survives later proof/comparison edits.
+        record = dict(record)
+        record.pop("completed_retry_id", None)
+        request = latest_retry(data["events"])
+        if request and (retry_completed(request, prior) or retry_completed(request, record)):
+            record["completed_retry_id"] = request["id"]
         comparisons[cid]=record
         atomic(path,(json.dumps(comparisons,ensure_ascii=False,indent=2)+"\n").encode())
 
@@ -599,7 +626,7 @@ def terminal(root,labels,by,ask=input):
             print(event["at"],event["by"],event["decision"],event["comment"])
         options = f"Type {cid} to approve, " if data["ready"] else ""
         if data["verification"].get("strategy_badge"):
-            print(DIVERGENCE_BADGE, DIVERGENCE_NOTE, sep="\n")
+            print(data["verification"]["strategy_badge"], data["verification"]["strategy_note"], sep="\n")
             for name, value in data["verification"]["strategy_diff"].items():
                 print(name.replace("_", " ").capitalize(), value)
             options += "A to accept as statement-verified, R to retry with the manuscript's proof, "
