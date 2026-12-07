@@ -1375,7 +1375,7 @@ def build_refinement_backlog(project, records):
     )
 
 
-def _collect_claim_states(root, project, claims, *, ci=None):
+def _collect_claim_states(root, project, claims, *, ci=None, load_lamport=True):
     """Collect read-only claim states, resolutions, and propagated confirmations."""
     by_id = {c["id"]: c for c in claims}
     work = project.get("work", {})
@@ -1409,7 +1409,7 @@ def _collect_claim_states(root, project, claims, *, ci=None):
         entry["headline"] = tier == "headline"
         if basis is not None:
             entry["basis"] = basis
-        if m.get("lamport"):
+        if load_lamport and m.get("lamport"):
             entry["steps"] = local(root, m["lamport"]).read_text(encoding="utf-8-sig")
 
         audit = None
@@ -1535,6 +1535,8 @@ def _collect_claim_states(root, project, claims, *, ci=None):
             visited.add(cur)
             stack.extend(prereqs_by_cid.get(cur, ()))
         via_ids = [u for u in order_ids if u in visited and u in direct_confirm]
+        if cid == (project.get("proof_work") or {}).get("claim"):
+            rec["scope_prerequisites"] = visited
         rec["rd"]["needs_author_confirmation_via"] = [
             dict(id=u, reference=_claim_ref_label(u, by_id, notes), review_url=reviews.review_url(u))
             for u in via_ids
@@ -2376,6 +2378,23 @@ def manifest(root, *, ci_receipt=None, commit=None, write=True, propose_edit=Fal
     )
 
 
+def _lamport_task(root, rec, *, generate):
+    """Check the reader's configured source before accepting inline material."""
+    entry = rec["entry"]
+    steps = entry.get("steps")
+    path = rec["note"].get("lamport")
+    if path:
+        try:
+            steps = local(root, path).read_text(encoding="utf-8-sig")
+        except FileNotFoundError:
+            return dict(claim=rec["claim"]["id"], path=path,
+                        next=f"Restore {path} or update its path in the reader configuration.")
+    if generate and not any((text or "").strip() for text in (steps, entry.get("structured"))):
+        return dict(claim=rec["claim"]["id"],
+                    next="Create the source-mapped Lamport proof or record which source argument is missing.")
+    return None
+
+
 def review_work(root, labels=(), *, require_ci=False, ci_receipt=None):
     """List actionable review findings, multi-resolution counts, and prioritized backlog."""
     import subprocess
@@ -2393,22 +2412,19 @@ def review_work(root, labels=(), *, require_ci=False, ci_receipt=None):
     report = {"scope": project.get("proof_work"), "profile": proof_work_profile(project), **workflow_settings(project),
               "lean_ci_level": lean_ci_level(project),
               "agent_tasks": [], "author_questions": [],
-              "proof_review_tasks": [], "conditional_claims": [],
+              "proof_review_tasks": [], "lamport_tasks": [], "conditional_claims": [],
               "uncommitted_delivery_files": [], "ci_pending": [], "witness_search": {}}
     ci = None
     if require_ci:
         if project.get("hosting", {}).get("lean_ci") != "enabled":
             raise ValueError("--require-ci requires GitHub verification enabled for this atlas")
-        git = ["git","-c","safe.directory="+root.as_posix()]
+        git = ["git","-c","safe.directory="+root.as_posix(),"--literal-pathspecs"]
         sha = subprocess.check_output([*git,"rev-parse","HEAD"],cwd=root,text=True).strip()
         paths = {"project.json","comparisons.json"}
         for cid in selected:
             work = project.get("work",{}).get(cid,{})
             if work.get("status")=="closed":
                 paths.update([work["closure"]["audit"],work["run_log"]])
-        changes = subprocess.check_output([*git,"status","--porcelain","--untracked-files=all","--",*sorted(paths)],
-                                          cwd=root,text=True)
-        report["uncommitted_delivery_files"] = changes.splitlines()
         path = Path(ci_receipt or root/"dist/logs/lean-verification.json")
         ci = github_verification(project, path, sha) if path.is_file() else None
         report["commit"] = sha
@@ -2417,15 +2433,52 @@ def review_work(root, labels=(), *, require_ci=False, ci_receipt=None):
         if path.is_file():
             data = json.loads(path.read_bytes())
             ci = github_verification(project, path, data.get("commit"))
-    all_records = _collect_claim_states(root, project, claims, ci=ci)
+    all_records = _collect_claim_states(root, project, claims, ci=ci, load_lamport=False)
     by_rec = {rec["claim"]["id"]: rec for rec in all_records}
     selected_records = [by_rec[cid] for cid in selected]
+    scope = project.get("proof_work") or {}
+    scoped = set(selected)
+    if scope.get("mode") == "claim":
+        target = scope.get("claim")
+        if target not in by_rec:
+            raise ValueError("proof_work.claim must identify a manuscript claim")
+        scoped.intersection_update({target} | by_rec[target]["scope_prerequisites"])
+    authorized = scoped if scope.get("mode") in ("paper", "claim") and not scope.get("paused") else set()
+    report["proof_work_claims"] = [cid for cid in selected if cid in authorized]
+    if require_ci:
+        references = {by_rec[cid]["note"]["lamport"] for cid in scoped if by_rec[cid]["note"].get("lamport")}
+        if project.get("reader"):
+            references.add(project["reader"])
+        # Check both the configured name and its destination for linked proof files.
+        reader_files = set()
+        for path in references:
+            reader_files.add(Path(os.path.relpath(root / path, root)).as_posix())
+            reader_files.add(local(root, path).relative_to(root).as_posix())
+        paths.update(reader_files)
+        changes = subprocess.check_output([*git,"status","--porcelain","--untracked-files=all","--",*sorted(paths)],
+                                          cwd=root,text=True)
+        report["uncommitted_delivery_files"] = changes.splitlines()
+        if reader_files:
+            tree = subprocess.check_output([*git, "ls-tree", "-rz", sha, "--", *sorted(reader_files)], cwd=root)
+            committed = set()
+            for row in tree.split(b"\0"):
+                if row:
+                    metadata, name = row.split(b"\t", 1)
+                    if metadata.split()[1] == b"blob":
+                        committed.add(os.fsdecode(name))
+            report["uncommitted_delivery_files"].extend(
+                f"Missing from HEAD: {path}" for path in sorted(reader_files - committed)
+            )
     for rec in selected_records:
         cid = rec["claim"]["id"]
         work = rec["work"]
         packet = rec["rd"]
         if rec["tier"] != "conjecture":
             report["witness_search"][cid] = rec["witness_plan"]
+            if cid in scoped:
+                task = _lamport_task(root, rec, generate=cid in authorized and report["profile"] == "thorough")
+                if task:
+                    report["lamport_tasks"].append(task)
         if packet.get("conditional"):
             report["conditional_claims"].append(dict(claim=cid, assumes=work.get("assumes") or packet["assumes"]))
         proof_checked = work.get("status") in ("closed", "conditional")
@@ -3322,9 +3375,14 @@ def generate_handoff(root, *, write=False):
                     pass
 
     next_targets = []
+    authorized = set(rw["proof_work_claims"])
     for task in rw["agent_tasks"] + rw["proof_review_tasks"]:
+        if (rw["scope"] or {}).get("mode") == "claim" and task.get("claim") in by_id and task["claim"] not in authorized:
+            continue
         next_targets.append(f"{task.get('claim', '?')}: {task.get('next', '')}")
     for cid in order:
+        if cid not in authorized:
+            continue
         w = work.get(cid, {})
         st = w.get("status", "open")
         if st not in ("closed",):
@@ -3333,6 +3391,8 @@ def generate_handoff(root, *, write=False):
             entry = f"{ref} (`{cid}`, status=`{st}`): {step}"
             if entry not in next_targets:
                 next_targets.append(entry)
+    for task in rw["lamport_tasks"]:
+        next_targets.append(f"{task['claim']}: {task['next']}")
 
     now_utc = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     status_line = (
@@ -3383,7 +3443,9 @@ def generate_handoff(root, *, write=False):
             md_lines.append(f"- `{ln}`")
 
     scope_desc = proof_work_description(project, claims)
-    focus_label = project.get("focus") or (next_targets[0].split(":")[0] if next_targets else "final verification & release")
+    focus_label = project.get("focus")
+    if not focus_label or ((rw["scope"] or {}).get("mode") == "claim" and focus_label not in authorized):
+        focus_label = next_targets[0].split(":")[0] if next_targets else "final verification & release"
     resume_prompt = (
         f"Resume Proof Rosetta formalization in `{root}` for *{project['title']}* ({project.get('edition', 'local')}). "
         f"Read `HANDOFF.md`, `project.json`, and run `atlas.py review-work .` first. "
@@ -4082,7 +4144,8 @@ if __name__ == "__main__":
         elif args.operation == "review-work":
             report = review_work(args.project.resolve(),args.claims,require_ci=args.require_ci,ci_receipt=args.ci_receipt)
             print(json.dumps(report,ensure_ascii=False,indent=2))
-            if args.check and (report["agent_tasks"] or report["proof_review_tasks"] or report["uncommitted_delivery_files"] or report["ci_pending"]):
+            if args.check and (report["agent_tasks"] or report["proof_review_tasks"] or report["lamport_tasks"]
+                               or report["uncommitted_delivery_files"] or report["ci_pending"]):
                 sys.exit(1)
         elif args.operation == "approve":
             reviews.terminal(args.project.resolve(), args.claims, args.by or "")
