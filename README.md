@@ -3,7 +3,7 @@
 Proof Rosetta is a skill for turning a mathematics paper into a website where readers can follow a theorem from its manuscript statement to its Lean proof and inspect the evidence that the proof checked. The explorer and progress dashboard are available from the first build and update as the formalization advances. [Explore a finished atlas](https://anrgusc.github.io/markov-block-hierarchy-proof-atlas/).
 
 - **Companion Auditor:** [**cLEANsheet**](https://anrgusc.github.io/cLEANsheet/) ([GitHub](https://github.com/ANRGUSC/cLEANsheet)) — deterministic, zero-LLM static hygiene & clean-room kernel auditor for Lean 4 repositories.
-- **Related Research:** **Moeller & Krishnamachari (2026)**, [*Lean Adoption in Engineering Research*](https://github.com/ANRGUSC/lean-engineering-study/releases/download/papers-latest/lean-adoption-2026.pdf) ([GitHub & Replication Archive](https://github.com/ANRGUSC/lean-engineering-study)).
+- **Related Research:** **Moeller & Krishnamachari (2026)**, [*Lean Adoption in Engineering Research*](https://arxiv.org/abs/2612.09157) (arXiv:2612.09157) ([GitHub & Replication Archive](https://github.com/ANRGUSC/lean-engineering-study)).
 
 [![The Markov paper’s Folio homepage, showing its featured variance-limit theorem, a manuscript figure, and the contents list with a Lean check badge.](docs/markov-folio.png)](https://anrgusc.github.io/markov-block-hierarchy-proof-atlas/)
 
@@ -95,15 +95,18 @@ If you use Proof Rosetta, please cite the [Proof Rosetta repository](https://git
 
 ### Related research
 
-Moeller and Krishnamachari’s 2026 working paper examines Lean adoption in engineering research. [Paper PDF](https://github.com/ANRGUSC/lean-engineering-study/releases/download/papers-latest/lean-adoption-2026.pdf) · [Replication archive](https://github.com/ANRGUSC/lean-engineering-study)
+Moeller and Krishnamachari’s 2026 paper examines Lean adoption in engineering research. [arXiv:2612.09157](https://arxiv.org/abs/2612.09157) · [Replication archive](https://github.com/ANRGUSC/lean-engineering-study)
 
 ```bibtex
 @misc{moeller2026lean_engineering,
-  author       = {Moeller, Scott and Krishnamachari, Bhaskar},
-  title        = {Lean Adoption in Engineering Research: A Longitudinal Empirical Study of arXiv Preprints and Formal Proof Artifacts},
-  year         = {2026},
-  howpublished = {Working paper},
-  url          = {https://github.com/ANRGUSC/lean-engineering-study/releases/download/papers-latest/lean-adoption-2026.pdf}
+  author        = {Moeller, Scott and Krishnamachari, Bhaskar},
+  title         = {Lean Adoption in Engineering Research: A Longitudinal Empirical Study of arXiv Preprints and Formal Proof Artifacts},
+  year          = {2026},
+  eprint        = {2612.09157},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SE},
+  howpublished  = {arXiv:2612.09157 [cs.SE]},
+  url           = {https://arxiv.org/abs/2612.09157}
 }
 ```
 
