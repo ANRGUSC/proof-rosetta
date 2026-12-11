@@ -143,7 +143,7 @@ def retry_completed(request, comparison):
 def packet(root, project, claim, work, audit, comparison, events, checked, statement_checked=False,
            *, conditional=False, assumes=(), basis=None, proof_metrics=None,
            distilled=None, undistilled=False, supplement_url="", step_verification=None, detached_proof=(None, None)):
-    from atlas import statement_defaults
+    from atlas import current_refutation, statement_defaults
     from audit_lean import axiom_profile as format_axiom_profile
     has_audit = bool(checked or conditional or statement_checked)
     defaults = statement_defaults(audit) if has_audit else []
@@ -291,12 +291,23 @@ def packet(root, project, claim, work, audit, comparison, events, checked, state
         if not disputed and not needs_author_confirmation and proof_binding:
             actor, step = "Proof agent", task
         attention.append(dict(axis="proof strategy", finding=task))
-    return dict(id=claim["id"], title=claim["title"], view=view, version=version,
+    refutation = None
+    if work.get("status") == "refuted":
+        receipt, raw = current_refutation(root, claim["id"], work, audit)
+        refutation = dict(case=work["refutation"]["case"], declaration=receipt["declaration"],
+                          expected=receipt["expected"], audit_sha256=hashlib.sha256(raw).hexdigest(),
+                          axiom_profile=format_axiom_profile(receipt["axioms"]))
+        attention.append(dict(axis="checked negation", finding=refutation["case"]))
+        needs_author_confirmation, preapproved = True, False
+        if not outstanding and not machine_issue and comp.get("analysis"):
+            issue, actor = "Lean refutes the formal statement.", "Author"
+            step = "Review the boundary case and the manuscript interpretation."
+    return dict(id=claim["id"], title=claim["title"], view=view, version=version, refutation=refutation,
                 verification=verification, needs_attention=attention, minimality=minimality, strategy_key=strategy_key,
                 approved_by=last.get("by", ""), audit_pending=audit_pending,
                 require_faithfulness_audit=require_faithfulness, retry_proof=retry,
                 token=digest([version, comparison, proof_binding, verification, audit_pending, latest.get("id"), checked, bool(conditional), list(assumes),
-                              bool(statement_checked), needs_author_confirmation, defaults]),
+                              bool(statement_checked), needs_author_confirmation, defaults] + ([refutation] if refutation else [])),
                 proof_binding=proof_binding, proof_alignment=proof,
                 events=events, defaults=defaults,
                 axiom_profile=axiom_prof, external_packages=ext_pkgs, noncomputable_constants=noncomp,
@@ -309,7 +320,7 @@ def packet(root, project, claim, work, audit, comparison, events, checked, state
                 approved=approved, preapproved=preapproved, disputed=disputed,
                 needs_author_confirmation=needs_author_confirmation,
                 needs_author_confirmation_via=[],
-                ready=bool("analysis" in view and comp.get("result")=="match" and not disputed and not audit_pending),
+                ready=bool(not refutation and "analysis" in view and comp.get("result")=="match" and not disputed and not audit_pending),
                 feedback_open=bool(outstanding), approved_before_analysis=bool((approved or preapproved) and prior_readings),
                 stronger_result=stronger if not disputed else "",
                 author_scope=last.get("scope_note","") if (approved or preapproved) else "",

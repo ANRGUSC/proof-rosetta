@@ -726,6 +726,48 @@ class StatementApproval(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "changed"):
             atlas.proof_attempts(self.root, "t")
 
+    def test_refutation_review_and_dependency(self):
+        from review_web import render
+        digest = self.prepare_gate1()
+        work = self.project["work"]["t"]
+        work.update(status="refuted", refutation=dict(audit="negative.json", case="Boundary at zero."))
+        gate = json.loads((self.root / "stmt-audit.json").read_bytes())
+        receipt = dict(gate, statement_only=False, refutation=digest, theorem_info=True,
+                       declaration="negation", targets=["T"])
+        path = self.root / "negative.json"
+        path.write_text(json.dumps(receipt))
+        tex = (self.root / "paper.tex").read_bytes() + rb"\begin{theorem}\label{dependent}Bound.\end{theorem}"
+        (self.root / "paper.tex").write_bytes(tex)
+        self.project["tex"][0]["sha256"] = hashlib.sha256(tex).hexdigest()
+        self.project["reader"] = "reader.json"
+        reader = dict(claims={}, dependencies=[dict(claim="dependent", prerequisite="t", reason="Uses t.")])
+        (self.root / "reader.json").write_text(json.dumps(reader))
+        (self.root / "project.json").write_text(json.dumps(self.project))
+        packet = self.packet()
+        self.assertFalse(packet["checked"])
+        self.assertFalse(packet["ready"])
+        self.assertIn(b"Boundary at zero", render(packet))
+        report = atlas.review_work(self.root)
+        task = next(t for t in report["agent_tasks"] if t["claim"] == "dependent")
+        self.project["work"]["dependent"] = dict(refutation_reviews={
+            "t": dict(audit_sha256=task["audit_sha256"], finding="Removed use of t in the revised argument.")})
+        (self.root / "project.json").write_text(json.dumps(self.project))
+        self.assertFalse(any(t["claim"] == "dependent" for t in atlas.review_work(self.root)["agent_tasks"]))
+        self.assertEqual(report["summary"]["all_results"]["refuted"], 1)
+        self.assertEqual(report["summary"]["all_results"]["unconditionally_closed"], 0)
+        with redirect_stdout(io.StringIO()):
+            atlas.build(self.root)
+        atlas.manifest(self.root)
+        for file in ("VERIFICATION.md", "progress.html"):
+            self.assertIn("Formal statement refuted in Lean", (self.root / "dist" / file).read_text())
+        log = self.root / "dist/logs" / (hashlib.sha256(path.read_bytes()).hexdigest() + ".json")
+        self.assertEqual(log.read_bytes(), path.read_bytes())
+        for invalid in (dict(refutation="1" * 64), dict(axioms=["sorryAx"]), dict(assumes=["A"]),
+                        dict(refutation=None), dict(theorem_info=False)):
+            path.write_text(json.dumps(dict(receipt, **invalid)))
+            with self.assertRaisesRegex(ValueError, "invalid refutation"):
+                atlas.review_work(self.root)
+
     def test_gate1_statement_review_and_carryover(self):
         from review_web import queue, render
         stmt_digest = self.prepare_gate1()

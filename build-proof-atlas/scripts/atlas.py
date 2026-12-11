@@ -451,6 +451,32 @@ def current_statement_audit(root, cid, w):
     return audit, False
 
 
+def current_refutation(root, cid, work, gate):
+    """Validate the negation separately. Never pass it to a positive closure consumer."""
+    from audit_lean import STANDARD_AXIOMS
+
+    spec = work.get("refutation") or {}
+    if (not gate or not gate.get("statement_only") or work.get("closure") or work.get("assumes")
+            or not spec.get("audit") or not (spec.get("case") or "").strip()):
+        raise ValueError(f"{cid}: a refutation needs a current Gate 1 check, negation audit and boundary case")
+    raw = local(root, spec["audit"]).read_bytes()
+    receipt = json.loads(raw)
+    digest = gate["statement"]["sha256"]
+    if (not digest or receipt.get("refutation") != digest or
+            (receipt.get("statement") or {}).get("sha256") != digest or
+            receipt.get("expected") != gate["expected"] or receipt.get("statement_only") or
+            receipt.get("theorem_info") is not True or not receipt.get("declaration") or
+            receipt.get("toolchain") != gate["toolchain"] or not receipt.get("targets") or
+            not receipt.get("statements") or receipt.get("assumes") or receipt.get("axiom_ledger") or
+            set(receipt["axioms"]) - STANDARD_AXIOMS or not receipt.get("checked_inputs")):
+        raise ValueError(f"{cid}: invalid refutation or changed statement lock")
+    package = local(root, work["statement_check"]["package"])
+    for name, sha in receipt["checked_inputs"].items():
+        if hashlib.sha256(local(package, name).read_bytes()).hexdigest() != sha:
+            raise ValueError(f"{cid}: refutation input changed. Recheck the negation.")
+    return receipt, raw
+
+
 def statement_defaults(audit):
     """The receipt's default-value uses in the statement's definitions, each with its meaning."""
     from audit_lean import default_meaning  # audit_lean imports atlas through check_lean
@@ -541,8 +567,10 @@ def resolve_detached_proof(root, note):
     return loc, excerpt
 
 
-def claim_resolution(checked, is_conditional, disputed, has_parts, cited=False):
+def claim_resolution(checked, is_conditional, disputed, has_parts, cited=False, refuted=False):
     """Return the multi-resolution verification state of a claim."""
+    if refuted:
+        return "refuted"
     if checked and not disputed:
         return "closed_with_cited_axioms" if cited else "unconditionally_closed"
     if checked and disputed:
@@ -1185,6 +1213,7 @@ def _empty_bucket():
         closed_with_cited_axioms=0,
         closed_with_difference=0,
         conditional=0,
+        refuted=0,
         subproofs_checked=0,
         open=0,
         with_witness=0,
@@ -1280,7 +1309,9 @@ def build_refinement_backlog(project, records):
                 tier=tier,
                 cases=confirm_cases,
                 dependents=dependents_of.get(cid, []),
-                action="Confirm the unattended reading(s) in author review or report a difference.",
+                action=("Review the counterexample against the manuscript and check dependent claims."
+                        if rd.get("refutation") else
+                        "Confirm the unattended reading(s) in author review or report a difference."),
             ))
 
         # Priority 2: Conditional claims waiting on unproved prerequisites.
@@ -1327,6 +1358,7 @@ def build_refinement_backlog(project, records):
         # Priority 4: Missing --witness examples and unresolved default-value flags.
         missing_witness = bool(
             tier != "conjecture"
+            and not rd.get("refutation")
             and (rec["checked"] or rec["is_conditional"] or rd.get("statement_checked"))
             and not rec["entry"].get("hypotheses")
         )
@@ -1490,7 +1522,8 @@ def _collect_claim_states(root, project, claims, *, ci=None, load_lamport=True):
         if checked and project.get("hosting", {}).get("lean_ci") == "enabled":
             machine_verified, _, _, _ = _ci_claim_status(audit, receipt_bytes, ci, cid)
 
-        res = claim_resolution(checked, is_conditional, rd["disputed"], has_parts, rd["verification"].get("axiom_ledger"))
+        res = claim_resolution(checked, is_conditional, rd["disputed"], has_parts,
+                               cited=rd["verification"].get("axiom_ledger"), refuted=bool(rd.get("refutation")))
         entry["resolution"] = res
         records.append(dict(
             claim=c,
@@ -1776,6 +1809,9 @@ def _collect_scope_caveats(records):
         tier = rec["tier"]
         rd = rec["rd"]
         analysis = rd["view"].get("analysis", {})
+        if negation := rd.get("refutation"):
+            caveats.append(dict(claim=cid, reference=ref, tier=tier, kind="checked negation",
+                                note=negation["case"]))
         typed_non_agrees = False
         for row in analysis.get("cases", []):
             kind = row.get("kind")
@@ -1863,6 +1899,8 @@ def _render_manifest_latex(project, summary, caveats, backlog, pinned):
             parts.append(f"{b['closed_with_difference']} closed with recorded difference")
         if b["conditional"]:
             parts.append(f"{b['conditional']} conditional")
+        if b.get("refuted"):
+            parts.append(f"{b['refuted']} formal statements refuted")
         if b["subproofs_checked"]:
             parts.append(f"{b['subproofs_checked']} with subproofs checked")
         if b["supplied_proof"]:
@@ -1886,6 +1924,8 @@ def _render_manifest_latex(project, summary, caveats, backlog, pinned):
     )
     if conj["total"]:
         coverage += f" ({conj['total']} conjecture{'s' if conj['total'] != 1 else ''} tracked separately)"
+    if conj.get("refuted"):
+        coverage += f", including {conj['refuted']} with checked negations"
     coverage += "."
     sentences.append(coverage)
     if a["supplied_proof"] or conj["supplied_proof"]:
@@ -1952,6 +1992,8 @@ def _render_manifest_latex(project, summary, caveats, backlog, pinned):
                 caveat_bits.append(
                     f"{ref} (uses classical real/measure definitions: {n} noncomputable constant{'s' if n != 1 else ''})"
                 )
+        elif kind == "checked negation":
+            caveat_bits.append(f"{ref} (formal statement refuted in Lean — {_latex_escape(cav['note'])})")
         elif kind == "author_scope":
             caveat_bits.append(f"{ref} (author scope note: {_latex_escape(cav['note'])})")
         elif kind == "stronger_result":
@@ -2053,6 +2095,7 @@ def _render_manifest_markdown(project, records, summary, caveats, backlog, pinne
             f"`lean_ci_level`: `{pinned['lean_ci_level']}`)"
         )
 
+    show_refuted = any(b.get("refuted") for b in summary.values())
     show_supplied = any(b["supplied_proof"] for b in summary.values())
     show_cited = any(b.get("closed_with_cited_axioms") for b in summary.values())
     show_closed_diff = any(b["closed_with_difference"] for b in summary.values())
@@ -2062,6 +2105,8 @@ def _render_manifest_markdown(project, records, summary, caveats, backlog, pinne
         hdr.append("Closed using cited axioms")
     if show_closed_diff:
         hdr.append("Closed (with difference)")
+    if show_refuted:
+        hdr.append("Refuted in Lean")
     hdr.extend(["Conditional", "Subproofs checked"])
     if show_supplied:
         hdr.append("Lean-supplied proof")
@@ -2075,6 +2120,8 @@ def _render_manifest_markdown(project, records, summary, caveats, backlog, pinne
             cols.append(str(b["closed_with_cited_axioms"]))
         if show_closed_diff:
             cols.append(str(b["closed_with_difference"]))
+        if show_refuted:
+            cols.append(str(b["refuted"]))
         cols.extend([str(b["conditional"]), str(b["subproofs_checked"])])
         if show_supplied:
             cols.append(str(b["supplied_proof"]))
@@ -2111,6 +2158,8 @@ def _render_manifest_markdown(project, records, summary, caveats, backlog, pinne
                         f"- {ref} — **Classical `noncomputable` definitions** ({len(cav['constants'])} constants, incl. {preview}, …; "
                         "no algorithmic/computability conflict flagged)."
                     )
+            elif kind == "checked negation":
+                lines.append(f"- {ref} — **Formal statement refuted in Lean**. {cav['note']}")
             elif kind == "author_scope":
                 lines.append(f"- {ref} — **Author scope note**: {cav['note']}")
             elif kind == "stronger_result":
@@ -2201,6 +2250,7 @@ def _render_manifest_markdown(project, records, summary, caveats, backlog, pinne
         "closed_with_cited_axioms": "Closed using cited external axioms",
         "closed_with_difference": "Closed (with difference)",
         "conditional": "Conditional",
+        "refuted": "Formal statement refuted in Lean",
         "subproofs_checked": "Subproofs checked",
         "open": "Open",
     }
@@ -2212,6 +2262,8 @@ def _render_manifest_markdown(project, records, summary, caveats, backlog, pinne
                 or (rec["work"].get("statement_check") or {}).get("expected")
                 or "—")
         ax = rec["rd"].get("axiom_profile") or "—"
+        if negation := rec["rd"].get("refutation"):
+            decl, ax = negation["declaration"], negation["axiom_profile"]
         wit = f"`{rec['entry']['hypotheses']['declaration']}`" if rec["entry"].get("hypotheses") else ("—" if rec["tier"] == "conjecture" else "Missing")
         sha = ((rec["audit"] or {}).get("statement") or {}).get("sha256")
         sha_cell = f"`{sha[:12]}`" if sha else "—"
@@ -2488,6 +2540,8 @@ def review_work(root, labels=(), *, require_ci=False, ci_receipt=None):
             work = project.get("work",{}).get(cid,{})
             if work.get("status")=="closed":
                 paths.update([work["closure"]["audit"],work["run_log"]])
+            elif work.get("status") == "refuted":
+                paths.update([work["statement_check"]["audit"], work["refutation"]["audit"]])
         path = Path(ci_receipt or root/"dist/logs/lean-verification.json")
         ci = github_verification(project, path, sha) if path.is_file() else None
         report["commit"] = sha
@@ -2538,11 +2592,30 @@ def review_work(root, labels=(), *, require_ci=False, ci_receipt=None):
         work = rec["work"]
         packet = rec["rd"]
         digest = ((rec["audit"] or {}).get("statement") or {}).get("sha256")
-        if digest and cid in authorized and not rec["checked"]:
+        if packet.get("refutation"):
+            if require_ci:
+                evidence = (ci or {}).get("refutations", {}).get(cid, {})
+                if (evidence.get("audit_sha256") != packet["refutation"]["audit_sha256"]
+                        or evidence.get("statement_sha256") != packet["view"]["bindings"]["statement"]):
+                    report["ci_pending"].append(cid)
+            report["author_questions"].append(dict(claim=cid, issue=packet["refutation"]["case"],
+                                                    next="Compare the refuted formal statement with the paper."))
+        for via in packet["needs_author_confirmation_via"]:
+            negation = by_rec[via["id"]]["rd"].get("refutation")
+            if negation:
+                reviewed = work.get("refutation_reviews", {}).get(via["id"], {})
+                if (reviewed.get("audit_sha256") != negation["audit_sha256"]
+                        or not (reviewed.get("finding") or "").strip()):
+                    report["agent_tasks"].append(dict(
+                        claim=cid, issue="Refuted prerequisite " + via["id"],
+                        audit_sha256=negation["audit_sha256"],
+                        next="Recheck the dependency and record the finding in refutation_reviews.",
+                    ))
+        if digest and cid in authorized and not rec["checked"] and not packet.get("refutation"):
             history = attempt_history(root, cid, digest)
             if history:
                 report["attempts"][cid] = recent_attempts(history)
-        if rec["tier"] != "conjecture":
+        if rec["tier"] != "conjecture" and not packet.get("refutation"):
             report["witness_search"][cid] = rec["witness_plan"]
             if cid in scoped:
                 task = _lamport_task(root, rec, generate=cid in authorized and report["profile"] == "thorough")
@@ -2557,7 +2630,8 @@ def review_work(root, labels=(), *, require_ci=False, ci_receipt=None):
                                   and not (packet["proof_binding"] and (packet["retry_proof"] or packet["audit_pending"])))
                 or needs_gate1_review or packet.get("needs_author_confirmation")):
             key = "author_questions" if packet["actor"]=="Author" else "agent_tasks"
-            report[key].append(dict(claim=cid, issue=packet["issue"], next=packet["next"]))
+            if not packet.get("refutation") or key != "author_questions":
+                report[key].append(dict(claim=cid, issue=packet["issue"], next=packet["next"]))
         proof = packet["proof_alignment"]
         if packet["retry_proof"]:
             report["proof_review_tasks"].append(dict(claim=cid, next=reviews.RETRY_PROOF))
@@ -2700,6 +2774,9 @@ def assemble(root, *, package=None, run_audit=False):
         if stmt_mods:
             stmt_modules_by_cid[cid] = stmt_mods
 
+        if w.get("status") == "refuted":
+            # A refutation can never discharge a prerequisite of a positive proof.
+            continue
         if asm:
             pkg = asm.get("package") or (closure or {}).get("package") or (sc or {}).get("package")
             if not pkg:
@@ -3086,6 +3163,8 @@ def generate_challenge_harness(root, *, package=None, write=True, check_only=Fal
         if not closure.get("audit") or not closure.get("expected") or not closure.get("declaration"):
             raise ValueError(f"{cid}: closed claim is missing audit, expected, or declaration")
         prior = json.loads(local(root, closure["audit"]).read_bytes())
+        if prior.get("refutation"):
+            raise ValueError(f"{cid}: a checked negation cannot close the original claim")
         if prior.get("assumes") or w.get("assumes"):
             raise ValueError(f"{cid}: closed claim cannot carry unresolved conditional assumptions")
         pkg_claims.setdefault(pkg, []).append((cid, w, closure, prior))
@@ -3458,7 +3537,7 @@ def generate_handoff(root, *, write=False):
             continue
         w = work.get(cid, {})
         st = w.get("status", "open")
-        if st not in ("closed",):
+        if st not in ("closed", "refuted"):
             ref = _claim_ref_label(cid, by_id, notes)
             step = w.get("next") or w.get("step") or f"Continue {st} claim"
             entry = f"{ref} (`{cid}`, status=`{st}`): {step}"
@@ -3495,6 +3574,12 @@ def generate_handoff(root, *, write=False):
         assumes_bit = f" · assumes `{', '.join(w['assumes'])}`" if w.get("assumes") else ""
         dist_bit = " · distilled" if w.get("distilled") is True else ""
         md_lines.append(f"- **{ref}** (`{cid}`): `{st}`{sha_bit}{assumes_bit}{dist_bit}")
+
+    if any(item.get("status") == "refuted" for item in work.values()):
+        md_lines.extend(["", "## Checked negations", ""])
+        for cid, item in work.items():
+            if item.get("status") == "refuted":
+                md_lines.append(f"- {cid} — {item['refutation']['case']}. Review the manuscript interpretation.")
 
     if rw["attempts"]:
         md_lines.extend(["", "## Previous proof attempts", ""])
@@ -3697,7 +3782,7 @@ def build(root, *, ci_receipt=None, commit=None, artifact_id=None):
         tier = claim_tier(c, m, w, env_kinds=p.get("environment_kinds"))
         basis = claim_basis(cid, m, w)
         status = w.get("status", "open")
-        if status not in {"open", "drafted", "blocked", "attempted", "conditional", "closed"}:
+        if status not in {"refuted", "open", "drafted", "blocked", "attempted", "conditional", "closed"}:
             raise ValueError(f"{cid}: unsupported checkpoint status {status}")
         entry = {**c, **m, **w}
         proof_loc, proof_exc = resolve_detached_proof(root, m)
@@ -3833,7 +3918,8 @@ def build(root, *, ci_receipt=None, commit=None, artifact_id=None):
         entry["subproofs"] = subproofs
         checked = status == "closed"
         has_parts = any(part["status"] == "checked" for part in subproofs)
-        res = claim_resolution(checked, is_conditional, rd["disputed"], has_parts, rd["verification"].get("axiom_ledger"))
+        res = claim_resolution(checked, is_conditional, rd["disputed"], has_parts,
+                               cited=rd["verification"].get("axiom_ledger"), refuted=bool(rd.get("refutation")))
         entry["resolution"] = res
         unres_defaults = unresolved_defaults(rd)
         if unres_defaults:
@@ -3854,6 +3940,15 @@ def build(root, *, ci_receipt=None, commit=None, artifact_id=None):
             label = rd["verification"]["strategy_badge"]
         if rd["verification"].get("axiom_ledger"):
             label += " · Uses cited external axioms"
+        if negation := rd.get("refutation"):
+            label = "Formal statement refuted in Lean"
+            raw = local(root, w["refutation"]["audit"]).read_bytes()
+            if hashlib.sha256(raw).hexdigest() != negation["audit_sha256"]:
+                raise ValueError(f"{cid}: refutation receipt changed during build")
+            log = "logs/" + negation["audit_sha256"] + ".json"
+            (output / "logs").mkdir(exist_ok=True)
+            atomic(output / log, raw)
+            rd["verification"]["refutation"] = dict(negation, log=log)
         verification = {"label": label, **rd["verification"]}
         entry["needs_attention"] = rd["needs_attention"]
         if rd["minimality"] is not None:
@@ -4030,6 +4125,8 @@ def build(root, *, ci_receipt=None, commit=None, artifact_id=None):
     machine = sum("evidence" in e["verification"] for e in results)
     reviewed = sum(bool(e["verification"].get("approved")) for e in results)
     pending = f" · {machine}/{total_results} machine verified · {reviewed}/{total_results} author reviewed"
+    if count := sum(e["resolution"] == "refuted" for e in entries):
+        pending += f" · {count} checked negations (including conjectures)"
     atomic(output/"review.html",review_web.queue(review_entries))
     atomic(output/"edits.html",manuscript_edits.render(root))
     shutil.copyfile(assets/"review.css",output/"review.css")

@@ -80,12 +80,16 @@ def render(data,secret=None,notice=""):
         return ''.join(f'<details><summary>{esc(s["name"])} · {esc(s["file"])} L{s["lines"][0]}</summary>'
                        f'<pre>{esc(s["text"])}</pre></details>' for s in items)
     def columns(view):
+        heading = "Formal statement" if data.get("refutation") else "What Lean proved"
         return ('<div class="columns"><section><h2>Paper theorem</h2>'+para(view["paper_reading"])+
                 para(view["paper_refs"])+'<details><summary>Original manuscript passage</summary><pre>'+esc(view["excerpt"])+'</pre></details></section>'
-                '<section><h2>What Lean proved</h2><small>Mathematical reading of the audited Lean statement</small>'+para(view["lean_reading"] or "The agent has not supplied a current independent reading.")+
+                '<section><h2>'+heading+'</h2><small>Mathematical reading of the audited Lean statement</small>'+para(view["lean_reading"] or "The agent has not supplied a current independent reading.")+
                 para(view["lean_refs"])+'</section></div>')
     body=f'<p>{esc(v["edition"])} · {cid}</p><h1>{esc(data["title"])}</h1>'
-    if data.get("statement_checked") and not data["checked"]:
+    if negation := data.get("refutation"):
+        body += '<p><strong>Formal statement refuted in Lean</strong></p>'
+        body += para(negation["declaration"] + " proves ¬ " + negation["expected"]) + para(negation["case"])
+    elif data.get("statement_checked") and not data["checked"]:
         body+='<p><strong>Statement drafted (proof in progress)</strong> · Lean checked the statement definitions; the proof is not closed yet.</p>'
     body+=para(notice)+para(data["assessment"])
     verification = data.get("verification", {})
@@ -176,6 +180,8 @@ def render(data,secret=None,notice=""):
 def queue(entries):
     from atlas import esc
     def status_label(d):
+        if d.get("refutation"):
+            return "Formal statement refuted in Lean"
         if badge := d.get("verification", {}).get("strategy_badge"):
             return badge
         if d.get("audit_pending"):
