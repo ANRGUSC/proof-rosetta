@@ -2412,6 +2412,52 @@ def _lamport_task(root, rec, *, generate):
     return None
 
 
+def attempt_history(root, cid, digest, lemma=None):
+    """Read only attempts for this claim and exact Gate 1 statement."""
+    directory = local(root, Path("proof-attempts") / hashlib.sha256(cid.encode()).hexdigest())
+    history = []
+    for path in sorted(directory.glob("*.json")):
+        record = json.loads(local(root, path).read_bytes())
+        if (record["claim"] == cid and record["statement_sha256"] == digest
+                and (lemma is None or record["lemma"] == lemma)):
+            history.append(record)
+    return history
+
+
+def proof_attempts(root, cid, lemma=None, **fields):
+    """Record one dead end per file so independent workers cannot overwrite one another."""
+    from uuid import uuid4
+
+    project = reviews.read(root / "project.json", {})
+    if cid not in {c["id"] for c in manuscript_claims(root, project)}:
+        raise ValueError("Unknown proof attempt claim")
+    audit, _ = current_statement_audit(root, cid, project.get("work", {}).get(cid, {}))
+    digest = (audit.get("statement") or {}).get("sha256")
+    if not digest:
+        raise ValueError("Audit the statement before recording attempts")
+    if any(value is not None for value in fields.values()):
+        required = ("strategy", "goal", "lesson", "next_move")
+        if not lemma or not lemma.strip() or any(not (fields.get(k) or "").strip() for k in required):
+            raise ValueError("Supply lemma, strategy, goal, lesson and next-move together")
+        now = datetime.now(timezone.utc)
+        entry = dict(claim=cid, lemma=lemma, statement_sha256=digest, time=now.isoformat(),
+                     **{key: fields[key].strip() for key in required})
+        directory = local(root, Path("proof-attempts") / hashlib.sha256(cid.encode()).hexdigest())
+        directory.mkdir(parents=True, exist_ok=True)
+        name = now.strftime("%Y%m%dT%H%M%S%f") + "-" + uuid4().hex + ".json"
+        atomic(directory / name, (json.dumps(entry, ensure_ascii=False, indent=2) + "\n").encode())
+    return attempt_history(root, cid, digest, lemma)
+
+
+def recent_attempts(history):
+    by_lemma = {}
+    for record in history:
+        by_lemma.setdefault(record["lemma"], []).append(record)
+    return [dict(lemma=lemma, recent=items[-3:], repeated_goal=(
+        len(items) >= 3 and len({" ".join(r["goal"].split()) for r in items[-3:]}) == 1
+    )) for lemma, items in by_lemma.items()]
+
+
 def review_work(root, labels=(), *, require_ci=False, ci_receipt=None):
     """List actionable review findings, multi-resolution counts, and prioritized backlog."""
     import subprocess
@@ -2486,10 +2532,16 @@ def review_work(root, labels=(), *, require_ci=False, ci_receipt=None):
             report["uncommitted_delivery_files"].extend(
                 f"Missing from HEAD: {path}" for path in sorted(reader_files - committed)
             )
+    report["attempts"] = {}
     for rec in selected_records:
         cid = rec["claim"]["id"]
         work = rec["work"]
         packet = rec["rd"]
+        digest = ((rec["audit"] or {}).get("statement") or {}).get("sha256")
+        if digest and cid in authorized and not rec["checked"]:
+            history = attempt_history(root, cid, digest)
+            if history:
+                report["attempts"][cid] = recent_attempts(history)
         if rec["tier"] != "conjecture":
             report["witness_search"][cid] = rec["witness_plan"]
             if cid in scoped:
@@ -3444,6 +3496,18 @@ def generate_handoff(root, *, write=False):
         dist_bit = " · distilled" if w.get("distilled") is True else ""
         md_lines.append(f"- **{ref}** (`{cid}`): `{st}`{sha_bit}{assumes_bit}{dist_bit}")
 
+    if rw["attempts"]:
+        md_lines.extend(["", "## Previous proof attempts", ""])
+        for cid, groups in rw["attempts"].items():
+            for group in groups:
+                md_lines.append(f"- {cid} / {group['lemma']}")
+                for entry in group["recent"]:
+                    detail = (f"{entry['strategy']} left {entry['goal']}. "
+                              f"{entry['lesson']} Next move — {entry['next_move']}")
+                    md_lines.append("  - " + " ".join(detail.split())[:500])
+                if group["repeated_goal"]:
+                    md_lines.append("  - Same goal three times. Split the obligation or test a boundary case.")
+
     if rw["author_question_groups"]:
         md_lines.extend(["", "## Author Questions (Non-Blocking unless Held)", ""])
         for group in rw["author_question_groups"]:
@@ -4043,9 +4107,11 @@ def build(root, *, ci_receipt=None, commit=None, artifact_id=None):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("operation", choices=["init", "configure", "build", "assemble", "challenge", "manifest", "handoff", "release-check", "approve", "review", "review-inputs", "compare", "review-work", "minimality", "add-edit"])
+    parser.add_argument("operation", choices=["init", "configure", "build", "assemble", "challenge", "manifest", "handoff", "attempts", "release-check", "approve", "review", "review-inputs", "compare", "review-work", "minimality", "add-edit"])
     parser.add_argument("project", type=Path)
     parser.add_argument("claims", nargs="*", help="approve: claim labels (default: every closed claim awaiting approval)")
+    for option in ("lemma", "strategy", "goal", "lesson", "next-move"):
+        parser.add_argument("--" + option, help="attempts: " + option)
     parser.add_argument("--by", help="approve: the author approving the statements. Only the author runs approve")
     parser.add_argument("--tex", action="append", default=[], help="init: project-relative TeX file path (repeatable in manuscript order)")
     parser.add_argument("--pdf", help="init: project-relative PDF file path")
@@ -4136,6 +4202,13 @@ if __name__ == "__main__":
                 }
             }
             print(json.dumps(cleaned, ensure_ascii=False, indent=2))
+        elif args.operation == "attempts":
+            if len(args.claims) != 1:
+                parser.error("attempts requires one claim label")
+            result = proof_attempts(args.project.resolve(), args.claims[0], args.lemma,
+                                    strategy=args.strategy, goal=args.goal, lesson=args.lesson,
+                                    next_move=args.next_move)
+            print(json.dumps(result, ensure_ascii=False, indent=2))
         elif args.operation == "handoff":
             result = generate_handoff(args.project.resolve(), write=args.write)
             if args.format == "json":

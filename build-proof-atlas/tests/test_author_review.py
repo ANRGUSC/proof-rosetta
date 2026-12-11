@@ -673,8 +673,7 @@ class StatementApproval(unittest.TestCase):
         self.assertIn("Inspect the checked hypotheses example · nonempty_case · Examples.lean L2", html_page)
         self.assertIn("theorem nonempty_case : True := trivial", html_page)
 
-    def test_gate1_statement_review_and_carryover(self):
-        from review_web import queue, render
+    def prepare_gate1(self):
         stmt_text = b"def rate (n : Nat) := n + 1\ndef Statement : Prop := rate 0 > 0\n"
         (self.root / "lean/Statements.lean").write_bytes(stmt_text)
         (self.root / "lean/Examples.lean").write_text("import Statements\ntheorem ex : True := trivial\n", encoding="utf-8")
@@ -701,6 +700,35 @@ class StatementApproval(unittest.TestCase):
         }
         (self.root / "project.json").write_text(json.dumps(self.project), encoding="utf-8")
 
+        return stmt_digest
+
+    def test_attempts_are_persistent_scoped_and_digest_bound(self):
+        self.prepare_gate1()
+        command = [sys.executable, atlas.__file__, "attempts", str(self.root), "t", "--lemma", "Helper"]
+        with self.assertRaisesRegex(ValueError, "together"):
+            atlas.proof_attempts(self.root, "t", "Helper", strategy="simp")
+        for strategy in ("simp", "omega", "grind"):
+            subprocess.check_output(command + ["--strategy", strategy, "--goal", "n > 0",
+                                              "--lesson", "Missing bound.", "--next-move", "Split cases"])
+        history = json.loads(subprocess.check_output(command))
+        self.assertEqual([item["strategy"] for item in history], ["simp", "omega", "grind"])
+        self.assertFalse(atlas.proof_attempts(self.root, "t", "Elsewhere"))
+        self.assertIn("Same goal three times", atlas.generate_handoff(self.root)["markdown"])
+        self.project["proof_work"]["paused"] = True
+        (self.root / "project.json").write_text(json.dumps(self.project))
+        self.assertFalse(atlas.review_work(self.root)["attempts"])
+        path = self.root / "stmt-audit.json"
+        receipt = json.loads(path.read_bytes())
+        receipt["statement"]["sha256"] = "c" * 64
+        path.write_text(json.dumps(receipt))
+        self.assertEqual(json.loads(subprocess.check_output(command)), [])
+        (self.root / "lean/Statements.lean").write_text("changed")
+        with self.assertRaisesRegex(ValueError, "changed"):
+            atlas.proof_attempts(self.root, "t")
+
+    def test_gate1_statement_review_and_carryover(self):
+        from review_web import queue, render
+        stmt_digest = self.prepare_gate1()
         # Before comparison, review-work flags Gate 1 comparison as an agent task.
         self.assertEqual(atlas.review_work(self.root)["agent_tasks"][0]["claim"], "t")
 
