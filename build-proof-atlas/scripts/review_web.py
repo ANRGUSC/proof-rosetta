@@ -11,7 +11,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, quote, urlsplit
 from urllib.request import urlopen
 
-from author_review import ADVICE, BADGE, decide, digest, get_packet, review_url
+from author_review import ADVICE, BADGE, REFUTED_ADVICE, REFUTED_ADVICE_TITLE, decide, digest, get_packet, review_url
 import manuscript_edits
 
 
@@ -56,7 +56,7 @@ def render(data,secret=None,notice=""):
     v=data["view"]
     cid=esc(data["id"])
     def para(value): return f'<p>{esc(value)}</p>' if value else ""
-    def analysis_panel(view, feedback_open=False):
+    def analysis_panel(view, feedback_open=False, refuted=False):
         analysis = view.get("analysis")
         if not analysis:
             return ""
@@ -70,6 +70,8 @@ def render(data,secret=None,notice=""):
                  rows, '</tbody></table></div><h3>Scope of the conclusion</h3>', para(analysis["scope"])]
         if feedback_open:
             parts.append('<h3>Author feedback is open</h3><p>Review the reported difference below before deciding.</p>')
+        elif refuted and view["result"] == "match":
+            parts.extend(['<aside><h3>'+esc(REFUTED_ADVICE_TITLE)+'</h3>', para(REFUTED_ADVICE), '</aside>'])
         else:
             parts.extend(['<aside><h3>Agent recommendation · '+esc(ADVICE[view["result"]])+'</h3>', para(analysis["advice"])])
             if wording := analysis.get("suggested_feedback"):
@@ -114,7 +116,7 @@ def render(data,secret=None,notice=""):
         body+='<aside id="scope-note"><h2>Lean proves more</h2>'+para(data["stronger_result"])+'</aside>'
     if data["author_scope"]:
         body+='<aside id="author-scope"><h2>Author’s scope note</h2>'+para(data["author_scope"])+'</aside>'
-    body+=analysis_panel(v,data["feedback_open"])+columns(v)
+    body+=analysis_panel(v,data["feedback_open"],bool(data.get("refutation")))+columns(v)
     if proof := data.get("proof_alignment"):
         body += '<section><h2>How the proofs compare</h2>' + para(proof["route"]) + para(proof["summary"])
         body += para(proof["paper_refs"]) + para(proof["lean_refs"]) + '<ol>'

@@ -9,6 +9,9 @@ from pathlib import Path
 
 BADGE = "Author reviewed the theorem statement proved in Lean"
 ADVICE = {"match": "Recommend approval", "difference": "Report a difference", "unsure": "Hold approval for clarification"}
+REFUTED_ADVICE_TITLE = "Review counterexample against the manuscript"
+REFUTED_ADVICE = ("Lean proves the negation of this formal statement. Review the counterexample against the manuscript "
+                  "to decide whether the formalization or the paper needs revision.")
 # How each compared case relates to the paper. Every kind except "agrees" counts as a difference.
 KINDS = ("agrees", "added hypothesis", "restriction", "chosen reading", "other form", "stronger", "weaker conclusion")
 CONFIRMATION_KINDS = ("chosen reading", "added hypothesis", "restriction")
@@ -600,6 +603,10 @@ def terminal(root,labels,by,ask=input):
         if not labels and (data["approved"] or data.get("preapproved") or not data["statement_checked"]) and data["verification"].get("proof_alignment") != "diverges":
             continue
         print(cid, data["view"]["edition"], data["view"]["excerpt"], sep="\n")
+        if negation := data.get("refutation"):
+            print("Formal statement refuted in Lean",
+                  f'{negation["declaration"]} proves ¬ {negation["expected"]}',
+                  negation["case"], sep="\n")
         if data["stronger_result"]:
             print("Lean proves more",data["stronger_result"],sep="\n")
         if data["author_scope"]:
@@ -617,9 +624,12 @@ def terminal(root,labels,by,ask=input):
                       row["why"], sep="\n")
             print("Scope", analysis["scope"], sep="\n")
             if not data["feedback_open"]:
-                print(ADVICE[view["result"]], analysis["advice"], sep="\n")
-                if analysis.get("suggested_feedback"):
-                    print("Suggested feedback", analysis["suggested_feedback"], sep="\n")
+                if data.get("refutation") and view["result"] == "match":
+                    print(REFUTED_ADVICE_TITLE, REFUTED_ADVICE, sep="\n")
+                else:
+                    print(ADVICE[view["result"]], analysis["advice"], sep="\n")
+                    if analysis.get("suggested_feedback"):
+                        print("Suggested feedback", analysis["suggested_feedback"], sep="\n")
         if proof := data["proof_alignment"]:
             print("How the proofs compare", proof["route"], proof["summary"], proof["paper_refs"], proof["lean_refs"], sep="\n")
             for step in proof["steps"]:

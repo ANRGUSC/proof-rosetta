@@ -768,6 +768,67 @@ class StatementApproval(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "invalid refutation"):
                 atlas.review_work(self.root)
 
+    def test_refutation_author_review_surfaces(self):
+        from review_web import render
+        digest = self.prepare_gate1()
+        self.project["work"]["t"].update(
+            status="refuted", refutation=dict(audit="negative.json", case="Boundary at zero."))
+        gate = json.loads((self.root / "stmt-audit.json").read_bytes())
+        receipt = dict(gate, statement_only=False, refutation=digest, theorem_info=True,
+                       declaration="negation", targets=["T"])
+        (self.root / "negative.json").write_text(json.dumps(receipt), encoding="utf-8")
+        (self.root / "project.json").write_text(json.dumps(self.project), encoding="utf-8")
+
+        def run_terminal(answer="t"):
+            prompts, buf = [], io.StringIO()
+            def ask(prompt):
+                prompts.append(prompt)
+                return answer
+            with patch.object(sys.stdin, "isatty", return_value=True), redirect_stdout(buf):
+                review.terminal(self.root, ["t"], "Test author", ask=ask)
+            return buf.getvalue(), prompts
+
+        # 1. Refuted claim with no comparison yet.
+        packet = self.packet()
+        self.assertFalse(packet["ready"])
+        page = render(packet, secret="csrf-token").decode("utf-8")
+        for expected in ("Formal statement refuted in Lean", "negation proves ¬ Statement", "Boundary at zero."):
+            self.assertIn(expected, page)
+        for forbidden in ("Recommend approval", 'value="approve"', "Yes, these match"):
+            self.assertNotIn(forbidden, page)
+
+        output, prompts = run_terminal("t")
+        for expected in ("Formal statement refuted in Lean", "negation proves ¬ Statement", "Boundary at zero."):
+            self.assertIn(expected, output)
+        self.assertNotIn("Recommend approval", output)
+        self.assertEqual(len(prompts), 1)
+        self.assertNotIn("to approve", prompts[0])
+        self.assertFalse(self.packet()["events"])
+
+        # 2. Refuted claim with a matching comparison.
+        assessments = {d["id"]: dict(status="justified", explanation="Guarded.") for d in packet["defaults"]}
+        self.compare(result="match", default_assessments=assessments)
+        packet = self.packet()
+        self.assertFalse(packet["ready"])
+        page = render(packet, secret="csrf-token").decode("utf-8")
+        for expected in ("Formal statement refuted in Lean", "negation proves ¬ Statement", "Boundary at zero.",
+                         "Compare the rate at zero.", "Only n=0 is asserted.", "rate 0 = 1",
+                         review.REFUTED_ADVICE_TITLE, review.REFUTED_ADVICE):
+            self.assertIn(expected, page)
+        for forbidden in ("Recommend approval", "Check the value at zero.", 'value="approve"', "Yes, these match"):
+            self.assertNotIn(forbidden, page)
+
+        output, prompts = run_terminal("t")
+        for expected in ("Formal statement refuted in Lean", "negation proves ¬ Statement", "Boundary at zero.",
+                         "Compare the rate at zero.", "Only n=0 is asserted.", "rate 0 = 1",
+                         review.REFUTED_ADVICE_TITLE, review.REFUTED_ADVICE):
+            self.assertIn(expected, output)
+        for forbidden in ("Recommend approval", "Check the value at zero."):
+            self.assertNotIn(forbidden, output)
+        self.assertEqual(len(prompts), 1)
+        self.assertNotIn("to approve", prompts[0])
+        self.assertFalse(self.packet()["events"])
+
     def test_gate1_statement_review_and_carryover(self):
         from review_web import queue, render
         stmt_digest = self.prepare_gate1()
