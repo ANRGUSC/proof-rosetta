@@ -673,8 +673,7 @@ class StatementApproval(unittest.TestCase):
         self.assertIn("Inspect the checked hypotheses example · nonempty_case · Examples.lean L2", html_page)
         self.assertIn("theorem nonempty_case : True := trivial", html_page)
 
-    def test_gate1_statement_review_and_carryover(self):
-        from review_web import queue, render
+    def prepare_gate1(self):
         stmt_text = b"def rate (n : Nat) := n + 1\ndef Statement : Prop := rate 0 > 0\n"
         (self.root / "lean/Statements.lean").write_bytes(stmt_text)
         (self.root / "lean/Examples.lean").write_text("import Statements\ntheorem ex : True := trivial\n", encoding="utf-8")
@@ -701,6 +700,138 @@ class StatementApproval(unittest.TestCase):
         }
         (self.root / "project.json").write_text(json.dumps(self.project), encoding="utf-8")
 
+        return stmt_digest
+
+    def test_attempts_are_persistent_scoped_and_digest_bound(self):
+        self.prepare_gate1()
+        command = [sys.executable, atlas.__file__, "attempts", str(self.root), "t", "--lemma", "Helper"]
+        with self.assertRaisesRegex(ValueError, "together"):
+            atlas.proof_attempts(self.root, "t", "Helper", strategy="simp")
+        for strategy in ("simp", "omega", "grind"):
+            subprocess.check_output(command + ["--strategy", strategy, "--goal", "n > 0",
+                                              "--lesson", "Missing bound.", "--next-move", "Split cases"])
+        history = json.loads(subprocess.check_output(command))
+        self.assertEqual([item["strategy"] for item in history], ["simp", "omega", "grind"])
+        self.assertFalse(atlas.proof_attempts(self.root, "t", "Elsewhere"))
+        self.assertIn("Same goal three times", atlas.generate_handoff(self.root)["markdown"])
+        self.project["proof_work"]["paused"] = True
+        (self.root / "project.json").write_text(json.dumps(self.project))
+        self.assertFalse(atlas.review_work(self.root)["attempts"])
+        path = self.root / "stmt-audit.json"
+        receipt = json.loads(path.read_bytes())
+        receipt["statement"]["sha256"] = "c" * 64
+        path.write_text(json.dumps(receipt))
+        self.assertEqual(json.loads(subprocess.check_output(command)), [])
+        (self.root / "lean/Statements.lean").write_text("changed")
+        with self.assertRaisesRegex(ValueError, "changed"):
+            atlas.proof_attempts(self.root, "t")
+
+    def test_refutation_review_and_dependency(self):
+        from review_web import render
+        digest = self.prepare_gate1()
+        work = self.project["work"]["t"]
+        work.update(status="refuted", refutation=dict(audit="negative.json", case="Boundary at zero."))
+        gate = json.loads((self.root / "stmt-audit.json").read_bytes())
+        receipt = dict(gate, statement_only=False, refutation=digest, theorem_info=True,
+                       declaration="negation", targets=["T"])
+        path = self.root / "negative.json"
+        path.write_text(json.dumps(receipt))
+        tex = (self.root / "paper.tex").read_bytes() + rb"\begin{theorem}\label{dependent}Bound.\end{theorem}"
+        (self.root / "paper.tex").write_bytes(tex)
+        self.project["tex"][0]["sha256"] = hashlib.sha256(tex).hexdigest()
+        self.project["reader"] = "reader.json"
+        reader = dict(claims={}, dependencies=[dict(claim="dependent", prerequisite="t", reason="Uses t.")])
+        (self.root / "reader.json").write_text(json.dumps(reader))
+        (self.root / "project.json").write_text(json.dumps(self.project))
+        packet = self.packet()
+        self.assertFalse(packet["checked"])
+        self.assertFalse(packet["ready"])
+        self.assertIn(b"Boundary at zero", render(packet))
+        report = atlas.review_work(self.root)
+        task = next(t for t in report["agent_tasks"] if t["claim"] == "dependent")
+        self.project["work"]["dependent"] = dict(refutation_reviews={
+            "t": dict(audit_sha256=task["audit_sha256"], finding="Removed use of t in the revised argument.")})
+        (self.root / "project.json").write_text(json.dumps(self.project))
+        self.assertFalse(any(t["claim"] == "dependent" for t in atlas.review_work(self.root)["agent_tasks"]))
+        self.assertEqual(report["summary"]["all_results"]["refuted"], 1)
+        self.assertEqual(report["summary"]["all_results"]["unconditionally_closed"], 0)
+        with redirect_stdout(io.StringIO()):
+            atlas.build(self.root)
+        atlas.manifest(self.root)
+        for file in ("VERIFICATION.md", "progress.html"):
+            self.assertIn("Formal statement refuted in Lean", (self.root / "dist" / file).read_text())
+        log = self.root / "dist/logs" / (hashlib.sha256(path.read_bytes()).hexdigest() + ".json")
+        self.assertEqual(log.read_bytes(), path.read_bytes())
+        for invalid in (dict(refutation="1" * 64), dict(axioms=["sorryAx"]), dict(assumes=["A"]),
+                        dict(refutation=None), dict(theorem_info=False)):
+            path.write_text(json.dumps(dict(receipt, **invalid)))
+            with self.assertRaisesRegex(ValueError, "invalid refutation"):
+                atlas.review_work(self.root)
+
+    def test_refutation_author_review_surfaces(self):
+        from review_web import render
+        digest = self.prepare_gate1()
+        self.project["work"]["t"].update(
+            status="refuted", refutation=dict(audit="negative.json", case="Boundary at zero."))
+        gate = json.loads((self.root / "stmt-audit.json").read_bytes())
+        receipt = dict(gate, statement_only=False, refutation=digest, theorem_info=True,
+                       declaration="negation", targets=["T"])
+        (self.root / "negative.json").write_text(json.dumps(receipt), encoding="utf-8")
+        (self.root / "project.json").write_text(json.dumps(self.project), encoding="utf-8")
+
+        def run_terminal(answer="t"):
+            prompts, buf = [], io.StringIO()
+            def ask(prompt):
+                prompts.append(prompt)
+                return answer
+            with patch.object(sys.stdin, "isatty", return_value=True), redirect_stdout(buf):
+                review.terminal(self.root, ["t"], "Test author", ask=ask)
+            return buf.getvalue(), prompts
+
+        # 1. Refuted claim with no comparison yet.
+        packet = self.packet()
+        self.assertFalse(packet["ready"])
+        page = render(packet, secret="csrf-token").decode("utf-8")
+        for expected in ("Formal statement refuted in Lean", "negation proves ¬ Statement", "Boundary at zero."):
+            self.assertIn(expected, page)
+        for forbidden in ("Recommend approval", 'value="approve"', "Yes, these match"):
+            self.assertNotIn(forbidden, page)
+
+        output, prompts = run_terminal("t")
+        for expected in ("Formal statement refuted in Lean", "negation proves ¬ Statement", "Boundary at zero."):
+            self.assertIn(expected, output)
+        self.assertNotIn("Recommend approval", output)
+        self.assertEqual(len(prompts), 1)
+        self.assertNotIn("to approve", prompts[0])
+        self.assertFalse(self.packet()["events"])
+
+        # 2. Refuted claim with a matching comparison.
+        assessments = {d["id"]: dict(status="justified", explanation="Guarded.") for d in packet["defaults"]}
+        self.compare(result="match", default_assessments=assessments)
+        packet = self.packet()
+        self.assertFalse(packet["ready"])
+        page = render(packet, secret="csrf-token").decode("utf-8")
+        for expected in ("Formal statement refuted in Lean", "negation proves ¬ Statement", "Boundary at zero.",
+                         "Compare the rate at zero.", "Only n=0 is asserted.", "rate 0 = 1",
+                         review.REFUTED_ADVICE_TITLE, review.REFUTED_ADVICE):
+            self.assertIn(expected, page)
+        for forbidden in ("Recommend approval", "Check the value at zero.", 'value="approve"', "Yes, these match"):
+            self.assertNotIn(forbidden, page)
+
+        output, prompts = run_terminal("t")
+        for expected in ("Formal statement refuted in Lean", "negation proves ¬ Statement", "Boundary at zero.",
+                         "Compare the rate at zero.", "Only n=0 is asserted.", "rate 0 = 1",
+                         review.REFUTED_ADVICE_TITLE, review.REFUTED_ADVICE):
+            self.assertIn(expected, output)
+        for forbidden in ("Recommend approval", "Check the value at zero."):
+            self.assertNotIn(forbidden, output)
+        self.assertEqual(len(prompts), 1)
+        self.assertNotIn("to approve", prompts[0])
+        self.assertFalse(self.packet()["events"])
+
+    def test_gate1_statement_review_and_carryover(self):
+        from review_web import queue, render
+        stmt_digest = self.prepare_gate1()
         # Before comparison, review-work flags Gate 1 comparison as an agent task.
         self.assertEqual(atlas.review_work(self.root)["agent_tasks"][0]["claim"], "t")
 

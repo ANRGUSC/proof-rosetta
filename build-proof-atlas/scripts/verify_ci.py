@@ -15,6 +15,7 @@ from atlas import (
     STEP_VERIFIED_PAPER_BADGE,
     STEP_VERIFIED_SUPPLIED_BADGE,
     collect_other_claim_declarations,
+    current_statement_audit, current_refutation,
     generate_challenge_harness,
     lean_ci_level,
     load_bound_tex_sources,
@@ -432,6 +433,8 @@ def _collect_packages(root, project, ci_level):
         raw = local(root, closure["audit"]).read_bytes()
         prior = json.loads(raw)
         package = local(root, closure["package"])
+        if prior.get("refutation"):
+            raise ValueError(f"{label}: a checked negation cannot close the claim")
         if prior.get("statement_only"):
             raise ValueError(f"{label}: closed claim cannot use a --statement-only receipt")
         if any(part.get("status") != "checked" for part in work.get("subproofs", [])):
@@ -520,6 +523,41 @@ def _verify_git_and_hosting(root, project):
     return repository, commit
 
 
+def refutation_groups(root, project):
+    groups = {}
+    for label, work in project.get("work", {}).items():
+        if work.get("status") != "refuted":
+            continue
+        gate, _ = current_statement_audit(root, label, work)
+        prior, raw = current_refutation(root, label, work, gate)
+        package = local(root, work["statement_check"]["package"])
+        spec = dict(contract=prior["contract"], expected=prior["expected"], declaration=prior["declaration"],
+                    target=prior["targets"], statements=prior["statements"], routine=prior.get("routine"),
+                    witness=(prior.get("hypotheses") or {}).get("declaration"),
+                    refute=local(root, work["statement_check"]["audit"]))
+        groups.setdefault(package, []).append((label, prior, hashlib.sha256(raw).hexdigest(), spec))
+    return groups
+
+
+def recheck_refutations(root, project, offline):
+    """Negations always use the strict Lean audit and a distinct evidence collection."""
+    records = {}
+    for package, group in refutation_groups(root, project).items():
+        if not offline:
+            prepare(package, [prior for _, prior, _, _ in group])
+        receipts = audit_batch(package, [spec for _, _, _, spec in group])
+        if len(receipts) != len(group):
+            raise ValueError("Incomplete refutation audit")
+        for (label, prior, digest, _), checked in zip(group, receipts):
+            if any(prior[key] != checked[key] for key in (
+                    "refutation", "declaration", "expected", "toolchain", "checked_inputs", "theorem_info", "axioms")):
+                raise ValueError(f"{label}: refutation differs from local evidence")
+            records[label] = dict(audit_sha256=digest, statement_sha256=checked["refutation"],
+                                  declaration=checked["declaration"], expected=checked["expected"],
+                                  axioms=checked["axioms"], kernels_checked=["lean-kernel"])
+    return records
+
+
 def prepare_project(root, *, level=None):
     """Fetch locked dependencies and Mathlib caches for all packages with closed claims."""
     project = json.loads((root / "project.json").read_bytes())
@@ -528,7 +566,10 @@ def prepare_project(root, *, level=None):
     packages = _collect_packages(root, project, ci_level)
     for package, group in packages.items():
         prepare(package, [prior for _, _, prior, _, _, _, _ in group])
-    return sorted(p.relative_to(root).as_posix() for p in packages)
+    negations = refutation_groups(root, project)
+    for package, group in negations.items():
+        prepare(package, [prior for _, prior, _, _ in group])
+    return sorted(p.relative_to(root).as_posix() for p in packages.keys() | negations.keys())
 
 
 def install_paranoid_tools(root, bin_dir):
@@ -779,6 +820,8 @@ def verify(root, *, offline=False, level=None):
             rec["kernels_checked"] = list(pkg_kernels)
             result["claims"][label] = rec
 
+    if negations := recheck_refutations(root, project, offline):
+        result["refutations"] = negations
     result["kernels_checked"] = all_kernels
     if challenge_harnesses:
         result["challenge_harness"] = challenge_harnesses

@@ -11,7 +11,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, quote, urlsplit
 from urllib.request import urlopen
 
-from author_review import ADVICE, BADGE, decide, digest, get_packet, review_url
+from author_review import ADVICE, BADGE, REFUTED_ADVICE, REFUTED_ADVICE_TITLE, decide, digest, get_packet, review_url
 import manuscript_edits
 
 
@@ -56,7 +56,7 @@ def render(data,secret=None,notice=""):
     v=data["view"]
     cid=esc(data["id"])
     def para(value): return f'<p>{esc(value)}</p>' if value else ""
-    def analysis_panel(view, feedback_open=False):
+    def analysis_panel(view, feedback_open=False, refuted=False):
         analysis = view.get("analysis")
         if not analysis:
             return ""
@@ -70,6 +70,8 @@ def render(data,secret=None,notice=""):
                  rows, '</tbody></table></div><h3>Scope of the conclusion</h3>', para(analysis["scope"])]
         if feedback_open:
             parts.append('<h3>Author feedback is open</h3><p>Review the reported difference below before deciding.</p>')
+        elif refuted and view["result"] == "match":
+            parts.extend(['<aside><h3>'+esc(REFUTED_ADVICE_TITLE)+'</h3>', para(REFUTED_ADVICE), '</aside>'])
         else:
             parts.extend(['<aside><h3>Agent recommendation · '+esc(ADVICE[view["result"]])+'</h3>', para(analysis["advice"])])
             if wording := analysis.get("suggested_feedback"):
@@ -80,12 +82,16 @@ def render(data,secret=None,notice=""):
         return ''.join(f'<details><summary>{esc(s["name"])} · {esc(s["file"])} L{s["lines"][0]}</summary>'
                        f'<pre>{esc(s["text"])}</pre></details>' for s in items)
     def columns(view):
+        heading = "Formal statement" if data.get("refutation") else "What Lean proved"
         return ('<div class="columns"><section><h2>Paper theorem</h2>'+para(view["paper_reading"])+
                 para(view["paper_refs"])+'<details><summary>Original manuscript passage</summary><pre>'+esc(view["excerpt"])+'</pre></details></section>'
-                '<section><h2>What Lean proved</h2><small>Mathematical reading of the audited Lean statement</small>'+para(view["lean_reading"] or "The agent has not supplied a current independent reading.")+
+                '<section><h2>'+heading+'</h2><small>Mathematical reading of the audited Lean statement</small>'+para(view["lean_reading"] or "The agent has not supplied a current independent reading.")+
                 para(view["lean_refs"])+'</section></div>')
     body=f'<p>{esc(v["edition"])} · {cid}</p><h1>{esc(data["title"])}</h1>'
-    if data.get("statement_checked") and not data["checked"]:
+    if negation := data.get("refutation"):
+        body += '<p><strong>Formal statement refuted in Lean</strong></p>'
+        body += para(negation["declaration"] + " proves ¬ " + negation["expected"]) + para(negation["case"])
+    elif data.get("statement_checked") and not data["checked"]:
         body+='<p><strong>Statement drafted (proof in progress)</strong> · Lean checked the statement definitions; the proof is not closed yet.</p>'
     body+=para(notice)+para(data["assessment"])
     verification = data.get("verification", {})
@@ -110,7 +116,7 @@ def render(data,secret=None,notice=""):
         body+='<aside id="scope-note"><h2>Lean proves more</h2>'+para(data["stronger_result"])+'</aside>'
     if data["author_scope"]:
         body+='<aside id="author-scope"><h2>Author’s scope note</h2>'+para(data["author_scope"])+'</aside>'
-    body+=analysis_panel(v,data["feedback_open"])+columns(v)
+    body+=analysis_panel(v,data["feedback_open"],bool(data.get("refutation")))+columns(v)
     if proof := data.get("proof_alignment"):
         body += '<section><h2>How the proofs compare</h2>' + para(proof["route"]) + para(proof["summary"])
         body += para(proof["paper_refs"]) + para(proof["lean_refs"]) + '<ol>'
@@ -176,6 +182,8 @@ def render(data,secret=None,notice=""):
 def queue(entries):
     from atlas import esc
     def status_label(d):
+        if d.get("refutation"):
+            return "Formal statement refuted in Lean"
         if badge := d.get("verification", {}).get("strategy_badge"):
             return badge
         if d.get("audit_pending"):

@@ -9,6 +9,9 @@ from pathlib import Path
 
 BADGE = "Author reviewed the theorem statement proved in Lean"
 ADVICE = {"match": "Recommend approval", "difference": "Report a difference", "unsure": "Hold approval for clarification"}
+REFUTED_ADVICE_TITLE = "Review counterexample against the manuscript"
+REFUTED_ADVICE = ("Lean proves the negation of this formal statement. Review the counterexample against the manuscript "
+                  "to decide whether the formalization or the paper needs revision.")
 # How each compared case relates to the paper. Every kind except "agrees" counts as a difference.
 KINDS = ("agrees", "added hypothesis", "restriction", "chosen reading", "other form", "stronger", "weaker conclusion")
 CONFIRMATION_KINDS = ("chosen reading", "added hypothesis", "restriction")
@@ -143,7 +146,7 @@ def retry_completed(request, comparison):
 def packet(root, project, claim, work, audit, comparison, events, checked, statement_checked=False,
            *, conditional=False, assumes=(), basis=None, proof_metrics=None,
            distilled=None, undistilled=False, supplement_url="", step_verification=None, detached_proof=(None, None)):
-    from atlas import statement_defaults
+    from atlas import current_refutation, statement_defaults
     from audit_lean import axiom_profile as format_axiom_profile
     has_audit = bool(checked or conditional or statement_checked)
     defaults = statement_defaults(audit) if has_audit else []
@@ -291,12 +294,23 @@ def packet(root, project, claim, work, audit, comparison, events, checked, state
         if not disputed and not needs_author_confirmation and proof_binding:
             actor, step = "Proof agent", task
         attention.append(dict(axis="proof strategy", finding=task))
-    return dict(id=claim["id"], title=claim["title"], view=view, version=version,
+    refutation = None
+    if work.get("status") == "refuted":
+        receipt, raw = current_refutation(root, claim["id"], work, audit)
+        refutation = dict(case=work["refutation"]["case"], declaration=receipt["declaration"],
+                          expected=receipt["expected"], audit_sha256=hashlib.sha256(raw).hexdigest(),
+                          axiom_profile=format_axiom_profile(receipt["axioms"]))
+        attention.append(dict(axis="checked negation", finding=refutation["case"]))
+        needs_author_confirmation, preapproved = True, False
+        if not outstanding and not machine_issue and comp.get("analysis"):
+            issue, actor = "Lean refutes the formal statement.", "Author"
+            step = "Review the boundary case and the manuscript interpretation."
+    return dict(id=claim["id"], title=claim["title"], view=view, version=version, refutation=refutation,
                 verification=verification, needs_attention=attention, minimality=minimality, strategy_key=strategy_key,
                 approved_by=last.get("by", ""), audit_pending=audit_pending,
                 require_faithfulness_audit=require_faithfulness, retry_proof=retry,
                 token=digest([version, comparison, proof_binding, verification, audit_pending, latest.get("id"), checked, bool(conditional), list(assumes),
-                              bool(statement_checked), needs_author_confirmation, defaults]),
+                              bool(statement_checked), needs_author_confirmation, defaults] + ([refutation] if refutation else [])),
                 proof_binding=proof_binding, proof_alignment=proof,
                 events=events, defaults=defaults,
                 axiom_profile=axiom_prof, external_packages=ext_pkgs, noncomputable_constants=noncomp,
@@ -309,7 +323,7 @@ def packet(root, project, claim, work, audit, comparison, events, checked, state
                 approved=approved, preapproved=preapproved, disputed=disputed,
                 needs_author_confirmation=needs_author_confirmation,
                 needs_author_confirmation_via=[],
-                ready=bool("analysis" in view and comp.get("result")=="match" and not disputed and not audit_pending),
+                ready=bool(not refutation and "analysis" in view and comp.get("result")=="match" and not disputed and not audit_pending),
                 feedback_open=bool(outstanding), approved_before_analysis=bool((approved or preapproved) and prior_readings),
                 stronger_result=stronger if not disputed else "",
                 author_scope=last.get("scope_note","") if (approved or preapproved) else "",
@@ -589,6 +603,10 @@ def terminal(root,labels,by,ask=input):
         if not labels and (data["approved"] or data.get("preapproved") or not data["statement_checked"]) and data["verification"].get("proof_alignment") != "diverges":
             continue
         print(cid, data["view"]["edition"], data["view"]["excerpt"], sep="\n")
+        if negation := data.get("refutation"):
+            print("Formal statement refuted in Lean",
+                  f'{negation["declaration"]} proves ¬ {negation["expected"]}',
+                  negation["case"], sep="\n")
         if data["stronger_result"]:
             print("Lean proves more",data["stronger_result"],sep="\n")
         if data["author_scope"]:
@@ -606,9 +624,12 @@ def terminal(root,labels,by,ask=input):
                       row["why"], sep="\n")
             print("Scope", analysis["scope"], sep="\n")
             if not data["feedback_open"]:
-                print(ADVICE[view["result"]], analysis["advice"], sep="\n")
-                if analysis.get("suggested_feedback"):
-                    print("Suggested feedback", analysis["suggested_feedback"], sep="\n")
+                if data.get("refutation") and view["result"] == "match":
+                    print(REFUTED_ADVICE_TITLE, REFUTED_ADVICE, sep="\n")
+                else:
+                    print(ADVICE[view["result"]], analysis["advice"], sep="\n")
+                    if analysis.get("suggested_feedback"):
+                        print("Suggested feedback", analysis["suggested_feedback"], sep="\n")
         if proof := data["proof_alignment"]:
             print("How the proofs compare", proof["route"], proof["summary"], proof["paper_refs"], proof["lean_refs"], sep="\n")
             for step in proof["steps"]:

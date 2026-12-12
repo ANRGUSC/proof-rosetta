@@ -108,3 +108,7 @@ The queue gives the next actor and action. Proof work can proceed with review sk
 ## Independent repository audit (cLEANsheet)
 
 When a Proof Rosetta site is published to a public GitHub repository, `dist/VERIFICATION.md` includes a direct **Audit on cLEANsheet** link opening the repository (and its pinned CI commit and Lean package subdirectory, when applicable) in [**cLEANsheet**](https://anrgusc.github.io/cLEANsheet/) ([`ANRGUSC/cLEANsheet`](https://github.com/ANRGUSC/cLEANsheet)), our companion deterministic, zero-LLM Lean 4 repository auditor. Authors and reviewers can use cLEANsheet for an independent check of static soundness hygiene, build reproducibility, proof bloat, and optional Sigstore-attested offline clean-room kernel verification (`Verified Gold`).
+
+## Formal statement refuted in Lean
+
+Lean checked a proof of the negation of the displayed formal statement. Open the claim to see the reported boundary case, the paper passage and the negation audit. Check that the formal reading matches the intended assumptions. A missing condition may explain the result. Use the review dashboard to report a difference or suggest a correction. The dashboard counts checked negations separately from proofs of the original claims.

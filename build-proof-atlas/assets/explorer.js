@@ -60,6 +60,13 @@ function proofView(c,view) {
       pane.append(note);
     }
   }
+  if(v.refutation){
+    const r=v.refutation, note=el("aside",null,"scope-note");
+    note.append(el("strong","Formal statement refuted in Lean"),
+      el("p",r.declaration+" proves ¬ "+r.expected),el("p",r.case),
+      link("Read the negation audit",r.log));
+    pane.append(note);
+  }
   if(v.strategy_badge){
     const note=el("aside",null,"scope-note");
     note.append(el("strong",v.strategy_badge),el("p",v.strategy_note));
@@ -100,7 +107,7 @@ function proofView(c,view) {
   if(view==="english" || view==="lamport") pane.append(el("p","Explanation, not machine-checked. The Lean view shows what Lean checked.","unchecked-note"));
   if(view==="english") {
     pane.append(el("h3","What the claim says"),rich(c.summary || "An English summary is pending. The manuscript view contains the source statement."));
-    pane.append(el("h3",c.kind==="conjecture"?"Open question":"High-level proof sketch"),rich(c.sketch || (c.kind==="conjecture"?"The manuscript presents this as a conjecture.":"A proof sketch has yet to be recorded.")));
+    if(!v.refutation) pane.append(el("h3",c.kind==="conjecture"?"Open question":"High-level proof sketch"),rich(c.sketch || (c.kind==="conjecture"?"The manuscript presents this as a conjecture.":"A proof sketch has yet to be recorded.")));
   } else if(view==="paper"){
     const url="manuscript.pdf"+(c.page?"#page="+c.page:"");
     pane.append(link(c.page?"Open PDF at page "+c.page:"Open manuscript PDF",url));
@@ -144,7 +151,7 @@ function proofView(c,view) {
       note.append(el("code",c.hypotheses.declaration),document.createTextNode(" proves:"));
       pane.append(note,el("pre",c.hypotheses.proposition));
     } else if(c.audit_log) pane.append(el("p","No checked example shows the hypotheses can hold.","muted"));
-    pane.append(rich(c.scope || "No Lean formalization has been selected for this claim."));
+    if(c.scope || !v.refutation) pane.append(rich(c.scope || "No Lean formalization has been selected for this claim."));
     if(c.subproofs?.length){
       const list=el("ol");
       for(const part of c.subproofs){

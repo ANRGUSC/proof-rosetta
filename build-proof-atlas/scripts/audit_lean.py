@@ -1379,8 +1379,10 @@ def proof_closure_record(lake, root, env, contract, declaration, expected, state
     return parse_proof_closure(output, declaration, expected, statement_modules=statement_modules)
 
 
-def expected_claim_type(expected, assumes=()):
+def expected_claim_type(expected, assumes=(), *, refutation=False):
     """Build the Lean type `A₁ → … → Aₖ → Expected` for conditional or unconditional proofs."""
+    if refutation:
+        return f"_root_.Not _root_.{expected}"
     return " → ".join([*assumes, expected]) if assumes else expected
 
 
@@ -1419,6 +1421,8 @@ def axiom_ledger(axioms, policy):
 
 
 def receipt_policy_matches(receipt, project):
+    if receipt.get("refutation"):
+        return False
     return axiom_ledger(receipt["axioms"], external_policy(project)) == receipt.get("axiom_ledger", [])
 
 
@@ -1535,6 +1539,21 @@ def _normalize_audit_spec(spec, root):
     assumes = list(getattr(item, "assumes", None) or [])
     raw_step_map = getattr(item, "step_map", None)
     expected = item.expected
+    refute = getattr(item, "refute", None)
+    lock = None
+    if refute is not None:
+        if statement_only or assumes or raw_step_map is not None or not statements or not targets:
+            raise ValueError("Refutation requires --statements and --target without assumptions, steps or statement-only")
+        gate = json.loads(Path(refute).read_bytes())
+        lock = (gate.get("statement") or {}).get("sha256")
+        if (not gate.get("statement_only") or gate.get("expected") != expected or
+                not gate.get("statements") or not gate.get("checked_inputs") or
+                not re.fullmatch("[0-9a-f]{64}", lock or "") or set(gate["axioms"]) - STANDARD_AXIOMS):
+            raise ValueError("Refutation requires a matching Gate 1 statement receipt")
+        for name, digest in gate["checked_inputs"].items():
+            path = (root / name).resolve()
+            if not path.is_relative_to(root) or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+                raise ValueError("Gate 1 inputs changed. Repeat the statement audit.")
     if statement_only:
         if declaration:
             raise ValueError("--statement-only does not accept a proof declaration")
@@ -1552,7 +1571,8 @@ def _normalize_audit_spec(spec, root):
     step_map = (normalize_step_map(raw_step_map, declaration=declaration, root=root)
                 if raw_step_map is not None else None)
     return dict(
-        policy=external_policy(getattr(item, "project_policy", {})),
+        refutation=lock,
+        policy={} if lock else external_policy(getattr(item, "project_policy", {})),
         contract=contract,
         contract_path=contract.relative_to(root).as_posix(),
         expected=expected,
@@ -1685,7 +1705,7 @@ def _run_contract_reflection_batch(lake, root, run_env, contract_path, group_ent
             parts.append(EXPECTED_WITNESS_QUERY.replace("__EXPECTED__", json.dumps(expected)))
             parts.append(f"\nend _ProofAtlasBatch_{local_idx}_main\n")
         else:
-            claim_type = expected_claim_type(expected, assumes)
+            claim_type = expected_claim_type(expected, assumes, refutation=item["refutation"])
             parts.append(f"example : {claim_type} := {declaration}\n#print axioms {declaration}\n")
             parts.append(f"namespace _ProofAtlasBatch_{local_idx}_main\n")
             parts.append(proof_kind_query(declaration, expected, item["policy"]))
@@ -2056,7 +2076,7 @@ def audit_batch(package, specs, *, lake=None, env=None):
                 if ew_rows:
                     expected_witness_prop = ew_rows[-1]["needed"]
             else:
-                claim_type = expected_claim_type(expected, assumes)
+                claim_type = expected_claim_type(expected, assumes, refutation=item["refutation"])
                 program = ("import Lean\n" + contract.read_text(encoding="utf-8-sig") + "\n" +
                            f"example : {claim_type} := {declaration}\n#print axioms {declaration}\n" +
                            proof_kind_query(declaration, expected, item["policy"]))
@@ -2148,6 +2168,8 @@ def audit_batch(package, specs, *, lake=None, env=None):
         ledger = axiom_ledger(axioms, item["policy"])
         profile = axiom_profile(axioms)
         statement = chk["statement"]
+        if item["refutation"] and (statement or {}).get("sha256") != item["refutation"]:
+            raise ValueError("Refutation does not match the locked Gate 1 statement")
         defaults = chk["defaults"]
         hypotheses = chk["hypotheses"]
         proof_closure = chk["proof_closure"]
@@ -2170,6 +2192,7 @@ def audit_batch(package, specs, *, lake=None, env=None):
         else:
             receipts.append(dict(
                 declaration=item["declaration"], contract=item["contract_path"],
+                **({"refutation": item["refutation"]} if item["refutation"] else {}),
                 require_faithfulness_audit=True, minimality=item["minimality"],
                 expected=item["expected"], toolchain=pin, axioms=axioms, axiom_profile=profile,
                 **({"axiom_ledger": ledger} if ledger else {}),
@@ -2252,6 +2275,8 @@ if __name__ == "__main__":
     parser.add_argument("expected", nargs="?", help="Name of the independent proposition")
     parser.add_argument("declaration", nargs="?", help="Name of the proof to check (omit with --statement-only)")
     parser.add_argument("--project-config", type=Path, help="Project JSON authorizing explicit cited axioms for proofs")
+    parser.add_argument("--refute", type=Path, metavar="GATE1_JSON",
+                        help="Check the negation of the locked proposition using only standard axioms")
     parser.add_argument("--statement-only", action="store_true",
                         help="Audit only the expected proposition, definitions, defaults and optional --witness without checking a proof")
     parser.add_argument("--print-witness-type", action="store_true",
@@ -2272,6 +2297,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     try:
         args.project_policy = json.loads(args.project_config.read_bytes()) if args.project_config else {}
+        if args.refute and (args.batch or args.print_witness_type):
+            raise ValueError("Use refute in each batch entry or run a single refutation audit")
         if args.batch:
             if args.print_witness_type:
                 raise ValueError("--batch cannot be combined with --print-witness-type")
