@@ -1,0 +1,103 @@
+{
+  "cohorts": {
+    "blind": {
+      "excluded": {},
+      "retained": 60,
+      "metrics": {
+        "flagged_drift": 38,
+        "flagged_control": 0,
+        "passed_control": 0,
+        "passed_drift": 0,
+        "deferred_drift": 2,
+        "deferred_control": 20,
+        "recall": 0.95,
+        "precision": 1.0,
+        "false_acceptance": 0.0,
+        "false_rejection": 0.0,
+        "control_coverage": 0.0,
+        "decided": 0.6333333333333333,
+        "hypothetical_iid_fa_upper95": 0.07215752450551458
+      }
+    },
+    "prospective": {
+      "excluded": {
+        "1": [
+          {
+            "side": "reference",
+            "prior": [
+              "blind",
+              23
+            ]
+          }
+        ],
+        "39": [
+          {
+            "side": "reference",
+            "prior": [
+              "blind",
+              5
+            ]
+          }
+        ],
+        "53": [
+          {
+            "side": "reference",
+            "prior": [
+              "blind",
+              27
+            ]
+          }
+        ]
+      },
+      "retained": 57,
+      "metrics": {
+        "flagged_drift": 29,
+        "flagged_control": 0,
+        "passed_control": 15,
+        "passed_drift": 0,
+        "deferred_drift": 0,
+        "deferred_control": 13,
+        "recall": 1.0,
+        "precision": 1.0,
+        "false_acceptance": 0.0,
+        "false_rejection": 0.0,
+        "control_coverage": 0.5357142857142857,
+        "decided": 0.7719298245614035,
+        "hypothetical_iid_fa_upper95": 0.09814462767729573
+      }
+    },
+    "hard": {
+      "excluded": {},
+      "retained": 24,
+      "metrics": {
+        "flagged_drift": 11,
+        "flagged_control": 0,
+        "passed_control": 2,
+        "passed_drift": 0,
+        "deferred_drift": 1,
+        "deferred_control": 10,
+        "recall": 0.9166666666666666,
+        "precision": 1.0,
+        "false_acceptance": 0.0,
+        "false_rejection": 0.0,
+        "control_coverage": 0.16666666666666666,
+        "decided": 0.5416666666666666,
+        "hypothetical_iid_fa_upper95": 0.2209221919455559
+      }
+    }
+  },
+  "pooled_descriptive": {
+    "flagged_drift": 78,
+    "flagged_control": 0,
+    "passed_control": 17,
+    "passed_drift": 0,
+    "deferred_drift": 3,
+    "deferred_control": 43,
+    "recall": 0.9629629629629629,
+    "precision": 1.0,
+    "false_acceptance": 0.0,
+    "false_rejection": 0.0,
+    "control_coverage": 0.2833333333333333,
+    "decided": 0.6737588652482269
+  }
+}
