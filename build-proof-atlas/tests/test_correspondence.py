@@ -366,3 +366,17 @@ class DomainBridges(unittest.TestCase):
         reports = kernel.replay(doc,decls)["axioms"]
         for name in ("RCase0.drift0","RCase0.restrictedBridge","RCase1.restrictedBridge","RCase2.negativeInput"):
             self.assertIn(name,reports)
+
+    def test_admissible_domain_requires_policy_and_proof(self):
+        result = dict(origin="controlled manuscript",status="separated",claim="t",
+                      agrees_on_domain=True,kernel={"axioms":{"RCase0.restrictedBridge":[]}})
+        with self.assertRaises(ValueError):
+            workflow.enforce(result)
+        result["domain_policy"] = True
+        workflow.enforce(result)
+        self.assertFalse(workflow.disputed(result))
+        self.assertEqual(result["status"],"separated")
+        for bad in (dict(kernel={}),dict(origin="independent interpretation"),
+                    dict(agrees_on_domain=False),dict(domain_policy=False)):
+            with self.assertRaises(ValueError):
+                workflow.enforce({**result,**bad})

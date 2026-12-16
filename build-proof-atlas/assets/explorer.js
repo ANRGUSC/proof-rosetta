@@ -222,6 +222,8 @@ function correspondencePanel(d) {
     normalized:"Normalized match, awaiting replay",unresolved:"Open interpretation"};
   box.append(el("strong",labels[d.status]),el("p",d.origin,"muted"));
   if(d.agrees_on_domain) box.append(el("strong","Lean verified equal input conditions and equal outcomes on every admissible assignment."));
+  if(d.domain_policy) box.append(el("p","This claim uses the admissible domain for proof scheduling. The strict comparison remains visible."));
+  if(d.negative_input) box.append(el("p","Admissible signed assignment outside the naturals "+JSON.stringify(d.negative_input)));
   if(d.text_witness) box.append(el("p", d.text_witness==="exact"
     ? "Lean checked a grammar derivation for the exact extracted theorem body."
     : "Lean checked the canonical English rendering. The step from manuscript wording to that rendering remains external."));

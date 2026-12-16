@@ -768,7 +768,8 @@ def verify(root, *, offline=False, level=None):
                 workflow.enforce(finding)
                 result.setdefault("correspondence", {})[label] = dict(
                     status=finding["status"], origin=finding["origin"], binding=finding["binding"],
-                    replay=(finding.get("kernel") or {}).get("sha256"))
+                    admissible_domain=workflow.domain_authorized(finding),
+                    text_witness=finding.get("text_witness"), replay=(finding.get("kernel") or {}).get("sha256"))
             pkg_proof_modules.extend(targets)
             pkg_claim_records[label] = dict(
                 audit_sha256=digest,

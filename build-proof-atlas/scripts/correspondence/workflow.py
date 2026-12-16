@@ -220,6 +220,7 @@ def assess(root, project, claim, work, audit, *, sources=None, smt=False, comman
                 result["uncertainty"].append("A checked signed assignment is admissible but lies outside the naturals.")
             if "RCase0.restrictedBridge" in result["kernel"]["axioms"]:
                 result["agrees_on_domain"] = True
+                result["domain_policy"] = work.get("correspondence_domain") == "admissible"
                 result.pop("proposal", None)
                 result["uncertainty"].append(
                     "The signed and natural presentations agree on their domain via the nonnegative embedding."
@@ -274,8 +275,22 @@ def certify(root, work, audit, sources, left, right, comparison, transport=None)
     return dict(kernel=receipt)
 
 
+def domain_authorized(result):
+    """Only an explicitly selected domain and a checked bridge can satisfy this route."""
+    return bool(result.get("domain_policy") and result.get("agrees_on_domain")
+                and result.get("origin") == "controlled manuscript"
+                and result.get("status") == "separated"
+                and "RCase0.restrictedBridge" in result.get("kernel", {}).get("axioms", {}))
+
+
+def disputed(result):
+    return result["status"] in ("different", "separated") and not domain_authorized(result)
+
+
 def enforce(result):
     """Drafting outside the fragment stays possible. Unresolved prose never earns a certificate."""
+    if domain_authorized(result):
+        return
     if (result["status"] == "separated" or
             (result["origin"] == "controlled manuscript" and result["status"] != "aligned")):
         raise ValueError(f"{result['claim']}: correspondence {result['status']}. "

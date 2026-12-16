@@ -73,7 +73,7 @@ def plan(root, claims=()):
                 closed = atlas.current_audit(root, cid, w)
                 evidence = workflow.assess(root, project, inventory[cid], w, closed)
                 assessments[cid] = evidence
-                if (evidence["status"] in ("different", "separated") or graph[cid] & blocked.keys()):
+                if (workflow.disputed(evidence) or graph[cid] & blocked.keys()):
                     blocked[cid] = "disputed correspondence or prerequisite"
                 continue
             if cid not in wanted or status in ("refuted", "conditional", "blocked") or w.get("refutation"):
@@ -89,7 +89,7 @@ def plan(root, claims=()):
             receipt, _ = atlas.current_statement_audit(root, cid, w)
             evidence = workflow.assess(root, project, inventory[cid], w, receipt)
             assessments[cid] = evidence
-            if evidence["status"] in ("different", "separated"):
+            if workflow.disputed(evidence):
                 blocked[cid] = "correspondence discrepancy"
                 continue
             expected = receipt["expected"]
@@ -113,8 +113,14 @@ def plan(root, claims=()):
                               review=risks(inventory[cid]["excerpt"], hint, receipt.get("defaults")),
                               reading=verbalize(hint), path=lengths[cid],
                               deps=sorted(graph[cid] & tasks.keys()))
+    needed = set(tasks)
+    for wave in reversed(layers):
+        for cid in wave:
+            if cid in needed:
+                needed.update(graph[cid])
     layers = [[cid for cid in wave if cid in tasks] for wave in layers]
-    return dict(tasks=tasks, root=str(root), selected=sorted(wanted), correspondence=assessments, waves=[wave for wave in layers if wave], blocked=blocked,
+    return dict(tasks=tasks, root=str(root), selected=sorted(wanted), recheck=sorted(needed),
+                correspondence=assessments, waves=[wave for wave in layers if wave], blocked=blocked,
                 generalize=[ids for ids in groups.values() if len(ids) > 1])
 
 
@@ -135,7 +141,9 @@ def recover_controlled(root, claims, initial):
                 affected = repair(root, cid, automatic_scope=set(initial["selected"]))
             except ValueError as exc:
                 events.append(dict(claim=cid, deferred=str(exc)))
-                continue
+                # A deferred replay may still have added a bound assessment.
+                initial = plan(root, claims)
+                break
             events.append(dict(claim=cid, previous=key[1], rechecked=affected))
             initial = plan(root, claims)
             break
@@ -194,7 +202,8 @@ def execute(plan_data, workers=1, history=None, index=None, readings=None, quick
     def check_correspondence(phase):
         if "root" not in plan_data:
             return {}
-        current = workflow.audit_project(Path(plan_data["root"]), ids=list(tasks), check=True, phase=phase)
+        current = workflow.audit_project(Path(plan_data["root"]), ids=plan_data.get("recheck", list(tasks)),
+                                         check=True, phase=phase)
         for cid, finding in current.items():
             old = plan_data["correspondence"][cid]
             if finding["binding"] != old["binding"] or finding["audit_sha256"] != old["audit_sha256"]:
