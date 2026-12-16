@@ -12,7 +12,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from checker_stubs import checker_launcher
+from checker_stubs import checker_launcher, lake_checker_for_test, check_fixture_kernels
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import atlas
@@ -728,7 +728,7 @@ class Phase6LeanIntegration(unittest.TestCase):
                 LEAN4CHECKER_BIN=str(checker_launcher(l4c_bin)),
                 PROOF_ATLAS_NETWORK_ISOLATED="1",
             )
-            with patch.dict(os.environ, p_env, clear=False), \
+            with lake_checker_for_test(), patch.dict(os.environ, p_env, clear=False), \
                  patch.object(audit_lean, "run", side_effect=spy_p_run), \
                  redirect_stdout(io.StringIO()):
                 p_res = verify_ci.verify(root, offline=True, level="paranoid")
@@ -736,10 +736,10 @@ class Phase6LeanIntegration(unittest.TestCase):
             self.assertEqual(len(p_builds), 1)
             self.assertEqual(p_res["ci_level"], "paranoid")
             self.assertTrue(p_res["network_isolated"])
-            self.assertEqual(p_res["kernels_checked"], ["lean-kernel", "comparator", "lean4checker"])
+            check_fixture_kernels(self,p_res,verify_ci,pin,3)
             self.assertEqual(len(p_res["challenge_harness"]["lean"]["targets_checked"]), 3)
             for cid in ("lem:a", "thm:b", "cor:c"):
-                self.assertEqual(p_res["claims"][cid]["kernels_checked"], ["lean-kernel", "comparator", "lean4checker"])
+                self.assertEqual(p_res["claims"][cid]["kernels_checked"],p_res["kernels_checked"])
 
 
 if __name__ == "__main__":

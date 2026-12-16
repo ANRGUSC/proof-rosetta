@@ -44,7 +44,7 @@ PARITY_CHECKS = (
     "witness_recheck",
     "step_map_audit",
 )
-KNOWN_PARANOID_KERNELS = ("nanoda", "lean4lean", "con-leche")
+KNOWN_PARANOID_KERNELS = ("nanoda", "lean4lean", "con-leche", "con-ron")
 
 # Cross-environment Challenge vs. Solution verifier mirroring Comparator's core check:
 # loads Challenge.olean and Solution.olean into separate Lean.Environments so identical
@@ -358,17 +358,64 @@ def run_lean4checker(package, modules, env, lake):
     return [label]
 
 
-def run_lake_paranoid(package, targets, toolchain, env, lake):
-    """Run Lean >= v4.35.0 `lake check --paranoid` multi-kernel replay when supported."""
+def check_export(path, declarations):
+    """Check that the selected theorem roots are actually present in leanexport v3 NDJSON."""
+    wanted = set(declarations)
+    prefixes = {".".join(n.split(".")[:i]) for n in wanted for i in range(1,len(n.split("."))+1)}
+    names, found = {0:""}, set()
+    digest = hashlib.sha256()
+    with path.open("rb") as f:
+        for line in f:
+            digest.update(line)
+            if b'"in"' not in line and b'"thm"' not in line:
+                continue
+            record = json.loads(line)
+            part = record.get("str")
+            if part and part["pre"] in names:
+                full = (names[part["pre"]]+"."+part["str"]).lstrip(".")
+                if full in prefixes:
+                    names[record["in"]] = full
+            thm = record.get("thm")
+            if thm and thm.get("value") is not None and thm["name"] in names:
+                found.add(names[thm["name"]])
+    if not wanted or wanted-found:
+        raise ValueError(f"Missing theorem roots in Lean export: {sorted(wanted-found)}")
+    return digest.hexdigest()
+
+
+def export_checked_roots(package, modules, declarations, path, env, lake):
+    if not modules or not declarations or any(not s or s.startswith("-") for s in [*modules,*declarations]):
+        raise ValueError("Explicit Lean modules and theorem roots required")
+    prefix = subprocess.run([*lake,"env","lean","--print-prefix"], cwd=package, env=env,
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, check=True)
+    exporter = Path(prefix.stdout.strip())/"bin"/("leanexport.exe" if os.name=="nt" else "leanexport")
+    if not exporter.is_absolute() or not exporter.is_file():
+        raise ValueError("Missing pinned leanexport")
+    with path.open("xb") as out:
+        command = [*lake, "env", str(exporter), *modules, "--", *declarations]
+        result = subprocess.run(command, cwd=package, env=env, stdout=out, stderr=subprocess.PIPE)
+        if result.returncode:
+            raise ValueError("leanexport failed: "+result.stderr.decode(errors="replace")[:2000])
+    return check_export(path,declarations)
+
+
+def run_lake_paranoid(package, targets, toolchain, env, lake, *, declarations, receipt):
+    """Lake check accepts an export, not positional build targets. Bind the exact proof roots."""
     if not supports_lake_paranoid(toolchain):
         return None
-    res = subprocess.run(
-        [*lake, "check", "--paranoid", *targets],
-        cwd=package, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-    )
-    out = res.stdout.decode("utf-8-sig", errors="replace")
-    if res.returncode:
-        raise ValueError(f"`lake check --paranoid` failed (exit {res.returncode}):\n{out}")
+    with tempfile.TemporaryDirectory() as directory:
+        path = Path(directory).resolve()/"claims.ndjson"
+        exported = export_checked_roots(package, targets, declarations, path, env, lake)
+        res = subprocess.run(
+            [*lake, "check", "--paranoid", "--from-export="+str(path)],
+            cwd=package, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        )
+        out = res.stdout.decode("utf-8-sig", errors="replace")
+        if res.returncode:
+            raise ValueError(f"`lake check --paranoid` failed (exit {res.returncode}):\n{out}")
+        if check_export(path,declarations) != exported:
+            raise ValueError("Lean export changed during checking")
+        receipt["paranoid_export"] = dict(sha256=exported, declarations=declarations, modules=targets)
     lowered = out.casefold()
     detected = [k for k in KNOWN_PARANOID_KERNELS if re.search(rf"\b{re.escape(k)}\b", lowered)]
     return ["lake-check-paranoid", *detected]
@@ -387,7 +434,10 @@ def run_paranoid_checkers(package, pkg_harness, toolchain, proof_modules, env, l
         extra_kernels.extend(l4c)
 
     paranoid_targets = ["Solution"] if pkg_harness.get("lakefile_configured") else sorted(set(proof_modules))
-    lk = run_lake_paranoid(package, paranoid_targets, toolchain, env, lake)
+    field = "theorem" if pkg_harness.get("lakefile_configured") else "declaration"
+    declarations = [t[field] for t in pkg_harness["targets"]]
+    lk = run_lake_paranoid(package, paranoid_targets, toolchain, env, lake,
+                           declarations=declarations, receipt=pkg_harness)
     if lk:
         extra_kernels.extend(lk)
 
@@ -825,6 +875,7 @@ def verify(root, *, offline=False, level=None):
                 solution_sha256=harness_check["solution_sha256"],
                 statements_sha256=harness_check["statements_sha256"],
                 targets_checked=harness_check["targets_checked"],
+                **({"paranoid_export":pkg_harness["paranoid_export"]} if "paranoid_export" in pkg_harness else {}),
                 lakefile_configured=pkg_harness["lakefile_configured"],
                 kernels_checked=pkg_kernels,
             )

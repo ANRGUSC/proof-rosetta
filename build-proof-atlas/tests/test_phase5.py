@@ -11,7 +11,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from checker_stubs import checker_launcher
+from checker_stubs import checker_launcher, lake_checker_for_test, check_fixture_kernels
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import atlas
@@ -295,8 +295,18 @@ class Phase5UnitTests(unittest.TestCase):
                 # 2. Paranoid mode with Comparator + Lean >= v4.35.0 `lake check --paranoid` (nanoda/lean4lean/con-leche).
                 real_sub_run = subprocess.run
 
+                def fixture_export(package, modules, declarations, path, env, lake):
+                    self.assertEqual(len(declarations),1)
+                    self.assertEqual(declarations[0],"ProofAtlasChallenge.t")
+                    path.write_bytes(b'{"in":1,"str":{"pre":0,"str":"ProofAtlasChallenge"}}\n'
+                                     b'{"in":2,"str":{"pre":1,"str":"t"}}\n'
+                                     b'{"thm":{"name":2,"type":7,"value":8}}\n')
+                    return verify_ci.check_export(path,declarations)
+
                 def fake_sub_run(cmd, *a, **kw):
                     if cmd[:3] == ["lake", "check", "--paranoid"]:
+                        self.assertTrue(cmd[3].startswith("--from-export="))
+                        self.assertEqual(len(cmd),4)
                         return subprocess.CompletedProcess(
                             cmd, 0, b"Verified Solution with nanoda, lean4lean, and con-leche kernels.\n", b"",
                         )
@@ -304,6 +314,7 @@ class Phase5UnitTests(unittest.TestCase):
 
                 with patch.object(verify_ci, "run_comparator", return_value=["comparator"]), \
                      patch.object(verify_ci, "run_lean4checker", return_value=None), \
+                     patch.object(verify_ci,"export_checked_roots",side_effect=fixture_export), \
                      patch.object(verify_ci.subprocess, "run", side_effect=fake_sub_run):
                     res = verify_ci.verify(root, offline=True)
 
@@ -621,12 +632,12 @@ class Phase5LeanIntegration(unittest.TestCase):
                 LEAN4CHECKER_BIN=str(checker_launcher(l4c_bin)),
                 PROOF_ATLAS_NETWORK_ISOLATED="1",
             )
-            with patch.dict(os.environ, p_env, clear=False):
+            with lake_checker_for_test(), patch.dict(os.environ, p_env, clear=False):
                 p_result = verify_ci.verify(root, offline=True, level="paranoid")
 
             self.assertEqual(p_result["ci_level"], "paranoid")
             self.assertTrue(p_result["network_isolated"])
-            self.assertEqual(p_result["kernels_checked"], ["lean-kernel", "comparator", "lean4checker"])
+            check_fixture_kernels(self,p_result,verify_ci,pin,2)
             self.assertTrue(comp_log.is_file())
             self.assertTrue(l4c_log.is_file())
             self.assertEqual(

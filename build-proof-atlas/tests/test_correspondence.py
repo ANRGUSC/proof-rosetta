@@ -380,3 +380,43 @@ class DomainBridges(unittest.TestCase):
                     dict(agrees_on_domain=False),dict(domain_policy=False)):
             with self.assertRaises(ValueError):
                 workflow.enforce({**result,**bad})
+
+
+class IndependentExport(unittest.TestCase):
+    def test_bare_names_or_unrelated_declarations_are_not_proofs(self):
+        from verify_ci import check_export
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp)/"proofs.ndjson"
+            roots = b'{"in":1,"str":{"pre":0,"str":"Scope"}}\n{"in":2,"str":{"pre":1,"str":"lemma"}}\n'
+            f.write_bytes(roots+b'{"axiom":{"name":2,"type":18}}\n')
+            with self.assertRaises(ValueError):
+                check_export(f, ["Scope.lemma"])
+            f.write_bytes(roots+b'{"thm":{"name":2,"type":18,"value":19}}\n')
+            with self.assertRaises(ValueError):
+                check_export(f, ["Scope.lemma","Scope.other"])
+            self.assertEqual(check_export(f,["Scope.lemma"]),hashlib.sha256(f.read_bytes()).hexdigest())
+
+    def test_lake_failure_and_export_tamper_fail_closed(self):
+        import subprocess
+        import verify_ci
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp:
+            def export(package,modules,declarations,path,env,lake):
+                path.write_bytes(b'{"in":1,"str":{"pre":0,"str":"root"}}\n'
+                                 b'{"thm":{"name":1,"type":2,"value":3}}\n')
+                return verify_ci.check_export(path,declarations)
+            for failure in ("rejected","tampered"):
+                def launch(cmd,**kw):
+                    self.assertEqual(cmd[:3],["lake","check","--paranoid"])
+                    self.assertTrue(cmd[3].startswith("--from-export="))
+                    if failure == "tampered":
+                        path = Path(cmd[3].split("=",1)[1])
+                        path.write_bytes(path.read_bytes()+b"\n")
+                    return subprocess.CompletedProcess(cmd,int(failure=="rejected"),b"diagnostic")
+                receipt = {}
+                with patch.object(verify_ci,"export_checked_roots",side_effect=export), \
+                     patch.object(verify_ci.subprocess,"run",side_effect=launch):
+                    with self.assertRaises(ValueError):
+                        verify_ci.run_lake_paranoid(Path(tmp),["Solution"],"v4.36.0",{},["lake"],
+                                                    declarations=["root"],receipt=receipt)
+                self.assertNotIn("paranoid_export",receipt)
