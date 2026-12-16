@@ -1,0 +1,350 @@
+{
+  "arm": "revised",
+  "dataset": "probes",
+  "readings_lock": null,
+  "revision": null,
+  "script_hashes": {
+    "Pool.lean": "3c890b6b83625c39ace193ff788100dcb8af3e8133de76d8da408944b19ffc96",
+    "Portfolio.lean": "70cfe5ccfe30ecb40808e1ce0f3a76c8e1876e12ff2dce1d90b1029414fc65ec",
+    "Semantic.lean": "9eb2cf0b302fa834ce175d66cead36aaf40d3cad2ddd397e9a94255639a184c8",
+    "SemanticExport.lean": "44650828785eafa072a1916137ec5ee378bed1cbc74f6a174c382f5a5882130b",
+    "activity.py": "b0473d64f72692699d017491d649e652d45d900787f63f7cb372bb1cce99e894",
+    "alignment.py": "9f9ff99b24c06621af738773ed3e9d2f85d5302b540dacc98c28e65e20465f59",
+    "atlas.py": "e6ce0b6db68dadb6f468514f50a9c413c72c6a294b740cdbd6893a6a4b990ea6",
+    "audit_lean.py": "2ef123c04d6d3bd0b1f906b4b8768167173a1174b19e67d99965147456d735ac",
+    "author_review.py": "5783940fd4fcd0d12b9101cf7c6c0caaab58d668fc45b8fe0d6c4898512bcaa1",
+    "auto_prove.py": "c5c0ca5659a9d46f9f5e8211cc2768cb33d1392b8d102621f0c29f3a8e8bbbc8",
+    "check_lean.py": "0fde298aa84be63e1be292b12942edd47b7859e43dcf96b73914bf9ae154e5d0",
+    "draft_lean.py": "e353d21522726006e582160a8ecf4544dbcd6346a2a8ac18d6d18f0adf95cd86",
+    "hosting.py": "e21d3e0a1aa84e8871ec77be9655273b5488901c4c8c8e8bf04790d3ccdb30f1",
+    "import_arxiv.py": "357a53956522f56ab2451728af2e6c11393ad7ad0fb1ecd05540aa5d758ff53c",
+    "manuscript_edits.py": "d74ea96932a18c12789daf547cdb7e5bc85b027ed97c182445c1f3512f9c7f25",
+    "pool.py": "a5b0259914f0b67492025b31f973a118a99d06a790862abe2aa7657357530111",
+    "premises.py": "5a902d60946bca26243bebbd2d582f841717cf6753abfa95d75416b7c0f37e27",
+    "preview.py": "44987ce65adb46aedc536c8ad03b1785fa38fee90e8a8b3c6b3c968a3efc0556",
+    "proof_search.py": "7b8eb98b467d7f88cd2290c29df9f0f0847c55edc610e74db175f8273d4819f2",
+    "review_web.py": "a007995b0af54eae84de306bc8adc59bee241487d38d7c280e7255299a984855",
+    "search_view.py": "a0a59aaa7901a4f5edca2b11afeed9903d857af98882a21a6691fb5a97347e28",
+    "semantic.py": "fd5f356e473dcc277aca7b1e1c95692770440468f6ecdcbe08bfdde267b0373d",
+    "verify_ci.py": "a74bbbc4b443a67ab9f07c72f76c2ab35f0461a0aef5eed2f1a7a38654fb7e3c"
+  },
+  "input_sha256": "9b5011190e84558c592f06b6b6a4e4f5589b76b9bf1ff89d8c6cdcecf4b1683e",
+  "index_sha256": null,
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "python": "3.12.16",
+  "lean_threads": "2",
+  "setup_s": 1.2334409120012424,
+  "search_s": 0.5159711499982222,
+  "verify_s": 1.0677105670001765,
+  "cold_total_s": 2.909404984999128,
+  "warm_total_s": 1.5836817169983988,
+  "cpu_s": 3.7795310000000004,
+  "max_process_rss_kib": 761128,
+  "wire_sent_bytes": 10523,
+  "assembly_hashes": [
+    "9450a40f0ae4608f20046d94786493abd4ef04a4f211d8d1e461ec6e6195d4ef"
+  ],
+  "llm_calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "model_cost_usd": 0,
+  "interventions": 0,
+  "verified": 16,
+  "attempts": 118,
+  "proof_bytes": 151,
+  "rows": [
+    {
+      "proof": null,
+      "attempts": 8,
+      "strategy": "sweep",
+      "id": "ga",
+      "decl": "prTrial0",
+      "header": "theorem prTrial0 (x y z : Nat) : Nat.gcd (x+1) (y*z) ∣ (x+1)",
+      "verified": false,
+      "type": "∀ (x y z : Nat), Nat.gcd (x+1) (y*z) ∣ (x+1)"
+    },
+    {
+      "proof": [
+        "grind"
+      ],
+      "attempts": 7,
+      "strategy": "sweep",
+      "id": "gb",
+      "decl": "prTrial1",
+      "header": "theorem prTrial1 (a b : Nat) : Nat.gcd (a+2) b = Nat.gcd b (a+2)",
+      "verified": true,
+      "type": "∀ (a b : Nat), Nat.gcd (a+2) b = Nat.gcd b (a+2)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "proof": null,
+      "attempts": 7,
+      "strategy": "sweep",
+      "id": "gc",
+      "decl": "prTrial2",
+      "header": "theorem prTrial2 (a b : Nat) : a ∣ Nat.lcm a (b+3)",
+      "verified": false,
+      "type": "∀ (a b : Nat), a ∣ Nat.lcm a (b+3)"
+    },
+    {
+      "proof": null,
+      "attempts": 7,
+      "strategy": "sweep",
+      "id": "gd",
+      "decl": "prTrial3",
+      "header": "theorem prTrial3 (a b c : Nat) (h : a ∣ b) (k : a ∣ c) : a ∣ Nat.gcd b c",
+      "verified": false,
+      "type": "∀ (a b c : Nat) (_ : a ∣ b) (_ : a ∣ c), a ∣ Nat.gcd b c"
+    },
+    {
+      "proof": [
+        "grind"
+      ],
+      "attempts": 10,
+      "strategy": "sweep",
+      "id": "na",
+      "decl": "prTrial4",
+      "header": "theorem prTrial4 (m n : Nat) : (m+1)^n * (m+1)^2 = (m+1)^(n+2)",
+      "verified": true,
+      "type": "∀ (m n : Nat), (m+1)^n * (m+1)^2 = (m+1)^(n+2)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "proof": [
+        "rw [Nat.mul_pow]"
+      ],
+      "attempts": 5,
+      "strategy": "sweep",
+      "id": "nb",
+      "decl": "prTrial5",
+      "header": "theorem prTrial5 (m n k : Nat) : (m * (n+1))^k = m^k * (n+1)^k",
+      "verified": true,
+      "type": "∀ (m n k : Nat), (m * (n+1))^k = m^k * (n+1)^k",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "proof": [
+        "simp_all"
+      ],
+      "attempts": 8,
+      "strategy": "sweep",
+      "id": "nc",
+      "decl": "prTrial6",
+      "header": "theorem prTrial6 (n m k : Nat) (hn : 0 < n) (h : m < k) : n * m < n * k",
+      "verified": true,
+      "type": "∀ (n m k : Nat) (_ : 0 < n) (_ : m < k), n * m < n * k",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "proof": null,
+      "attempts": 7,
+      "strategy": "sweep",
+      "id": "nd",
+      "decl": "prTrial7",
+      "header": "theorem prTrial7 (x y : Nat) (h : x > 0) : y % (x+1) < x+1",
+      "verified": false,
+      "type": "∀ (x y : Nat) (_ : x > 0), y % (x+1) < x+1"
+    },
+    {
+      "proof": [
+        "apply Int.pow_nonneg_of_even <;> omega"
+      ],
+      "attempts": 5,
+      "strategy": "sweep",
+      "id": "ia",
+      "decl": "prTrial8",
+      "header": "theorem prTrial8 (x y : Int) : 0 ≤ (x - 2*y)^2",
+      "verified": true,
+      "type": "∀ (x y : Int), 0 ≤ (x - 2*y)^2",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "proof": [
+        "grind"
+      ],
+      "attempts": 8,
+      "strategy": "sweep",
+      "id": "ib",
+      "decl": "prTrial9",
+      "header": "theorem prTrial9 (x y z : Int) : (x+y) * z = z*x + z*y",
+      "verified": true,
+      "type": "∀ (x y z : Int), (x+y) * z = z*x + z*y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "proof": [
+        "simp_all"
+      ],
+      "attempts": 4,
+      "strategy": "sweep",
+      "id": "la",
+      "decl": "prTrial10",
+      "header": "theorem prTrial10 (xs ys : List Nat) : (xs ++ ys).reverse.reverse = xs ++ ys",
+      "verified": true,
+      "type": "∀ (xs ys : List Nat), (xs ++ ys).reverse.reverse = xs ++ ys",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "proof": [
+        "simp_all"
+      ],
+      "attempts": 4,
+      "strategy": "sweep",
+      "id": "lb",
+      "decl": "prTrial11",
+      "header": "theorem prTrial11 (n : Nat) (xs ys : List Nat) : (xs ++ ys).take n ++ (xs ++ ys).drop n = xs ++ ys",
+      "verified": true,
+      "type": "∀ (n : Nat) (xs ys : List Nat), (xs ++ ys).take n ++ (xs ++ ys).drop n = xs ++ ys",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "proof": [
+        "grind"
+      ],
+      "attempts": 7,
+      "strategy": "sweep",
+      "id": "lc",
+      "decl": "prTrial12",
+      "header": "theorem prTrial12 (xs ys : List Nat) : (xs ++ ys).length = ys.length + xs.length",
+      "verified": true,
+      "type": "∀ (xs ys : List Nat), (xs ++ ys).length = ys.length + xs.length",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "proof": [
+        "simp_all"
+      ],
+      "attempts": 4,
+      "strategy": "sweep",
+      "id": "ld",
+      "decl": "prTrial13",
+      "header": "theorem prTrial13 (xs : List Nat) (x : Nat) (h : x ∈ xs.reverse) : x ∈ xs",
+      "verified": true,
+      "type": "∀ (xs : List Nat) (x : Nat) (_ : x ∈ xs.reverse), x ∈ xs",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "proof": [
+        "simp_all"
+      ],
+      "attempts": 4,
+      "strategy": "sweep",
+      "id": "le",
+      "decl": "prTrial14",
+      "header": "theorem prTrial14 (xs : List Nat) (f : Nat → Nat) : (xs.map f).length = xs.length",
+      "verified": true,
+      "type": "∀ (xs : List Nat) (f : Nat → Nat), (xs.map f).length = xs.length",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "proof": [
+        "simp_all"
+      ],
+      "attempts": 4,
+      "strategy": "sweep",
+      "id": "lf",
+      "decl": "prTrial15",
+      "header": "theorem prTrial15 (xs : List Nat) (n : Nat) : (xs.drop n).length = xs.length - n",
+      "verified": true,
+      "type": "∀ (xs : List Nat) (n : Nat), (xs.drop n).length = xs.length - n",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "proof": [
+        "simp_all"
+      ],
+      "attempts": 4,
+      "strategy": "sweep",
+      "id": "lg",
+      "decl": "prTrial16",
+      "header": "theorem prTrial16 (xs ys : List Nat) (f : Nat → Nat) : (xs ++ ys).map f = xs.map f ++ ys.map f",
+      "verified": true,
+      "type": "∀ (xs ys : List Nat) (f : Nat → Nat), (xs ++ ys).map f = xs.map f ++ ys.map f",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "proof": [
+        "simp_all"
+      ],
+      "attempts": 4,
+      "strategy": "sweep",
+      "id": "lh",
+      "decl": "prTrial17",
+      "header": "theorem prTrial17 (xs : List Nat) (n m : Nat) : (xs.drop n).drop m = xs.drop (n+m)",
+      "verified": true,
+      "type": "∀ (xs : List Nat) (n m : Nat), (xs.drop n).drop m = xs.drop (n+m)",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "proof": [
+        "grind"
+      ],
+      "attempts": 7,
+      "strategy": "sweep",
+      "id": "li",
+      "decl": "prTrial18",
+      "header": "theorem prTrial18 (xs : List Nat) (n : Nat) : (xs.take n).length ≤ n",
+      "verified": true,
+      "type": "∀ (xs : List Nat) (n : Nat), (xs.take n).length ≤ n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "proof": [
+        "simp_all"
+      ],
+      "attempts": 4,
+      "strategy": "sweep",
+      "id": "lj",
+      "decl": "prTrial19",
+      "header": "theorem prTrial19 (xs : List Nat) (f g : Nat → Nat) : (xs.map f).map g = xs.map (g ∘ f)",
+      "verified": true,
+      "type": "∀ (xs : List Nat) (f g : Nat → Nat), (xs.map f).map g = xs.map (g ∘ f)",
+      "axioms": [
+        "propext"
+      ]
+    }
+  ]
+}
