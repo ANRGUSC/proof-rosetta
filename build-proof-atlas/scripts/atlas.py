@@ -2741,6 +2741,7 @@ def assemble(root, *, package=None, run_audit=False):
     `Assembly.<name>` and is reported in `assumes_claims` / `assumes_expected`.
     """
     from types import SimpleNamespace
+    from correspondence import workflow as correspondence
     import audit_lean
 
     p = json.loads((root / "project.json").read_text(encoding="utf-8-sig"))
@@ -3000,6 +3001,10 @@ def assemble(root, *, package=None, run_audit=False):
             batch_results = audit_lean.audit_batch(pkg_root, batch_specs)
             for item, audit_data in zip(claim_reports, batch_results):
                 cid = item["claim"]
+                final_work = dict(work[cid], status="closed", closure=dict(package=pkg))
+                finding = correspondence.assess(root, p, by_id[cid], final_work, audit_data,
+                                                check=True, save=True, phase="after audited assembly")
+                correspondence.enforce(finding)
                 ev_rel = f"evidence/assembly-{ident_by_cid[cid]}.json"
                 atomic(root / ev_rel, (json.dumps(audit_data, indent=2) + "\n").encode("utf-8"))
                 w = p.setdefault("work", {}).setdefault(cid, {})
@@ -3736,6 +3741,7 @@ def release_check(root):
 
 
 def build(root, *, ci_receipt=None, commit=None, artifact_id=None):
+    from correspondence import workflow as correspondence
     p = json.loads((root / "project.json").read_text(encoding="utf-8-sig"))
     ci = github_verification(p, ci_receipt, commit)
     if p["schema_version"] != 1 or not p["environments"]:
@@ -3886,6 +3892,8 @@ def build(root, *, ci_receipt=None, commit=None, artifact_id=None):
         rd["page"] = entry.get("page")
         rd["sources"] = reviews.exact_sources(root,w,active_audit) if active_audit else []
         rd["witness"] = reviews.witness_source(root,w,active_audit) if active_audit else None
+        entry["correspondence_evidence"] = correspondence.assess(
+            root, p, c, w, active_audit, sources=rd["sources"])
         entry["defaults"] = rd["defaults"]
         if rd["axiom_profile"]:
             entry["axiom_profile"] = rd["axiom_profile"]
@@ -4142,6 +4150,7 @@ def build(root, *, ci_receipt=None, commit=None, artifact_id=None):
         sections.append(f"<{tag}>" + re.sub(r"`([^`]+)`", r"<code>\1</code>", content) + f"</{tag}>")
     atomic(output/"guide.html", review_web.document("How to use this atlas","".join(sections),"./"))
     dashboard = heading + f'<section id="claim-inventory" data-feed="{esc(feed)}"><h2>Claim inventory</h2><p><strong>Authorized proof work</strong><br>{esc(scope)}</p><p><a href="guide.html">How to use this atlas</a> · <a href="review.html">Review queue</a></p><p>{closed_results} of {total_results} stated results closed{pending}</p><ol>' + "".join(rows) + '</ol></section>' + active
+    dashboard += correspondence.dashboard(entries, esc, claim_url)
     payload = dict(title=p["title"], focus=focus, claims=entries, dependencies=grounded_edges,
                    dag_grounding=dag_grounding,
                    macros=materials.get("macros", {}), summary=summary, backlog=backlog,

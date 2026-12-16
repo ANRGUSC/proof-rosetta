@@ -111,6 +111,10 @@ class Parser:
         op = self.take()
         if op == "(":
             t, prop = self.expr()
+            if self.peek() == ":":
+                self.take()
+                if t[0] != "num" or not self.prefix or self.take() != self.prefix[0][1]:
+                    raise ValueError("unsupported type ascription")
             self.take(")")
         elif op in ("True", "False"):
             t, prop = (op,), True

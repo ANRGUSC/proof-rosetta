@@ -564,6 +564,9 @@ def prepare_project(root, *, level=None):
     _verify_git_and_hosting(root, project)
     ci_level = level or lean_ci_level(project)
     packages = _collect_packages(root, project, ci_level)
+    from correspondence import workflow
+    from atlas import manuscript_claims
+    inventory = {c["id"]: c for c in manuscript_claims(root, project)} if project.get("tex") else {}
     for package, group in packages.items():
         prepare(package, [prior for _, _, prior, _, _, _, _ in group])
     negations = refutation_groups(root, project)
@@ -637,6 +640,9 @@ def verify(root, *, offline=False, level=None):
         result["network_isolated"] = True
 
     packages = _collect_packages(root, project, ci_level)
+    from correspondence import workflow
+    from atlas import manuscript_claims
+    inventory = {c["id"]: c for c in manuscript_claims(root, project)} if project.get("tex") else {}
     all_kernels = ["lean-kernel"]
     challenge_harnesses = {}
 
@@ -756,6 +762,13 @@ def verify(root, *, offline=False, level=None):
                     step_badge=(STEP_VERIFIED_SUPPLIED_BADGE if supplied_count > 0 else STEP_VERIFIED_PAPER_BADGE),
                 )
 
+            if label in inventory:
+                finding = workflow.assess(root, project, inventory[label], work, checked,
+                                          check=True, phase="fresh CI")
+                workflow.enforce(finding)
+                result.setdefault("correspondence", {})[label] = dict(
+                    status=finding["status"], origin=finding["origin"], binding=finding["binding"],
+                    replay=(finding.get("kernel") or {}).get("sha256"))
             pkg_proof_modules.extend(targets)
             pkg_claim_records[label] = dict(
                 audit_sha256=digest,

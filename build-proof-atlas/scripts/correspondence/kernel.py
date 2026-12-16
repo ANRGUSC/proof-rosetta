@@ -14,6 +14,10 @@ THEORY = Path(__file__).with_name("Contract.lean").read_text(encoding="utf-8")
 IDENT = re.compile(r"[a-zA-Z_][a-zA-Z0-9_']*(?:\.[a-zA-Z_][a-zA-Z0-9_']*)*")
 
 
+def program_digest(program):
+    return hashlib.sha256(program.encode()).hexdigest()
+
+
 def header(modules=()):
     if not all(IDENT.fullmatch(m) for m in modules):
         raise ValueError("invalid module")
@@ -21,7 +25,7 @@ def header(modules=()):
             THEORY + "\nopen RosettaContract\nset_option autoImplicit false\n")
 
 
-def generate(i, left, right, report, expected=None):
+def generate(i, left, right, report, expected=None, transport=None):
     """The checked readings come from re-parsing actual rendered sentences."""
     name = f"RCase{int(i)}"
     parts = [f"namespace {name}"]
@@ -40,7 +44,17 @@ def generate(i, left, right, report, expected=None):
     if expected:
         if not IDENT.fullmatch(expected):
             raise ValueError("invalid locked target")
-        prove("locked", f"close candidate = _root_.{expected}", "rfl")
+        if transport:
+            script = ("by rw [candidateReading]; unfold _root_."+expected+"; "+
+                      (transport[3:] if transport.startswith("by ") else "exact "+transport))
+            prove("transport", f"close candidate ↔ _root_.{expected}", script)
+        else:
+            prove("locked", f"close candidate = _root_.{expected}", "rfl")
+        for key, c in (("paper",left), ("lean",right)):
+            vals = report.get("feasible",{}).get(key)
+            if vals is not None and c.guards:
+                args = [f"({int(x)} : {c.domain})" for x in vals]
+                prove(key+"Input", render(c.guard,args,domain=c.domain), "by decide")
     if left.prefix != right.prefix:
         n = 0
         for a, b in zip(left.prefix, right.prefix):
@@ -51,7 +65,7 @@ def generate(i, left, right, report, expected=None):
     elif report["counterexamples"]:
         for j, w in enumerate(report["counterexamples"]):
             inputs = w["role"] == "inputs"
-            vals = [f"({v} : {left.domain})" for v in w["assignment"]]
+            vals = [f"({int(v)} : {left.domain})" for v in w["assignment"]]
             args = " ".join(vals)
             observe = lambda c: render(c.guard if inputs else c.output, vals, domain=c.domain)
             pair = f"({observe(left)} ↔ {observe(right)})"
@@ -67,16 +81,26 @@ def generate(i, left, right, report, expected=None):
             def pair(field):
                 return "("+" ↔ ".join(render(getattr(c, field), left.slots, domain=c.domain)
                                       for c in (left, right))+")"
+            tactic = ("first | rfl | omega | (rw [squareOrder]; omega) "
+                      "| (rw [nonzeroProduct]; omega) "
+                      "| (rw [prodBefore]) | (simp only [Nat.mul_comm] <;> omega) "
+                      "| (simp only [Nat.mul_add, twicePairs]; grind) | grind")
+            guard = "rfl" if left.guards == right.guards else "simp only [and_true] <;> ("+tactic+")"
             pr = ("by\n  " + (f"intro {binders}\n  " if binders else "") +
                   f"change {pair('guard')} ∧ {pair('output')}\n  " +
-                  "constructor <;> first | rfl | omega | (rw [squareOrder]; omega) "
-                  "| (simp only [ne_eq, Nat.mul_eq_zero]; omega) "
-                  "| (simp only [Nat.mul_comm]; omega) "
-                  "| (simp only [Nat.mul_add, twicePairs]; grind) | grind")
+                  f"constructor\n  · {guard}\n  · {tactic}")
         prove("agreement", "aligned paper candidate", pr)
         prove("bridge", "close paper ↔ close candidate", "sound agreement")
     parts.append(f"end {name}")
     return "\n".join(parts)+"\n", checks
+
+
+class Rejection(ValueError):
+    def __init__(self, output):
+        self.lines = {int(n): err for n, err in re.findall(
+            r"(?m)^<stdin>:(\d+):\d+: ((?:warning|error)(?:\([^)]*\))?:[^\n]*)", output)}
+        super().__init__("Lean rejected certificate\n" + "\n".join(
+            line for line in output.splitlines() if not line.startswith("'"))[:1800])
 
 
 def replay(program, checks, package=None, timeout=180):
@@ -90,8 +114,7 @@ def replay(program, checks, package=None, timeout=180):
                        capture_output=True, timeout=timeout)
     output = p.stdout+p.stderr
     if p.returncode or re.search(r"\b(?:error|warning):", output):
-        raise ValueError("Lean rejected certificate\n" + "\n".join(
-            line for line in output.splitlines() if not line.startswith("'"))[:1800])
+        raise Rejection(output)
     names = ["RosettaContract.sound", *checks]
-    return dict(sha256=hashlib.sha256(program.encode()).hexdigest(),
+    return dict(sha256=program_digest(program),
                 axioms={key: axiom_report(output, key) for key in names})

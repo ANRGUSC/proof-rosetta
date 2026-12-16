@@ -53,6 +53,26 @@ theorem squareOrder (x y : Int) : (x^2 ≤ y^2) ↔ x.natAbs ≤ y.natAbs := by
     rw [Int.pow_succ, Nat.pow_succ, Int.pow_one, Nat.pow_one, Int.natAbs_mul_self]
   rw [sq x, sq y, Int.ofNat_le, Nat.pow_le_pow_iff_left (by decide : 2 ≠ 0)]
 
+theorem nonzeroProduct (x y : Nat) : x * y ≠ 0 ↔ x ≠ 0 ∧ y ≠ 0 := by
+  simp only [ne_eq, Nat.mul_eq_zero]; omega
+
+theorem moveWitness {α : Type} [Nonempty α] {p : Prop} {q : α → Prop} :
+    (p → ∃ x, q x) ↔ ∃ x, p → q x := by
+  constructor
+  · intro f
+    by_cases h : p
+    · obtain ⟨x, hx⟩ := f h
+      exact ⟨x, fun _ => hx⟩
+    · exact ⟨Classical.choice (inferInstance : Nonempty α), fun hp => False.elim (h hp)⟩
+  · rintro ⟨x, hx⟩ h
+    exact ⟨x, hx h⟩
+
+theorem moveUniversal {α : Type} {p : Prop} {q : α → Prop} :
+    (p → ∀ x, q x) ↔ ∀ x, p → q x := ⟨fun f x h => f h x, fun f h x => f x h⟩
+
+theorem prodBefore (x : Nat) : x * (x-1) = x^2-x := by
+  rw [Nat.mul_sub, Nat.mul_one, Nat.pow_succ, Nat.pow_one]
+
 theorem twicePairs (n : Nat) : 2 * (n * (n - 1) / 2) = n * (n - 1) := by
   apply Nat.mul_div_cancel'
   apply Nat.dvd_of_mod_eq_zero

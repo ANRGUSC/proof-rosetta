@@ -13,6 +13,7 @@ import sys
 import threading
 
 import atlas
+from correspondence import workflow
 from alignment import risks, parse_reading, verbalize
 from audit_lean import axiom_report
 from check_lean import select_lake
@@ -63,12 +64,17 @@ def plan(root, claims=()):
         raise ValueError("Unknown claim ID")
     work = project.get("work", {})
     tasks, blocked, groups = {}, {}, defaultdict(list)
+    assessments = {}
     for wave in layers:
         for cid in wave:
             w = work.get(cid, {})
             status = w.get("status", "open")
             if status == "closed":
-                atlas.current_audit(root, cid, w)
+                closed = atlas.current_audit(root, cid, w)
+                evidence = workflow.assess(root, project, inventory[cid], w, closed)
+                assessments[cid] = evidence
+                if (evidence["status"] in ("different", "separated") or graph[cid] & blocked.keys()):
+                    blocked[cid] = "disputed correspondence or prerequisite"
                 continue
             if cid not in wanted or status in ("refuted", "conditional", "blocked") or w.get("refutation"):
                 blocked[cid] = "outside selection or unavailable"
@@ -81,6 +87,11 @@ def plan(root, claims=()):
                 blocked[cid] = "requires unconditional Gate 1 or separate review"
                 continue
             receipt, _ = atlas.current_statement_audit(root, cid, w)
+            evidence = workflow.assess(root, project, inventory[cid], w, receipt)
+            assessments[cid] = evidence
+            if evidence["status"] in ("different", "separated"):
+                blocked[cid] = "correspondence discrepancy"
+                continue
             expected = receipt["expected"]
             if not re.fullmatch(r"[\w'.]+", expected):
                 raise ValueError(f"Unsupported target {expected}")
@@ -103,7 +114,7 @@ def plan(root, claims=()):
                               reading=verbalize(hint), path=lengths[cid],
                               deps=sorted(graph[cid] & tasks.keys()))
     layers = [[cid for cid in wave if cid in tasks] for wave in layers]
-    return dict(tasks=tasks, waves=[wave for wave in layers if wave], blocked=blocked,
+    return dict(tasks=tasks, root=str(root), correspondence=assessments, waves=[wave for wave in layers if wave], blocked=blocked,
                 generalize=[ids for ids in groups.values() if len(ids) > 1])
 
 
@@ -155,6 +166,18 @@ def execute(plan_data, workers=1, history=None, index=None, readings=None, quick
     if len(packages) != 1:
         raise ValueError("Select locked work in exactly one Gate 1 package")
     package = Path(packages.pop())
+    def check_correspondence(phase):
+        if "root" not in plan_data:
+            return {}
+        current = workflow.audit_project(Path(plan_data["root"]), ids=list(tasks), check=True, phase=phase)
+        for cid, finding in current.items():
+            old = plan_data["correspondence"][cid]
+            if finding["binding"] != old["binding"] or finding["audit_sha256"] != old["audit_sha256"]:
+                raise RuntimeError(f"{cid}: statement or context changed during proof search")
+            workflow.enforce(finding)
+        return current
+
+    check_correspondence("before search")
     before = snapshot(package, None)
     imports = "\n".join("import "+m for m in sorted({t["module"] for t in tasks.values()}))
     sessions = [Session(package, f"RosettaDraft{i}", timeout=300) for i in range(workers)]
@@ -229,9 +252,10 @@ def execute(plan_data, workers=1, history=None, index=None, readings=None, quick
     source = imports + "\n" + "\n".join(solved.values())
     declarations = [(tasks[c]["name"], tasks[c]["expected"]) for c in solved]
     axioms = independent(package, source, declarations) if solved else {}
+    correspondence = check_correspondence("after draft assembly")
     if snapshot(package, None) != before:
         raise RuntimeError("Package changed during proof search. Discarding all drafts.")
-    return dict(draft=True, results={k: results[k] for k in tasks}, assembly=source, axioms=axioms,
+    return dict(draft=True, correspondence=correspondence, results={k: results[k] for k in tasks}, assembly=source, axioms=axioms,
                 locks={k: v["lock"] for k, v in tasks.items()}, requires_audit=True)
 
 
@@ -260,6 +284,8 @@ def main():
                          json.loads(args.readings.read_bytes()) if args.readings else None, args.quick)
         if plan(root, args.claims) != initial:
             raise RuntimeError("Statement lock or plan changed during search")
+        for cid, finding in result["correspondence"].items():
+            workflow.persist(root, cid, {k: v for k,v in finding.items() if k != "history"})
         result["blocked"] = initial["blocked"]
         result["review"] = {k: t["review"] for k,t in initial["tasks"].items()}
     print(json.dumps(result, ensure_ascii=False, indent=2))

@@ -33,3 +33,12 @@
 .proof-step {margin:.75rem 0;padding:.3rem 1rem;border-left:2px solid #c4ad9e}.proof-step p{margin:.25rem 0}
 .katex {font-size:1.02em}.katex-display{overflow:auto}
 @media(max-width:760px){.feature,.workspace{grid-template-columns:minmax(0,1fr);gap:1rem}.feature img{height:10.5rem}.contents li{align-items:baseline}.toc-claim{grid-template-columns:1fr;gap:0}.contents .status,.contents .verified-badge{max-width:36%}.workspace aside #claim-list{max-height:6.5rem;overflow:auto}.workspace{padding-top:1rem}.feature p{font-size:1rem}}
+
+.contract-evidence { margin: 1.3em 0; padding: .4em 1.2em 1em; border: 1px solid #829a9b80; border-radius: .65em }
+.contract-evidence details { margin: .75em 0 }
+.contract-evidence summary { cursor: pointer; font-weight: 600 }
+.contract-evidence code { display: block; overflow-wrap: anywhere }
+.contract-evidence pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 28rem; overflow: auto }
+.contract-row { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap: .8em }
+.contract-row h4 { grid-column: 1/-1; margin-bottom: 0; text-transform: capitalize }
+.contract-row .proof-step { min-width: 0 }

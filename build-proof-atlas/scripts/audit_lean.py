@@ -440,7 +440,7 @@ def module_inputs(lake, root, env, targets, contract):
 # Lists the package's own constants that the expected proposition unfolds to. A theorem
 # contributes only its statement, so editing a proof leaves the digest unchanged. Binder
 # names and metadata are erased, so reformatting or moving source leaves it unchanged too.
-STATEMENT_QUERY = r'''
+STATEMENT_QUERY = (Path(__file__).with_name('correspondence')/'Scope.lean').read_text(encoding='utf-8') + r'''
 partial def proofAtlasCanon : Lean.Expr → Lean.Expr
   | .app f a => .app (proofAtlasCanon f) (proofAtlasCanon a)
   | .lam _ t b i => .lam `x (proofAtlasCanon t) (proofAtlasCanon b) i
@@ -510,6 +510,13 @@ partial def proofAtlasDefaults (heads : Lean.NameSet) (e : Lean.Expr) (acc : Arr
     let ppType ← ppNoNot ci.type
     let ppVal ← value.mapM ppNoNot
     let ppNoNotation := ppType ++ (ppVal.map (s!" := {·}")).getD ""
+    -- The second representation is supplementary and does not change the statement lock.
+    let mut scopeTree := Lean.Json.null
+    if n == (__ROOT__ : String).toName then
+      if let some e := value then
+        try
+          scopeTree ← (RosettaScope.check e).run'
+        catch _ => pure ()
     let noncomp := Lean.isNoncomputable env n
     let mut uses : Array Lean.Json := #[]
     for (c, t) in proofAtlasDefaults heads ci.type ((value.map (proofAtlasDefaults heads · #[])).getD #[]) do
@@ -521,6 +528,7 @@ partial def proofAtlasDefaults (heads : Lean.NameSet) (e : Lean.Expr) (acc : Arr
     IO.println <| "PROOF-ATLAS-CONSTANT " ++ (Lean.Json.mkObj [("name", toString n),
       ("module", Lean.toJson (mod.map toString)), ("canonical", text), ("defaults", Lean.Json.arr uses),
       ("noncomputable", Lean.toJson noncomp), ("pp_no_notation", Lean.Json.str ppNoNotation),
+      ("scope_tree", scopeTree),
       ("lines", Lean.toJson (range.map fun r => #[r.range.pos.line, r.range.endPos.line]))]).compress
 '''
 
@@ -681,7 +689,10 @@ def _parse_statement_record_output(output, contract, expected, modules, *, faile
     defaults = [dict(constant=name, file=modules.get(row["module"], contract), lines=row["lines"],
                      construct=construct, **({"type": ty} if ty else {}))
                 for (name, construct, ty), row in sorted(found.items(), key=lambda item: item[0])]
-    return dict(expected=expected, sha256=digest, constants=constants), defaults
+    record = dict(expected=expected, sha256=digest, constants=constants)
+    if rows[0].get("scope_tree"):
+        record["scope_tree"] = rows[0]["scope_tree"]
+    return record, defaults
 
 
 def statement_record(lake, root, env, contract, expected, *, local_modules=None):
