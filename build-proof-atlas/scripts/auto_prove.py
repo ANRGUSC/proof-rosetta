@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import re
+import sqlite3
 import subprocess
 import sys
 
@@ -46,7 +47,17 @@ def plan(root, claims=()):
     for edge in reader.get("dependencies", []):
         graph[edge["claim"]].add(edge["prerequisite"])
     layers, lengths = schedule(graph)
+    scope = project.get("proof_work") or {}
     wanted = set(claims or inventory)
+    if scope.get("mode") == "claim":
+        allowed = {scope["claim"]}
+        for wave in reversed(layers):
+            for cid in wave:
+                if cid in allowed:
+                    allowed.update(graph[cid])
+        wanted &= allowed
+    if scope.get("paused"):
+        wanted.clear()
     if wanted - graph.keys():
         raise ValueError("Unknown claim ID")
     work = project.get("work", {})
@@ -112,18 +123,16 @@ def execute(plan_data, workers=1, history=None, index=None, readings=None, quick
     tasks = plan_data["tasks"]
     packages = {t["package"] for t in tasks.values()}
     if len(packages) != 1:
-        raise ValueError("Select unlocked work in exactly one Gate 1 package")
+        raise ValueError("Select locked work in exactly one Gate 1 package")
     package = Path(packages.pop())
     before = snapshot(package, None)
     imports = "\n".join("import "+m for m in sorted({t["module"] for t in tasks.values()}))
     sessions = [Session(package, f"RosettaDraft{i}", timeout=300) for i in range(workers)]
-    solved, results, rejected = {}, {}, set()
+    solved, results = {}, {}
     if readings:
         alignment = "\n".join(f'example : {tasks[cid]["expected"]} = ({parse_reading(text)}) := rfl'
                               for cid, text in readings.items())
         independent(package, imports + "\n" + alignment, [])
-    if index:
-        Index(index).db.close()
     def worker(session, ids):
         batch = {}
         for offset in range(0, len(ids), 64):
@@ -141,10 +150,14 @@ def execute(plan_data, workers=1, history=None, index=None, readings=None, quick
                 task = tasks[cid]
                 target = task["expected"]
                 headers.append(f'theorem {task["name"]} : {target}')
-                use = "".join(f'have pr{i} := {tasks[d]["name"]}; unfold {tasks[d]["expected"]} at pr{i}; '
+                use = "".join(f'have pr{i} := {tasks[d]["name"]}; '
                               for i, d in enumerate(task["deps"]))
                 starts.append(use + f"unfold {target}; intros")
-                hints.append(task["hint"])
+                hint = task["hint"]
+                for name, sign in (("And", "∧"), ("Iff", "↔"), ("LE.le", "≤"), ("LT.lt", "<"),
+                                   ("HAdd.hAdd", "+"), ("HMul.hMul", "*"), ("HPow.hPow", "^")):
+                    hint = hint.replace(name, sign)
+                hints.append(hint)
                 negations.append(f"example : ¬ {target}")
             # Negations are leads only. They require the separate Gate 1-bound refutation audit.
             fast = sweep(session, headers + negations, imports, context,
@@ -213,9 +226,17 @@ def main():
         if mathlib.is_dir():
             roots.append(mathlib)
         if not args.index and not args.quick:
-            Index(database).refresh(roots)
+            try:
+                db = Index(database)
+                db.refresh(roots)
+                db.db.close()
+            except sqlite3.OperationalError as error:
+                if "no such module" not in str(error):
+                    raise
+                print("SQLite FTS5 unavailable. Continuing without retrieval.", file=sys.stderr)
+                database = None
         result = execute(initial, args.workers, args.history or cache/"history.db",
-                         database if database.exists() else None,
+                         database if database and database.exists() else None,
                          json.loads(args.readings.read_bytes()) if args.readings else None, args.quick)
         if plan(root, args.claims) != initial:
             raise RuntimeError("Statement lock or plan changed during search")

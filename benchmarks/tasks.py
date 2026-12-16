@@ -36,3 +36,23 @@ def cases(seed=None):
             (f"distributed{i}", f"(n f q : Nat) (hf : f ≤ {a}) (hn : n=3*f+1) (hq : q=2*f+1)", "n + f < 2*q"),
         ])
     return out
+
+
+def transfer(seed):
+    """Separate statement templates for a subsequent prospective test."""
+    import random
+    a,b,c,d = random.Random(seed).sample(range(5, 32), 4)
+    return [
+        ("sampling", f"(t n : Nat) (h : n*{a} ≤ t)", f"n ≤ t / {a}"),
+        ("buffer", f"(x y : Nat) (h : x + {b} ≤ y)", f"x ≤ y - {b}"),
+        ("prob_mass", f"(a b c : Nat) (h : a + b + c = {c*d})", f"a ≤ {c*d} ∧ b ≤ {c*d}"),
+        ("prob_cond", f"(x y : Nat) (h : x ≤ y) (k : y ≤ {b})", f"x * {c} ≤ {b*c}"),
+        ("codebooks", f"(n m : Nat) (h : m + {a} ≤ n)", f"{c}^m ≤ ({c}:Nat)^n"),
+        ("kraft", f"(x y : Nat) (h : 2*x + y ≤ 2^{a})", f"x ≤ 2^{a-1}"),
+        ("even_cost", "(x : Int)", f"0 ≤ ({a}*x - {b})^{2*d}"),
+        ("quad_cost", "(x y : Int)", f"0 ≤ (x+y+{d})*(x+y+{d})"),
+        ("queue", "(xs ys : List Nat)", f"(({a} :: xs) ++ ys).length = xs.length + ys.length + 1"),
+        ("reverse_map", "(xs : List Nat)", f"(xs.map (· + {a})).reverse = xs.reverse.map (· + {a})"),
+        ("replicas", f"(n f : Nat) (h : 2*f+{b} ≤ n)", "f < n - f"),
+        ("delivery", f"(s r t : Nat) (h : r ≤ s + {c}) (h' : t ≤ r + {a})", f"t ≤ s + {c+a}"),
+    ]

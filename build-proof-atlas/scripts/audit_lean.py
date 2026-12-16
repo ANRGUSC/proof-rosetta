@@ -1,6 +1,7 @@
 """Build and check a declaration against a separately authored Lean proposition."""
 import argparse
 from contextvars import ContextVar
+from functools import lru_cache
 from copy import deepcopy
 import hashlib
 import json
@@ -599,31 +600,41 @@ def external_packages(root):
     return result
 
 
+@lru_cache(maxsize=256)
+def _definition_rows(raw):
+    """Pure immutable parse result keyed by the actual source, never a pathname or mtime."""
+    start = re.compile(r"(?m)^[ \t]*(?:@\[[^\n]*?\]\s*)*(?:(?:private|protected|noncomputable|public|scoped)\s+)*"
+                       r"(?P<kind>def|structure|abbrev|class)\s+(?P<name>[\w.']+)")
+    boundary = re.compile(r"(?m)^(?:\S|[ \t]*(?:theorem|lemma|end|namespace|section|instance)\b)")
+    source = strip_lean_comments_and_strings(raw)
+    rows = []
+    for match in start.finditer(source):
+        line = source.count("\n", 0, match.start("kind")) + 1
+        end = boundary.search(source, match.end())
+        stop = end.start() if end else len(source)
+        body = " ".join(source[match.end():stop].split())
+        if '"' in body or "'" in raw[match.end():stop]:
+            body = ""
+        rows.append((match["name"], match["kind"], line, body))
+    return tuple(rows)
+
+
 def definition_metrics(package, checked_inputs):
     """Source-level declarations in the audited file slice, including shared imports."""
     from collections import defaultdict
     from atlas import local
-    start = re.compile(r"(?m)^[ \t]*(?:@\[[^\n]*?\]\s*)*(?:(?:private|protected|noncomputable|public|scoped)\s+)*"
-                       r"(?P<kind>def|structure|abbrev|class)\s+(?P<name>[\w.']+)")
-    boundary = re.compile(r"(?m)^(?:\S|[ \t]*(?:theorem|lemma|end|namespace|section|instance)\b)")
     declarations = []
     groups = defaultdict(list)
     for path in sorted(checked_inputs):
         if not path.endswith(".lean") or path == "lakefile.lean":
             continue
         raw = local(package, path).read_text(encoding="utf-8-sig")
-        source = strip_lean_comments_and_strings(raw)
-        for match in start.finditer(source):
-            line = source.count("\n", 0, match.start("kind")) + 1
-            name = match["name"]
+        parse = _definition_rows if len(raw) <= 65536 else _definition_rows.__wrapped__
+        for name, kind, line, body in parse(raw):
             location = f"{name} ({path}:{line})"
-            declarations.append(dict(name=name, kind=match["kind"], file=path, line=line))
+            declarations.append(dict(name=name, kind=kind, file=path, line=line))
             groups["similar name", name.split(".")[-1].casefold().replace("_", "")].append(location)
-            end = boundary.search(source, match.end())
-            stop = end.start() if end else len(source)
-            # Keep literal values distinct; suppress structural hints for literal-bearing declarations.
-            body = " ".join(source[match.end():stop].split())
-            if body and '"' not in body and "\'" not in raw[match.end():stop]:
+            if body:
                 groups["same declaration shape", body].append(location)
     warnings = [reason + ": " + ", ".join(items) for (reason, _), items in groups.items() if len(items) > 1]
     if len(declarations) > 12:

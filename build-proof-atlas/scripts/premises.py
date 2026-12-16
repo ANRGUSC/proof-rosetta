@@ -1,6 +1,7 @@
 """Incremental local premise search. Approximate source parsing is never audit evidence."""
 import argparse
 import hashlib
+from difflib import SequenceMatcher
 import os
 from pathlib import Path
 import re
@@ -8,9 +9,16 @@ import sqlite3
 
 from audit_lean import strip_lean_comments_and_strings
 
+def raise_io(error):
+    raise error
+
+
+SYMBOLS = {"ℕ": "Nat", "ℤ": "Int", "ℝ": "Real", "ℚ": "Rat", "ℂ": "Complex",
+           "HAdd.hAdd": "+", "HMul.hMul": "*", "LE.le": "≤", "LT.lt": "<", "Eq": "=",
+           "HPow.hPow": "^", "And": "∧", "Or": "∨"}
 TOKEN = re.compile(r"[\w']+(?:\.[\w']+)*|[+*/^≤≥<>=≠∈∉→↔∧∨∀∃∑∏∩∪⁻%-]")
 BINDER = re.compile(r"[(\[{∀∃]\s*([\w' ]+?)\s*:")
-DECL = re.compile(r"(?m)^[ \t]*(?:@\[[^\n]*?\]\s*)?(?:(?:private|protected|noncomputable)\s+)*"
+DECL = re.compile(r"(?m)^[ \t]*(?:@\[[^\n]*?\]\s*)?(?:(?:private|protected|noncomputable|public)\s+)*"
                   r"(theorem|lemma|def|abbrev|namespace|section|end)\b[ \t]*([\w.']*)")
 NAME = re.compile(r"[A-Za-z_\u0080-\uffff][\w']*(?:\.[\w']+)*")
 
@@ -21,7 +29,7 @@ def normalize(text, general=False):
     for group in BINDER.findall(text):
         for var in group.split():
             binders.setdefault(var, f"v{len(binders)}")
-    return " ".join("#" if general and tok.isdecimal() else binders.get(tok, tok)
+    return " ".join("#" if general and tok.isdecimal() else binders.get(tok, SYMBOLS.get(tok, tok))
                     for tok in TOKEN.findall(text))
 
 
@@ -56,7 +64,8 @@ def declarations(src):
             signature = " ".join(head.split())[:1500]
             if not signature:
                 continue
-            deps = sorted({t for t in TOKEN.findall(proof[:2500]) if "." in t})[:16]
+            deps = sorted({t for t in TOKEN.findall(proof[:2500])
+                           if "." in t or ("_" in t and len(t) >= 4)})[:16]
             yield ".".join(x for x in stack + [name] if x), signature, line, deps
 
 
@@ -67,6 +76,7 @@ class Index:
         CREATE TABLE IF NOT EXISTS files (path TEXT PRIMARY KEY, stamp TEXT);
         CREATE VIRTUAL TABLE IF NOT EXISTS lemmas USING fts5(
           name, conclusion, context, refs, shape, signature UNINDEXED, path UNINDEXED, line UNINDEXED);
+        CREATE VIRTUAL TABLE IF NOT EXISTS vocab USING fts5vocab(lemmas, row);
         CREATE TABLE IF NOT EXISTS ranges (path TEXT PRIMARY KEY, first_id INT, last_id INT);
         """)
 
@@ -77,13 +87,13 @@ class Index:
         for root in roots:
             if not root.is_dir():
                 raise ValueError(f"Missing source root {root}")
-            for directory, dirs, names in os.walk(root.resolve(), onerror=lambda e: (_ for _ in ()).throw(e)):
+            for directory, dirs, names in os.walk(root.resolve(), onerror=raise_io):
                 dirs[:] = sorted(d for d in dirs if not d.startswith("."))
                 for file in sorted(names):
                     if file.endswith(".lean"):
                         p = Path(directory, file)
                         st = p.stat()
-                        files[str(p)] = str((st.st_mtime_ns, st.st_ctime_ns, st.st_size, st.st_ino))
+                        files[str(p)] = str((2, st.st_mtime_ns, st.st_ctime_ns, st.st_size, st.st_ino))
         changes = sorted(k for k in known.keys() | files.keys() if known.get(k) != files.get(k))
         with self.db:
             for path in changes:
@@ -110,13 +120,34 @@ class Index:
         return len(changes)
 
     def find(self, goal, limit=5, exclude=()):
-        # Match the whole shape first, then rank rare conclusion/context symbols.
-        query = " OR ".join(f'"{w}"' for w in [shape(goal)] + features(goal)[:24])
+        if not 1 <= limit <= 50:
+            raise ValueError("Expected 1–50 premises")
+        goal_words = set(features(goal))
+        terms = [shape(goal), *sorted(goal_words)[:32]]
+        # One of the three rarest terms must match, preventing broad library scans.
+        freqs = self.db.execute("SELECT term FROM vocab WHERE term IN (" +
+            ",".join("?" for _ in terms) + ") ORDER BY doc,term LIMIT 3", terms).fetchall()
+        if not freqs:
+            return []
+        terms = [f'"{t[0]}"' for t in freqs]
+        query = " OR ".join(terms)
+        if len(terms) == 3:
+            query = terms[0] + " OR (" + terms[1] + " AND " + terms[2] + ")"
         rows = self.db.execute("""SELECT name,signature,path,line,refs FROM lemmas
-            WHERE lemmas MATCH ? ORDER BY bm25(lemmas,3,6,2,1,20), name, path, line LIMIT ?""",
-            (query, limit + len(exclude)))
-        return [dict(name=n, signature=s[:280], source=f"{p}:{l}", references=d.split()[:4])
-                for n, s, p, l, d in rows if n not in exclude][:limit]
+            WHERE lemmas MATCH ? ORDER BY bm25(lemmas,2,6,2,1,20), name, path, line LIMIT ?""",
+            (query, max(limit * 8, 60) + len(exclude)))
+        target = normalize(goal, general=True).split()[:120]
+        ranked = []
+        for i, (name, sig, path, line, deps) in enumerate(rows):
+            if name in exclude:
+                continue
+            shape_tokens = normalize(sig, general=True).split()[:120]
+            similarity = SequenceMatcher(None, target, shape_tokens, autojunk=False).ratio()
+            overlap = len(goal_words.intersection(features(sig))) / max(1, len(goal_words))
+            score = 3 * similarity + overlap + 0.5 / (1 + i)
+            ranked.append((-score, i, dict(name=name, signature=sig[:280],
+                                            source=f"{path}:{line}", references=deps.split()[:4])))
+        return [entry for _, _, entry in sorted(ranked)[:limit]]
 
 
 def shape(text):

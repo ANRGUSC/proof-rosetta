@@ -1,0 +1,31 @@
+{
+  "runs": [
+    {
+      "seconds": 0.9178574809993734,
+      "files": 120,
+      "rewritten": 52
+    },
+    {
+      "seconds": 0.904235271998914,
+      "files": 120,
+      "rewritten": 52
+    },
+    {
+      "seconds": 0.7617123759991955,
+      "files": 120,
+      "rewritten": 52
+    },
+    {
+      "seconds": 0.7203575679995993,
+      "files": 120,
+      "rewritten": 52
+    },
+    {
+      "seconds": 1.068244734997279,
+      "files": 120,
+      "rewritten": 52
+    }
+  ],
+  "median_s": 0.904235271998914,
+  "tree": "060b56f19080bd729dc5db105d5cea3218f76118b1a0d34e89288585352c82a5"
+}

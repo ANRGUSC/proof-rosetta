@@ -19,7 +19,7 @@ from tasks import cases
 
 CLOCK = time.perf_counter
 BASE = ["rfl", "assumption", "simp", "decide", "omega", "grind"]
-ARMS = ["sequential", "batch", "portfolio", "unranked", "one_step", "sweep", "fixed_sweep"]
+ARMS = ["sequential", "batch", "portfolio", "unranked", "one_step", "sweep", "fixed_sweep", "adaptive_sweep"]
 
 
 def verify(root, rows):
@@ -49,7 +49,7 @@ def run_arm(root, tasks, arm):
     session = Session(root, "Trial", timeout=300)
     rows = []
     try:
-        if arm in ("sequential", "sweep", "fixed_sweep"):
+        if arm == "sequential" or arm.endswith("sweep"):
             session.check("import Std\nexample : True := by trivial\n")
         else:
             search(session, "example : True", candidates=["trivial"])
@@ -57,7 +57,7 @@ def run_arm(root, tasks, arm):
         if arm.endswith("sweep"):
             sent = session.sent_bytes
             reports = sweep(session, [f"theorem {name} {bs} : {c}" for name, bs, c in tasks],
-                            ranked=arm == "sweep")
+                            ranked=arm != "fixed_sweep", enhanced=arm == "adaptive_sweep")
             per_task = (CLOCK() - warm)/len(tasks)
         for name, binders, claim in tasks:
             header = f"theorem {name} {binders} : {claim}"

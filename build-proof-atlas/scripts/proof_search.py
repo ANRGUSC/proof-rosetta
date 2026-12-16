@@ -1,4 +1,5 @@
 """Bounded draft search. Nothing in this module issues a Lean receipt."""
+import bisect
 import hashlib
 import json
 from pathlib import Path
@@ -79,8 +80,6 @@ def search(session, header, imports="import Std", context="", candidates=None, *
         raise ValueError("Expected an unproved declaration header")
     started = time.monotonic()
     goal = hint or re.sub(r"^\s*(?:theorem|lemma)\s+\S+\s*", "", header)
-    scope = digest(str(session.root) + "\n" + (session.root / "lean-toolchain").read_text()
-                   + imports + context + start + scope)
     premises = []
     if candidates is None:
         options = tactics(goal, hammer, ranked)
@@ -100,6 +99,8 @@ def search(session, header, imports="import Std", context="", candidates=None, *
     if not options or len(options) > 64 or any(not isinstance(t, str) or not t.strip()
             or len(t) > 1000 or "\n" in t or FORBIDDEN.search(t) for t in options):
         raise ValueError("Expected 1–64 single-line tactics without placeholders")
+    scope = digest(str(session.root) + "\n" + (session.root / "lean-toolchain").read_text()
+                   + imports + context + start + scope)
     memory = History(history) if history and not isinstance(history, History) else history
     if memory:
         options = memory.rank(scope, goal, options)
@@ -135,7 +136,26 @@ def search(session, header, imports="import Std", context="", candidates=None, *
     return result
 
 
-def sweep(session, headers, imports="import Std", context="", *, starts=None, hints=None, ranked=True):
+def routes(goal):
+    """Small, local lemma compositions for common calculations outside linear arithmetic."""
+    ts = []
+    if "Nat" in goal or "ℕ" in goal:
+        if "^" in goal and ("≤" in goal or "≥" in goal):
+            ts += ["apply Nat.pow_le_pow_right <;> omega", "apply Nat.pow_le_pow_left <;> omega"]
+        if "*" in goal and "<" in goal:
+            ts += ["apply Nat.mul_pos <;> omega"]
+    if ("Int" in goal or "ℤ" in goal) and "≤" in goal:
+        if "*" in goal:
+            ts += ["apply (fun y : Int => show 0 ≤ y*y from by "
+                   "simpa only [Int.pow_succ, Int.pow_one, Int.pow_zero, Int.one_mul] using Int.sq_nonneg y)"]
+        if "^" in goal:
+            ts += ["apply Int.pow_nonneg_of_even <;> omega"]
+    if "List" in goal or "++" in goal:
+        ts += ["simp_all"]
+    return ts
+
+
+def sweep(session, headers, imports="import Std", context="", *, starts=None, hints=None, ranked=True, enhanced=True):
     """Try inexpensive bundled Lean tactics across independent obligations in one edit.
 
     No helper imports. Strictly separate examples so a failed earlier example cannot
@@ -158,6 +178,8 @@ def sweep(session, headers, imports="import Std", context="", *, starts=None, hi
         if not example.startswith("example "):
             raise ValueError("Expected a simple Lean theorem header")
         ts = [t for t in tactics(hints[i], ranked=ranked) if t in basic]
+        if enhanced:
+            ts = list(dict.fromkeys(routes(hints[i]) + ts))
         choices.append(ts)
         begin.append(text.count("\n"))
         text += example + " := by\n"
@@ -168,7 +190,6 @@ def sweep(session, headers, imports="import Std", context="", *, starts=None, hi
     report = session.check(text)
     results = [dict(draft=True, proof=None, attempts=len(ts)) for ts in choices]
     failed = set()
-    import bisect
     for d in report["diagnostics"]:
         idx = bisect.bisect_right(begin, d["range"]["start"]["line"]) - 1
         if d.get("severity") == 1 or "uses `sorry`" in d["message"]:
