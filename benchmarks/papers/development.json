@@ -1,0 +1,21 @@
+{
+  "markov": {
+    "title": "A Block Hierarchy for Rate-Distortion and Dispersion of Binary Markov Sources",
+    "url": "https://arxiv.org/abs/2603.07435v4",
+    "edition": "2603.07435v4",
+    "repository": "ANRGUSC/markov-block-hierarchy-proof-atlas",
+    "commit": "43e9c0b1556e4fee4560b6154cd3cd470ec18f9f",
+    "split": "dev",
+    "family": "rosetta-development"
+  },
+  "tina": {
+    "title": "A Theory of Information Architecture for Networked Decisions: Freshness, Locality, and Coordination",
+    "url": "https://github.com/ANRGUSC/TINA/tree/fb39d6f615e823e8fa8d620932bdaad3f6a18ab7/submissions/arxiv-v3",
+    "edition": "repository-v3",
+    "arxiv": "2609.06351",
+    "repository": "ANRGUSC/TINA",
+    "commit": "fb39d6f615e823e8fa8d620932bdaad3f6a18ab7",
+    "split": "dev",
+    "family": "rosetta-development"
+  }
+}

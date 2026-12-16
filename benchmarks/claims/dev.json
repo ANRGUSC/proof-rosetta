@@ -1,0 +1,379 @@
+[
+  {
+    "name": "markov_snoc",
+    "binders": "(xs : List Bool) (n : Nat) (h : xs.length = n + 1)",
+    "claim": "∃ (y : List Bool) (b : Bool), y.length = n ∧ xs = y ++ [b]",
+    "source": "RecurrenceCriterion.lean",
+    "lines": [
+      18,
+      22
+    ],
+    "span_sha256": "3ae339878f813a66fd76679a0e63eef6ccf69568f0fde6fe934eaaf0c654e29a",
+    "kind": "local",
+    "scope": "Full snoc_form lemma with explicit arguments."
+  },
+  {
+    "name": "markov_word",
+    "binders": "(W : Type) (f : W → List Bool) (ih : ∀ u v, f u = f v → u = v) (a b : Bool) (u v : W) (h : a :: f u = b :: f v)",
+    "claim": "(a, u) = (b, v)",
+    "source": "Converse/Backward.lean",
+    "lines": [
+      19,
+      28
+    ],
+    "span_sha256": "89f2a4b092633a3f352e68cce9ad10b5c3e98e45c0394574a3315a07e088a302",
+    "kind": "abstract",
+    "scope": "Successor step of wordList injectivity, with an arbitrary tail encoding."
+  },
+  {
+    "name": "markov_indicator",
+    "binders": "(x y : List Bool) (f : List Bool → Int)",
+    "claim": "(if y = x then f y else 0) = f y * (if x = y then 1 else 0)",
+    "source": "RecurrenceInverse.lean",
+    "lines": [
+      70,
+      72
+    ],
+    "span_sha256": "629057cd03cd9ff77433d43938937d1b3d85ae14535ccfe3e47bde8e7799b56b",
+    "kind": "discrete",
+    "scope": "Single summand in expectation_sum. Replaces real-valued observable by integer-valued one."
+  },
+  {
+    "name": "markov_tensor",
+    "binders": "(i j : Bool) (x y : List Bool)",
+    "claim": "(if i = j then (1 : Int) else 0) * (if x = y then 1 else 0) = (if i :: x = j :: y then 1 else 0)",
+    "source": "RecurrenceInverse.lean",
+    "lines": [
+      87,
+      92
+    ],
+    "span_sha256": "6047f55caee66cb08432fc98ec314855a3bd046bbc9d709deacea927ef83332c",
+    "kind": "discrete",
+    "scope": "Indicator product after applying the induction hypothesis and one-coordinate inverse. Integer indicators."
+  },
+  {
+    "name": "markov_branch",
+    "binders": "(m a b : Int) (pos : 0 < m) (split : a + b = m)",
+    "claim": "0 < a ∨ 0 < b",
+    "source": "RecurrenceCriterion.lean",
+    "lines": [
+      24,
+      32
+    ],
+    "span_sha256": "6aaf9fcfe1409252e5b74dd39157e0e898e1c76c7f68573b69509ca4e290996f",
+    "kind": "discrete",
+    "scope": "One branching decision on signed masses, scaled to integers."
+  },
+  {
+    "name": "markov_path",
+    "binders": "(m : List Bool → Int) (split : ∀ w, m (w ++ [false]) + m (w ++ [true]) = m w) (base : 0 < m []) (n : Nat)",
+    "claim": "∃ y : List Bool, y.length = n ∧ 0 < m y",
+    "source": "RecurrenceCriterion.lean",
+    "lines": [
+      24,
+      32
+    ],
+    "span_sha256": "6aaf9fcfe1409252e5b74dd39157e0e898e1c76c7f68573b69509ca4e290996f",
+    "kind": "discrete",
+    "scope": "Abstract signed masses on the binary tree. Empty mass only needs to be positive. Every depth has a positive path, not necessarily a common path."
+  },
+  {
+    "name": "markov_marginal",
+    "binders": "(m : List Bool → Int) (split : ∀ w, m (w ++ [false]) + m (w ++ [true]) = m w) (n k : Nat) (le : k ≤ n) (ok : ∀ y : List Bool, y.length = n → 0 ≤ m y)",
+    "claim": "∀ y : List Bool, y.length = k → 0 ≤ m y",
+    "source": "RecurrenceCriterion.lean",
+    "lines": [
+      90,
+      98
+    ],
+    "span_sha256": "287f83afd68fd0efc69561ba528b62d317f79807d918307b124519457d176465",
+    "kind": "discrete",
+    "scope": "Feasibility of all shorter marginals for an arbitrary integer mass splitting over two children."
+  },
+  {
+    "name": "markov_early",
+    "binders": "(m : List Bool → Int) (w : List Bool) (j n : Nat) (len : w.length = j) (before : j < n) (ok : ∀ y : List Bool, y.length ≤ n + 1 → 0 ≤ m y) (zero : ∀ b : Bool, m (w ++ [b]) = 0 → ∃ c : Bool, m (w ++ [b] ++ [c]) < 0)",
+    "claim": "∀ b : Bool, 0 < m (w ++ [b])",
+    "source": "RecurrenceCriterion.lean",
+    "lines": [
+      117,
+      128
+    ],
+    "span_sha256": "b71768ace10353daabb2fbe042d7e0209733265f227cc450bba27bcf5c9f6618",
+    "kind": "discrete",
+    "scope": "For a fixed prefix, use shorter marginal nonnegativity and the negative-grandchild consequence of a zero mass. Both supplied explicitly."
+  },
+  {
+    "name": "markov_orbit",
+    "binders": "(A : Type) (P : A → Prop) (H O : Nat → A) (f : A → A) (start : H 0 = O 0) (iter : ∀ i, O (i + 1) = f (O i)) (step : ∀ i, (∀ j, j ≤ i → P (H j)) → H (i + 1) = f (H i)) (n : Nat) (before : ∀ j, j < n → P (H j))",
+    "claim": "H n = O n",
+    "source": "RecurrencePaper.lean",
+    "lines": [
+      13,
+      20
+    ],
+    "span_sha256": "8df076ba4f144ed189b6fbd288574deffe87960632987b3d64fe9bf87cdc9c06",
+    "kind": "abstract",
+    "scope": "Equality of the guarded and unguarded iterations up to and including the first failure of P. P means strictly below the pole."
+  },
+  {
+    "name": "markov_back",
+    "binders": "(A : Type) (P : A → Prop) (H O : Nat → A) (agree : ∀ k, (∀ j, j < k → P (H j)) → H k = O k) (n : Nat) (before : ∀ j, j < n → P (O j))",
+    "claim": "∀ j, j < n → P (H j)",
+    "source": "RecurrencePaper.lean",
+    "lines": [
+      22,
+      30
+    ],
+    "span_sha256": "eab97e585a9d493e53f314058e65df53540d697f0516c5cb7f372dc5260505bd",
+    "kind": "abstract",
+    "scope": "Reverse prefix induction assuming the preceding agreement statement."
+  },
+  {
+    "name": "markov_pole",
+    "binders": "(A : Type) (P : A → Prop) (H O : Nat → A) (f : A → A) (start : H 0 = O 0) (iter : ∀ i, O (i + 1) = f (O i)) (step : ∀ i, (∀ j, j ≤ i → P (H j)) → H (i + 1) = f (H i)) (Q : A → Prop) (n : Nat)",
+    "claim": "((∀ j, j < n → P (H j)) ∧ Q (H n)) ↔ ((∀ j, j < n → P (O j)) ∧ Q (O n))",
+    "source": "RecurrencePaper.lean",
+    "lines": [
+      13,
+      36
+    ],
+    "span_sha256": "29774107f4a0a9c9fdb5c0fcef89de8a52eeafc6f8074b5eb4d4b7fac7f9d384",
+    "kind": "abstract",
+    "scope": "Complete logical core of maxima_scalar_iff. Q tests the terminal weak inequality. No assumption equates the iterates after a previous failure."
+  },
+  {
+    "name": "markov_threshold",
+    "binders": "(P : Nat → Prop) (a : Nat → Int) (z : Int) (spec : ∀ n, P n ↔ ((∀ j, j < n → a j < z) ∧ a n ≤ z))",
+    "claim": "(∀ n, P n) ↔ ∀ j, a j < z",
+    "source": "RecurrencePaper.lean",
+    "lines": [
+      82,
+      85
+    ],
+    "span_sha256": "90830995ff9b5b07841b665d15735011fb65110f819dde030b4257e5e27fb26d",
+    "kind": "discrete",
+    "scope": "Infinite feasibility reduces to strict inequalities at every index. Use integers for the orbit and threshold, and supply the scalar criterion."
+  },
+  {
+    "name": "markov_drift",
+    "binders": "(f : Nat → Nat) (d : Nat) (inc : ∀ k, f k + d ≤ f (k + 1)) (n : Nat)",
+    "claim": "n * d ≤ f n",
+    "source": "RecurrenceCrossing.lean",
+    "lines": [
+      29,
+      37
+    ],
+    "span_sha256": "15ab68329b9e0ec2f630b3866c64bb61070841b8055eb73847d8b9b12eb570c7",
+    "kind": "discrete",
+    "scope": "Growth estimate under a uniform increment. Natural numbers, assuming increments at all steps in the contradiction branch."
+  },
+  {
+    "name": "markov_cross",
+    "binders": "(f : Nat → Nat) (z d : Nat) (pos : 0 < d) (inc : ∀ k, f k < z → f k + d ≤ f (k + 1))",
+    "claim": "∃ n, z ≤ f n",
+    "source": "RecurrenceCrossing.lean",
+    "lines": [
+      24,
+      40
+    ],
+    "span_sha256": "473e655079458d3e3637ef44515b26bb8d78fc8338f652be3d8f54d6ca999985",
+    "kind": "discrete",
+    "scope": "Conditional increment implies finite crossing on the natural-number lattice. No derivation of a real-valued increment."
+  },
+  {
+    "name": "tina_time_step",
+    "binders": "(t : Int) (k : Nat)",
+    "claim": "t - ((k + 1 : Nat) : Int) + 1 = t - (k : Int)",
+    "source": "Proofs/C04b/A1.lean",
+    "lines": [
+      35,
+      37
+    ],
+    "span_sha256": "deab75b030769aa55be85670589a47b593d2d771b26d61128e0efa36e1d2ffa5",
+    "kind": "local",
+    "scope": "Lag update in the iteration of the state recursion."
+  },
+  {
+    "name": "tina_filtration",
+    "binders": "(t : Int) (j k : Nat) (h : j < k)",
+    "claim": "t - (k : Int) ≤ t - (j : Int) - 1",
+    "source": "Proofs/C04b/A1.lean",
+    "lines": [
+      45,
+      49
+    ],
+    "span_sha256": "39e941b8f83e858400c5793895b0b2eea8c0593ab146c8d30e745fa39b2cbe2b",
+    "kind": "local",
+    "scope": "Membership condition placing the earlier sample in the information available before innovation j."
+  },
+  {
+    "name": "tina_innovations",
+    "binders": "(x e : Int → Int) (c t : Int) (recursion : ∀ s, x (s + 1) = c * x s + e (s + 1)) (k : Nat)",
+    "claim": "x t - c ^ k * x (t - (k : Int)) = ((List.range k).map (fun (j : Nat) => c ^ j * e (t - (j : Int)))).sum",
+    "source": "Proofs/C04b/A1.lean",
+    "lines": [
+      26,
+      39
+    ],
+    "span_sha256": "9600da0712b8f95923d9a80d60f974fa346d738d5646062fe92038bed99968bc",
+    "kind": "discrete",
+    "scope": "Pointwise scalar integer recursion and list sum for the deterministic innovation expansion. No conditioning or distributional claim."
+  },
+  {
+    "name": "tina_weight",
+    "binders": "(c : Int) (k : Nat)",
+    "claim": "(c ^ k) ^ 2 = c ^ (2 * k)",
+    "source": "Proofs/C04b/A1.lean",
+    "lines": [
+      116,
+      118
+    ],
+    "span_sha256": "b13a0ace8e80bef55558395dd98b1da3bf0461a1380e1194262d5c299994277e",
+    "kind": "discrete",
+    "scope": "Polynomial identity for the weight only. Arbitrary integer base, no probabilistic interpretation or 0 < c < 1 restriction."
+  },
+  {
+    "name": "tina_moment",
+    "binders": "(ε y p : Nat) (h : ε < y)",
+    "claim": "ε ^ p ≤ y ^ p",
+    "source": "NonVacuity/GaussianModels.lean",
+    "lines": [
+      681,
+      683
+    ],
+    "span_sha256": "dce77cd97c95f4aa4e778c640e48491fb3e24b2455117e9e40ad05915f51dd1d",
+    "kind": "discrete",
+    "scope": "Natural-valued pointwise threshold inclusion, retaining p = 0. Does not state the probability bound."
+  },
+  {
+    "name": "tina_floor",
+    "binders": "(a b : Int) (lo : 2 * a ≤ b) (hi : b < 2 * a + 2)",
+    "claim": "b = 2 * a ∨ b = 2 * a + 1",
+    "source": "NonVacuity/GaussianModels.lean",
+    "lines": [
+      731,
+      741
+    ],
+    "span_sha256": "b03f05a66069bf8340fe19223fe2938972b6d7f9b0d3c578b6e87eff3b9b25a5",
+    "kind": "local",
+    "scope": "Final integer implication for a floor and the floor of twice the same input. Both floor bounds are explicit."
+  },
+  {
+    "name": "tina_grid",
+    "binders": "(N : Nat) (q : Int) (n : Nat) (lo : -(N : Int) * 2 ^ n ≤ q) (hi : q < (N : Int) * 2 ^ n)",
+    "claim": "-(N : Int) * 2 ^ (n + 1) ≤ 2 * q ∧ 2 * q < (N : Int) * 2 ^ (n + 1)",
+    "source": "NonVacuity/GaussianModels.lean",
+    "lines": [
+      790,
+      792
+    ],
+    "span_sha256": "3b05dd56c1fc3a4142378409bbf681f08775d524ab032188205f593912713e21",
+    "kind": "local",
+    "scope": "Both doubled grid index bounds on the nonconstant refinement branch. Preserves the open upper endpoint."
+  },
+  {
+    "name": "tina_tail",
+    "binders": "(m n : Nat) (hmn : m ≤ n)",
+    "claim": "∃ d : Nat, n = m + d",
+    "source": "NonVacuity/GaussianModels.lean",
+    "lines": [
+      831,
+      837
+    ],
+    "span_sha256": "c32f5f656fd981f64bb100596d49b48516053ed7877fa4a773c4462e18aa4c0e",
+    "kind": "local",
+    "scope": "Reindex a later dyadic level by its offset from the earlier level."
+  },
+  {
+    "name": "tina_grid_width",
+    "binders": "(N n : Nat)",
+    "claim": "((N + 1 : Nat) : Int) * 2 ^ n - -((N + 1 : Nat) : Int) * 2 ^ n = ((2 * (N + 1) * 2 ^ n : Nat) : Int)",
+    "source": "NonVacuity/GaussianModels.lean",
+    "lines": [
+      1100,
+      1107
+    ],
+    "span_sha256": "68ef7db1c9f6a06e045b84c644613a658f869f46df0f1baafb88da20549c75ab",
+    "kind": "local",
+    "scope": "Signed endpoint difference before converting the length of a half-open interval to Nat."
+  },
+  {
+    "name": "tina_aggregate",
+    "binders": "(q g n : Int)",
+    "claim": "(q + g) * (q + g * (n - 1)) = q * (q + g * n) + g ^ 2 * (n - 1)",
+    "source": "Proofs/C13c/A1.lean",
+    "lines": [
+      26,
+      33
+    ],
+    "span_sha256": "8d2dc30eb685272a6eea3820f7a8eb5ba4fefccc1548e8c87e88dc3049fa30cb",
+    "kind": "discrete",
+    "scope": "Numerator identity in the supplied proof, over all integers. No logarithm or division."
+  },
+  {
+    "name": "tina_factor",
+    "binders": "(q a b n : Int)",
+    "claim": "b ^ 2 * (q + a * n) - a ^ 2 * (q + b * n) = (b - a) * (q * (a + b) + n * a * b)",
+    "source": "Proofs/C13c/A1.lean",
+    "lines": [
+      60,
+      61
+    ],
+    "span_sha256": "b00be0b6d768f6697f4922e8b696bbe790f1f265f9030034ab6d4498657be0bf",
+    "kind": "discrete",
+    "scope": "Cross-product factorization for integer parameters, with no sign restrictions needed."
+  },
+  {
+    "name": "tina_product",
+    "binders": "(q a b n : Int) (hq : 0 < q) (ha : 0 ≤ a) (hab : a < b) (hn : 0 ≤ n)",
+    "claim": "0 < (b - a) * (q * (a + b) + n * a * b)",
+    "source": "Proofs/C13c/A1.lean",
+    "lines": [
+      62,
+      65
+    ],
+    "span_sha256": "9752931a3d4695b62b9f211f3947144c8cf7fc81047b1d2ba6011d5ed5f6039f",
+    "kind": "discrete",
+    "scope": "Sign of the factored difference for nonnegative integer coupling and count."
+  },
+  {
+    "name": "tina_monotone",
+    "binders": "(q a b n : Int) (hq : 0 < q) (ha : 0 ≤ a) (hab : a < b) (hn : 0 ≤ n)",
+    "claim": "a ^ 2 * (q + b * n) < b ^ 2 * (q + a * n)",
+    "source": "Proofs/C13c/A1.lean",
+    "lines": [
+      48,
+      66
+    ],
+    "span_sha256": "08ad4010b62ac679de00cd80cf87d7d8322fff21b74cce4bc1c3e28cfe91dc98",
+    "kind": "discrete",
+    "scope": "Cross-multiplied strict monotonicity over integers, before reinstating real division."
+  },
+  {
+    "name": "tina_optimizer",
+    "binders": "(A : Type) (I : A → Prop) (g : A → Int) (r s : A) (hr : I r) (hs : I s) (maximal : ∀ x, I x → g x ≤ g r) (strict : ∀ x, I x → x ≠ s → g x < g s)",
+    "claim": "r = s",
+    "source": "Proofs/C15c/A1.lean",
+    "lines": [
+      70,
+      74
+    ],
+    "span_sha256": "6fc1073f2731be7231c6306f5ac8005322d2f56666de399de161ccef45eb12b2",
+    "kind": "discrete",
+    "scope": "Maximizer uniqueness on an abstract feasible set with integer gains."
+  },
+  {
+    "name": "tina_gap",
+    "binders": "(D r s : Int) (a b : Int → Int) (hr : r ≤ D) (hs : 0 ≤ s) (left : 0 < r → 0 ≤ a r) (right : s < D → b s ≤ 0) (order : a s ≤ b s) (anti : s < r → a r < a s)",
+    "claim": "r ≤ s",
+    "source": "Proofs/C15c/A1.lean",
+    "lines": [
+      95,
+      116
+    ],
+    "span_sha256": "707a3a2f2a4c66792359291d5017107990bf2ed6a3aa87d1f936840b49d98f11",
+    "kind": "discrete",
+    "scope": "Comparison at two proposed optima for larger coherence time, with only the needed local gap conditions. No smoothness argument."
+  }
+]

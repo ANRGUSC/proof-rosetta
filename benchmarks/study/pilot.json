@@ -1,0 +1,67 @@
+{
+  "corpus": "pilot",
+  "seed": 20261216,
+  "repeats": 1,
+  "timeout_s": 240,
+  "threads": 2,
+  "pin": "leanprover/lean4:v4.36.0",
+  "verifier": "cb65bc73406d912baced0e2b7a6737fe84a9679c",
+  "tracks": {
+    "proof": [
+      {"id": "stock-grind", "mode": "grind", "commit": "cb65bc7"},
+      {"id": "adaptive", "mode": "adaptive", "commit": "cb65bc7"}
+    ],
+    "translation": [{"id": "controlled", "mode": "controlled", "commit": "cb65bc7"}],
+    "correspondence": [
+      {"id": "no-risk-flags", "mode": "flags", "commit": "cb65bc7"},
+      {"id": "controlled-defeq", "mode": "defeq", "commit": "cb65bc7"}
+    ],
+    "paper": [{"id": "controlled-adaptive", "mode": "adaptive", "commit": "cb65bc7"}]
+  },
+  "cases": [
+    {
+      "id": "markov",
+      "source": "benchmarks/tasks.py at cb65bc7, markov_weight and markov_positive. Hand-written controlled readings, explicit hypotheses and counterfactual candidates. See benchmarks/README.md.",
+      "scope": "fragment",
+      "claims": [
+        {
+          "id": "weight",
+          "manuscript": "For every `n : Nat`\nAssume `n < 5`\nShow `n=0 ∨ n=1 ∨ n=2 ∨ n=3 ∨ n=4`",
+          "reference": "∀ n : Nat, n < 5 → n=0 ∨ n=1 ∨ n=2 ∨ n=3 ∨ n=4",
+          "candidate": "∀ n : Nat, n ≤ 5 → n=0 ∨ n=1 ∨ n=2 ∨ n=3 ∨ n=4",
+          "matches": false,
+          "discrepancy": "hypothesis endpoint"
+        },
+        {
+          "id": "positive",
+          "manuscript": "For every `t n : Nat`\nAssume `0 < n`\nShow `0 < (t+1)*n`",
+          "reference": "∀ t n : Nat, 0 < n → 0 < (t+1)*n",
+          "candidate": "∀ i j : Nat, 0 < j → 0 < (i+1)*j",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "tina",
+      "source": "benchmarks/tasks.py at cb65bc7, tina_time and tina_step. Hand-written controlled readings, explicit hypotheses and counterfactual candidates. See benchmarks/README.md.",
+      "scope": "fragment",
+      "claims": [
+        {
+          "id": "time",
+          "manuscript": "For every `u s : Int`\nAssume `u ≤ s`\nFor every `k : Nat`\nShow `u - (k : Int) ≤ s`",
+          "reference": "∀ u s : Int, u ≤ s → ∀ k : Nat, u - (k : Int) ≤ s",
+          "candidate": "∀ u s : Int, u ≤ s → ∃ k : Nat, u - (k : Int) ≤ s",
+          "matches": false,
+          "discrepancy": "dependent quantifier"
+        },
+        {
+          "id": "step",
+          "manuscript": "For every `m d : Nat`\nShow `m + (d + 1) = m + d + 1`",
+          "reference": "∀ m d : Nat, m + (d + 1) = m + d + 1",
+          "candidate": "∀ a b : Nat, a + (b + 1) = a + b + 1",
+          "matches": true
+        }
+      ]
+    }
+  ]
+}
