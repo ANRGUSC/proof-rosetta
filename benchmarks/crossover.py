@@ -12,7 +12,7 @@ import sys
 import tempfile
 from time import perf_counter as now
 
-from compare import ROOT, VERSIONS, digest, setup, verify
+from compare import ROOT, VERSIONS, digest, setup, verify, generate
 import claims
 from claims.check import readings, READINGS_LOCK
 
@@ -30,7 +30,20 @@ def snapshot(tmp):
     return old
 
 
-def run(tmp, repeats, arms, output):
+def compact(record):
+    """Store repeat-identical proposal rows once, preserving every timing and check."""
+    if "proposals" in record:
+        return record
+    proposals = record["proposals"] = {}
+    for item in record["trials"]:
+        rows = item.pop("rows")
+        key = digest(json.dumps(rows, sort_keys=True).encode())
+        proposals.setdefault(key, rows)
+        item["proposals_sha256"] = key
+    return record
+
+
+def run(tmp, repeats, arms, output, index):
     old = snapshot(tmp)
     version = subprocess.check_output(["lean", "--version"], text=True).strip()
     package = tmp/"Trial"
@@ -53,6 +66,8 @@ def run(tmp, repeats, arms, output):
                 t = now()
                 if arm == "baseline":
                     rows = old.sweep(session, headers)
+                elif arm in ("batched", "batched-semantic"):
+                    rows = generate(arm, session, headers, index if arm=="batched-semantic" else None)
                 elif arm == "revised":
                     rows = proof_search.sweep(session, headers)
                 else:
@@ -91,6 +106,9 @@ def run(tmp, repeats, arms, output):
                   shared_setup_s=cold, summary=summary, cpu_s=sum(r.ru_utime+r.ru_stime for r in usage),
                   max_process_rss_kib=max(r.ru_maxrss for r in usage), trials=results,
                   llm_calls=0, input_tokens=0, output_tokens=0, model_cost_usd=0, interventions=0)
+    if index:
+        record["index_sha256"] = digest(index.read_bytes())
+    compact(record)
     with output.open("x") as f:
         print(json.dumps(record, ensure_ascii=False, indent=2), file=f)
 
@@ -99,9 +117,12 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("output",type=Path)
     p.add_argument("--repeats",type=int,default=3)
-    p.add_argument("--arms",nargs="+",default=["baseline","revised","30000"])
+    p.add_argument("--index", type=Path)
+    p.add_argument("--arms",nargs="+",default=["baseline","revised","10000"])
     args = p.parse_args()
     if args.output.exists() or args.repeats < 1 or len(set(args.arms)) != len(args.arms):
         p.error("Choose a fresh output, positive repeats and distinct arms")
+    if ("batched-semantic" in args.arms) != bool(args.index):
+        p.error("Use --index only with batched-semantic")
     with tempfile.TemporaryDirectory() as temp:
-        run(Path(temp), args.repeats, args.arms, args.output)
+        run(Path(temp), args.repeats, args.arms, args.output, args.index)

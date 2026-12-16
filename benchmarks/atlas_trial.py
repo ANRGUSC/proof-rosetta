@@ -26,7 +26,7 @@ PAPER = {
 }
 
 
-def trial(root, workers):
+def trial(root, workers, batched=False, index=None):
     start = time.perf_counter()
     pkg = root/"lean"
     (pkg/"Statements").mkdir(parents=True)
@@ -55,7 +55,7 @@ def trial(root, workers):
     (root/"project.json").write_text(json.dumps(project))
     locked = time.perf_counter()
     tasks = plan(root)
-    result = execute(tasks, workers=workers, quick=True,
+    result = execute(tasks, workers=workers, quick=not batched, batched=batched, index=index,
                      readings={"Bound": "For every `n f : Nat`\nAssume `n = 3*f+1`\nShow `2*f+1 ≤ n`"})
     generated = time.perf_counter()
     print(json.dumps(result, ensure_ascii=False), file=sys.stderr, flush=True)
@@ -77,7 +77,9 @@ def trial(root, workers):
         if item["statement"]["sha256"] != result["locks"][item["expected"]] or item.get("assumes"):
             raise ValueError("Lost statement lock or introduced assumptions")
     stop = time.perf_counter()
-    return dict(workers=workers, gate_s=locked-start, generation_and_check_s=generated-locked,
+    return dict(workers=workers, pool=result["pool"], batched=batched,
+                index_sha256=hashlib.sha256(index.read_bytes()).hexdigest() if index else None,
+                gate_s=locked-start, generation_and_check_s=generated-locked,
                 audit_s=stop-generated, total_s=stop-start, assembly=result["assembly"],
                 locks=result["locks"], verified={r["expected"]:r["axioms"] for r in proofs[:-1]},
                 used_by_parent=proofs[2].get("used_local_theorems"),
@@ -88,7 +90,11 @@ def trial(root, workers):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument("--batched", action="store_true")
+    parser.add_argument("--index", type=Path)
     parser.add_argument("--root", type=Path)
     args = parser.parse_args()
+    if args.index and not args.batched:
+        parser.error("Use --batched with --index")
     with tempfile.TemporaryDirectory() as tmp:
-        print(json.dumps(trial((args.root or Path(tmp)).resolve(), args.workers), indent=2))
+        print(json.dumps(trial((args.root or Path(tmp)).resolve(), args.workers, args.batched, args.index), indent=2))

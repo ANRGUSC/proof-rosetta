@@ -181,6 +181,10 @@ for line in sys.stdin:
             self.assertEqual(first["pool"]["starts"], 1)
             self.assertEqual(second["pool"]["starts"], 0)
             self.assertEqual(first["assembly"], second["assembly"])
+            limited = execute(plan, 2, pool=pool, backend="shared", quick=True, draft_heartbeats=10000)
+            self.assertEqual(limited["pool"]["draft_heartbeats"], 10000)
+            self.assertNotIn("maxHeartbeats", limited["assembly"])
+            self.assertEqual(limited["assembly"], first["assembly"])
             self.assertEqual(set(first["axioms"]), {"worker"+k for k in "ABC"})
             self.assertGreater(second["pool"]["context_hits"], 0)
             ctx = "theorem hidden : True := by trivial\n"

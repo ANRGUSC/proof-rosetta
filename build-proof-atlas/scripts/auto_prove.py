@@ -194,8 +194,15 @@ class LocalIndex:
 
 
 def execute(plan_data, workers=1, history=None, index=None, readings=None, quick=False,
-            *, backend="auto", pool=None, memory_mb=None, lean_threads=None):
+            *, backend="auto", pool=None, memory_mb=None, lean_threads=None,
+            batched=False, draft_heartbeats=None):
     """Run one locked plan. A supplied DraftPool can be kept warm across calls."""
+    if batched and quick:
+        raise ValueError("Choose either a quick sweep or batched refinement")
+    if draft_heartbeats is None and batched:
+        draft_heartbeats = 10000
+    if draft_heartbeats is not None and (type(draft_heartbeats) is not int or not 1000 <= draft_heartbeats <= 200000):
+        raise ValueError("Expected a draft budget of 1000–200000 heartbeats")
     tasks = plan_data["tasks"]
     packages = {t["package"] for t in tasks.values()}
     if len(packages) != 1:
@@ -227,6 +234,7 @@ def execute(plan_data, workers=1, history=None, index=None, readings=None, quick
     if set(closures) != tasks.keys():
         raise ValueError("Incomplete plan")
     cfg = resources(workers, backend, memory_mb, plan_data["waves"], quick, lean_threads)
+    cfg.update(batched=batched, draft_heartbeats=draft_heartbeats)
     if readings:
         alignment = "\n".join(f'example : {tasks[cid]["expected"]} = ({parse_reading(text)}) := rfl'
                               for cid, text in readings.items())
@@ -252,7 +260,8 @@ def execute(plan_data, workers=1, history=None, index=None, readings=None, quick
         locks = [tasks[k]["lock"] for k in chunk]
         fast = sweep(session, headers + negations, imports, context,
                      starts=starts + ["unfold " + tasks[k]["expected"] for k in chunk],
-                     hints=hints + ["¬ (" + h + ")" for h in hints], history=history, scope=locks)
+                     hints=hints + ["¬ (" + h + ")" for h in hints], history=history, scope=locks,
+                     heartbeats=draft_heartbeats)
         batch, retry = {}, []
         for i, cid in enumerate(chunk):
             result = fast[i]
@@ -262,12 +271,16 @@ def execute(plan_data, workers=1, history=None, index=None, readings=None, quick
                 retry.append(i)
             batch[cid] = result
         if retry:
-            from proof_search import refine
+            from proof_search import batch_refine, refine
+            method = batch_refine if batched else refine
+            source = index.get if isinstance(index, LocalIndex) else index
+            if not batched and isinstance(index, LocalIndex):
+                source = index.get()
             def select(items):
                 return [items[i] for i in retry]
-            refined = refine(session, select(headers), imports, context, starts=select(starts),
+            refined = method(session, select(headers), imports, context, starts=select(starts),
                              hints=select(hints), history=history, scopes=select(locks),
-                             index=index.get() if isinstance(index, LocalIndex) else index)
+                             index=source, **({"heartbeats": draft_heartbeats} if batched else {}))
             for i, result in zip(retry, refined):
                 result["attempts"] += fast[i]["attempts"]
                 batch[chunk[i]] = result
@@ -407,10 +420,14 @@ def request(args, claims, pool=None):
             raise ValueError("Build the specified index first")
         if not database:
             semantic = cache/"semantic.db"
-            database = semantic if semantic.is_file() else LocalIndex(package, cache/"index.db")
+            if semantic.is_file():
+                database = semantic
+            elif not getattr(args, "batched", False):
+                database = LocalIndex(package, cache/"index.db")
         result = execute(initial, args.workers, args.history or cache/"history.db", database,
                          json.loads(args.readings.read_bytes()) if args.readings else None, args.quick,
-                         backend=args.backend, memory_mb=args.memory_mb, pool=pool, lean_threads=args.lean_threads)
+                         backend=args.backend, memory_mb=args.memory_mb, pool=pool, lean_threads=args.lean_threads,
+                         batched=getattr(args, "batched", False), draft_heartbeats=getattr(args, "draft_heartbeats", None))
         if plan(root, claims) != initial:
             raise RuntimeError("Statement lock or plan changed during search")
         for cid, finding in result["correspondence"].items():
@@ -458,12 +475,17 @@ def main():
     cli.add_argument("--history", type=Path)
     cli.add_argument("--index", type=Path)
     cli.add_argument("--readings", type=Path)
-    cli.add_argument("--quick", action="store_true")
+    style = cli.add_mutually_exclusive_group()
+    style.add_argument("--quick", action="store_true")
+    style.add_argument("--batched", action="store_true", help="sweep, decomposition and retrieval without individual branching")
+    cli.add_argument("--draft-heartbeats", type=int, help="limit each initial sweep example (also batch refinement with --batched)")
     cli.add_argument("--run", action="store_true", help="Search the selected trusted Gate 1 statements")
     cli.add_argument("--repair-controlled", action="store_true",
                      help="Before search, repair eligible canonical-English drafts and relock dependents")
     cli.add_argument("--serve", action="store_true", help="read locked requests as JSON lines, reusing one pool")
     args = cli.parse_args()
+    if args.draft_heartbeats is not None and not 1000 <= args.draft_heartbeats <= 200000:
+        cli.error("--draft-heartbeats must be in 1000–200000")
     if args.repair_controlled and not args.run:
         cli.error("--repair-controlled requires --run")
     if args.serve and not args.run:

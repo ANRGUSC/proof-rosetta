@@ -8,7 +8,8 @@ Run these from the skill directory. Substitute the actual project path.
 
 ```sh
 python scripts/auto_prove.py PROJECT
-python scripts/auto_prove.py PROJECT --run --quick
+python scripts/auto_prove.py PROJECT --run --quick --draft-heartbeats 10000
+python scripts/auto_prove.py PROJECT --run --batched
 python scripts/auto_prove.py PROJECT --run --workers 2
 ```
 
@@ -38,6 +39,12 @@ Start [draft_lean.py](drafts.md) once. Supply a theorem header without the proof
 The sweep uses Lean's first successful complete tactic branch for each example in a single edit. The portfolio evaluates candidate strings on restored tactic states inside the virtual document. Every expansion backtracks to its parent. Unknown tactics are skipped. The beam retains positions with fewer and shorter goals, deduplicated by printed goal state. Printing can conflate states and lose search opportunities. Limits default to depth 2, width 2 and 42 attempts. For failed routes inspect the short next goal or request verbose traces. Branch states live only during one search. Server snapshots reuse common document prefixes between searches.
 
 Set `suggest` to true for exact? and apply? after cheap search stalls. The latter can report an admitted goal while suggesting incomplete steps. The helper checks the instantiated expressions for unresolved variables and admissions before accepting a candidate. For optional LeanHammer use an already installed, toolchain-compatible import and `hammer: true` in the portfolio. Check the project's network policy and the selected version's behavior first. No hammer is installed automatically. Replay suggested steps without search instrumentation. A suggestion that cannot pass the original audit stays open.
+
+## Choosing a search budget
+
+Use `--batched` on larger waves before individual branching. It tries the initial positive and negative sweep with a per-example budget of 10,000 heartbeats, passes only unresolved positives without a negation lead to an induction and case-split wave, and queries the index on the survivors. It uses a supplied index or the package's default semantic database, leaving construction of a missing lexical index to a full search. With no database the structural pass still runs. Partial results retain the original goal order. Re-run remaining goals with the ordinary portfolio before treating an unresolved goal as difficult. When comparing runs, use separate empty histories. A failed bounded attempt can reflect budget exhaustion.
+
+`--quick` runs the initial sweep only. Both switches are optional and mutually exclusive. `--draft-heartbeats N` accepts 1,000 to 200,000. It sets the initial draft budget and, in batched mode, both follow-up draft budgets. It never modifies the assembled proof, checker, import configuration or audit limits. Without the switches the original unbounded-by-CLI workflow remains available. JSONL sweeps take a numeric `heartbeats` field. See the [controlled comparisons](../../benchmarks/REPORT.md) for time, completion and scope.
 
 ## Index and reuse
 

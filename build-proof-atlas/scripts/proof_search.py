@@ -191,6 +191,54 @@ def decomposition(goal):
     return ts
 
 
+def batch_refine(session, headers, imports="import Std", context="", *, starts=None, hints=None,
+                 history=None, scopes=None, index=None, heartbeats=10000):
+    """Try induction before retrieval. Only unresolved goals pay the live query cost."""
+    n = len(headers)
+    starts, hints, scopes = starts or [""]*n, hints or headers, scopes or [""]*n
+    if not 1 <= n <= 128 or any(len(x) != n for x in (starts, hints, scopes)):
+        raise ValueError("Expected 1–128 aligned refinement inputs")
+    rows = sweep(session, headers, imports, context, starts=starts, hints=hints, history=history,
+                 scope=scopes, menus=[decomposition(g)+["solve_by_elim"] for g in hints],
+                 heartbeats=heartbeats)
+    for r in rows:
+        r.update(strategy="decomposition")
+    pending = [i for i, r in enumerate(rows) if not r["proof"]]
+    if not pending or index is None:
+        return rows
+    def select(items):
+        return [items[i] for i in pending]
+    db = open_index(index() if callable(index) else index)
+    if db is None:
+        return rows
+    if hasattr(db, "find_batch"):
+        hits = db.find_batch(session, select(headers), imports, context, starts=select(starts), limit=6)
+        method = "semantic"
+    else:
+        hits, method = [db.find(g, 6) for g in select(hints)], "lexical"
+    if len(hits) != len(pending):
+        raise ValueError("Misaligned retrieval results")
+    work, menus, groups = [], [], {}
+    for i, candidates in zip(pending, hits):
+        groups[i] = agent_context(hints[i], candidates)
+        rows[i].update(retrieval=method, premise_count=len(candidates),
+                       reasoning_context=groups[i])
+        options = premise_options(candidates)
+        if options:
+            work.append(i)
+            menus.append(options)
+    if work:
+        pending = work
+        extra = sweep(session, select(headers), imports, context, starts=select(starts),
+                      hints=select(hints), history=history, scope=select(scopes),
+                      menus=menus, heartbeats=heartbeats)
+        for i, r in zip(work, extra):
+            r.update(strategy="composition", retrieval=method, premise_count=rows[i]["premise_count"],
+                     attempts=r["attempts"]+rows[i]["attempts"], reasoning_context=groups[i])
+            rows[i] = r
+    return rows
+
+
 def refine(session, headers, imports="import Std", context="", *, starts=None, hints=None,
            history=None, scopes=None, index=None, mode="best_first"):
     """One batched live query and composition wave before individual branching."""

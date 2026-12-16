@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 VERSIONS = {"interactive": "706a99cf69746883e885e51cb51ec18950c9d4ca",
             "adaptive": "cb65bc73406d912baced0e2b7a6737fe84a9679c",
             "portfolio": "cb65bc73406d912baced0e2b7a6737fe84a9679c"}
-ARMS = [*VERSIONS, "grind", "revised", "structural", "lexical", "semantic"]
+ARMS = [*VERSIONS, "grind", "revised", "structural", "lexical", "semantic", "batched", "batched-semantic"]
 BASE = ["rfl", "assumption", "simp", "decide", "omega", "grind"]
 
 
@@ -60,10 +60,14 @@ def generate(arm, session, headers, idx):
     from proof_search import search, sweep
     if arm == "grind":
         return sweep(session, headers, menus=[["grind"] for h in headers])
-    rows = sweep(session, headers)
+    rows = (sweep(session, headers, heartbeats=10000) if arm.startswith("batched")
+            else sweep(session, headers))
     failures = [i for i, row in enumerate(rows) if not row["proof"]]
     todo = [headers[i] for i in failures]
-    if arm == "portfolio":
+    if arm.startswith("batched") and failures:
+        from proof_search import batch_refine
+        second = batch_refine(session, todo, index=idx)
+    elif arm == "portfolio":
         second = [search(session, h) for h in todo]
     elif arm in ("structural", "semantic", "lexical") and failures:
         from proof_search import refine
@@ -179,7 +183,7 @@ if __name__ == "__main__":
     p.add_argument("--dataset", choices=["claims", "probes"], default="claims")
     p.add_argument("--index", type=Path)
     a = p.parse_args()
-    if (a.arm in ("semantic", "lexical")) != bool(a.index):
+    if (a.arm in ("semantic", "lexical", "batched-semantic")) != bool(a.index):
         p.error("Only retrieval arms require --index")
     if a.output.exists():
         p.error("select an unused output")

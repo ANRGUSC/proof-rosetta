@@ -12,7 +12,7 @@ from draft_lean import Session
 from auto_prove import independent
 from premises import Index
 from proof_search import (History, agent_context, family, open_index, premise_options,
-                          refine, search, sweep)
+                          batch_refine, refine, search, sweep)
 
 
 class Refinement(unittest.TestCase):
@@ -56,6 +56,35 @@ class Refinement(unittest.TestCase):
             sweep(None, ["example : False"], menus=[["sorry"]])
         with self.assertRaises(ValueError):
             refine(None, ["example : False"], starts=["admit"])
+
+    def test_batched_residuals_are_scattered_to_the_right_goals(self):
+        session, db = MagicMock(), MagicMock()
+        headers = ["example : True", "example (n : Nat) : n + 0 = n", "example : False"]
+        db.find_batch.return_value = [[dict(name="Nat.add_zero", signature="Nat", references=[])], []]
+        def answer(text):
+            line = next(j for j,s in enumerate(text.splitlines()) if s.startswith("example "))
+            return {"diagnostics":[dict(message="ATLAS_PICK 0 0", severity=3,
+                                  range={"start":{"line":line+1}})]}
+        session.check.side_effect = answer
+        results = batch_refine(session, headers, index=lambda: db, heartbeats=9000)
+        self.assertEqual(db.find_batch.call_args.args[1], headers[1:])
+        self.assertEqual(session.check.call_count, 2)
+        self.assertEqual(results[0]["strategy"], "decomposition")
+        self.assertEqual(results[1]["proof"], ["apply Nat.add_zero"])
+        self.assertIsNone(results[2]["proof"])
+        self.assertEqual(results[2]["premise_count"], 0)
+        self.assertIn("set_option maxHeartbeats 9000 in", session.check.call_args.args[0])
+        self.assertNotIn("set_option", str(results[1]["proof"]))
+        with self.assertRaises(ValueError):
+            batch_refine(session, headers, index=lambda: db, heartbeats=True)
+
+    def test_batched_skips_index_on_complete_first_pass(self):
+        session, lazy_index = MagicMock(), MagicMock()
+        session.check.return_value = {"diagnostics":[dict(message="ATLAS_PICK 0 0", severity=3,
+                                                      range={"start":{"line":3}})]}
+        rows = batch_refine(session, ["example : True"], index=lazy_index)
+        self.assertIsNotNone(rows[0]["proof"])
+        lazy_index.assert_not_called()
 
     def test_retrieved_once_per_wave(self):
         db, session = MagicMock(), MagicMock()
