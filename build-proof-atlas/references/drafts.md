@@ -1,10 +1,11 @@
 # Interactive Lean drafts
 
-Run `python <skill>/scripts/draft_lean.py PACKAGE Proofs.Trial` once in a long-lived terminal after package setup. Use a trusted Lake package, since Lean can execute elaborators. Assign each worker its own process and module. The process accepts one JSON request per line on stdin and prints one JSON reply per line. Send full text with each edit. The file need not exist and the helper never writes the draft.
+Run `python <skill>/scripts/draft_lean.py PACKAGE Proofs.Trial` once in a long-lived terminal after package setup. Use a trusted Lake package, since Lean can execute elaborators. Assign each worker its own process and module. The process accepts one JSON request per line on stdin and prints one JSON reply per line. For individual checks send full text. The helper sends an incremental UTF-16 edit when the server advertises support. Group up to 256 checks in a `batch` array to share the pre/post package scans. For a single goal or wave use [sweep and portfolio requests](search.md). The file need not exist and the helper never writes the draft.
 
 ```jsonl
 {"text":"import Std\nexample (n : Nat) : n + 0 = 0 + n := by\n  rfl\n","goal":[2,2]}
 {"text":"import Std\nexample (n : Nat) : n + 0 = 0 + n := by\n  exact Nat.add_comm n 0\n"}
+{"batch":[{"text":"example : True := by trivial"},{"text":"example : 1 = 1 := by rfl"}]}
 {"search":"myLemma"}
 {"reset":true}
 ```

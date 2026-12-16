@@ -2,7 +2,7 @@
 name: build-proof-atlas
 description: Build or resume a source-linked Proof Rosetta site from a theory paper, open a four-view Proof Rosetta explorer and a live progress dashboard, and expose the distinction between paper claims, proof attempts and checked results.
 metadata:
-  version: "0.12.0"
+  version: "0.13.0"
 ---
 
 # Build a Proof Rosetta site
@@ -184,7 +184,9 @@ Save the decomposition as the first checkpoint. Give each reusable mathematical 
 
 When a new goal closely extends a checked result, give the proof author its declaration, statement and source location. Identify the changed hypothesis, dimension or conclusion. Include the earlier proof when a particular step carries over or the author needs to inspect how the result was obtained.
 
-**Optional live drafts.** After building dependencies in a trusted package, use [the interactive Lean helper](references/drafts.md) for repeated tactic edits, goal inspection and local declaration search. Treat all replies as exploratory. Save a candidate in the package, run the targeted build and perform the normal independent audit before claiming any result.
+**Run deterministic search first.** After Gate 1 and before spending model calls on tactics, run `python <skill>/scripts/auto_prove.py PROJECT` to inspect the dependency waves, shared shapes and statement risks. Compare every consequential premise, quantifier and boundary with the manuscript. Resolve translation errors before continuing. Run `python <skill>/scripts/auto_prove.py PROJECT --run` on trusted, in-scope work. Add `--quick` for quick triage, and select explicit claim IDs when needed. Use [automated proof search](references/search.md) for independent reading checks, local retrieval, history and worker controls. The default is one worker. Parallelize substantial independent arguments when memory permits. Reuse the assembled draft only after checking its lock. Integrate it in the tracked package and run the full existing audit, correspondence and CI workflow.
+
+For unresolved helper lemmas, keep [the Lean draft server](references/drafts.md) alive. Start with a sweep, then a portfolio with the smallest relevant imports, goal and candidate premises. Read compact failures before requesting verbose diagnostics. Escalate to mathematical reasoning on remaining obstacles. If search is unsupported, continue with targeted builds and the existing independent audit. Drafts never count as receipts.
 
 For a suspected false statement, follow [Checked negations](references/refutations.md). Preserve the original target, check a theorem proving its negation under strict axioms, and route the boundary case and dependent claims for review. Reserve `refuted` for that audited result.
 
