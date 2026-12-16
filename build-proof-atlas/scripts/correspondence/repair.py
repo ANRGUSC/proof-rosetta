@@ -4,7 +4,7 @@ from .compare import compare
 from .language import from_english
 
 
-def converge(source, candidate, validate=None):
+def converge(source, candidate, validate=None, *, smt=False):
     """Monotone clause repair. Validate a fresh parse at every step and retain failed attempts."""
     visited, history = set(), []
     original = candidate
@@ -13,10 +13,14 @@ def converge(source, candidate, validate=None):
         if key in visited:
             return None, history + [dict(reason="repeated candidate", statement=key)]
         visited.add(key)
-        d = compare(source, candidate)
+        d = compare(source, candidate, smt=smt)
         history.append(dict(statement=key, status=d["status"], diagnostics=d["diagnostics"],
                             counterexamples=d["counterexamples"]))
         if d["status"] in ("identical", "normalized"):
+            if d["status"] == "normalized" and candidate != original:
+                # After an actual discrepancy, restore the exact surface operation order too.
+                candidate = source
+                continue
             if validate is None or validate(candidate):
                 return candidate, history
             history[-1]["reason"] = "independent replay failed"

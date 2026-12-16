@@ -73,6 +73,22 @@ def certify(rows, batches, failures):
     try:
         result = replay(p, checks, timeout=360)
     except ValueError as e:
+        # Attribute diagnostics by source span. Replay every surviving theorem afresh.
+        start, remaining = header().count("\n")+1, []
+        if any(n < start for n in getattr(e, "lines", {})):
+            raise  # The shared theory failed. No individual row can remedy this.
+        for row in rows:
+            i, source, _ = row
+            stop = start + source.count("\n")
+            errors = [msg for line, msg in getattr(e,"lines",{}).items() if start <= line < stop]
+            if errors:
+                failures[str(i)] = errors[0]
+            else:
+                remaining.append(row)
+            start = stop
+        if len(remaining) < len(rows):
+            certify(remaining, batches, failures)
+            return
         if len(rows) == 1:
             failures[str(rows[0][0])] = str(e)[:600]
             return
@@ -85,6 +101,9 @@ def certify(rows, batches, failures):
 
 
 def run(split, *, lean=False, smt=False, size=80, limit=None):
+    checker = {p.name:digest(p.read_bytes()) for p in sorted(
+                    (HERE.parents[1]/"build-proof-atlas/scripts/correspondence").glob("*"))
+                    if p.suffix in (".lean", ".py")}
     data = list(getattr(corpus, split)())[:limit]
     labels = [r["drift"] for r in data]
     arms = {k: [] for k in ("text", "alpha", "shape", "search", "combined")}
@@ -112,14 +131,14 @@ def run(split, *, lean=False, smt=False, size=80, limit=None):
         arms["shape"].append("flag" if d["diagnostics"] else "pass")
         arms["search"].append("flag" if d["counterexamples"] else "defer")
         if decision == "flag":
-            fixed, history = converge(a, b)
+            fixed, history = converge(a, b, smt=smt)
             if fixed and fixed.lean() == a.lean():
                 repaired.append(i)
         if split == "mutations" and parse(ref) != a:
             raise AssertionError("corpus source inconsistency")
         if lean:
             snippet, names = generate(i, a, b, d)
-            if split in ("blind", "prospective"):
+            if split in ("blind", "prospective", "hard"):
                 # Trusted benchmark inputs, screened by the closed parser above. Verify the
                 # actual Lean expressions too, independently of tokenization and precedence.
                 for side, raw in (("paper", ref), ("candidate", cand)):
@@ -135,7 +154,7 @@ def run(split, *, lean=False, smt=False, size=80, limit=None):
                 names.append(f"mutant{i}")
                 proof_tests.append(i)
             jobs.append((i, snippet, names))
-        if split in ("historical", "blind", "prospective") or decision != ("flag" if labels[i] else "pass"):
+        if split in ("historical", "blind", "prospective", "hard") or decision != ("flag" if labels[i] else "pass"):
             observations.append(dict(id=i, family=row["family"], decision=decision,
                                      examples=d["counterexamples"], issues=d["diagnostics"],
                                      concerns=d["concerns"], tested=d["tested"]))
@@ -150,9 +169,7 @@ def run(split, *, lean=False, smt=False, size=80, limit=None):
     primary = arms["kernel" if lean else "combined"]
     return dict(split=split, count=len(data), drift=sum(labels),
                 dataset_sha256=digest(json.dumps(data, sort_keys=True).encode()),
-                checker_sha256={p.name:digest(p.read_bytes()) for p in sorted(
-                    (HERE.parents[1]/"build-proof-atlas/scripts/correspondence").glob("*"))
-                    if p.suffix in (".lean", ".py")},
+                checker_sha256=checker,
                 smt=smt, metrics={k:score(labels, arm) for k, arm in arms.items()},
                 paired_vs_final={k:paired(labels, arm, primary) for k, arm in arms.items()},
                 exact_repairs=sum(labels[i] for i in repaired), spurious_repairs=sum(not labels[i] for i in repaired),
@@ -166,7 +183,7 @@ def run(split, *, lean=False, smt=False, size=80, limit=None):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
-    cli.add_argument("split", choices=["historical", "mutations", "transfer", "blind", "prospective"])
+    cli.add_argument("split", choices=["historical", "mutations", "transfer", "blind", "prospective", "hard"])
     cli.add_argument("output", type=Path)
     cli.add_argument("--lean", action="store_true")
     cli.add_argument("--smt", action="store_true")

@@ -170,7 +170,7 @@ def assess(root, project, claim, work, audit, *, sources=None, smt=False, comman
         result.update(d)
         if (d["status"] == "different" and origin == "controlled manuscript" and not transport
                 and not (set(left.names) == set(right.names) and left.names != right.names)):
-            fixed, history = converge(left, right)
+            fixed, history = converge(left, right, smt=smt)
             result["revisions"] = history
             if fixed:
                 result["proposal"] = fixed.lean()

@@ -170,3 +170,65 @@ class Evidence(unittest.TestCase):
         text,names = kernel.generate(1,a,a,compare(a,a),"Target")
         with self.assertRaises(ValueError):
             kernel.replay(kernel.header()+"def Target : Prop := True\n"+text, names)
+
+
+class TrustBoundary(unittest.TestCase):
+    def test_context(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            tex = (r"Throughout assume positive radii." "\n" r"\label{eq:base} x=1" "\n"
+                   r"\begin{theorem}\label{th}Use \eqref{eq:base} and \ref{missing}.\end{theorem}")
+            (root/"p.tex").write_text(tex)
+            p = dict(tex=[dict(path="p.tex",sha256=hashlib.sha256(tex.encode()).hexdigest())],
+                     environments=["theorem"])
+            c, = atlas.manuscript_claims(root,p)
+            d = workflow.assess(root,p,c,{},None)
+            self.assertEqual(d["context"]["missing_or_ambiguous"],["missing"])
+            self.assertEqual([a["line"] for a in d["context"]["anchors"]],[1,2])
+            self.assertFalse(d["controlled_match"])
+
+    def test_transport(self):
+        from correspondence.transport import adapt
+        src = parse("∀ n k : Nat, n < k")
+        c,proof = adapt(src, "∀ k n : Nat, n < k")
+        self.assertEqual(src,c)
+        self.assertIn("fun h",proof)
+        other,proof = adapt(src,"∃ k : Nat, ∀ n : Nat, n < k")
+        self.assertIsNone(proof)
+        self.assertNotEqual(src,other)
+        c,proof = adapt(src,"∀ k : Nat, 0 < k → ∃ n : Nat, n < k")
+        self.assertIn("moveWitness",proof)
+        self.assertEqual(c,parse("∀ k : Nat, ∃ n : Nat, 0 < k → n < k"))
+        with self.assertRaises(ValueError):
+            adapt(src,"∀ k : Nat, n < k → ∃ n : Nat, n < k")
+
+    def test_unsupported_never_proved(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            c=dict(id="q",line=1,kind="theorem",file="q",excerpt="Then True.")
+            d=workflow.assess(root,{},c,{},None)
+            self.assertFalse(d["controlled_match"])
+            self.assertEqual(d["status"],"unresolved")
+            self.assertNotIn("kernel",d)
+
+    def test_scope_formatter(self):
+        tree=["For every","x0",["term",0,"Type"],["Assume","h1",["term",1,"P x0"],
+              ["Both",["term",2,"Q x0"],["Not",["term",3,"R x0"]]]]]
+        self.assertEqual(workflow.describe(tree),
+                         "For every x0 : Type\n  Assume h1 : P x0\n    Both\n      Q x0\n      Not\n        R x0")
+
+    @unittest.skipUnless(os.getenv("ELAN_TOOLCHAIN"), "requires Lean")
+    def test_polymorphic_scope_in_audit_query(self):
+        import subprocess
+        import audit_lean
+        source = """import Lean
+def Hard : Prop := ∀ (α : Type) (x : α), x = x → ∃ y : α, let t := y; t = x ∧ (True ↔ ¬False)
+namespace _ProofAtlasBatch_0_statement
+""" + audit_lean.STATEMENT_QUERY.replace("__LOCAL__", "[]").replace(
+            "__ROOT__", '"Hard"').replace("__DEFAULTS__", "[]") + "\nend _ProofAtlasBatch_0_statement\n"
+        p = subprocess.run(["lean","--stdin"],input=source,capture_output=True,text=True)
+        self.assertEqual(p.returncode,0,p.stdout+p.stderr)
+        r,_ = audit_lean._parse_statement_record_output(p.stdout,"Main.lean","Hard",{})
+        reading = workflow.describe(r["scope_tree"])
+        for key in ("For every", "Assume", "There exists", "Define", "Both", "If and only if","Not"):
+            self.assertIn(key, reading)

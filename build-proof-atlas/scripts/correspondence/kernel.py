@@ -81,10 +81,18 @@ def generate(i, left, right, report, expected=None, transport=None):
             def pair(field):
                 return "("+" ↔ ".join(render(getattr(c, field), left.slots, domain=c.domain)
                                       for c in (left, right))+")"
-            tactic = ("first | rfl | omega | (rw [squareOrder]; omega) "
-                      "| (rw [nonzeroProduct]; omega) "
-                      "| (rw [prodBefore]) | (simp only [Nat.mul_comm] <;> omega) "
-                      "| (simp only [Nat.mul_add, twicePairs]; grind) | grind")
+            tactic = ("solve | rfl | omega | (rw [squareOrder]; omega) "
+                      "| (rw [nonzeroProduct]; omega) | (rw [prodBefore]) "
+                      "| (rw [productSign]) | (rw [squareResidue]) | (rw [upperDiv]) "
+                      "| (rw [Nat.add_mod_right]) | (rw [powerDifference]) "
+                      "| (rw [cubeOrder]; omega) | (rw [squaresPositive]) "
+                      "| (exact iff_true_intro (remRange _ _)) "
+                      "| (rw [Nat.div_lt_iff_lt_mul (by decide)]; grind) "
+                      "| (rw [productBound, Nat.pow_two]) | (rw [Nat.mul_sub, Nat.sub_le_iff_le_add]; grind) "
+                      "| (rw [sqSub, Nat.mul_add, Nat.mul_one]) "
+                      "| (rw [Nat.add_mul, Nat.one_mul]; omega) "
+                      "| grind | (simp only [Nat.mul_comm] <;> omega) "
+                      "| (simp only [Nat.mul_add, twicePairs] <;> grind)")
             guard = "rfl" if left.guards == right.guards else "simp only [and_true] <;> ("+tactic+")"
             pr = ("by\n  " + (f"intro {binders}\n  " if binders else "") +
                   f"change {pair('guard')} ∧ {pair('output')}\n  " +

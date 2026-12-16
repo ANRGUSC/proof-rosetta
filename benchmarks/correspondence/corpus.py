@@ -91,3 +91,7 @@ def blind():
 
 def prospective():
     return json.loads(Path(__file__).with_name("prospective.json").read_bytes())
+
+
+def hard():
+    return json.loads(Path(__file__).with_name("hard-blind.json").read_bytes())
