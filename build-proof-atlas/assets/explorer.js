@@ -34,13 +34,16 @@ function fillList(selected) {
   const list=document.querySelector("#claim-list"), term=document.querySelector("#search").value.toLowerCase().trim();
   list.replaceChildren();
   for (const c of claims.values()) {
-    if (!(c.reference+" "+c.title+" "+c.id).toLowerCase().includes(term)) continue;
+    const terms = [c.reference,c.title,c.id,c.audit_bindings?.expected,c.draft_search?.outcome,
+      c.draft_search?.retrieval,c.draft_search?.strategy,c.comparison_status,c.verification.label];
+    if (!terms.join(" ").toLowerCase().includes(term)) continue;
     const a=link("",route(c.id),"claim-choice");
     a.append(el("small",c.reference),el("span",c.title));
     if(c.verification.strategy_badge || c.verification.axiom_ledger?.length) a.append(el("small",c.verification.label,"status"));
     else if(c.verification.evidence) a.append(el("small","✓ Machine verified on GitHub","verified-badge"));
     else a.append(el("small", [c.verification.label, c.verification.remote].filter(Boolean).join(" · ")));
     if(c.verification.approval) a.append(el("small",c.verification.approval,c.verification.approved?"approval approved":"approval"));
+    if(c.draft_search) a.append(el("small","Draft search · "+c.draft_search.outcome,"draft-link"));
     if(c.id===selected) a.setAttribute("aria-current","page");
     list.append(a);
   }
@@ -49,10 +52,76 @@ function fillList(selected) {
 function relations(c, reverse=false) {
   return data.dependencies.filter(e=>reverse?e.prerequisite===c.id:e.claim===c.id);
 }
+function evidenceView(c) {
+  const draft=c.draft_search, binding=c.audit_bindings;
+  if(draft) {
+    const note=el("section",null,"draft-note");
+    note.append(el("strong","Draft search · "+draft.outcome));
+    const facts=[];
+    if(draft.strategy) facts.push(draft.strategy.replace("_"," ")+" search");
+    if(draft.retrieval) facts.push(draft.retrieval+" retrieval");
+    for(const [key,label] of [["attempts","Attempts"],["cycles","Cycles"],["premise_count","Premises retrieved"]]){
+      if(draft[key]!==undefined) facts.push(label+" "+draft[key]);
+    }
+    if(draft.elapsed_ms!==undefined) facts.push("Final search "+draft.elapsed_ms+" ms");
+    if(facts.length) note.append(el("p",facts.join(" · ")));
+    note.append(el("p","This run targeted the same statement. A draft alone cannot establish a proof or a refutation."),
+      link("Run details","progress.html#draft-search"));
+    pane.append(note);
+  }
+  if(binding) {
+    const evidence=el("details",null,"audit-binding");
+    evidence.append(el("summary","Statement and comparison · "+binding.expected),el("p",c.comparison_status));
+    if(c.verification.needs_author_confirmation) evidence.append(el("p","Needs author confirmation."));
+    for(const item of c.verification.needs_author_confirmation_via || []) {
+      const line=el("p","Confirmation pending on ");
+      line.append(link(item.reference,item.review_url));
+      evidence.append(line);
+    }
+    const metrics=c.proof_metrics || {}, facts=[];
+    for(const [key,label] of [["checked_lean_loc","Checked lines"],["reachable_local_theorems","Local theorems"],
+                             ["reachable_local_defs","Local definitions"]]) {
+      if(metrics[key]!==undefined) facts.push(label+" "+metrics[key]);
+    }
+    if(facts.length) evidence.append(el("p",facts.join(" · ")));
+    if(c.audit_scope) evidence.append(el("p",[c.audit_scope,c.axiom_profile].filter(Boolean).join(" · ")));
+    for(const [key,label] of [["toolchain","Toolchain"],["statement","Statement SHA-256"],
+                              ["paper","Manuscript binding"],["manifest","Lake manifest SHA-256"]]){
+      if(binding[key]){
+        const line=el("p");
+        line.append(el("b",label+" "),el("code",binding[key]));
+        evidence.append(line);
+      }
+    }
+    for(const item of c.unfolded_signatures || []) {
+      evidence.append(el("p",item.name+" · "+item.file),el("pre",item.pp_no_notation));
+    }
+    evidence.append(link("Review the readings side by side",c.verification.review_url));
+    pane.append(evidence);
+  }
+  const edges=relations(c);
+  if(edges.length) {
+    const details=el("details",null,"audit-binding");
+    details.append(el("summary","Prerequisites · "+edges.length));
+    for(const edge of edges) {
+      const dep=claims.get(edge.prerequisite);
+      const line=el("p");
+      line.append(link(dep.reference+" · "+dep.title,route(dep.id,"lean")),
+        document.createTextNode(" · "+edge.grounding_label+" · "+dep.verification.label));
+      if(edge.lean_refs?.length) line.append(el("br"),el("code",edge.lean_refs.join(", ")));
+      details.append(line);
+    }
+    pane.append(details);
+  }
+}
 function proofView(c,view) {
   pane.append(el("small",c.reference),el("h2",c.title));
+  const live=el("div",null,"reader-activity");
+  live.dataset.claim=c.id;
+  live.append(el("span",null,"claim-activity"));
+  pane.append(live);
   const v=c.verification;
-  if(v.review_url) pane.append(link("Review this claim",v.review_url,"graph-link"));
+  if(v.review_url) pane.append(link("Review this claim",v.review_url,"graph-link"),document.createTextNode(" · "));
   for(const [key,title] of [["stronger_result","Lean proves more"],["author_scope","Author’s scope note"]]){
     if(v[key]){
       const note=el("aside",null,"scope-note");
@@ -145,13 +214,15 @@ function proofView(c,view) {
     if(c.log) checks.append(link("Lean run log",c.log));
     if(v.remote && !v.evidence) checks.append(link(v.remote,v.url));
     pane.append(checks);
+    evidenceView(c);
     if(c.hypotheses){
       // The audit derived this proposition from the statement and checked the example proves it.
       const note=el("p","The hypotheses can hold. ","muted");
       note.append(el("code",c.hypotheses.declaration),document.createTextNode(" proves:"));
       pane.append(note,el("pre",c.hypotheses.proposition));
     } else if(c.audit_log) pane.append(el("p","No checked example shows the hypotheses can hold.","muted"));
-    if(c.scope || !v.refutation) pane.append(rich(c.scope || "No Lean formalization has been selected for this claim."));
+    if(c.scope) pane.append(rich(c.scope));
+    else if(!c.audit_bindings && !v.refutation && !c.audit_log) pane.append(el("p","No Lean formalization has been selected for this claim."));
     if(c.subproofs?.length){
       const list=el("ol");
       for(const part of c.subproofs){

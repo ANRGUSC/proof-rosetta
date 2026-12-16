@@ -3735,7 +3735,49 @@ def release_check(root):
     )
 
 
-def build(root, *, ci_receipt=None, commit=None, artifact_id=None):
+def _dependency_queue(entries, impact):
+    """Rank unresolved prerequisites by the number of distinct downstream results."""
+    ranked = sorted((e for e in entries if e["id"] in impact and sum(impact[e["id"]])),
+                    key=lambda e: impact[e["id"]], reverse=True)
+    if not ranked:
+        return ""
+    rows = []
+    for e in ranked[:5]:
+        headline, total = impact[e["id"]]
+        href = "proofs/index.html#/graph/" + quote(e["id"], safe="")
+        rows.append(f'<li><a href="{href}">{esc(e["reference"])} · {esc(e["title"])}</a>'
+                    f' · {total} downstream result{"s" if total != 1 else ""}, {headline} headline</li>')
+    return (f'<details class="dependency-queue"><summary>Unresolved prerequisites · {len(ranked)}</summary>'
+            f'<p>Showing {len(rows)} by the number of unfinished headline results downstream, then all unfinished '
+            'results. A recorded dependency can be indirect or specific to the manuscript argument.</p>'
+            '<ul>' + "".join(rows) + '</ul></details>')
+
+
+def _inventory_controls(summary, has_search):
+    coverage = []
+    for key, label in (("headline", "Headline results"), ("supporting", "Supporting results")):
+        bucket = summary[key]
+        if total := bucket["total"]:
+            closed = bucket["unconditionally_closed"] + bucket["closed_with_cited_axioms"]
+            coverage.append(f'<div><span>{label}</span> <b>{closed} / {total} closed</b>'
+                            f'<progress value="{closed}" max="{total}" aria-label="{label} closed"></progress></div>')
+    search = ('<option value="reported">In draft search</option>'
+              '<option value="candidate">Proof candidate</option>'
+              '<option value="stalled">Blocked or no candidate</option>' if has_search else '')
+    return ('<div class="coverage">' + ''.join(coverage) + '</div>'
+            '<div id="inventory-controls" hidden>'
+            '<label>Find a claim<input type="search" id="inventory-query" placeholder="Title, label or number"></label>'
+            '<label>Show<select id="inventory-filter">'
+            '<option value="">All claims</option><option value="headline">Headline results</option>'
+            '<option value="supporting">Supporting results</option><option value="conjecture">Conjectures</option>'
+            '<option value="open">Open or partial</option><option value="conditional">Conditional</option>'
+            '<option value="closed">Closed</option><option value="refuted">Checked negations</option>'
+            '<option value="attention">Needs attention</option>' + search + '</select></label>'
+            '<button type="button" id="inventory-reset">Reset</button>'
+            '<output id="inventory-count" aria-live="polite"></output></div>')
+
+
+def build(root, *, ci_receipt=None, commit=None, artifact_id=None, search_report=None):
     p = json.loads((root / "project.json").read_text(encoding="utf-8-sig"))
     ci = github_verification(p, ci_receipt, commit)
     if p["schema_version"] != 1 or not p["environments"]:
@@ -3788,7 +3830,11 @@ def build(root, *, ci_receipt=None, commit=None, artifact_id=None):
         status = w.get("status", "open")
         if status not in {"refuted", "open", "drafted", "blocked", "attempted", "conditional", "closed"}:
             raise ValueError(f"{cid}: unsupported checkpoint status {status}")
-        entry = {**c, **m, **w}
+        entry = {**c, **m, **w, "id": cid}
+        # Evidence and telemetry are derived below, never accepted from notes.
+        for key in ("draft_search", "audit_bindings", "audit_scope", "comparison_status",
+                    "unfolded_signatures", "proof_metrics", "axiom_profile"):
+            entry.pop(key, None)
         proof_loc, proof_exc = resolve_detached_proof(root, m)
         if proof_loc:
             entry["proof_location"] = proof_loc
@@ -3883,6 +3929,11 @@ def build(root, *, ci_receipt=None, commit=None, artifact_id=None):
                             undistilled=undistilled, supplement_url=supp_url,
                             step_verification=step_verif, detached_proof=(proof_loc, proof_exc))
         entry["proof_alignment"] = rd["proof_alignment"]
+        entry["comparison_status"] = "Correspondence under review" if rd["disputed"] else rd["assessment"]
+        if active_audit and rd["view"]["bindings"].get("statement"):
+            entry["audit_bindings"] = rd["view"]["bindings"]
+            entry["audit_scope"] = ("Statement only" if statement_checked else
+                                    "Conditional proof" if is_conditional else "Proof")
         rd["page"] = entry.get("page")
         rd["sources"] = reviews.exact_sources(root,w,active_audit) if active_audit else []
         rd["witness"] = reviews.witness_source(root,w,active_audit) if active_audit else None
@@ -4023,6 +4074,18 @@ def build(root, *, ci_receipt=None, commit=None, artifact_id=None):
             label=label,
         ))
 
+    # A draft report is an optional annotation. No fields flow into review or verification.
+    search_section = ""
+    if search_report is not None:
+        import search_view
+        locks = {r["claim"]["id"]: r["entry"]["audit_bindings"]["statement"]
+                 for r in built_records if "audit_bindings" in r["entry"]}
+        report = search_view.project_report(search_report, locks)
+        search_section = search_view.dashboard(report)
+        for entry in entries:
+            if entry["id"] in report["rows"]:
+                entry["draft_search"] = report["rows"][entry["id"]]
+
     # Cross-reference kernel-extracted Lean constant closures against reader.json dependencies.
     grounded_edges, per_claim_deps, dag_grounding = ground_claim_dependencies(claims, built_records, edges)
     for edge in grounded_edges:
@@ -4041,7 +4104,10 @@ def build(root, *, ci_receipt=None, commit=None, artifact_id=None):
         supp_path.unlink()
 
     # Propagate Needs author confirmation from unattended quick-mode readings to transitive dependents.
-    direct_confirm = {rd["id"] for rd in review_entries if rd.get("needs_author_confirmation")}
+    # Reuse the transitive walk below. Cycles and shared paths count each result once.
+    impact = {e["id"]: [0, 0] for e in entries if e["resolution"] not in
+              ("unconditionally_closed", "closed_with_cited_axioms", "refuted")}
+    direct_confirm = [rd["id"] for rd in review_entries if rd.get("needs_author_confirmation")]
     for rec in built_records:
         c = rec["claim"]
         entry = rec["entry"]
@@ -4058,7 +4124,11 @@ def build(root, *, ci_receipt=None, commit=None, artifact_id=None):
                 continue
             visited.add(cur)
             stack.extend(prereqs_by_cid.get(cur, ()))
-        via_ids = [u for u in (e["id"] for e in entries) if u in visited and u in direct_confirm]
+        if cid in impact and rec["tier"] != "conjecture":
+            for dep in impact.keys() & visited:
+                impact[dep][0] += rec["tier"] == "headline"
+                impact[dep][1] += 1
+        via_ids = [u for u in direct_confirm if u in visited]
         via_items = [dict(id=u, reference=_claim_ref_label(u, by_id, notes), review_url=reviews.review_url(u))
                      for u in via_ids]
         rd["needs_author_confirmation_via"] = via_items
@@ -4096,7 +4166,26 @@ def build(root, *, ci_receipt=None, commit=None, artifact_id=None):
                           'GitHub artifact (sign-in required)</a>')
         elif "remote" in verification:
             badge += f' · <a href="{esc(verification["url"])}">{esc(verification["remote"])}</a>'
-        rows.append(f'<li data-claim="{esc(cid)}"><a href="{url}">{esc(entry["reference"])} · {esc(c["title"])}</a> · {esc(entry["status"])}{badge}{target}<span class="claim-activity"></span></li>')
+        groups = [rec["tier"]]
+        if rec["resolution"] == "refuted":
+            groups.append("refuted")
+        elif rec["is_conditional"]:
+            groups.append("conditional")
+        elif checked and not rd["disputed"]:
+            groups.append("closed")
+        else:
+            groups.append("open")
+        if rd["needs_attention"] or rd["disputed"] or rd["needs_author_confirmation"] or via_items:
+            groups.append("attention")
+        if draft := entry.get("draft_search"):
+            groups.append("reported")
+            if draft["outcome"] == "Proof candidate":
+                groups.append("candidate")
+            elif draft["outcome"] in ("No candidate", "Blocked"):
+                groups.append("stalled")
+            badge += f' · <a class="draft-link" href="{url}?view=lean">Draft search · {esc(draft["outcome"])}</a>'
+        tags = esc(" ".join(groups))
+        rows.append(f'<li data-claim="{esc(cid)}" data-groups="{tags}"><a href="{url}">{esc(entry["reference"])} · {esc(c["title"])}</a> · {esc(entry["status"])}{badge}{target}<span class="claim-activity"></span></li>')
     if ci:
         (output / "logs").mkdir(exist_ok=True)
         atomic(output / "logs/lean-verification.json", Path(ci_receipt).read_bytes())
@@ -4141,7 +4230,15 @@ def build(root, *, ci_receipt=None, commit=None, artifact_id=None):
         content = esc(paragraph.lstrip("# ").strip())
         sections.append(f"<{tag}>" + re.sub(r"`([^`]+)`", r"<code>\1</code>", content) + f"</{tag}>")
     atomic(output/"guide.html", review_web.document("How to use this atlas","".join(sections),"./"))
-    dashboard = heading + f'<section id="claim-inventory" data-feed="{esc(feed)}"><h2>Claim inventory</h2><p><strong>Authorized proof work</strong><br>{esc(scope)}</p><p><a href="guide.html">How to use this atlas</a> · <a href="review.html">Review queue</a></p><p>{closed_results} of {total_results} stated results closed{pending}</p><ol>' + "".join(rows) + '</ol></section>' + active
+    dashboard = (heading + search_section +
+                 f'<section id="claim-inventory" data-feed="{esc(feed)}"><h2>Claim inventory</h2>'
+                 f'<p><strong>Authorized proof work</strong><br>{esc(scope)}</p>'
+                 '<p><a href="guide.html">How to use this atlas</a> · <a href="review.html">Review queue</a>'
+                 ' · <a href="VERIFICATION.md">Verification manifest</a></p>'
+                 f'<p>{closed_results} of {total_results} stated results closed{pending}</p>'
+                 + _dependency_queue(entries, impact)
+                 + _inventory_controls(summary, bool(search_section))
+                 + '<ol>' + "".join(rows) + '</ol></section>' + active)
     payload = dict(title=p["title"], focus=focus, claims=entries, dependencies=grounded_edges,
                    dag_grounding=dag_grounding,
                    macros=materials.get("macros", {}), summary=summary, backlog=backlog,
@@ -4161,7 +4258,7 @@ def build(root, *, ci_receipt=None, commit=None, artifact_id=None):
             mark = f'<span class="marks">{mark}<a class="status approval approved" href="{esc(v["review_url"])}">{esc(v["approval"])}</a></span>'
         contents.append(f'<li><a class="toc-claim" href="{link}"><small>{esc(entry["reference"])}</small>'
                         f'<strong>{esc(entry["title"])}</strong></a>{mark}</li>')
-    explorer = (template.replace("__MAST__", mast).replace("__TITLE__", esc(p["title"]))
+    explorer = (template.replace("__FEED__", esc(feed)).replace("__MAST__", mast).replace("__TITLE__", esc(p["title"]))
                 .replace("__SHORT_TITLE__", esc(short_title)).replace("__BYLINE__", byline)
                 .replace("__FEATURE__", feature).replace("__COUNT__", str(len(entries)))
                 .replace("__CONTENTS__", "".join(contents)))
@@ -4234,6 +4331,8 @@ if __name__ == "__main__":
     parser.add_argument("--write", action="store_true", help="handoff: write/update HANDOFF.md in the project root")
     parser.add_argument("--ci-receipt", type=Path, help="Evidence downloaded from the trusted Lean workflow")
     parser.add_argument("--commit", help="Git revision being rendered")
+    parser.add_argument("--search-report", type=Path,
+                        help="build: show aggregate and per-claim draft metrics from one auto_prove.py --run JSON file")
     parser.add_argument("--artifact-id", type=int, help="ID of the GitHub artifact containing the supplied CI receipt")
     parser.add_argument("--no-open", action="store_true")
     parser.add_argument("--port", type=int, default=0)
@@ -4258,6 +4357,8 @@ if __name__ == "__main__":
     parser.add_argument("--no-verify-original",action="store_true",help="add-edit: skip verifying that --edit-original appears verbatim in bound TeX sources")
     add_workflow_options(parser)
     args = parser.parse_args()
+    if args.search_report and args.operation != "build":
+        parser.error("Use --search-report only with build")
     if (args.lean_proof_generation or args.lean_proof_review) and args.operation not in ("init", "configure"):
         parser.error("Use init or configure to select proof generation and review settings")
     try:
@@ -4443,6 +4544,7 @@ if __name__ == "__main__":
                 build_local(root_path)
             print(json.dumps({"key": key, "updated": changed, "entry": entry}, ensure_ascii=False, indent=2))
         else:
-            build(args.project.resolve(), ci_receipt=args.ci_receipt, commit=args.commit, artifact_id=args.artifact_id)
+            build(args.project.resolve(), ci_receipt=args.ci_receipt, commit=args.commit,
+                  artifact_id=args.artifact_id, search_report=args.search_report)
     except (ValueError, KeyError, OSError) as exc:
         sys.exit(f"Proof Rosetta: {exc}")

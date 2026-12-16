@@ -193,13 +193,16 @@ function graphView(selected) {
     (isolated.length?" Claims without arrows have no recorded dependencies or dependents.":""),"graph-caption"));
 
   inspector.append(el("small",selected.reference),el("h3",selected.title),rich(selected.summary||"No English summary recorded."),link("All proofs →",route(selected.id),"graph-read"));
+  inspector.append(el("p",selected.verification.label),link("Lean and evidence",route(selected.id,"lean")));
+  if(selected.draft_search) inspector.append(el("p","Draft search · "+selected.draft_search.outcome,"draft-link"));
   for(const [reverse,label] of [[false,"Depends on"],[true,"Used by"]]){
     const section=el("div",null,"graph-relation");
     const items=dependencies.filter(e=>reverse?e.prerequisite===selected.id:e.claim===selected.id);section.append(el("h4",label+" ("+items.length+")"));
     for(const e of items){
       const c=nodes.get(reverse?e.claim:e.prerequisite);
       if(c.citation){section.append(el("b",c.reference+" · "+c.title),el("p",c.citation));continue;}
-      section.append(link(c.reference+" · "+c.title,route(c.id,"english",true)),el("p",e.reason));
+      section.append(link(c.reference+" · "+c.title,route(c.id,"english",true)),
+        el("p",[e.grounding_label,c.verification.label,e.reason].filter(Boolean).join(" · ")));
     }
     if(!items.length)section.append(el("p","No recorded links."));
     inspector.append(section);

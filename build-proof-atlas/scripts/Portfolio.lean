@@ -13,7 +13,7 @@ private structure Node where
   score : Nat
 
 -- Branches share elaborated imports, theorem header, local context and tactic prefixes.
-elab "atlas_portfolio " depth:num width:num budget:num xs:str,+ : tactic => do
+elab "atlas_portfolio " depth:num width:num budget:num best:num xs:str,+ : tactic => do
   let roots ← getUnsolvedGoals
   let initial ← goalsText
   let start ← Tactic.saveState
@@ -24,9 +24,15 @@ elab "atlas_portfolio " depth:num width:num budget:num xs:str,+ : tactic => do
   let candidates ← xs.getElems.mapM fun x => do
     let t := x.getString
     return (t, Parser.runParserCategory (← getEnv) `tactic t)
-  for _ in [:depth.getNat] do
-    let mut next : Array Node := #[]
-    for node in frontier do
+  -- A beam expands one depth at a time. Best-first retains competing siblings
+  -- across depths, always expanding the lightest pending state next.
+  let priority := best.getNat != 0
+  let iterations := if priority then budget.getNat else depth.getNat
+  for _ in [:iterations] do
+    let take := if priority then 1 else frontier.size
+    let mut next := frontier.extract take frontier.size
+    for node in frontier.extract 0 take do
+      if node.path.size >= depth.getNat then continue
       for (t, parsed) in candidates do
         if trace.size >= budget.getNat || solution.isSome then break
         node.saved.restore true
@@ -58,7 +64,9 @@ elab "atlas_portfolio " depth:num width:num budget:num xs:str,+ : tactic => do
                   seen := seen.push remaining
                   status := "progress"
                   detail := remaining
-                  next := next.push ⟨← Tactic.saveState, path, gs.length * 100 + remaining.length⟩
+                  if path.size < depth.getNat then
+                    let penalty := if priority then path.size * 8 else 0
+                    next := next.push ⟨← Tactic.saveState, path, gs.length * 100 + remaining.length + penalty⟩
           catch e =>
             detail := (← e.toMessageData.toString)
         trace := trace.push <| Json.mkObj [

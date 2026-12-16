@@ -74,7 +74,10 @@ def declarations(src):
 
 
 class Index:
-    def __init__(self, path):
+    def __init__(self, path, readonly=False):
+        if readonly:
+            self.db = sqlite3.connect(Path(path).resolve().as_uri()+"?mode=ro", uri=True, timeout=30)
+            return
         self.db = sqlite3.connect(path, timeout=30)
         self.db.executescript("""
         CREATE TABLE IF NOT EXISTS files (path TEXT PRIMARY KEY, stamp TEXT);

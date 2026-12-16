@@ -1,0 +1,463 @@
+{
+  "arm": "revised",
+  "dataset": "claims",
+  "readings_lock": "50a1a78c8c97c0b6a4a627bddf02be09cea3b79b9fdd93905c4cd8168789a0f8",
+  "revision": null,
+  "script_hashes": {
+    "Pool.lean": "304fea2d2b68868b630e2a7c1d138e882b8fad72226f1932731eed31d8a91a35",
+    "Portfolio.lean": "70cfe5ccfe30ecb40808e1ce0f3a76c8e1876e12ff2dce1d90b1029414fc65ec",
+    "Semantic.lean": "9eb2cf0b302fa834ce175d66cead36aaf40d3cad2ddd397e9a94255639a184c8",
+    "SemanticExport.lean": "083f34e95ea3e8bc5c957dd9dbb44024b6684be969e8bac408e474fd46f2d3a8",
+    "activity.py": "b0473d64f72692699d017491d649e652d45d900787f63f7cb372bb1cce99e894",
+    "alignment.py": "9f9ff99b24c06621af738773ed3e9d2f85d5302b540dacc98c28e65e20465f59",
+    "atlas.py": "7e1829e29dd4720484cef6484aba4c23a929af2a7881bada7f9ff31a56baa0f1",
+    "audit_lean.py": "2ef123c04d6d3bd0b1f906b4b8768167173a1174b19e67d99965147456d735ac",
+    "author_review.py": "5783940fd4fcd0d12b9101cf7c6c0caaab58d668fc45b8fe0d6c4898512bcaa1",
+    "auto_prove.py": "5a0764fa9dbfa9183831ec5046cf78a31cb42d4c2fe7b83c53073f8c6e220e10",
+    "check_lean.py": "0fde298aa84be63e1be292b12942edd47b7859e43dcf96b73914bf9ae154e5d0",
+    "draft_lean.py": "85a4874cda95622b5837355962f113de26cdfb68a78484d959b16069daf0f1de",
+    "hosting.py": "e21d3e0a1aa84e8871ec77be9655273b5488901c4c8c8e8bf04790d3ccdb30f1",
+    "import_arxiv.py": "357a53956522f56ab2451728af2e6c11393ad7ad0fb1ecd05540aa5d758ff53c",
+    "manuscript_edits.py": "d74ea96932a18c12789daf547cdb7e5bc85b027ed97c182445c1f3512f9c7f25",
+    "pool.py": "e1b557b3dede04a278483d8738bf067beae3bc73d978599f27a41f12394ddd69",
+    "premises.py": "374254c78cce30297fca500035a67c36e4b697602e28dce95ba9a8a219ea96dd",
+    "preview.py": "44987ce65adb46aedc536c8ad03b1785fa38fee90e8a8b3c6b3c968a3efc0556",
+    "proof_search.py": "54446e31a3e52ab60aff4a7cfae11b2c52c0e44acb452bbba674c53e099cb1fc",
+    "review_web.py": "a007995b0af54eae84de306bc8adc59bee241487d38d7c280e7255299a984855",
+    "search_view.py": "4e3aa3fbd5bd4ca60fe69eeb6f10b00076528e25c0e90837d8aee9ce1e48e306",
+    "semantic.py": "6903b9170cb37f94c334ee9bdfac1ebaa670bf91b56ea22ed35564938fd69234",
+    "verify_ci.py": "a74bbbc4b443a67ab9f07c72f76c2ab35f0461a0aef5eed2f1a7a38654fb7e3c"
+  },
+  "input_sha256": "3d67f09b733614c1cca0e8da563afc139b8865a28139ca2117cc367e2e46ec01",
+  "index_sha256": null,
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "python": "3.12.16",
+  "lean_threads": "2",
+  "setup_s": 79.70467619899864,
+  "search_s": 25.62577805500041,
+  "verify_s": 12.244874075997359,
+  "cold_total_s": 117.66611998499866,
+  "warm_total_s": 37.87065213099777,
+  "cpu_s": 49.638252,
+  "max_process_rss_kib": 668336,
+  "wire_sent_bytes": 21972,
+  "assembly_hashes": [
+    "b299588f5930f586a8835efaa324d07616290d4c3326a97ba6ca531540420149"
+  ],
+  "llm_calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "model_cost_usd": 0,
+  "interventions": 0,
+  "verified": 18,
+  "attempts": 203,
+  "proof_bytes": 356,
+  "rows": [
+    {
+      "proof": null,
+      "attempts": 8,
+      "strategy": "sweep",
+      "id": "markov_snoc",
+      "decl": "prTrial0",
+      "header": "theorem prTrial0 (xs : List Bool) (n : Nat) (h : xs.length = n + 1) : ∃ (y : List Bool) (b : Bool), y.length = n ∧ xs = y ++ [b]",
+      "verified": false,
+      "type": "∀ (x : List Bool) k, x.length = Nat.succ k → ∃ (p : List Bool) (v : Bool), p.length = k ∧ x = p ++ [v]"
+    },
+    {
+      "proof": [
+        "grind"
+      ],
+      "attempts": 8,
+      "strategy": "sweep",
+      "id": "markov_word",
+      "decl": "prTrial1",
+      "header": "theorem prTrial1 (W : Type) (f : W → List Bool) (ih : ∀ u v, f u = f v → u = v) (a b : Bool) (u v : W) (h : a :: f u = b :: f v) : (a, u) = (b, v)",
+      "verified": true,
+      "type": "∀ (X : Type) (encode : X → List Bool), (∀ x y, encode x = encode y → x = y) → ∀ (i j : Bool) (x y : X), List.cons i (encode x) = List.cons j (encode y) → (i,x) = (j,y)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "proof": [
+        "grind"
+      ],
+      "attempts": 9,
+      "strategy": "sweep",
+      "id": "markov_indicator",
+      "decl": "prTrial2",
+      "header": "theorem prTrial2 (x y : List Bool) (f : List Bool → Int) : (if y = x then f y else 0) = f y * (if x = y then 1 else 0)",
+      "verified": true,
+      "type": "∀ (u v : List Bool) (payoff : List Bool → Int), (if v = u then payoff v else 0) = payoff v * (if u = v then 1 else 0)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "proof": [
+        "grind"
+      ],
+      "attempts": 8,
+      "strategy": "sweep",
+      "id": "markov_tensor",
+      "decl": "prTrial3",
+      "header": "theorem prTrial3 (i j : Bool) (x y : List Bool) : (if i = j then (1 : Int) else 0) * (if x = y then 1 else 0) = (if i :: x = j :: y then 1 else 0)",
+      "verified": true,
+      "type": "∀ (a b : Bool) (s t : List Bool), (if a = b then (1 : Int) else 0) * (if s = t then 1 else 0) = (if List.cons a s = List.cons b t then 1 else 0)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "proof": [
+        "omega"
+      ],
+      "attempts": 1,
+      "strategy": "sweep",
+      "id": "markov_branch",
+      "decl": "prTrial4",
+      "header": "theorem prTrial4 (m a b : Int) (pos : 0 < m) (split : a + b = m) : 0 < a ∨ 0 < b",
+      "verified": true,
+      "type": "∀ (parent left right : Int), 0 < parent → left + right = parent → 0 < left ∨ 0 < right",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "proof": null,
+      "attempts": 9,
+      "strategy": "sweep",
+      "id": "markov_path",
+      "decl": "prTrial5",
+      "header": "theorem prTrial5 (m : List Bool → Int) (split : ∀ w, m (w ++ [false]) + m (w ++ [true]) = m w) (base : 0 < m []) (n : Nat) : ∃ y : List Bool, y.length = n ∧ 0 < m y",
+      "verified": false,
+      "type": "∀ (weight : List Bool → Int), (∀ u, weight (u ++ [false]) + weight (u ++ [true]) = weight u) → weight [] > 0 → ∀ k : Nat, ∃ u : List Bool, u.length = k ∧ weight u > 0"
+    },
+    {
+      "proof": null,
+      "attempts": 8,
+      "strategy": "sweep",
+      "id": "markov_marginal",
+      "decl": "prTrial6",
+      "header": "theorem prTrial6 (m : List Bool → Int) (split : ∀ w, m (w ++ [false]) + m (w ++ [true]) = m w) (n k : Nat) (le : k ≤ n) (ok : ∀ y : List Bool, y.length = n → 0 ≤ m y) : ∀ y : List Bool, y.length = k → 0 ≤ m y",
+      "verified": false,
+      "type": "∀ (weight : List Bool → Int), (∀ u, weight (u ++ [false]) + weight (u ++ [true]) = weight u) → ∀ (long short : Nat), short ≤ long → (∀ u : List Bool, u.length = long → weight u ≥ 0) → ∀ v : List Bool, v.length = short → weight v ≥ 0"
+    },
+    {
+      "proof": [
+        "grind"
+      ],
+      "attempts": 9,
+      "strategy": "sweep",
+      "id": "markov_early",
+      "decl": "prTrial7",
+      "header": "theorem prTrial7 (m : List Bool → Int) (w : List Bool) (j n : Nat) (len : w.length = j) (before : j < n) (ok : ∀ y : List Bool, y.length ≤ n + 1 → 0 ≤ m y) (zero : ∀ b : Bool, m (w ++ [b]) = 0 → ∃ c : Bool, m (w ++ [b] ++ [c]) < 0) : ∀ b : Bool, 0 < m (w ++ [b])",
+      "verified": true,
+      "type": "∀ (weight : List Bool → Int) (u : List Bool) (i k : Nat), u.length = i → i < k → (∀ v : List Bool, v.length ≤ k.succ → weight v ≥ 0) → (∀ b, weight (u ++ [b]) = 0 → ∃ c, weight ((u ++ [b]) ++ [c]) < 0) → ∀ b, weight (u ++ [b]) > 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "proof": null,
+      "attempts": 8,
+      "strategy": "sweep",
+      "id": "markov_orbit",
+      "decl": "prTrial8",
+      "header": "theorem prTrial8 (A : Type) (P : A → Prop) (H O : Nat → A) (f : A → A) (start : H 0 = O 0) (iter : ∀ i, O (i + 1) = f (O i)) (step : ∀ i, (∀ j, j ≤ i → P (H j)) → H (i + 1) = f (H i)) (n : Nat) (before : ∀ j, j < n → P (H j)) : H n = O n",
+      "verified": false,
+      "type": "∀ (X : Type) (safe : X → Prop) (h a : Nat → X) (tick : X → X), h 0 = a 0 → (∀ i, a (Nat.succ i) = tick (a i)) → (∀ i, (∀ j ≤ i, safe (h j)) → h (Nat.succ i) = tick (h i)) → ∀ k, (∀ j < k, safe (h j)) → h k = a k"
+    },
+    {
+      "proof": null,
+      "attempts": 8,
+      "strategy": "sweep",
+      "id": "markov_back",
+      "decl": "prTrial9",
+      "header": "theorem prTrial9 (A : Type) (P : A → Prop) (H O : Nat → A) (agree : ∀ k, (∀ j, j < k → P (H j)) → H k = O k) (n : Nat) (before : ∀ j, j < n → P (O j)) : ∀ j, j < n → P (H j)",
+      "verified": false,
+      "type": "∀ (X : Type) (safe : X → Prop) (h a : Nat → X), (∀ n, (∀ i < n, safe (h i)) → h n = a n) → ∀ n, (∀ i < n, safe (a i)) → ∀ i < n, safe (h i)"
+    },
+    {
+      "proof": null,
+      "attempts": 9,
+      "strategy": "sweep",
+      "id": "markov_pole",
+      "decl": "prTrial10",
+      "header": "theorem prTrial10 (A : Type) (P : A → Prop) (H O : Nat → A) (f : A → A) (start : H 0 = O 0) (iter : ∀ i, O (i + 1) = f (O i)) (step : ∀ i, (∀ j, j ≤ i → P (H j)) → H (i + 1) = f (H i)) (Q : A → Prop) (n : Nat) : ((∀ j, j < n → P (H j)) ∧ Q (H n)) ↔ ((∀ j, j < n → P (O j)) ∧ Q (O n))",
+      "verified": false,
+      "type": "∀ (X : Type) (safe : X → Prop) (h a : Nat → X) (tick : X → X), h 0 = a 0 → (∀ i, a (Nat.succ i) = tick (a i)) → (∀ i, (∀ j ≤ i, safe (h j)) → h (Nat.succ i) = tick (h i)) → ∀ (terminal : X → Prop) (k : Nat), (((∀ j < k, safe (h j)) ∧ terminal (h k)) ↔ ((∀ j < k, safe (a j)) ∧ terminal (a k)))"
+    },
+    {
+      "proof": null,
+      "attempts": 9,
+      "strategy": "sweep",
+      "id": "markov_threshold",
+      "decl": "prTrial11",
+      "header": "theorem prTrial11 (P : Nat → Prop) (a : Nat → Int) (z : Int) (spec : ∀ n, P n ↔ ((∀ j, j < n → a j < z) ∧ a n ≤ z)) : (∀ n, P n) ↔ ∀ j, a j < z",
+      "verified": false,
+      "type": "∀ (feasible : Nat → Prop) (orbit : Nat → Int) (cap : Int), (∀ k, feasible k ↔ ((∀ i < k, orbit i < cap) ∧ orbit k ≤ cap)) → ((∀ k, feasible k) ↔ ∀ k, orbit k < cap)"
+    },
+    {
+      "proof": null,
+      "attempts": 9,
+      "strategy": "sweep",
+      "id": "markov_drift",
+      "decl": "prTrial12",
+      "header": "theorem prTrial12 (f : Nat → Nat) (d : Nat) (inc : ∀ k, f k + d ≤ f (k + 1)) (n : Nat) : n * d ≤ f n",
+      "verified": false,
+      "type": "∀ (a : Nat → Nat) (step : Nat), (∀ i, a i + step ≤ a (Nat.succ i)) → ∀ i, i * step ≤ a i"
+    },
+    {
+      "proof": null,
+      "attempts": 9,
+      "strategy": "sweep",
+      "id": "markov_cross",
+      "decl": "prTrial13",
+      "header": "theorem prTrial13 (f : Nat → Nat) (z d : Nat) (pos : 0 < d) (inc : ∀ k, f k < z → f k + d ≤ f (k + 1)) : ∃ n, z ≤ f n",
+      "verified": false,
+      "type": "∀ (a : Nat → Nat) (cap step : Nat), step > 0 → (∀ i, a i < cap → a i + step ≤ a (Nat.succ i)) → ∃ i, a i ≥ cap"
+    },
+    {
+      "proof": [
+        "omega"
+      ],
+      "attempts": 1,
+      "strategy": "sweep",
+      "id": "tina_time_step",
+      "decl": "prTrial14",
+      "header": "theorem prTrial14 (t : Int) (k : Nat) : t - ((k + 1 : Nat) : Int) + 1 = t - (k : Int)",
+      "verified": true,
+      "type": "∀ (now : Int) (lag : Nat), now - (lag.succ : Int) + 1 = now - (lag : Int)",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "proof": [
+        "omega"
+      ],
+      "attempts": 1,
+      "strategy": "sweep",
+      "id": "tina_filtration",
+      "decl": "prTrial15",
+      "header": "theorem prTrial15 (t : Int) (j k : Nat) (h : j < k) : t - (k : Int) ≤ t - (j : Int) - 1",
+      "verified": true,
+      "type": "∀ (now : Int) (offset lag : Nat), offset < lag → now - (lag : Int) ≤ (now - (offset : Int)) - 1",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "proof": null,
+      "attempts": 13,
+      "strategy": "sweep",
+      "id": "tina_innovations",
+      "decl": "prTrial16",
+      "header": "theorem prTrial16 (x e : Int → Int) (c t : Int) (recursion : ∀ s, x (s + 1) = c * x s + e (s + 1)) (k : Nat) : x t - c ^ k * x (t - (k : Int)) = ((List.range k).map (fun (j : Nat) => c ^ j * e (t - (j : Int)))).sum",
+      "verified": false,
+      "type": "∀ (state noise : Int → Int) (rate now : Int), (∀ t, state (t + 1) = rate * state t + noise (t + 1)) → ∀ delay : Nat, state now - rate ^ delay * state (now - (delay : Int)) = List.sum (List.map (fun (i : Nat) => rate ^ i * noise (now - (i : Int))) (List.range delay))"
+    },
+    {
+      "proof": [
+        "rw [← Int.pow_mul, Nat.mul_comm]"
+      ],
+      "attempts": 4,
+      "strategy": "sweep",
+      "id": "tina_weight",
+      "decl": "prTrial17",
+      "header": "theorem prTrial17 (c : Int) (k : Nat) : (c ^ k) ^ 2 = c ^ (2 * k)",
+      "verified": true,
+      "type": "∀ (rate : Int) (lag : Nat), (rate ^ lag) ^ 2 = rate ^ (2 * lag)",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "proof": [
+        "apply Nat.pow_le_pow_left <;> omega"
+      ],
+      "attempts": 5,
+      "strategy": "sweep",
+      "id": "tina_moment",
+      "decl": "prTrial18",
+      "header": "theorem prTrial18 (ε y p : Nat) (h : ε < y) : ε ^ p ≤ y ^ p",
+      "verified": true,
+      "type": "∀ (threshold magnitude degree : Nat), magnitude > threshold → magnitude ^ degree ≥ threshold ^ degree",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "proof": [
+        "omega"
+      ],
+      "attempts": 1,
+      "strategy": "sweep",
+      "id": "tina_floor",
+      "decl": "prTrial19",
+      "header": "theorem prTrial19 (a b : Int) (lo : 2 * a ≤ b) (hi : b < 2 * a + 2) : b = 2 * a ∨ b = 2 * a + 1",
+      "verified": true,
+      "type": "∀ (floor1 floor2 : Int), floor2 ≥ 2 * floor1 → floor2 < 2 * floor1 + 2 → floor2 = 2 * floor1 ∨ floor2 = 2 * floor1 + 1",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "proof": [
+        "simp only [Int.pow_succ] <;> grind"
+      ],
+      "attempts": 5,
+      "strategy": "sweep",
+      "id": "tina_grid",
+      "decl": "prTrial20",
+      "header": "theorem prTrial20 (N : Nat) (q : Int) (n : Nat) (lo : -(N : Int) * 2 ^ n ≤ q) (hi : q < (N : Int) * 2 ^ n) : -(N : Int) * 2 ^ (n + 1) ≤ 2 * q ∧ 2 * q < (N : Int) * 2 ^ (n + 1)",
+      "verified": true,
+      "type": "∀ (bound : Nat) (i : Int) (k : Nat), -(bound : Int) * 2 ^ k ≤ i → i < (bound : Int) * 2 ^ k → -(bound : Int) * 2 ^ k.succ ≤ 2 * i ∧ 2 * i < (bound : Int) * 2 ^ k.succ",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "proof": [
+        "exact Nat.exists_eq_add_of_le (by omega)"
+      ],
+      "attempts": 4,
+      "strategy": "sweep",
+      "id": "tina_tail",
+      "decl": "prTrial21",
+      "header": "theorem prTrial21 (m n : Nat) (hmn : m ≤ n) : ∃ d : Nat, n = m + d",
+      "verified": true,
+      "type": "∀ (first last : Nat), first ≤ last → ∃ offset, last = first + offset",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "proof": [
+        "grind"
+      ],
+      "attempts": 12,
+      "strategy": "sweep",
+      "id": "tina_grid_width",
+      "decl": "prTrial22",
+      "header": "theorem prTrial22 (N n : Nat) : ((N + 1 : Nat) : Int) * 2 ^ n - -((N + 1 : Nat) : Int) * 2 ^ n = ((2 * (N + 1) * 2 ^ n : Nat) : Int)",
+      "verified": true,
+      "type": "∀ (r k : Nat), (r.succ : Int) * 2 ^ k - (-(r.succ : Int)) * 2 ^ k = ((2 * r.succ * 2 ^ k : Nat) : Int)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "proof": [
+        "grind"
+      ],
+      "attempts": 10,
+      "strategy": "sweep",
+      "id": "tina_aggregate",
+      "decl": "prTrial23",
+      "header": "theorem prTrial23 (q g n : Int) : (q + g) * (q + g * (n - 1)) = q * (q + g * n) + g ^ 2 * (n - 1)",
+      "verified": true,
+      "type": "∀ (base coupling size : Int), (base + coupling) * (base + coupling * (size - 1)) = base * (base + coupling * size) + coupling ^ 2 * (size - 1)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "proof": [
+        "grind"
+      ],
+      "attempts": 10,
+      "strategy": "sweep",
+      "id": "tina_factor",
+      "decl": "prTrial24",
+      "header": "theorem prTrial24 (q a b n : Int) : b ^ 2 * (q + a * n) - a ^ 2 * (q + b * n) = (b - a) * (q * (a + b) + n * a * b)",
+      "verified": true,
+      "type": "∀ (q lo hi size : Int), hi ^ 2 * (q + lo * size) - lo ^ 2 * (q + hi * size) = (hi - lo) * (q * (lo + hi) + size * lo * hi)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "proof": [
+        "apply Int.mul_pos <;> (repeat' first | omega | apply Int.mul_pos | apply Int.mul_nonneg | apply Int.add_pos_of_pos_of_nonneg | apply Int.add_nonneg)"
+      ],
+      "attempts": 4,
+      "strategy": "sweep",
+      "id": "tina_product",
+      "decl": "prTrial25",
+      "header": "theorem prTrial25 (q a b n : Int) (hq : 0 < q) (ha : 0 ≤ a) (hab : a < b) (hn : 0 ≤ n) : 0 < (b - a) * (q * (a + b) + n * a * b)",
+      "verified": true,
+      "type": "∀ (q lo hi size : Int), q > 0 → lo ≥ 0 → hi > lo → size ≥ 0 → (hi - lo) * (q * (lo + hi) + size * lo * hi) > 0",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "proof": null,
+      "attempts": 12,
+      "strategy": "sweep",
+      "id": "tina_monotone",
+      "decl": "prTrial26",
+      "header": "theorem prTrial26 (q a b n : Int) (hq : 0 < q) (ha : 0 ≤ a) (hab : a < b) (hn : 0 ≤ n) : a ^ 2 * (q + b * n) < b ^ 2 * (q + a * n)",
+      "verified": false,
+      "type": "∀ (q lo hi size : Int), q > 0 → lo ≥ 0 → hi > lo → size ≥ 0 → hi ^ 2 * (q + lo * size) > lo ^ 2 * (q + hi * size)"
+    },
+    {
+      "proof": [
+        "grind"
+      ],
+      "attempts": 8,
+      "strategy": "sweep",
+      "id": "tina_optimizer",
+      "decl": "prTrial27",
+      "header": "theorem prTrial27 (A : Type) (I : A → Prop) (g : A → Int) (r s : A) (hr : I r) (hs : I s) (maximal : ∀ x, I x → g x ≤ g r) (strict : ∀ x, I x → x ≠ s → g x < g s) : r = s",
+      "verified": true,
+      "type": "∀ (X : Type) (ok : X → Prop) (gain : X → Int) (chosen winner : X), ok chosen → ok winner → (∀ y, ok y → gain chosen ≥ gain y) → (∀ y, ok y → y ≠ winner → gain winner > gain y) → chosen = winner",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "proof": [
+        "omega"
+      ],
+      "attempts": 1,
+      "strategy": "sweep",
+      "id": "tina_gap",
+      "decl": "prTrial28",
+      "header": "theorem prTrial28 (D r s : Int) (a b : Int → Int) (hr : r ≤ D) (hs : 0 ≤ s) (left : 0 < r → 0 ≤ a r) (right : s < D → b s ≤ 0) (order : a s ≤ b s) (anti : s < r → a r < a s) : r ≤ s",
+      "verified": true,
+      "type": "∀ (ceiling old new : Int) (gap gap' : Int → Int), ceiling ≥ old → new ≥ 0 → (old > 0 → gap old ≥ 0) → (new < ceiling → gap' new ≤ 0) → gap' new ≥ gap new → (new < old → gap old < gap new) → old ≤ new",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import queue
 import re
+import signal
 import subprocess
 import sqlite3
 import sys
@@ -25,7 +26,9 @@ def snapshot(root, document):
                     "lean-toolchain", "lake-manifest.json", "lakefile.toml")):
                 stat = path.stat()
                 files[path] = (stat.st_mtime_ns, stat.st_ctime_ns, stat.st_size, stat.st_ino)
-    for path in (root / ".lake/build/lib/lean").rglob("*.olean"):
+    for path in (root / ".lake/build/lib/lean").rglob("*"):
+        if not path.name.endswith((".olean", ".olean.private", ".olean.server", ".ir")):
+            continue
         stat = path.stat()
         files[path] = (stat.st_mtime_ns, stat.st_ctime_ns, stat.st_size, stat.st_ino)
     return files
@@ -53,7 +56,7 @@ def raise_io(error):
     raise error
 
 
-def read_frames(stream, messages):
+def read_frames(stream, messages, session):
     try:
         while True:
             size = None
@@ -68,13 +71,14 @@ def read_frames(stream, messages):
                     size = int(value)
             if not size:
                 raise ValueError("Missing LSP message size")
+            session.received_bytes += size
             messages.put(json.loads(stream.read(size)))
     except (EOFError, ValueError, OSError) as exc:
         messages.put(RuntimeError(str(exc)))
 
 
 class Session:
-    def __init__(self, root, module, timeout=90):
+    def __init__(self, root, module, timeout=90, threads=None):
         if not re.fullmatch(r"[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*", module):
             raise ValueError("Expected a Lean module name")
         self.root = root.resolve()
@@ -86,7 +90,8 @@ class Session:
         self.proc = None
         self.serial = 0
         self.previous = ""
-        self.sent_bytes = 0
+        self.sent_bytes = self.received_bytes = self.starts = 0
+        self.threads = threads
 
     def close(self):
         proc = self.proc
@@ -100,7 +105,13 @@ class Session:
         except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired):
             # Also handle a timed-out or crashed language server.
             if proc.poll() is None:
-                proc.kill()
+                if os.name == "posix":
+                    try:
+                        os.killpg(proc.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+                else:
+                    proc.kill()
         finally:
             self.proc = None
             proc.wait()
@@ -154,9 +165,13 @@ class Session:
             raise RuntimeError("Run draft_lean.py inside WSL for Linux document URIs")
         self.state, self.version = state, 0
         self.messages = queue.Queue()
+        self.starts += 1
+        if self.threads:
+            env["LEAN_NUM_THREADS"] = str(self.threads)
         self.proc = subprocess.Popen([*lake, "env", "lean", "--server", "-Dserver.reportDelayMs=0"],
+                                     start_new_session=os.name == "posix",
                                      cwd=self.root, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE)
-        self.reader = threading.Thread(target=read_frames, args=(self.proc.stdout, self.messages), daemon=True)
+        self.reader = threading.Thread(target=read_frames, args=(self.proc.stdout, self.messages, self), daemon=True)
         self.reader.start()
         init = self.request("initialize", dict(processId=None, rootUri=self.root.as_uri(), capabilities={}))
         sync = init["capabilities"].get("textDocumentSync")
