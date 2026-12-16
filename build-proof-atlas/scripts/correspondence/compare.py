@@ -279,6 +279,17 @@ def compare(left, right, *, budget=144, smt=False, timeout=200):
                   counterexamples=[], tested=0, feasible={}, diagnostics=[])
     if left.prefix != right.prefix:
         report.update(status="different", diagnostics=["quantifier order, count or domain changed"])
+        if (len(left.prefix) == len(right.prefix) and left.domain != right.domain and
+                all(q == "∀" for q,_ in left.prefix+right.prefix)):
+            signed = left if left.domain == "Int" else right
+            report["natural_extension"] = "paper" if signed == right else "candidate"
+            for vals in itertools.islice(itertools.product((0,1,2,-1), repeat=len(signed.prefix)), budget*4):
+                if min(vals) >= 0:
+                    continue
+                report["tested"] += 1
+                if evaluate(signed.guard,vals,"Int"):
+                    report["negative_input"] = list(vals)
+                    break
         return report
     same = left.guards == right.guards and left.output == right.output
     match = all(norm(a, left.domain) == norm(b, right.domain)
@@ -288,16 +299,19 @@ def compare(left, right, *, budget=144, smt=False, timeout=200):
 
     def test(e, method):
         report["tested"] += 1
+        admitted = None
         for field, (a, b) in zip(("inputs", "output"), projections):
             x = evaluate(a, e, left.domain)
             y = evaluate(b, e, right.domain)
             if field == "inputs":
+                admitted = [x,y]
                 for key, val in (("paper", x), ("lean", y)):
                     if val:
                         report["feasible"].setdefault(key, list(e))
             if x != y:
-                found.setdefault((field, x), dict(role=field, assignment=list(e), paper=x, lean=y,
-                                                  method=method))
+                # Preserve an in-domain witness even if an easier off-domain one came first.
+                found.setdefault((field, x, all(admitted)), dict(
+                    role=field, assignment=list(e), paper=x, lean=y, admitted=admitted, method=method))
     if budget:
         for env in samples(left, right, budget):
             test(env, "enumeration/boundary/random")

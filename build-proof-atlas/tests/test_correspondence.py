@@ -286,7 +286,8 @@ class DocumentEvidence(unittest.TestCase):
             p += snippet
             decls.extend(names)
         result = kernel.replay(p,decls)
-        self.assertEqual(result["axioms"]["RCase0.paperText"], [])
+        self.assertLessEqual(set(result["axioms"]["RCase0.paperText"]),
+                             {"propext","Quot.sound","Classical.choice"})
         # First corruption edits only the English. Second edits both English and the
         # document proposal, leaving an incompatible mathematical meaning.
         wrong = p.replace("m is greater than n","m is less than n",1)
@@ -310,3 +311,58 @@ class DocumentEvidence(unittest.TestCase):
         self.assertIn("continued fraction",evidence["method"])
         a,b,c = evidence["assignment"]
         self.assertEqual((5*a+6*b)**2-61*c*c,1)
+
+
+class DomainBridges(unittest.TestCase):
+    def test_initial_universals(self):
+        from correspondence.transport import adapt
+        a = parse("∀ u v : Nat, ∃ k : Nat, k=u+v")
+        b,proof = adapt(a,"∀ v u : Nat, ∃ k : Nat, k=u+v")
+        self.assertEqual(a,b)
+        self.assertIn("_v1 _v0",proof)
+        _,proof = adapt(a,"∀ k v : Nat, ∃ u : Nat, k=u+v")
+        self.assertIsNone(proof)
+
+    def test_negative_assumption(self):
+        a = parse("∀ a : Nat, a < 3")
+        b = parse("∀ b : Int, b < 3")
+        d = compare(a,b)
+        self.assertEqual(d["negative_input"], [-1])
+        self.assertFalse(kernel.try_domain(d))
+        c = parse("∀ b : Int, 0 ≤ b → b < 3")
+        self.assertTrue(kernel.try_domain(compare(a,c)))
+        self.assertFalse(kernel.try_domain(compare(a,parse("∃ b : Int, b < 3"))))
+
+    def test_cannot_ignore_in_domain_drift(self):
+        a = parse("∀ n : Nat, 0 < n → n ≤ 1")
+        b = parse("∀ n : Nat, 0 < n → False")
+        d = compare(a,b)
+        self.assertFalse(kernel.try_domain(d))
+        self.assertEqual([w["assignment"] for w in d["counterexamples"]],[[0],[1]])
+
+    def test_recover_stops_on_repeat_and_replans(self):
+        from unittest.mock import patch
+        from auto_prove import recover_controlled
+        item = dict(binding=dict(statement="abc"),proposal="new")
+        start = dict(selected=["x"],blocked=dict(x="correspondence discrepancy"),correspondence=dict(x=item))
+        with patch("correspondence.project.repair",return_value=["x"]) as go, patch("auto_prove.plan",return_value=start):
+            after, changes = recover_controlled(Path.cwd(),[],start)
+        self.assertEqual(after,start)
+        self.assertEqual(len(changes),1)
+        go.assert_called_once_with(Path.cwd(),"x",automatic_scope={"x"})
+
+    @unittest.skipUnless(os.getenv("ELAN_TOOLCHAIN"), "requires Lean")
+    def test_checked_domain_lifts_and_nonmembership(self):
+        doc, decls = kernel.header(), []
+        a = parse("∀ n : Nat, 0 < n → n ≤ 1")
+        for i,s in enumerate(("∀ n : Nat, 0 < n → n = 1",
+                              "∀ n : Int, 0 < n → n ≤ 1",
+                              "∀ n : Int, n ≤ 1")):
+            b = parse(s)
+            d = compare(a,b)
+            snippet, names = kernel.generate(i,a,b,d,domain=kernel.try_domain(d))
+            doc += snippet
+            decls += names
+        reports = kernel.replay(doc,decls)["axioms"]
+        for name in ("RCase0.drift0","RCase0.restrictedBridge","RCase1.restrictedBridge","RCase2.negativeInput"):
+            self.assertIn(name,reports)

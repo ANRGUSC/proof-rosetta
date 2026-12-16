@@ -114,8 +114,33 @@ def plan(root, claims=()):
                               reading=verbalize(hint), path=lengths[cid],
                               deps=sorted(graph[cid] & tasks.keys()))
     layers = [[cid for cid in wave if cid in tasks] for wave in layers]
-    return dict(tasks=tasks, root=str(root), correspondence=assessments, waves=[wave for wave in layers if wave], blocked=blocked,
+    return dict(tasks=tasks, root=str(root), selected=sorted(wanted), correspondence=assessments, waves=[wave for wave in layers if wave], blocked=blocked,
                 generalize=[ids for ids in groups.values() if len(ids) > 1])
+
+
+def recover_controlled(root, claims, initial):
+    """Replan after each repair. Never silently modify an old proof or a different scope."""
+    from correspondence.project import repair
+    seen, events = set(), []
+    while True:
+        for cid, reason in initial["blocked"].items():
+            if reason != "correspondence discrepancy":
+                continue
+            finding = initial["correspondence"][cid]
+            key = (cid, finding["binding"]["statement"], finding.get("proposal"))
+            if not key[2] or key in seen:
+                continue
+            seen.add(key)
+            try:
+                affected = repair(root, cid, automatic_scope=set(initial["selected"]))
+            except ValueError as exc:
+                events.append(dict(claim=cid, deferred=str(exc)))
+                continue
+            events.append(dict(claim=cid, previous=key[1], rechecked=affected))
+            initial = plan(root, claims)
+            break
+        else:
+            return initial, events
 
 
 def independent(package, source, declarations):
@@ -269,9 +294,16 @@ def main():
     cli.add_argument("--readings", type=Path)
     cli.add_argument("--quick", action="store_true")
     cli.add_argument("--run", action="store_true", help="Search the selected trusted Gate 1 statements")
+    cli.add_argument("--repair-controlled", action="store_true",
+                     help="Before search, repair eligible canonical-English drafts and relock dependents")
     args = cli.parse_args()
+    if args.repair_controlled and not args.run:
+        cli.error("--repair-controlled requires --run")
     root = args.project.resolve()
     initial = plan(root, args.claims)
+    repairs = []
+    if args.repair_controlled:
+        initial, repairs = recover_controlled(root, args.claims, initial)
     result = initial
     if args.run and initial["tasks"]:
         package = Path(next(iter(initial["tasks"].values()))["package"])
@@ -288,6 +320,8 @@ def main():
             workflow.persist(root, cid, {k: v for k,v in finding.items() if k != "history"})
         result["blocked"] = initial["blocked"]
         result["review"] = {k: t["review"] for k,t in initial["tasks"].items()}
+    if repairs:
+        result["repairs"] = repairs
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 

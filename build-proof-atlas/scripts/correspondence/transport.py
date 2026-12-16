@@ -4,9 +4,11 @@ from .language import parse, Contract
 
 
 def reorder(source, candidate):
-    """Named, all-universal coordinates only. Return the candidate and a closed proposition proof."""
+    """Only reorder the initial universal block. Keep witness dependencies fixed. Return the candidate and a closed proposition proof."""
+    cut = next((i for i, (q, _) in enumerate(source.prefix) if q != "∀"), len(source.prefix))
     if (source.names == candidate.names or set(source.names) != set(candidate.names) or
-        source.prefix != candidate.prefix or any(q != "∀" for q, _ in source.prefix)):
+        tuple(q for q,_ in source.prefix) != tuple(q for q,_ in candidate.prefix) or
+        source.names[cut:] != candidate.names[cut:]):
         return candidate, None
     # Reindex the de Bruijn slots, never replace substrings in the input.
     perm = [source.names.index(n) for n in candidate.names]
@@ -14,10 +16,10 @@ def reorder(source, candidate):
         if t[0] == "var":
             return ("var", perm[t[1]])
         return tuple(move(k) if isinstance(k,tuple) else k for k in t)
-    moved = Contract(source.prefix, source.names, tuple(map(move, candidate.guards)), move(candidate.output))
-    slots = " ".join(source.slots)
-    to = " ".join(source.slots[perm.index(i)] for i in range(len(perm)))
-    back = " ".join(source.slots[i] for i in perm)
+    moved = Contract(candidate.prefix, source.names, tuple(map(move, candidate.guards)), move(candidate.output))
+    slots = " ".join(source.slots[:cut])
+    to = " ".join(source.slots[perm.index(i)] for i in range(cut))
+    back = " ".join(source.slots[i] for i in perm[:cut])
     proof = f"⟨fun h {slots} => h {to}, fun h {slots} => h {back}⟩"
     return moved, proof
 

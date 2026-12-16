@@ -99,7 +99,8 @@ def bound_kernel(saved, sources, audit, binding, left, right, transport):
     """Reconstruct a receipt before display. This does not execute or independently verify it."""
     try:
         k = saved["kernel"]
-        snippet, names = kernel.generate(0, left, right, saved, audit["expected"], transport, controlled=True)
+        snippet, names = kernel.generate(0, left, right, saved, audit["expected"], transport,
+                                         controlled=True, domain="RCase0.restrictedBridge" in k["axioms"])
         file = next(s["file"] for s in sources if s["name"] == audit["expected"])
         program = kernel.header([file[:-5].replace("/", ".")], controlled=True)+snippet
         relation = "separated" if any(".drift" in n for n in names) else "aligned"
@@ -215,6 +216,15 @@ def assess(root, project, claim, work, audit, *, sources=None, smt=False, comman
                     result["uncertainty"].append("Stored replay is stale or inconsistent.")
         if result.get("kernel"):
             result["status"] = result["kernel"]["relation"]
+            if "RCase0.negativeInput" in result["kernel"]["axioms"]:
+                result["uncertainty"].append("A checked signed assignment is admissible but lies outside the naturals.")
+            if "RCase0.restrictedBridge" in result["kernel"]["axioms"]:
+                result["agrees_on_domain"] = True
+                result.pop("proposal", None)
+                result["uncertainty"].append(
+                    "The signed and natural presentations agree on their domain via the nonnegative embedding."
+                    if "natural_extension" in d else
+                    "Both contracts agree for every admissible assignment. Only the extension beyond that domain differs.")
             if "RCase0.paperText" in result["kernel"]["axioms"]:
                 result["text_witness"] = ("exact" if origin == "controlled manuscript"
                                           and body(claim) == left.english() else "canonical")
@@ -248,12 +258,17 @@ def certify(root, work, audit, sources, left, right, comparison, transport=None)
         raise ValueError("missing audited statement module")
     if (package/"lean-toolchain").read_text(encoding="utf-8-sig").strip() != audit["toolchain"]:
         raise ValueError("toolchain mismatch")
-    try:
-        snippet, names = kernel.generate(0, left, right, comparison, audit["expected"], transport, controlled=True)
-        program = kernel.header([file[:-5].replace("/", ".")], controlled=True)+snippet
-        receipt = kernel.replay(program, names, package=package)
-    except (ValueError, subprocess.TimeoutExpired) as err:
-        return dict(status="unresolved", kernel_error=str(err))
+    # A failed auxiliary proof never erases a checked separation.
+    for extra in ([True, False] if kernel.try_domain(comparison) else [False]):
+        try:
+            snippet, names = kernel.generate(0, left, right, comparison, audit["expected"], transport,
+                                             controlled=True, domain=extra)
+            program = kernel.header([file[:-5].replace("/", ".")], controlled=True)+snippet
+            receipt = kernel.replay(program, names, package=package)
+            break
+        except (ValueError, subprocess.TimeoutExpired) as err:
+            if not extra:
+                return dict(status="unresolved", kernel_error=str(err))
     receipt.update(relation="separated" if comparison["status"] == "different" else "aligned",
                    program=program, toolchain=audit["toolchain"])
     return dict(kernel=receipt)

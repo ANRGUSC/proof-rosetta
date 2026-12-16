@@ -9,7 +9,7 @@ import sys
 from audit_lean import axiom_report
 from check_lean import select_lake
 from . import document
-from .language import from_english, render
+from .language import from_english, render, nodes
 
 THEORY = Path(__file__).with_name("Contract.lean").read_text(encoding="utf-8")
 IDENT = re.compile(r"[a-zA-Z_][a-zA-Z0-9_']*(?:\.[a-zA-Z_][a-zA-Z0-9_']*)*")
@@ -26,7 +26,33 @@ def header(modules=(), *, controlled=False):
             THEORY + (document.THEORY if controlled else "") + "\nopen RosettaContract\nset_option autoImplicit false\n")
 
 
-def generate(i, left, right, report, expected=None, transport=None, *, controlled=False):
+def try_domain(report):
+    if "natural_extension" in report:
+        return "negative_input" not in report
+    witnesses = report.get("counterexamples", [])
+    return bool(witnesses and all(w["role"] == "output" and
+                                 w.get("admitted") == [False,False] for w in witnesses))
+
+
+def domain_proof(left, right):
+    def show(c, t):
+        return render(t, left.slots, domain=c.domain)
+    guard, other = show(left,left.guard), show(right,right.guard)
+    p, q = show(left,left.output), show(right,right.output)
+    steps = ["by"]
+    if left.slots:
+        steps.append("intro "+" ".join(left.slots))
+    steps.append(f"change ({guard} ↔ {other}) ∧ ({guard} → ({p} ↔ {q}))")
+    if left.domain == "Nat":
+        divs = sorted(set(t for c in (left,right) for t in nodes(c.output) if t[0] == "/"))
+        for _, a, b in divs:
+            steps.append(f"have := Nat.div_pos_iff (a := {show(left,a)}) (b := {show(left,b)})")
+            steps.append(f"have := positiveMultiple {show(left,a)} {show(left,b)}")
+    steps.append("constructor <;> (solve | rfl | omega | grind)")
+    return "\n  ".join(steps)
+
+
+def generate(i, left, right, report, expected=None, transport=None, *, controlled=False, domain=False):
     """The checked readings come from re-parsing actual rendered sentences."""
     name = f"RCase{int(i)}"
     parts = [f"namespace {name}"]
@@ -78,6 +104,12 @@ def generate(i, left, right, report, expected=None, transport=None, *, controlle
             observe = lambda c: render(c.guard if inputs else c.output, vals, domain=c.domain)
             pair = f"({observe(left)} ↔ {observe(right)})"
             prove(f"witness{j}", f"¬ {pair}", "by decide")
+            if w.get("admitted") and not inputs:
+                def membership(c, flag):
+                    return ("" if flag else "¬ ") + render(c.guard, vals, domain=c.domain)
+                prove(f"membership{j}",
+                      membership(left,w["admitted"][0])+" ∧ "+membership(right,w["admitted"][1]),
+                      "by decide")
             prove(f"drift{j}", "¬ aligned paper candidate",
                   f"fun h => witness{j} ((h {args}).{'1' if inputs else '2'})")
     else:
@@ -117,6 +149,24 @@ def generate(i, left, right, report, expected=None, transport=None, *, controlle
                   f"constructor\n  · {guard}\n  · {tactic}")
         prove("agreement", "aligned paper candidate", pr)
         prove("bridge", "close paper ↔ close candidate", "sound agreement")
+    if "natural_extension" in report:
+        natural = report["natural_extension"]
+        if natural not in ("paper", "candidate"):
+            raise ValueError("unknown domain map")
+        signed = "paper" if natural == "candidate" else "candidate"
+        lifted = f"onDomain (liftNat {natural} True) {signed}"
+        unfold = "[liftNat, paper, candidate, onDomain, accepts, List.foldr, true_and, and_true]"
+        if "negative_input" in report:
+            args = " ".join(f"({int(n)} : Int)" for n in report["negative_input"])
+            prove("negativeInput", "¬ "+lifted,
+                  "by\n  intro h\n  simp only "+unfold+" at h\n  have outside := (h "+args+").1\n  revert outside\n  decide")
+        elif domain:
+            prove("lifted", lifted, "by\n  simp only "+unfold+
+                  "\n  intros\n  constructor\n  · omega\n  · intros\n    grind")
+            prove("restrictedBridge", f"close {natural} ↔ close {signed}", "liftBridge lifted")
+    elif domain:
+        prove("restricted", "onDomain paper candidate", domain_proof(left,right))
+        prove("restrictedBridge", "close paper ↔ close candidate", "onDomainSound restricted")
     parts.append(f"end {name}")
     return "\n".join(parts)+"\n", checks
 

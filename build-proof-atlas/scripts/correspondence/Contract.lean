@@ -48,6 +48,58 @@ theorem sound {s t : Spec} (h : aligned s t) : close s ↔ close t := by
     cases t <;> try exact False.elim h
     exact (curryRow ps p).trans ((imp_congr h.1 h.2).trans (curryRow _ _).symm)
 
+/-- Supplemental evidence only. Agreement for admissible assignments can coexist
+    with a concrete separation in the stronger unguarded comparison. -/
+def onDomain : Spec → Spec → Prop
+  | .allN f, .allN g => ∀ n, onDomain (f n) (g n)
+  | .someN f, .someN g => ∀ n, onDomain (f n) (g n)
+  | .allZ f, .allZ g => ∀ z, onDomain (f z) (g z)
+  | .someZ f, .someZ g => ∀ z, onDomain (f z) (g z)
+  | .row ps p, .row qs q => (accepts ps ↔ accepts qs) ∧ (accepts ps → (p ↔ q))
+  | _, _ => False
+
+theorem onDomainSound {s t : Spec} (h : onDomain s t) : close s ↔ close t := by
+  induction s generalizing t with
+  | allN f ih | allZ f ih =>
+    cases t <;> try exact False.elim h
+    exact forall_congr' (fun n => ih n (h n))
+  | someN f ih | someZ f ih =>
+    cases t <;> try exact False.elim h
+    exact exists_congr (fun n => ih n (h n))
+  | row ps p =>
+    cases t <;> try exact False.elim h
+    apply (curryRow ps p).trans
+    refine Iff.trans ?_ (curryRow _ _).symm
+    exact ⟨fun f y => (h.2 (h.1.mpr y)).mp (f (h.1.mpr y)),
+           fun f x => (h.2 x).mpr (f (h.1.mp x))⟩
+
+/-- Represent an initial natural universal telescope over Int. Any negative
+    coordinate disables the joint guard. This retains truncated Nat arithmetic. -/
+def liftNat (s : Spec) (p : Prop) : Spec :=
+  match s with
+  | .allN f => .allZ fun z => liftNat (f z.toNat) (p ∧ 0 ≤ z)
+  | .row ps q => .row (p :: ps) q
+  | s => .row [] (p → close s)
+
+theorem liftNatSound (s : Spec) (p : Prop) : close (liftNat s p) ↔ (p → close s) := by
+  induction s generalizing p with
+  | allN f ih =>
+    change (∀ z : Int, close (liftNat (f z.toNat) (p ∧ 0 ≤ z))) ↔ (p → ∀ n, close (f n))
+    constructor
+    · intro h hp n
+      have hx := (ih (n : Int).toNat _).mp (h n) ⟨hp, Int.natCast_nonneg n⟩
+      simpa using hx
+    · intro h z
+      exact (ih _ _).mpr (fun h' => h h'.1 _)
+  | row ps q =>
+    change (p → applyAll ps q) ↔ (p → applyAll ps q)
+    rfl
+  | _ => rfl
+
+theorem liftBridge {s t : Spec} (h : onDomain (liftNat s True) t) : close s ↔ close t := by
+  have he : close (liftNat s True) ↔ close s := (liftNatSound _ _).trans (iff_of_eq (true_implies _))
+  exact he.symm.trans (onDomainSound h)
+
 theorem squareOrder (x y : Int) : (x^2 ≤ y^2) ↔ x.natAbs ≤ y.natAbs := by
   have sq (a : Int) : a ^ 2 = ((a.natAbs ^ 2 : Nat) : Int) := by
     rw [Int.pow_succ, Nat.pow_succ, Int.pow_one, Nat.pow_one, Int.natAbs_mul_self]
@@ -288,6 +340,15 @@ theorem squareSumOrder (a b : Nat) : (a+2*b)^2 ≥ 16*b^2 ↔ a ≥ 2*b := by
   change (4*b)^2 ≤ (a+2*b)^2 ↔ _
   rw [natPowLe]
   omega
+
+theorem positiveMultiple (a b : Nat) (ha : 0 < a) (hb : 0 < b) (h : a%b = 0) :
+    0 < a/b := by
+  apply Nat.div_pos_iff.mpr
+  refine ⟨hb, ?_⟩
+  by_cases lt : a < b
+  · rw [Nat.mod_eq_of_lt lt] at h
+    omega
+  · omega
 
 theorem divisionPositive (n k : Nat) : n/k ≥ 1 ↔ 0 < k ∧ k ≤ n :=
   Nat.div_pos_iff

@@ -95,7 +95,7 @@ def affected(root, p, cid, changed):
         invalid.update(stale)
 
 
-def repair(root, cid, *, smt=False):
+def repair(root, cid, *, smt=False, automatic_scope=None):
     """Single transaction. Do not edit arbitrary Lean, relax assumptions or erase history."""
     with review.project_lock(root):
         initial = (root/"project.json").read_bytes()
@@ -127,6 +127,13 @@ def repair(root, cid, *, smt=False):
         updated = "".join(lines).encode()
         changed = file.relative_to(root).as_posix()
         stale = affected(root, p, cid, changed)
+        if automatic_scope is not None:
+            if any(k not in automatic_scope or p["work"][k].get("status") != "drafted" for k in stale):
+                raise ValueError("automatic repair would change an unselected or nondraft claim")
+            if (d.get("text_witness") != "exact" or d["context"]["anchors"]
+                    or d["context"]["missing_or_ambiguous"] or d["concerns"]["paper"] or d["defaults"]
+                    or d.get("readers") or d.get("transport")):
+                raise ValueError("automatic repair needs a self-contained, unambiguous exact source")
         saved = {k: copy.deepcopy(p["work"][k]) for k in stale}
         specs = {}
         for k, checkpoint in saved.items():
@@ -157,6 +164,8 @@ def repair(root, cid, *, smt=False):
                 result = workflow.assess(root, p, claims[k], target, receipt, check=True, save=True,
                                          phase="relocked after repair")
                 workflow.enforce(result)
+                if k == cid and automatic_scope is not None and not result["controlled_match"]:
+                    raise ValueError("repair did not recover a clean controlled match")
                 if k == cid and result.get("reference") != d["reference"]:
                     raise ValueError("reference changed during repair")
             if (root/"project.json").read_bytes() != initial or file.read_bytes() != updated:

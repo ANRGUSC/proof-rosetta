@@ -221,6 +221,7 @@ function correspondencePanel(d) {
     different:"Discrepancy lead",identical:"Same structure, awaiting replay",
     normalized:"Normalized match, awaiting replay",unresolved:"Open interpretation"};
   box.append(el("strong",labels[d.status]),el("p",d.origin,"muted"));
+  if(d.agrees_on_domain) box.append(el("strong","Lean verified equal input conditions and equal outcomes on every admissible assignment."));
   if(d.text_witness) box.append(el("p", d.text_witness==="exact"
     ? "Lean checked a grammar derivation for the exact extracted theorem body."
     : "Lean checked the canonical English rendering. The step from manuscript wording to that rendering remains external."));
@@ -254,7 +255,9 @@ function correspondencePanel(d) {
   section("Readings",["source_reading","reading","outline"].filter(k=>d[k])
     .map(k=>block(k==="source_reading"?"Manuscript contract":k==="reading"?"Lean contract":"Unverified outline",d[k])));
   section("Separating assignments",(d.counterexamples||[]).map(w=>block(w.role,
-    "In binder order "+JSON.stringify(w.assignment)+"\nPaper "+w.paper+" · Lean "+w.lean+"\n"+w.method)),true);
+    "In binder order "+JSON.stringify(w.assignment)+"\nPaper "+w.paper+" · Lean "+w.lean+
+    (w.admitted && w.role==="output" ? "\nAdmitted by paper "+w.admitted[0]+" · Admitted by Lean "+w.admitted[1] : "")+
+    "\n"+w.method)),true);
   section("Risks and assumptions",[...d.warnings,...(d.diagnostics||[]),
     ...Object.entries(d.concerns||{}).flatMap(([k,v])=>v.map(s=>k+" · "+s))].map(t=>el("p",t)));
   section("Manuscript context",(d.context?.anchors||[]).map(a=>

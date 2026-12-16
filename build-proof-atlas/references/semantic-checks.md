@@ -16,6 +16,38 @@ For paired claims the checker renders each AST as controlled sentences, parses t
 
 For general Lean types, [Scope.lean](../scripts/correspondence/Scope.lean) runs inside the statement audit. It serializes a logical tree, parses the JSON, reconstructs the expression and checks kernel definitional equality in the original environment. The tree preserves dependent binders, existential lambda applications, lets, implication hypotheses, conjunction, disjunction, negation and biconditionals. Other expressions are references into the original typed leaf table. Pretty labels are display aids. The receipt stores the tree and the existing expression lock. Recreate the leaf table by rerunning the audit. Trees are supplementary. Older receipts, opaque values or unavailable readings have no checked tree. Never describe a fallback prose outline as kernel checked.
 
+### A checked link to the words
+
+[Controlled.lean](../scripts/correspondence/Controlled.lean) is a first-order grammar with typed arithmetic terms and formulas, named binder declarations, positional references, validity checks and an independent Lean semantics. For supported names the generator submits syntax data as a proposed witness. Lean proves `Controlled.denotes text spec`. Concretely, there exists a valid document whose Lean printer produces precisely the given string and whose denotation is the given specification. The printer, arithmetic interpreter and interpretation of quantifiers run inside the trusted Lean environment. The Python parser cannot establish this claim by reporting its own inverse. Changing one word without changing the syntax, or changing the syntax and text while retaining the old semantics, fails replay in the tamper tests.
+
+This is a proof of a derivation. There is no metatheorem that every rendering has a unique parse. The implementation records two distinct cases.
+
+* **Exact** means that the string is the extracted theorem body, after stripping the environment, title, label and surrounding whitespace. Each sentence occupies one line with LF separators. Every operation is parenthesized. Binder names are one ASCII letter followed by zero or more digits. A manuscript may contain exactly this wording.
+* **Canonical** means that Lean checked the reconstructed controlled English. The source has different formatting, abbreviations, an alternative reading or TeX. Connecting that source to this particular rendering remains external. A missing text witness means that even this additional claim was not established.
+
+The strongest route is to author the normative statement directly in canonical form. Save the actual replay source and compare the string literal to the manuscript. A short example follows.
+
+```tex
+\begin{theorem}\label{capacity}
+For every natural number n.
+For every natural number f.
+Assume (n equals ((3 times f) plus 1)).
+Then (((2 times f) plus 1) is at most n).
+\end{theorem}
+```
+
+The exact claim still depends on the designated source edition, extraction, binder alignment, grammar, arithmetic conventions, Lean elaboration, kernel and reported axioms. The standard axiom allowlist is unchanged. The text derivation can depend on propext, Classical.choice and Quot.sound through definitions. A checked reading cannot establish whether the author intended a different definition elsewhere, whether the paper has a typo, or whether two predicates with the same extension refer to the same mathematical idea.
+
+### Domain-sensitive explanations
+
+When an output differs, record which side admits the assignment and prove its membership status in Lean. Retain an admissible counterexample even if an off-domain one occurred first. When all found differences are outside both guards, try a second theorem, `onDomain`. It requires equivalent guards everywhere and equivalent outputs on every admitted assignment. The theorem `onDomainSound` implies the same closed proposition. A failed auxiliary proof leaves the original separation intact. An auxiliary success explains the difference without changing the primary result. Such a difference does not yield an automatic replacement.
+
+For a natural universal telescope versus a signed one, `liftNat` embeds the former in the integers by accumulating nonnegativity guards and evaluating its original arithmetic at the natural coordinates. `liftNatSound` proves the interpretation correct. The engine first looks for an admitted negative coordinate in the signed version. Otherwise it attempts an on-domain equivalence proof for the embedding. A difference between signed and truncated subtraction can still defeat this proof. Unsupported existential and mixed-sort embeddings remain open.
+
+### Why broader intent cannot be certified from text alone
+
+One statement can have multiple consistent readings under different conventions. For example, an unstated lower bound on a modulus or a quantifier over time before a stopping event changes which cases are admissible. If two intended specifications give rise to the same manuscript bytes, a procedure reading just those bytes has identical input in both situations. Choosing one will be wrong in the other. Even after fixing a formal language, equivalence for arbitrary integer polynomial constraints subsumes deciding Diophantine solvability. A sound incomplete proof procedure, evidence of non-equivalence and an explicit unresolved result are necessary. The supported fragment is a useful lower bound, with no claim of maximality.
+
 ## From a manuscript
 
 A complete controlled statement can be authored directly inside a labeled theorem environment. For example,
@@ -52,7 +84,7 @@ python scripts/correspond.py PROJECT --check --save
 python scripts/atlas.py build PROJECT
 ```
 
-Use the existing assembly setup for separable projects. With a directly authored Lean package, perform the existing proof audit and repeat the correspondence command on its closure. The search scheduler checks for differences before spending work. Execution reruns the controlled checks before search and after draft assembly. Audited assembly and fresh CI replay them again. A controlled claim that fails the check cannot pass those gates. A free-prose claim can continue with open issues and the normal review procedure. Kernel verification remains versioned separately. CI never starts a model. Static builds render bound evidence without executing Lean. Commit the `correspondence/` records along with the ordinary receipts. Include all of `scripts/correspondence/`, including both Lean files, in a vendored skill.
+Use the existing assembly setup for separable projects. With a directly authored Lean package, perform the existing proof audit and repeat the correspondence command on its closure. The search scheduler checks for differences before spending work. Execution reruns the controlled checks before search and after draft assembly. Audited assembly and fresh CI replay them again. A controlled claim that fails the check cannot pass those gates. A free-prose claim can continue with open issues and the normal review procedure. Kernel verification remains versioned separately. CI never starts a model. Static builds render bound evidence without executing Lean. Commit the `correspondence/` records along with the ordinary receipts. Include all of `scripts/correspondence/`, including all three Lean files, in a vendored skill.
 
 ### Blind readers and adversaries
 
@@ -71,8 +103,10 @@ Each response must include `clauses` with nonempty strings for `domains`, `quant
 
 ### Discrepancies and repair
 
-The deterministic checker screens for binder changes, differences in input and output truth, direct circular hypotheses, unused variables, trivial conclusions, defaults and missing joint witnesses. It enumerates a bounded grid, samples endpoints and seeded random values and tries univariate root probes. Optional SMT queries both directions of each projection and joint feasibility. Only replayed models are reported. SMT unsatisfiability, timeout and missing witnesses have no authority to prove equivalence. The solver is optional and its answers do not change any kernel or axiom policy.
+The deterministic checker screens for binder changes, differences in input and output truth, direct circular hypotheses, unused variables, trivial conclusions, defaults and missing joint witnesses. It enumerates a bounded grid, samples endpoints and seeded random values and tries univariate root probes. For scaled squares it also tries continued-fraction convergents and linear congruences to lift a close approximation through a multivariable affine form. Optional SMT queries both directions of each projection and joint feasibility. Only replayed models are reported. SMT unsatisfiability, timeout and missing witnesses have no authority to prove equivalence. The solver is optional and its answers do not change any kernel or axiom policy.
 
 For a trusted fully controlled source, `python scripts/correspond.py PROJECT capacity --repair` can update an isolated one-line Prop definition under Statements. The original must have a current Gate 1 audit, a kernel separation and a complete source-derived replacement. Checkpoints with ambiguous variable correspondence, refutations or nontrivial source structure require separate work. The repair loop edits scope, guards or output, reparses and tests each revision, remembers repeats and falls back to full compilation after a failed validation. The project transaction archives old bytes and checkpoints, recomputes affected manuscript and Lean dependencies, rechecks Gate 1, invalidates closure data, then reruns search within the original scope. A failed transaction restores the statement when no concurrent edit intervened. Old receipts remain for provenance. A new draft still needs full proof integration, audit and independent checking.
 
-Where a named all-universal permutation or a guarded quantifier is intentional, set the claim's `transport_coordinates` to true and inspect the separately proved transport. This is an explicit interpretation choice. Never silently permute alternating quantifiers to obtain a match. Keep unresolved matters visible in the existing comparison queue. No numerical confidence is inferred from agreement, testing, author review or kernel acceptance.
+During authorized autonomous work use `python scripts/auto_prove.py PROJECT --run --repair-controlled`. The scheduler replans after each successful transaction and tracks previously attempted locks and proposals. This route only rewrites selected drafts with an exact text witness, a kernel discrepancy, clean source assumptions, no conflicting context, and no stored model readings. Every affected checkpoint must also be a selected draft. It retains a reason for deferrals. The single-claim repair command can handle noncanonical sources such as controlled TeX when the interpretation has been resolved. Search never changes a statement in response to proof failure.
+
+Where a named permutation of the initial universal block or a guarded quantifier is intentional, set the claim's `transport_coordinates` to true and inspect the separately proved transport. This is an explicit interpretation choice. Never silently permute alternating quantifiers to obtain a match. Keep unresolved matters visible in the existing comparison queue. No numerical confidence is inferred from agreement, testing, author review or kernel acceptance.
