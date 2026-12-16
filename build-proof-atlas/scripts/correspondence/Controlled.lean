@@ -70,9 +70,9 @@ def labelOK (x : String) : Bool :=
   | a :: rest => a.isAlpha && rest.all Char.isDigit
   | [] => false
 
-def Document.valid (d : Document) : Bool :=
+def Document.wellFormed (d : Document) : Bool :=
   let xs := d.binders.map Prod.snd
-  xs.all labelOK && decide xs.Nodup &&
+  (!d.signed || !xs.isEmpty) && xs.all labelOK && decide xs.Nodup &&
     (d.inputs ++ [d.output]).all (Formula.valid d.signed xs.length)
 
 def NumTerm.value {α : Type} [NatCast α] [Add α] [Sub α] [Mul α] [Div α] [Mod α] [Pow α Nat]
@@ -116,7 +116,118 @@ def Document.meaning (d : Document) : Spec :=
       let f := Formula.value (NumTerm.value id xs)
       .row (d.inputs.map f) (f d.output)) [] d.binders
 
+/- The printer alone is insufficient evidence. Reconstruct the tree from the
+   exact characters, independently of the proposed indices and domain. -/
+abbrev Item := Sum NumTerm Formula
+
+def reduce : List (Sum String Item) → Option (List (Sum String Item))
+  | .inr (.inl a) :: .inl "negative" :: .inl "(" :: xs =>
+    some (.inr (.inl (.neg a)) :: xs)
+  | .inr (.inr a) :: .inl "not" :: .inl "(" :: xs =>
+    some (.inr (.inr (.neg a)) :: xs)
+  | .inr b :: .inl op :: .inr a :: .inl "(" :: xs => do
+    let t ← match a, b with
+      | .inl l, .inl r =>
+        let ar := fun o => some (Sum.inl (NumTerm.bin o l r) : Item)
+        let cmp := fun o => some (Sum.inr (Formula.cmp o l r) : Item)
+        match op with
+        | "plus" => ar .plus | "minus" => ar .minus | "times" => ar .times
+        | "divided" => ar .div | "modulo" => ar .rem
+        | "power" => match r with
+          | .lit n => some (.inl (.power l n))
+          | _ => none
+        | "equals" => cmp .eq | "differs" => cmp .ne
+        | "most" => cmp .le | "less" => cmp .lt
+        | "least" => cmp .ge | "greater" => cmp .gt
+        | _ => none
+      | .inr l, .inr r =>
+        let o ← match op with
+          | "and" => some Conn.conj | "or" => some .disj
+          | "implies" => some .impl | "iff" => some .iff
+          | _ => none
+        pure (.inr (.binary o l r))
+      | _, _ => none
+    return .inr t :: xs
+  | _ => none
+
+def decimal (s : String) : Option Nat :=
+  if !s.toList.isEmpty && s.toList.all Char.isDigit then
+    some (s.toList.foldl (fun n c => 10*n + (c.toNat - 48)) 0)
+  else none
+
+def readFormula (names : List String) (words : List String) : Option Formula := do
+  let mut stack : List (Sum String Item) := []
+  for w in words do
+    match w with
+    | ")" => stack ← reduce stack
+    | "True" => stack := .inr (.inr (.truth true)) :: stack
+    | "False" => stack := .inr (.inr (.truth false)) :: stack
+    | "only" =>
+      let .inl "and" :: tail := stack | none
+      stack := .inl "iff" :: tail
+    | "if" | "by" | "to" | "the" | "from" | "is" | "at" | "than" => pure ()
+    | _ =>
+      if let some n := decimal w then stack := .inr (.inl (.lit n)) :: stack
+      else if names.contains w then stack := .inr (.inl (.index (names.idxOf w))) :: stack
+      else stack := .inl w :: stack
+  let [.inr (.inr p)] := stack | none
+  return p
+
+def wordsOf (cs : List Char) : List String := Id.run do
+  let mut ws := []
+  let mut acc := []
+  for c in cs do
+    if c == ' ' || c == '(' || c == ')' || c == '.' then
+      if !acc.isEmpty then ws := String.ofList acc.reverse :: ws
+      acc := []
+      if c == '(' then ws := "(" :: ws
+      if c == ')' then ws := ")" :: ws
+    else acc := c :: acc
+  return ws.reverse
+
+def linesOf (s : String) : List (List String) := Id.run do
+  let mut ls := []
+  let mut acc := []
+  for c in s.toList do
+    if c == '\n' then
+      ls := wordsOf acc.reverse :: ls
+      acc := []
+    else acc := c :: acc
+  return (wordsOf acc.reverse :: ls).reverse
+
+/-- Internal decoder. Exact regeneration below rejects noncanonical spellings. -/
+def decode (s : String) : Option Document := do
+  let mut bs : List (Bool × String) := []
+  let mut signed := false
+  let mut inputs := []
+  for line in linesOf s do
+    match line with
+    | ["For","every","natural","number",x] => bs := bs ++ [(false,x)]
+    | ["There","exists","a","natural","number",x] => bs := bs ++ [(true,x)]
+    | ["For","every","integer",x] =>
+      signed := true
+      bs := bs ++ [(false,x)]
+    | ["There","exists","an","integer",x] =>
+      signed := true
+      bs := bs ++ [(true,x)]
+    | "Assume" :: ws => inputs := inputs ++ [← readFormula (bs.map Prod.snd) ws]
+    | "Then" :: ws => return ⟨signed, bs, inputs, ← readFormula (bs.map Prod.snd) ws⟩
+    | _ => failure
+  failure
+
+def Document.valid (d : Document) : Prop :=
+  d.wellFormed = true ∧ decode d.text = some d
+
+theorem text_injective {a b : Document} (ha : a.valid) (hb : b.valid)
+    (h : a.text = b.text) : a = b :=
+  Option.some.inj (ha.2.symm.trans ((congrArg decode h).trans hb.2))
+
 def denotes (s : String) (p : Spec) : Prop :=
-  ∃ d : Document, d.valid = true ∧ d.text = s ∧ d.meaning = p
+  ∃ d : Document, d.valid ∧ d.text = s ∧ d.meaning = p
+
+theorem unambiguous {s : String} {p q : Spec} (h : denotes s p) (k : denotes s q) : p = q := by
+  obtain ⟨d, hd, ed, rfl⟩ := h
+  obtain ⟨e, he, ee, rfl⟩ := k
+  exact congrArg Document.meaning (text_injective hd he (ed.trans ee.symm))
 
 end RosettaContract.Controlled

@@ -41,4 +41,4 @@ def theorem(c, key):
     text = json.dumps(c.english())
     return (f"def {key}Document : Controlled.Document := {doc}",
             f"Controlled.denotes {text} {key}",
-            f"⟨{key}Document, by decide, rfl, rfl⟩")
+            f"⟨{key}Document, ⟨by decide, rfl⟩, rfl, rfl⟩")

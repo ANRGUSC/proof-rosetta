@@ -235,6 +235,21 @@ namespace _ProofAtlasBatch_0_statement
 
 
 class DocumentEvidence(unittest.TestCase):
+    @unittest.skipUnless(os.getenv("ELAN_TOOLCHAIN"), "requires Lean")
+    def test_unique_arithmetic_domain(self):
+        p = kernel.header(controlled=True) + """
+open Controlled
+def closed (z : Bool) : Document :=
+  ⟨z, [], [], .cmp .eq (.bin .minus (.lit 0) (.lit 1)) (.lit 0)⟩
+example : (closed true).text = (closed false).text := rfl
+example : (closed true).wellFormed = false := rfl
+example : (closed false).valid := ⟨by decide, rfl⟩
+theorem uniqueReading {s : String} {p q : Spec} (a : denotes s p) (b : denotes s q) :
+    p = q := Controlled.unambiguous a b
+#print axioms uniqueReading
+"""
+        kernel.replay(p,["uniqueReading"])
+
     def test_only_complete_canonical_text_receives_exact_label(self):
         from correspondence import document
         a = parse("∀ n : Nat, n = 4")

@@ -2,7 +2,7 @@
 name: build-proof-atlas
 description: Build or resume a source-linked Proof Rosetta site from a theory paper, open a four-view Proof Rosetta explorer and a live progress dashboard, and expose the distinction between paper claims, proof attempts and checked results.
 metadata:
-  version: "0.14.0"
+  version: "0.15.0"
 ---
 
 # Build a Proof Rosetta site
@@ -171,6 +171,8 @@ When a witness is available, pass its declaration to the audit with `--witness`.
 **Compare the proof argument after auditing it.** During the fresh-context audit, record a separate assessment of the actual arguments for every conditionally or unconditionally checked result. Trace the significant inferences, case splits, constructions and dependencies to the manuscript and Lean source. Record a different route, supplied argument, missing step or author question even if the statements agree. Follow [Recording correspondence](references/correspondence.md) for evidence binding, grouping and repairs. Reserve step-verification badges for the existing compiled step-map audit.
 
 **Run [mathematical correspondence](references/semantic-checks.md) for every claim.** Before proving, inspect the full source and its referenced definitions. Give isolated readers the manuscript alone, the manuscript for a second formalization, and the elaborated statement alone. Hide proof attempts, review decisions and other readers’ answers. Use the blind packet commands or a trusted stateless adapter. Then compare clause by clause and challenge the domain, witness dependencies, defaults, missing premises, weakened outputs and boundary cases. Never substitute self-review or a simulated second opinion for an independent run. Record unavailable evidence and outstanding semantic questions. A matching formula may still express the wrong mathematics.
+
+For real analysis, functions, sets, finite laws and optimization, use the optional [Rosetta Math translation instructions](https://github.com/ANRGUSC/rosetta-math/tree/38c959654215bb8e2e119b1c8a2e03dd1d1e4f55/skills/paper-to-rosetta/SKILL.md) when accessible. From that trusted checkout run `python verify.py --compact TEXT --save Reading.lean` on the exact proposed wording. Check the separately drafted locked target by reflexivity as in Examples.lean. Archive both statements, source spans, toolchain, dependency lock and revision with the claim. Recheck after assembly. Keep unsupported clauses visible. Treat this as supplemental evidence. Never promote an arbitrary prose restatement or a prior derivation-only receipt to an exact checked reading.
 
 Use `python <skill>/scripts/correspond.py PROJECT --install lean` in a trusted prepared package for new fully controlled claims. After Gate 1 run `python <skill>/scripts/correspond.py PROJECT --check --save` and inspect all unresolved items. Add `--smt` when available. Use `--agent /absolute/path/to/adapter` only for an authorized reader. Run `python <skill>/scripts/correspond.py PROJECT CLAIM --repair` on unambiguous controlled discrepancies, then regenerate and audit affected proofs. Preserve backups, statement history and comparisons. For prose, independently resolve the meaning before rewriting. Re-run the same correspondence checks after final assembly and before public claims of completion. Save and commit evidence, and include the entire scripts/correspondence directory in vendored tools. Distinguish kernel alignment, independent corroboration, experimental results and unresolved meaning in every report. Only the author can award author review.
 
