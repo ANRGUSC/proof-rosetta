@@ -1,0 +1,349 @@
+{
+  "2511.13056": {
+    "availability": "public_lean_repo",
+    "repository": "ARTHURCHOU/EconCSLib-7-9MMS"
+  },
+  "2605.02856": {
+    "audited_edition": "2605.02856v2",
+    "availability": "public_lean_repo",
+    "commit": "915da15f64a1539988ba816be027cb4421a53c96",
+    "repository": "rayiskander2406/qanary-k-stage-composition-arXiv-2605.02856",
+    "tree_sha256": "0c6af7e24ab18b4612bfd890ef8d2122ad0b7ff22ea8f1be4ef24c7f3b7e7678",
+    "url": "https://github.com/rayiskander2406/qanary-k-stage-composition-arXiv-2605.02856"
+  },
+  "2605.03034": {
+    "availability": "none"
+  },
+  "2605.03338": {
+    "availability": "appendix_only"
+  },
+  "2605.05801": {
+    "availability": "appendix_only"
+  },
+  "2605.06194": {
+    "availability": "public_lean_repo",
+    "repository": "DominikPeters/ABCVotingLean"
+  },
+  "2605.09552": {
+    "audited_edition": "2605.09552v2",
+    "availability": "public_lean_repo",
+    "commit": "dc0ec6f83089f32d512c21b67fa00c082adfb7b5",
+    "companions": [
+      {
+        "commit_date": "2026-10-26T08:48:34-04:00",
+        "commit_sha": "cf94c5bcfc7b88081ef02637f33fbccc4f7be324",
+        "repo_url": "https://github.com/mlexpos/alea-foundations"
+      }
+    ],
+    "repository": "mlexpos/phases-of-muon",
+    "tree_sha256": "4c979f42708de1abe919afe93eb791d5b2deab2eca625e0ec336ae385ddf4fe8",
+    "url": "https://github.com/mlexpos/phases-of-muon"
+  },
+  "2605.12537": {
+    "availability": "public_lean_repo"
+  },
+  "2605.14610": {
+    "audited_edition": "2605.14610v5",
+    "availability": "public_lean_repo",
+    "commit": "69788a926f22aa1e493753200de85d302f3d9d11",
+    "repository": "SZabolotnii/Ku-PATP-code-supplement",
+    "tree_sha256": "7f21276c2b81f31669ccea2d66bdc017bb68ab5336a8d438abd0acdd753e56de",
+    "url": "https://github.com/SZabolotnii/Ku-PATP-code-supplement"
+  },
+  "2611.01384": {
+    "availability": "broken_or_missing_repo"
+  },
+  "2611.01761": {
+    "availability": "public_lean_repo",
+    "repository": "gadiluna/ADDN_lean"
+  },
+  "2611.02057": {
+    "availability": "public_lean_repo",
+    "repository": "wwawrzy/paying-for-fractional-error-lean"
+  },
+  "2611.02169": {
+    "availability": "none"
+  },
+  "2611.02256": {
+    "availability": "public_lean_repo",
+    "repository": "ssenge/ExactShortestPathsAndFlowsOnPlanarGraphs"
+  },
+  "2611.02465": {
+    "availability": "public_lean_repo",
+    "repository": "anastasiosfragkosmath/Pointwise-Ergodic-Theorems-Along-floor-p-c-Palomar-Submission"
+  },
+  "2611.04545": {
+    "availability": "broken_or_missing_repo"
+  },
+  "2611.04561": {
+    "availability": "public_lean_repo",
+    "repository": "BioDisCo/distributed_synthesis_lean"
+  },
+  "2611.04575": {
+    "availability": "public_lean_repo",
+    "repository": "HamedMousaviMath/Lean-Formalization-Polynomial-Configurations-and-Pointwise-Averages-Along-Piatetski--Shapiro-Primes"
+  },
+  "2611.04876": {
+    "audited_edition": "2611.04876v1",
+    "availability": "public_lean_repo",
+    "commit": "7da3e1162e0f66693915ca0c9412dcbfb17418dd",
+    "repository": "sdziembowski/MatrixRefresh",
+    "tree_sha256": "b507f0e9c5f050a16b7350155b7b6e11b326e2b8d61d2e439824bacfa0869e9f",
+    "url": "https://github.com/sdziembowski/MatrixRefresh"
+  },
+  "2611.04934": {
+    "availability": "public_lean_repo",
+    "repository": "philippwarode/contract-design-polymatroids-lean"
+  },
+  "2611.05136": {
+    "audited_edition": "2611.05136v2",
+    "availability": "public_lean_repo",
+    "commit": "6b11c1c6d63ddc1360310fc4de4ae4e3da988a97",
+    "repository": "qianchen92/aft-lean-theorem99",
+    "tree_sha256": "5b616d6e093c3947726a739b8ec4fe3e2a64cbdc709f22bdfb359577ee859fa8",
+    "url": "https://github.com/qianchen92/aft-lean-theorem99"
+  },
+  "2611.05221": {
+    "availability": "public_lean_repo",
+    "repository": "AbheekG/colonel-blotto-lean"
+  },
+  "2611.05243": {
+    "audited_edition": "2611.05243v1",
+    "availability": "public_lean_repo",
+    "commit": "49ade84f42e7d4fd862a3bd48d6a0c039904849a",
+    "repository": "CoffeeAndConvexity/AltOMD-Lean",
+    "tree_sha256": "c6a01c269e58b1b7838880dccc603ceda61b9726986bd0bf30701cee07948f45",
+    "url": "https://github.com/CoffeeAndConvexity/AltOMD-Lean"
+  },
+  "2611.06106": {
+    "availability": "public_lean_repo",
+    "repository": "tdupu/pcfawd-formalization"
+  },
+  "2611.06896": {
+    "availability": "public_lean_repo",
+    "repository": "farhadi94/online-edge-weighted-matching"
+  },
+  "2611.07395": {
+    "availability": "public_lean_repo",
+    "repository": "michalshavitNYU/Rigorously-certified-water-waves"
+  },
+  "2611.07494": {
+    "availability": "public_lean_repo",
+    "repository": "wuzhuangtai00/transparency-lean"
+  },
+  "2611.07818": {
+    "availability": "none"
+  },
+  "2611.08172": {
+    "audited_edition": "2611.08172v1",
+    "availability": "public_lean_repo",
+    "commit": "2cc3b793ad56d2668ed6e85f875f3e9fb95c75dd",
+    "repository": "dcass-121/d3-lean-verification",
+    "tree_sha256": "5fb0f15b727155d9825df51ef00b34e6c07a93fc7814b3ded8277b688af45e4b",
+    "url": "https://github.com/dcass-121/d3-lean-verification"
+  },
+  "2611.08591": {
+    "availability": "public_lean_repo",
+    "repository": "stacks-ai/papers"
+  },
+  "2611.09050": {
+    "audited_edition": "2611.09050v1",
+    "availability": "public_lean_repo",
+    "commit": "025fa6aba9b8f415f75559d89723152082174d3d",
+    "tree_sha256": "f263df9f76dac040b04b5218754e67a16519070caf9e7684cfc0d2adde02f49c",
+    "url": "https://github.com/dmivilensky/PolynomialRealizationsProgram"
+  },
+  "2611.09066": {
+    "availability": "public_lean_repo",
+    "repository": "sascha2718/lean-diagonal-antidiagonal"
+  },
+  "2611.09169": {
+    "availability": "public_lean_repo"
+  },
+  "2611.09615": {
+    "availability": "public_lean_repo",
+    "repository": "renatoppl/trace-square-root"
+  },
+  "2611.10902": {
+    "audited_edition": "2611.10902v1",
+    "availability": "public_lean_repo",
+    "commit": "fb87e637089479698beee31fbc26654075441dcc",
+    "repository": "canberksaner/bic-public",
+    "tree_sha256": "db83483f2d438e0dac898aa3d4a0a9c8235cd4be8789c20ca85a29742f45fb81",
+    "url": "https://github.com/canberksaner/bic-public"
+  },
+  "2611.11424": {
+    "availability": "public_lean_repo",
+    "repository": "farhadi94/envy-free-division"
+  },
+  "2611.11641": {
+    "availability": "public_lean_repo"
+  },
+  "2611.11713": {
+    "audited_edition": "2611.11713v1",
+    "availability": "public_lean_repo",
+    "commit": "4d0ae2b26c5eb42026052835f8b9f3423dfc5477",
+    "repository": "ywatanabex/bp-response-geometry-lean",
+    "tree_sha256": "542e0e805985ae7239ce1bffae1d73d5601db89f19aeddd54cf3d53bd3a77b22",
+    "url": "https://github.com/ywatanabex/bp-response-geometry-lean"
+  },
+  "2611.11805": {
+    "availability": "public_lean_repo",
+    "repository": "sgstepaniants/inelastic_hom_learn"
+  },
+  "2611.12585": {
+    "audited_edition": "2611.12585v2",
+    "availability": "public_lean_repo",
+    "commit": null,
+    "tree_sha256": "c7bacee8b81bd6db6add263bdf5f7bc6559b4e85f3106d07b014a644557bced3",
+    "url": "https://arxiv.org/src/2611.12585"
+  },
+  "2611.12680": {
+    "audited_edition": "2611.12680v2",
+    "availability": "public_lean_repo",
+    "commit": null,
+    "tree_sha256": "5799df9944f7e0fedd94b9c8c33547e7f454c1f404fe59fa231da6a90195e033",
+    "url": "https://zenodo.org/records/24136107"
+  },
+  "2611.12862": {
+    "availability": "public_lean_repo",
+    "repository": "DavetheSlayer/OVNS-Lean"
+  },
+  "2611.13584": {
+    "audited_edition": "2611.13584v1",
+    "availability": "public_lean_repo",
+    "commit": "025fa6aba9b8f415f75559d89723152082174d3d",
+    "tree_sha256": "f263df9f76dac040b04b5218754e67a16519070caf9e7684cfc0d2adde02f49c",
+    "url": "https://github.com/dmivilensky/PolynomialRealizationsProgram"
+  },
+  "2611.13585": {
+    "availability": "broken_or_missing_repo"
+  },
+  "2611.14475": {
+    "audited_edition": "2611.14475v1",
+    "availability": "public_lean_repo",
+    "commit": "fba9242a1df78aa47b9577d2d80b5bdedb21df89",
+    "repository": "ckuemmerle/ExplicitRIPTwoThirds",
+    "tree_sha256": "3496decfd86f0858c02a51ec74238db8421b1a71219378f5b3c0f3155cbc2375",
+    "url": "https://github.com/ckuemmerle/ExplicitRIPTwoThirds"
+  },
+  "2611.14586": {
+    "availability": "public_lean_repo"
+  },
+  "2611.14756": {
+    "audited_edition": "2611.14756v1",
+    "availability": "public_lean_repo",
+    "commit": "5e25ee8c92fe392236c4831559f23b709af33e40",
+    "repository": "magbenji/discrete-modified-gradient-lean",
+    "tree_sha256": "709568067dba7921158453762475fe2544491a84de8acef773203f077502ff57",
+    "url": "https://github.com/magbenji/discrete-modified-gradient-lean"
+  },
+  "2611.15128": {
+    "audited_edition": "2611.15128v2",
+    "availability": "public_lean_repo",
+    "commit": "fdb317982286422300def1519931e090a5a3d32b",
+    "tree_sha256": "8a12c7b7e432a7e5a314797574aa4ad7dd2b91d9116890c1b69afece4f8f212a",
+    "url": "https://github.com/leanEthereum/leanVM"
+  },
+  "2611.15201": {
+    "availability": "public_lean_repo"
+  },
+  "2611.15431": {
+    "availability": "none"
+  },
+  "2611.15711": {
+    "availability": "public_lean_repo",
+    "repository": "relyt871/BWCA-Online-Lean"
+  },
+  "2611.15751": {
+    "availability": "public_lean_repo",
+    "repository": "peterbanda/d-dim-shift-symmetry-in-ca"
+  },
+  "2611.16690": {
+    "availability": "public_lean_repo",
+    "repository": "RobinSchabert/positive-sym-func-h17-undecidability-lean"
+  },
+  "2611.16763": {
+    "availability": "none"
+  },
+  "2611.16781": {
+    "audited_edition": "2611.16781v2",
+    "availability": "public_lean_repo",
+    "commit": "888a471dfdbed49a890a27e541f5d3a44795da83",
+    "repository": "luchesart/Chain-fountain",
+    "tree_sha256": "8e69c21897712cf8e9f6d22aea30b87baabb244188c00552733a75cec079d4ab",
+    "url": "https://github.com/luchesart/Chain-fountain"
+  },
+  "2611.17223": {
+    "availability": "public_lean_repo",
+    "repository": "radniazadeh/bernoulli-poly"
+  },
+  "2611.17277": {
+    "availability": "public_lean_repo",
+    "repository": "ckkogler/lpselfsimilar-lean"
+  },
+  "2611.17292": {
+    "availability": "none"
+  },
+  "2611.18220": {
+    "audited_edition": "2611.18220v1",
+    "availability": "public_lean_repo",
+    "commit": "8e6dede4bf7f8b2377125f2d4c33f74d06ead779",
+    "repository": "manasdm/Lean-SysID",
+    "tree_sha256": "3e10ce467410bbe37f23247f2f4a9aa9f7f5b77f49d0de89a445e7e3c67a597e",
+    "url": "https://github.com/manasdm/Lean-SysID"
+  },
+  "2611.18455": {
+    "audited_edition": "2611.18455v1",
+    "availability": "public_lean_repo",
+    "commit": "e8efa5d0eb80854071adc5dd273af3d3e50cfa21",
+    "repository": "inody/wmfki_lean",
+    "tree_sha256": "ca049522c38928a5ae8548058df83293c7ae34fa8ac1b7f784d4c5804c3fc528",
+    "url": "https://github.com/inody/wmfki_lean"
+  },
+  "2611.19243": {
+    "availability": "public_lean_repo",
+    "repository": "Ryan-Hao-Jan/Veech-dichotomy-for-cover"
+  },
+  "2611.20131": {
+    "availability": "none"
+  },
+  "2611.20890": {
+    "availability": "public_lean_repo",
+    "repository": "SimonWMackenzie/connected-envy-free-lean"
+  },
+  "2611.20966": {
+    "availability": "broken_or_missing_repo"
+  },
+  "2611.22216": {
+    "availability": "broken_or_missing_repo"
+  },
+  "2611.22468": {
+    "availability": "broken_or_missing_repo"
+  },
+  "2611.22732": {
+    "availability": "public_lean_repo"
+  },
+  "2611.23762": {
+    "audited_edition": "2611.23762v1",
+    "availability": "public_lean_repo",
+    "commit": "5e07f3a004d5c941971f20bc708098304819a7fb",
+    "repository": "guanyuzhu2014/Uniform-product-expansion---theory-and-Lean-certification",
+    "tree_sha256": "affd7257264524b93169b5bb3af430f12da6be86dd08bed6f06288dd7060e151",
+    "url": "https://github.com/guanyuzhu2014/Uniform-product-expansion---theory-and-Lean-certification"
+  },
+  "2611.24787": {
+    "availability": "none"
+  },
+  "2611.24920": {
+    "availability": "public_lean_repo",
+    "repository": "GO-EPFL/subadditive-online-combinatorial-auctions"
+  },
+  "2611.26140": {
+    "audited_edition": "2611.26140v1",
+    "availability": "appendix_only",
+    "commit": null,
+    "tree_sha256": "6ba74cfee3b39ec0d63e5a681c6495f344e475b8f95138cb69e1f34da104fe64",
+    "url": "https://arxiv.org/src/2611.26140"
+  }
+}

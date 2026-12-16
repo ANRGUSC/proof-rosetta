@@ -1,0 +1,67 @@
+{
+  "counts": {
+    "dev": 293,
+    "held_out": 195,
+    "train": 905
+  },
+  "excluded_family_collisions": 26,
+  "families": {
+    "dev": 259,
+    "held_out": 192,
+    "train": 777
+  },
+  "reserve_fields": {
+    "cs.AI": 2,
+    "cs.CC": 4,
+    "cs.CE": 2,
+    "cs.CL": 1,
+    "cs.CR": 9,
+    "cs.DC": 7,
+    "cs.DS": 2,
+    "cs.GT": 23,
+    "cs.IT": 20,
+    "cs.LG": 8,
+    "cs.NE": 1,
+    "cs.NI": 7,
+    "cs.RO": 4,
+    "econ.TH": 2,
+    "eess.IV": 3,
+    "eess.SP": 7,
+    "eess.SY": 16,
+    "math-ph": 1,
+    "math.AP": 6,
+    "math.CO": 6,
+    "math.DS": 27,
+    "math.NA": 1,
+    "math.OC": 19,
+    "math.PR": 2,
+    "math.SG": 1,
+    "physics.flu-dyn": 2,
+    "q-fin.MF": 1,
+    "q-fin.RM": 1,
+    "quant-ph": 7,
+    "stat.ML": 3
+  },
+  "reserve_screen": {
+    "L1": 156,
+    "L2": 39
+  },
+  "schema": 1,
+  "screen": {
+    "abstract": 1125,
+    "reported_lean": 71,
+    "rosetta": 2
+  },
+  "sha256": {
+    "PROTOCOL.md": "9bd1028dd05393e3046e603cb286d71002cf63b26769881fb0702197a3fdeb5a",
+    "build.py": "377e22e2bf14dc72371847c60e04115d94d71f78377a9a11284d5d971f67897a",
+    "controls.json": "83424dbe6715cc80e185eb030f38e999cae14055ee48c4eb228240710621630d",
+    "development.json": "cbd75de81e85459e224901afb66082d5ff15443f9aacb866ba1b72d7315ffe2e",
+    "papers.csv": "b9faf3615696210cefed80a46b82c8ab89bcf64d31821b188c60491adb851f35",
+    "projects.json": "0ceacf22358fa1bdce8a67c3082057b684c1b695f4c94b372dd223cf0f14cf6b",
+    "queries.json": "9757b0889b6d4b48488d702c4768693acf2264a906ada532efacad5f348de80d",
+    "reserve.json": "221337d60f6dd86d1e06fcae755e2412d9fa2ff515929db308c542dcb4b33361"
+  },
+  "study_commit": "114bbe59813af965e37ba2250f256b8e3714ab26",
+  "upstream_e2_sha256": "fad718271fa5dfbec7ab672573653ed7ae98f94af3287cc923fd97c54f3de0d5"
+}

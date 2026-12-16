@@ -1,0 +1,36 @@
+CURATOR SOLVABILITY CHECK ONLY. EXCLUDED FROM ALL GENERATION SCORES.
+Reference proof scripts deliberately withheld from this repository.
+Frozen dev.json  3d67f09b733614c1cca0e8da563afc139b8865a28139ca2117cc367e2e46ec01
+Secondary types  50a1a78c8c97c0b6a4a627bddf02be09cea3b79b9fdd93905c4cd8168789a0f8
+4a3ae9ceb156661d242face3852d18c478973232b3f241c9cd4dea63d91d0d85  sanity2.lean
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+$ lean -j2 -DwarningAsError=true sanity2.lean
+'markov_snoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'markov_word' does not depend on any axioms
+'markov_indicator' depends on axioms: [propext]
+'markov_tensor' depends on axioms: [propext]
+'markov_branch' depends on axioms: [propext, Quot.sound]
+'markov_path' depends on axioms: [propext, Quot.sound]
+'markov_marginal' depends on axioms: [propext, Quot.sound]
+'markov_early' depends on axioms: [propext, Quot.sound]
+'markov_orbit' depends on axioms: [propext, Quot.sound]
+'markov_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'markov_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'markov_threshold' depends on axioms: [propext, Quot.sound]
+'markov_drift' depends on axioms: [propext]
+'markov_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'tina_time_step' depends on axioms: [propext, Quot.sound]
+'tina_filtration' depends on axioms: [propext, Quot.sound]
+'tina_innovations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'tina_weight' depends on axioms: [propext]
+'tina_moment' does not depend on any axioms
+'tina_floor' depends on axioms: [propext, Quot.sound]
+'tina_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'tina_tail' depends on axioms: [propext]
+'tina_grid_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'tina_aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'tina_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'tina_product' depends on axioms: [propext, Quot.sound]
+'tina_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'tina_optimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'tina_gap' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,1197 @@
+id,split,family,edition,published,category,evidence,title
+2511.13056,dev,56d41c113688fabf6de3d01c,2511.13056v3,2025-11-17,cs.GT,reported_lean,A Strongly Polynomial-Time 7/9-Approximation Algorithm for Maximin Share Allocations
+2605.02856,dev,75ca269b1491d21fa1a6a9a3,2605.02856v2,2026-05-04,cs.CR,reported_lean,The 1-Bit Barrier is Universal: k-Stage Pipeline Composition and Unified Leakage Bounds for Standard Modular Reductions in PQC Hardware
+2605.03034,dev,a2198360b0daabef9f5dd36b,2605.03034v1,2026-05-04,cs.AI,reported_lean,Stable Agentic Control: Tool-Mediated LLM Architecture for Autonomous Cyber Defense
+2605.03338,dev,159ab5e64a779c2ff8ba413e,2605.03338v2,2026-05-05,cs.NE,reported_lean,"Symmetry, Defects, and Diffusion in Continuous-memory Recurrent Networks"
+2605.05801,dev,ed110531a21b1708e8c08772,2605.05801v1,2026-05-07,cs.LO,reported_lean,Self-Correcting Gossip Protocols
+2605.06194,dev,0f4ef3626bf2c0157262e50d,2605.06194v2,2026-05-07,cs.GT,reported_lean,Core Existence in Approval-Based Committee Elections with up to Seven Voter Types
+2605.09552,dev,e772b7476e87dc90e9be35f1,2605.09552v2,2026-05-10,math.OC,reported_lean,Phases of Muon: When Muon Eclipses SignSGD
+2605.12537,dev,d1089931119ce62ecff14a7b,2605.12537v1,2026-05-04,cs.LO,reported_lean,Biprofile Deviation Logic: Report-Replacement Frames and Audit Witnesses
+2605.14610,dev,1e68bea5f410f32c655b7f82,2605.14610v5,2026-05-14,stat.ME,reported_lean,Parametrically Adaptive Transition Polynomial: a Signed-Parity Continuous-alpha Extension of Kunchenko Stochastic Polynomials
+2609.00504,train,cb939bc87e65c806066ed3c9,2609.00504v1,2026-09-01,cs.GT,abstract,Independent Reinforcement Learning in Discounted Markov Games
+2609.00532,train,5054905fbe846cf77586b0a5,2609.00532v2,2026-09-01,cs.IT,abstract,Solutions to Three Conjectures and an Open Problem on Binary BCH Codes
+2609.00540,train,fb8b5e76e2c84e92ccdcfcaf,2609.00540v1,2026-09-01,math.OC,abstract,Projected Gradient Method on Hadamard Manifolds
+2609.00569,train,ebd428759e9a18b050468703,2609.00569v1,2026-09-01,cs.GT,abstract,Graph Coloring with Color Preferences
+2609.00603,train,0bc81e7d599aaa2256a1bad4,2609.00603v1,2026-09-01,math.PR,abstract,Universal Beta Incidence Angles: Cauchy Rigidity and Infinite Arrangements
+2609.00636,train,9d6b976aa7d08a9b179a5422,2609.00636v1,2026-09-01,math.CO,abstract,Forcing monochromatic subdivisions
+2609.00645,train,4dfe3d0cc8cc811734014bcc,2609.00645v1,2026-09-01,math.AP,abstract,Global persistence of nearly radial concentrated vortices in a bounded domain
+2609.00675,train,d47d945aaf99390733a70765,2609.00675v2,2026-09-01,math.ST,abstract,Robust dimension-free estimation of simple random tensors: optimal guarantees under heavy tails and adversarial contamination
+2609.00678,train,221a19cd046bc241b67ccab2,2609.00678v2,2026-09-01,cs.FL,abstract,Two-State Max-Plus Comparison Is Decidable
+2609.00688,train,283f5b850042869d10a0ab23,2609.00688v1,2026-09-01,eess.SY,abstract,Order-Adaptive Distributed Integral Control
+2609.00690,train,ddad6d98036e5b772549ade4,2609.00690v1,2026-09-01,math.PR,abstract,Boundary behavior and optimal pointwise Hölder exponent of the total local time of $(1+β)$-stable super-Brownian motion
+2609.00698,train,1f39ee753f5fa68e3f23d459,2609.00698v2,2026-09-01,math.AP,abstract,Kinetic Wedge Layers and Diffusive Limit of Neutron Transport in Polygonal Domains
+2609.00703,train,7f82e6925c19cb4ba8b6f4f2,2609.00703v1,2026-09-01,math.AP,abstract,Ellipsoidal Positivity Sets for Fractional Obstacle Problems with Quadratic Forcing
+2609.00717,dev,005bd62abc896d437af67e30,2609.00717v1,2026-09-01,math.ST,abstract,Extending Subsampling to Sequential Stopping
+2609.00720,train,712b0596ad7a8897d40cbf95,2609.00720v2,2026-09-01,math.CO,abstract,Improved bounds for the lazy cops and robbers on generalized hypercubes
+2609.00735,dev,46262fe157bb117c732fdaf0,2609.00735v1,2026-09-01,math.AP,abstract,Rigorous Analysis of a Nonlocal Transport--Renewal System for Physiologically Structured Populations
+2609.00739,train,eda4bfedd4daf1798ddf00ba,2609.00739v1,2026-09-01,math.AP,abstract,Boundary asymptotics for two-dimensional vectorial Allen-Cahn systems
+2609.00743,train,854901fb1944c67e47e1d248,2609.00743v1,2026-09-01,math.AP,abstract,Lp Brunn-Minkowski inequality for the eigenvalue of generalized Monge-Ampère equation
+2609.00777,train,2b8c2ef871d6556f868c1647,2609.00777v1,2026-09-01,math.NT,abstract,Universal murmuration and Hecke augmentation
+2609.00781,train,f8da9de7a5d1cadaf5dfd4ec,2609.00781v1,2026-09-01,math.CO,abstract,Palindromic real-rooted polynomials and $h$-vectors of polytopes
+2609.00826,dev,9a7d1965bcf77e15ddae8348,2609.00826v2,2026-09-01,math.AP,abstract,Regularity and Rivière's ${GL}(m)$-Gauge Construction for Elliptic Systems with Antisymmetric Potentials in Arbitrary Dimensions
+2609.00849,train,0dac837e2bb7d26d9fc54b78,2609.00849v1,2026-09-01,cond-mat.soft,abstract,"Optimizing diffusion-limited transport, with applications to electrochemical systems"
+2609.00861,train,8cdf9819a3fff6561424c82f,2609.00861v1,2026-09-01,math.OC,abstract,Low-Thrust Trajectory Optimization with Quantum Computing and Sequential Convex Programming
+2609.00867,train,b8505ba8589d6322493b8b19,2609.00867v1,2026-09-01,math.PR,abstract,Uniform Partition-Function Estimates for Coulomb Modulated Energy at All Positive Temperatures
+2609.00880,train,664d06e51f3bda9f4802dcda,2609.00880v1,2026-09-01,math.OC,abstract,Partially Observed Mean Field Games Without Perfect Recall: Optimality Conditions and Equilibria
+2609.00889,dev,73329bb484452c816089cd08,2609.00889v1,2026-09-01,math.CO,abstract,Dominant-Degree Conditions for Ramsey--Turán Factors of Non-Directed Cycle Orientations
+2609.00890,train,03038220862955a650fe698a,2609.00890v1,2026-09-01,cs.IT,abstract,Algorithm-Hardware Co-Design of a Lightweight PCG Equalizer with a Fixed Step Size for Massive MIMO
+2609.00893,train,1966c84c2fc7fdde741b3b0f,2609.00893v1,2026-09-01,cs.DS,abstract,Random-Priority Frontier Routing: Tight $Θ(n^c)$ Bounds Against $c$-Node Cartels
+2609.00914,train,98136279a3c50f5851a8267a,2609.00914v1,2026-09-01,eess.SP,abstract,Sharp Minimax Limits and Compatibility Spectra for Critical Near-DFT Index-Only Frequency Estimation
+2609.00937,train,2d6d3909223d5533b95b587c,2609.00937v1,2026-09-01,cs.IT,abstract,Exact Payload-Decoupling Conditions for Pilot-Only BEM Channel Estimation With Application to OTFS
+2609.00944,train,93ed12d88f39aaeb956b27e0,2609.00944v2,2026-09-01,math.CO,abstract,The Ramsey threshold for trees versus odd cycles
+2609.00973,train,61775d98a20c9ad16f399b9d,2609.00973v1,2026-09-01,math.AP,abstract,The Vlasov-Maxwell point charge system : study of the spherically symmetric case
+2609.01001,train,3c9ffcc14ec96982cf82a1e8,2609.01001v1,2026-09-01,math.OC,abstract,"Further analysis and extension of the higher-order Newton method of Ahmadi, Chaudhry, and Zhang"
+2609.01007,dev,324f3e308245652b3a338d49,2609.01007v1,2026-09-01,math.PR,abstract,Global universality of the expected number of zeros of non-analytic random signals
+2609.01010,train,962e0797c1aa618be6c6c23f,2609.01010v2,2026-09-01,math.OC,abstract,Sum-of-Squares Certificates for Copositive Matrices via Recursive Identities: The de Klerk-Pasechnik Conjecture and Hoffman-Pereira Matrices
+2609.01025,train,3d418fc7a5e6f36ee2295128,2609.01025v2,2026-09-01,cs.DC,abstract,MakoXC: Rearchitecting DFT Exchange-Correlation with Matrix-Aligned and Knowledge-Organized Sparsity
+2609.01026,train,4d96d09b51be280ea8127ac3,2609.01026v1,2026-09-01,math.DG,abstract,Quantitative avoidance for free boundary flows and applications
+2609.01035,train,1c5680e35c647110c19d38aa,2609.01035v1,2026-09-01,cs.AI,abstract,"Spawn Freely, Act Sparingly: Progressive Risk Vesting for Recursive LLM-Agent Trees"
+2609.01086,dev,de41af795198ed0ea4a914f0,2609.01086v1,2026-09-01,math.CO,abstract,The real-rootedness of the toric $g$-contribution polynomials
+2609.01098,train,bfa7636cc70763b771290311,2609.01098v1,2026-09-01,math.AP,abstract,Gaussian upper bounds for averaged heat semigroups on graphs
+2609.01104,dev,7cacff35aa2a5f5dc92498de,2609.01104v1,2026-09-01,math.DG,abstract,The asymptotic Plateau problem for Hypersurfaces of constant $H_{k}$ curvature in hyperbolic space
+2609.01105,train,16898b7633555a2a5bd2b2e5,2609.01105v2,2026-09-01,math.AP,abstract,Obstruction to quasi-invariance of Gaussian measures under transport flows on Riemannian Manifolds
+2609.01112,train,cc124fa9f4b45398236a9bea,2609.01112v1,2026-09-01,cs.IT,abstract,Generalized Tan-Arlery-Rabaste-Lehmann-Ovarlez Lower Bound on Ambiguity Function of a Set of Sequences With Mismatched Filters
+2609.01114,train,f6607833effe7dcfe4b3d5cc,2609.01114v1,2026-09-01,math.CO,abstract,Unbalanced spectral Turán problem for color-critical graphs with prescribed large maximum degree
+2609.01143,train,fe40bb0852441d60b3cf5cb6,2609.01143v1,2026-09-01,math.PR,abstract,The voter model on the hyperbolic graph
+2609.01165,train,043dc34ad95293825a1465b6,2609.01165v2,2026-09-01,math.AC,abstract,Symbolic Rees algebras of complementary edge ideals
+2609.01166,train,2517d57c8d819c67d052d69d,2609.01166v1,2026-09-01,math.ST,abstract,Nonparametric inference for density-dependent McKean--Vlasov diffusions
+2609.01190,train,e6a33b7b6f6797dd296c5e25,2609.01190v1,2026-09-01,math.PR,abstract,Rough differential equations on manifolds via natural bundles
+2609.01207,train,df12fb9988739a469cd8aebc,2609.01207v2,2026-09-01,cs.RO,abstract,On Global Regulatability of Robot Manipulators by Classical PID
+2609.01214,train,81157f56e355edf699e385c9,2609.01214v1,2026-09-01,math.OC,abstract,New insights into the NLP-Id bound for maximum-entropy sampling
+2609.01230,train,428f89bcf4c80e6b82aa8cbc,2609.01230v1,2026-09-01,math.LO,abstract,The Composition Lemma for $n$-dependence
+2609.01250,train,0a382de4ae568d844c746c27,2609.01250v1,2026-09-01,math.AP,abstract,Global regularity for 2D gravity water waves with two retreating point vortices
+2609.01270,train,956c136c295051f5f69a2d5c,2609.01270v2,2026-09-01,math.CO,abstract,Farey Structure in Modulo Krinkle Tilings: Mediant Splicing and Generation of Prototiles from a Single Edge
+2609.01283,train,98525b7300cc3f020f180666,2609.01283v1,2026-09-01,cs.DS,abstract,"Sensitivity Oracles for Matroid Packing, Matroid Covering, and Matching Problems with Applications"
+2609.01296,dev,84f952a4b5d6d0c98229e66c,2609.01296v1,2026-09-01,math.CA,abstract,Asymptotic safety regions for Gabor frames generated by Hermite functions
+2609.01313,train,42a8eedddd5c55f32dc2bd65,2609.01313v1,2026-09-01,eess.SP,abstract,Why Is Cubic-Phase Airy Beamforming Sufficient for Blockage Recovery?
+2609.01324,train,20c7c42fc4d892d5aee9ab90,2609.01324v2,2026-09-01,math.DG,abstract,Mass Bounds for Confined Area-Minimizing Minimal Surfaces
+2609.01333,dev,ef19e50bc09edd87c6cdab88,2609.01333v1,2026-09-01,math.AP,abstract,Delaunay-type interface in a screened model of diblock copolymer melts
+2609.01349,train,6b2a964326b30150941411e8,2609.01349v1,2026-09-01,eess.SY,abstract,Constructive Port-Hamiltonian Energy Shaping Design of Dispatchable Virtual Oscillators in Grid-Forming Converters
+2609.01362,train,9a88090a1790732d728edb2f,2609.01362v1,2026-09-01,math.PR,abstract,Double cluster swapping for spin models: Pfaffian relations and sharpness
+2609.01367,train,fe48003fcf33682275e4e0e5,2609.01367v1,2026-09-01,math.GR,abstract,Common neighbour conjectures for Saxl graphs fail at every base size
+2609.01382,train,0da841d0e5c981a99f733096,2609.01382v1,2026-09-01,math.GT,abstract,Exact curve counting of given word length on the once-punctured torus
+2609.01387,train,9ff7658feedf05f46d9d590b,2609.01387v1,2026-09-01,math.ST,abstract,Weighted persistence intensity regression
+2609.01396,train,4492298759f529a89cbb500a,2609.01396v1,2026-09-01,eess.SY,abstract,Equivalent DQ Sequence-Domain Model of Unbalanced Three-Phase Passive Elements for Power Converter Controllers
+2609.01403,train,20c7c42fc4d892d5aee9ab90,2609.01403v1,2026-09-01,math.AP,abstract,Asymptotic Expansions of the Fundamental Solution for a Mixed Local-Nonlocal Operator
+2609.01412,dev,3464789fd90f510dcb7aede2,2609.01412v1,2026-09-01,math.MG,abstract,Flip-graph non-convexity for once-punctured polygons
+2609.01413,dev,5e7c67e13c50190fe5916bd0,2609.01413v2,2026-09-01,math.PR,abstract,Sharp Threshold for Universality of Rational Canonical Forms over a Finite Field
+2609.01436,dev,a2686127e37bff5aae289bc7,2609.01436v1,2026-09-01,math.AP,abstract,Bose--Einstein Condensation without an Initial Low-Energy Concentration Assumption
+2609.01463,train,0ad262cd5839de47b223c33c,2609.01463v1,2026-09-01,math.DG,abstract,Gromov-Hausdorff Stability and Rigidity of manifolds via Heisenberg-Pauli-Weyl Uncertainty Principle
+2609.01483,train,534bc4416bf864fe891af283,2609.01483v2,2026-09-01,math.CO,abstract,On cancellative pairs of families of subsets
+2609.01484,dev,a9aea9b74c6089bf880140c2,2609.01484v1,2026-09-01,math.NT,abstract,A General Construction of Codes from Drinfeld Modules
+2609.01488,train,d99967309f7b5e788eda7a4f,2609.01488v1,2026-09-01,math.AP,abstract,Stabilization by a background magnetic field: global well-posedness of the full compressible viscous non-resistive MHD system without heat-conductivity
+2609.01490,train,8c23686a9b5166442a4b74b6,2609.01490v1,2026-09-01,cs.DC,abstract,Faster Convergence of Multidimensional Approximate Agreement via Smallest Enclosing Balls
+2609.01498,train,3ba0b3877b6f47c4401f2048,2609.01498v1,2026-09-01,math.CO,abstract,A Tight Erdős-Stone Bound for All Graph Densities
+2609.01499,dev,ceac3b6f3fae75b1eaf95fa3,2609.01499v2,2026-09-01,math.PR,abstract,On the rigidity of sloped height functions in $d\ge 3$ and non-crossing surfaces
+2609.01520,train,fa804506d8146caeaaf0c5c4,2609.01520v1,2026-09-01,math.PR,abstract,A stable limit theorem for SDEs driven by multiplicative $α$-stable processes
+2609.01523,train,8471d70da4eb893d0e9f4fc7,2609.01523v1,2026-09-01,eess.SP,abstract,Signal-Aware Cayley Completion: Choosing Between an Exact and a Lossy Abelian Host
+2609.01529,train,6a20993a7a77a62d21f84dac,2609.01529v2,2026-09-01,math.PR,abstract,Multiplicative comparisons of Rényi entropies for weighted Bernoulli sums
+2609.01557,dev,5895cf86687463f20d0f8587,2609.01557v1,2026-09-01,math.AP,abstract,$L^\infty$ Variational Approximation of the Aubry Set
+2609.01562,train,bc987c536f056b1ec6e1dd54,2609.01562v1,2026-09-01,math.CO,abstract,Points of maximal traffic on a grid with obstruction
+2609.01565,train,e1663ff65c2e88ed30c2359b,2609.01565v2,2026-09-01,math.DG,abstract,Hypersurfaces of constant higher order mean curvature in hyperbolic space with prescribed asymptotic boundary at infinity
+2609.01576,train,b8b6793e9bb5788cb961b270,2609.01576v2,2026-09-01,math.PR,abstract,Simultaneous Pointwise Majorization for Mixed Tail Processes with Applications in Gaussian Chaos and Ergodic Diffusions
+2609.01581,train,39497a09433bfef1d494b569,2609.01581v1,2026-09-01,math.PR,abstract,Concentration of additive functionals of Stratonovich-type
+2609.01589,dev,46262fe157bb117c732fdaf0,2609.01589v2,2026-09-01,math.AP,abstract,Smooth expanding planar simple waves for Euler--Poisson--Boltzmann: uniform stability and quasineutral expansion
+2609.01666,dev,2852d22cc06ffbb763424cc9,2609.01666v1,2026-09-01,cs.IT,abstract,Solomonoff Induction and Singular Integrals
+2609.01672,train,7fe2ac1b1be354684a6d08da,2609.01672v1,2026-09-01,math.CO,abstract,All-Minors Matrix-Tree Theory for Superport Networks: Completed Quotient-Incidence Determinants and Conductance-Weighted Subdivision Extensions
+2609.01681,train,0b0ae3a488ded19ed9986f7e,2609.01681v1,2026-09-01,math.CO,abstract,Large induced subgraphs with $k$ vertices of maximum degree
+2609.01682,dev,c950d9e336acb205c3311650,2609.01682v3,2026-09-01,math.CO,abstract,A Proof of Albertson's Conjecture
+2609.01688,dev,6c27e08a470702f8a9a3d076,2609.01688v1,2026-09-01,stat.ME,abstract,On the discretization of the object space in inverse problems with application to cryo-electron microscopy
+2609.01690,dev,f86f70ee988025070528020a,2609.01690v1,2026-09-01,math.CO,abstract,Iterated-sumset spectra: The complete exponent law and its rank geometry
+2609.01697,train,e5cb147065f4b15bb1d00cf3,2609.01697v1,2026-09-01,math.PR,abstract,Unique ergodicity of projective cocycles over the 2D stochastic Navier-Stokes equations
+2609.01774,train,6d1cdb567e0fdfdd075d182b,2609.01774v1,2026-09-01,math.AP,abstract,Hypoellipticity on time-periodic space-times
+2609.01782,train,653d64b5cfd6e12af11a34b5,2609.01782v1,2026-09-01,math.CO,abstract,"A short proof that $R(3,k)=Θ(k^2/\log k)$"
+2609.01826,train,43d4a41fffff04bb0935714f,2609.01826v3,2026-09-01,math.AP,abstract,Fully fractional Schrödinger equations with memory: well-posedness via extension
+2609.01847,dev,c1675c242b134ebcdd98617b,2609.01847v1,2026-09-01,math.CO,abstract,Polynomial configurations and pointwise averages along Piatetski-Shapiro sequences
+2609.01860,train,60fe930509cd262d58c68af3,2609.01860v1,2026-09-01,cs.IT,abstract,Comments on the recent improvements of the MRRW bounds
+2609.01874,train,9490db231fe23c07fe6f757c,2609.01874v1,2026-09-01,math.CO,abstract,Permutation Wordle
+2609.01875,train,7dc7045769b31681ef2f402b,2609.01875v1,2026-09-01,math.CO,abstract,A stronger upper bound on the D-chromatic index
+2609.01906,train,5c6afa7cf276713a342301c9,2609.01906v1,2026-09-01,math.CO,abstract,Almost perfect graph classes
+2609.01949,train,596e69c05521732d50fb9fac,2609.01949v1,2026-09-01,cs.DS,abstract,Forbidden Subgraphs of Graphs with Low Bandwidth
+2609.01964,train,99baf05edd580d355a87b978,2609.01964v1,2026-09-02,math.AP,abstract,The critical exponent for the two-dimensional semilinear wave equation with strong damping
+2609.01975,train,83823c9cb5f514e8064c3074,2609.01975v2,2026-09-02,cs.DC,abstract,RT-HiSS: Ray Tracing Accelerated High Dimensional Vector Similarity Searches
+2609.01979,train,d752f6e348d2be6332214de7,2609.01979v1,2026-09-02,cs.IT,abstract,ISAC with Co-Prime Arrays: Virtual-Aperture Sensing and uplink downlink communications
+2609.01989,dev,bb04bee3b1d76865fe9c68bf,2609.01989v2,2026-09-02,math.CO,abstract,Rainbow Berge Hamiltonicity in edge-colored random $k$-uniform hypergraphs
+2609.01998,dev,1b78396bd9b7b7a4d4458bca,2609.01998v1,2026-09-02,math.CO,abstract,New Upper bounds on the Mondrian Art Problem
+2609.02017,train,d95ba717f94f3e03ca1d7336,2609.02017v1,2026-09-02,math.CO,abstract,Optimal girth-dependent bounds for the Bethe approximation of the permanent
+2609.02019,train,5b5492136c2ac84b90f7ee00,2609.02019v1,2026-09-02,math.AP,abstract,Pseudo-differential noise and nonlocal singularity formation in the stochastic Córdoba--Córdoba--Fontelos equation
+2609.02022,train,5de7c5de0cfc517acc649a6c,2609.02022v1,2026-09-02,math.PR,abstract,Well-Posedness for SDEs with Logarithmical Critical Distributional Drifts
+2609.02024,train,e27dc283377e9021c2db7a8a,2609.02024v1,2026-09-02,math.ST,abstract,"Spectral Analysis of Gram Matrices with Missing at Random Observations: Convergence, Central Limit Theorems, and Applications in Statistical Inference"
+2609.02038,dev,c308400f263aadc49ef32f7d,2609.02038v1,2026-09-02,math.OC,abstract,A Hereditary Property of Cutting Plane Procedures
+2609.02050,train,08b7fdbd66e4ed1bfb6d5c9d,2609.02050v1,2026-09-02,math.CO,abstract,Lower and upper bounds of Schur characters
+2609.02064,train,5d69dbce53e700101bd16c19,2609.02064v1,2026-09-02,math.PR,abstract,Coalescence and fluctuations of O'Connell$\unicode{x2013}$Yor polymers via the free-energy correlation profile
+2609.02071,train,b173e96b2ffa6837e2af25ab,2609.02071v1,2026-09-02,eess.SY,abstract,Turnpike properties in nonlinear system identification
+2609.02072,train,a7b33220d38e9a0f9700ff55,2609.02072v1,2026-09-02,math.NA,abstract,Two Adjoint Perspectives on Fokker-Planck Optimization: A Microscopic-Macroscopic Correspondence
+2609.02073,dev,97f3f607fd602403b5668e23,2609.02073v1,2026-09-02,math.AP,abstract,Existence of closed non-planar $p$-elasticae
+2609.02080,train,0b98730931b31f73e2c96734,2609.02080v2,2026-09-02,math.CO,abstract,Logarithmic basis number of graphs and regular matroids
+2609.02103,train,bbc380a2396c158d8a62207e,2609.02103v2,2026-09-02,math.AC,abstract,On the vertex connectivity of weakly zero-divisor graph of commutative rings
+2609.02119,train,d99967309f7b5e788eda7a4f,2609.02119v1,2026-09-02,math.AP,abstract,Time-asymptotic stability of generic Riemann solutions for the system of heat-conductive ideal gas without viscosity
+2609.02124,dev,ed0d1c3df802605471f2ac45,2609.02124v1,2026-09-02,cs.DS,abstract,The Exact Online Threshold for the Asymmetric Binary Perceptron
+2609.02136,train,5d69dbce53e700101bd16c19,2609.02136v1,2026-09-02,math.PR,abstract,Gamma approximation and Poisson--Gaussian invariance principle on Poisson chaos
+2609.02139,train,c913c29166f14db46c162eb2,2609.02139v1,2026-09-02,quant-ph,abstract,A variational quantum eigensolver-based cutting plane framework for semidefinite programming problems
+2609.02147,train,3e4cd2c3c60fa8f43b521ba7,2609.02147v2,2026-09-02,math.AP,abstract,Normalized solutions of $L^2$-supercritical NLS equations with periodic potentials
+2609.02155,train,702bace6cb06cfc8a29d9046,2609.02155v1,2026-09-02,cs.LG,abstract,"Exact Limits of Random Projections for Preserving Geometry: Distance Recovery, Nearest-Neighbor Rankings, and Covariance Shape in Gaussian Models"
+2609.02164,train,87149c8a916df61793a098e9,2609.02164v1,2026-09-02,math.OC,abstract,Stochastic Optimal Control Problem under Inside Information
+2609.02180,dev,3967230f75c91fdc4a580d38,2609.02180v2,2026-09-02,math.CO,abstract,Helly-Type Theorems for Splitting Point Sets
+2609.02197,train,72845d60ed4cef03b768560b,2609.02197v1,2026-09-02,math.PR,abstract,Paracontrolled approach to the stochastic Cahn-Hilliard equation
+2609.02205,train,e8669ae7f5dc57ce8229f596,2609.02205v1,2026-09-02,eess.SP,abstract,A Geometric Analysis of Initialization Bias in Spherical $K$-means in the Weak Signal Regime
+2609.02220,train,199bbecfa31b9b0006fc6845,2609.02220v1,2026-09-02,math.CO,abstract,Recurrences for permutations with long increasing subsequences
+2609.02234,train,c13b8d7f4ff21e8ea2e0e9e0,2609.02234v2,2026-09-02,math.CO,abstract,A linear bound for nested cycles without geometric crossings
+2609.02249,dev,36a8111fb3e0ddec29be658f,2609.02249v2,2026-09-02,math.CO,abstract,Hamiltonicity of graphs of acyclic orientations and acyclic polynomials
+2609.02257,train,e4c6046c153bf3e6236f3179,2609.02257v2,2026-09-02,math.PR,abstract,"Aperiodic random walks: uniform estimates, local limits and invariance principles"
+2609.02258,train,526399a85946cab5e4c5a4f8,2609.02258v1,2026-09-02,eess.SP,abstract,Bidirectional CFO Separation for Radial Velocity Estimation In 5G NR TDD V2X Links
+2609.02261,train,d0641881bd543f484c9b6951,2609.02261v1,2026-09-02,math.AP,abstract,Quantization and process
+2609.02283,train,6cdd0fcca2c885bffc25bf13,2609.02283v1,2026-09-02,math.CO,abstract,The game chromatic number of generalized Mycielski graphs of paths and cycles
+2609.02308,train,3fccda5556132181a007f1c7,2609.02308v1,2026-09-02,math.NT,abstract,Affine Copies of Three-Point Patterns in Sets of Integers
+2609.02317,dev,e273b15460694edb3f7a5b4f,2609.02317v1,2026-09-02,math.OC,abstract,Characterizations and Complexity of Minimum Forward and Integer Cycle Bases
+2609.02325,train,7b523fb1e67c81c0ef65bd13,2609.02325v1,2026-09-02,math.AP,abstract,A Payne-Weinberger inequality for quantum dot Dirac operators
+2609.02331,dev,d5ecc251e1af48652dede1e2,2609.02331v1,2026-09-02,math.PR,abstract,Metastability of interacting stochastic systems with countably many metastable states: beyond positive recurrence
+2609.02334,train,cb0d34afde43ce68cf0ef0d1,2609.02334v1,2026-09-02,math.CO,abstract,The Maximum Number of Shortest Paths in Graphs
+2609.02346,dev,5eeef1df5078ad3e5da64b6e,2609.02346v1,2026-09-02,math.NT,abstract,Regularised double shuffle relations for planar Arborified Zeta Values
+2609.02381,dev,3d02def0c435d49f1ef2be71,2609.02381v2,2026-09-02,math.AP,abstract,Viscosity Supersolution Barriers to a Non-local Free Boundary Problem
+2609.02388,train,f0f93deef096b1a074bd6286,2609.02388v1,2026-09-02,cs.DS,abstract,Connectivity Oracles Under Vertex Failures via a Simple and Fast Low-Degree Steiner Forest Decomposition
+2609.02416,train,01513db9f516f214c60002c8,2609.02416v1,2026-09-02,math.AP,abstract,Principal eigenvalues of nonlocal operators with advection: sharp scaling limits and spectral phase transitions
+2609.02418,train,d629b5769adc1b36586ec92c,2609.02418v1,2026-09-02,math.OC,abstract,On the Duality between Feature and Sample Screening
+2609.02424,train,dd469fe139ca5afa7e75b370,2609.02424v1,2026-09-02,math.NA,abstract,Geometry-dependent rank defect in $C^1$ cubic spline space
+2609.02430,train,c41c42295f5a26198002853b,2609.02430v1,2026-09-02,math.DG,abstract,Mixed Radial Volume Comparison under Spectral Ricci Bounds
+2609.02477,dev,47c3598ea588c5355a86b084,2609.02477v1,2026-09-02,math.CO,abstract,The Truncated Octahedral Graph Has Bondage Number Five
+2609.02479,dev,8ea7b8e958d41498e8812f04,2609.02479v1,2026-09-02,math.OC,abstract,Accelerated Convergence of a Second-Order Dynamical System and its Application to Splitting Algorithms for Comonotone Inclusions
+2609.02491,train,99af2ba425b384a23abf2bb0,2609.02491v1,2026-09-02,math.PR,abstract,Generalised Random Parking for Trapeziums on a Strip
+2609.02494,train,de866ca9e7c475ce4302e631,2609.02494v1,2026-09-02,math.OC,abstract,Learning Parametric Monotone Games
+2609.02516,train,65779e8ae46964a39112a53a,2609.02516v1,2026-09-02,math.AP,abstract,Power convexity of the torsion function on horo-convex domains in hyperbolic space
+2609.02523,train,a5d24c1d5d0a22565db78998,2609.02523v1,2026-09-02,math.AP,abstract,Strong Ill-Posedness in critical and subcritical regimes for the Hunter-Saxton equation
+2609.02536,dev,9d61b0187cc50cf96b3d9fa2,2609.02536v1,2026-09-02,cs.NI,abstract,Connectivity of HAPS-Based Solutions for Large-Scale Wireless Networks: A Percolation Theory Analysis
+2609.02541,train,baf1f8f8d2c3790d7b97959e,2609.02541v1,2026-09-02,math.CA,abstract,A Note on the Norm of the Embedding of $\text{PW}^2$ into $\text{PW}^q$
+2609.02544,train,26146ef342dfa8f05828dac0,2609.02544v1,2026-09-02,math.CO,abstract,A finiteness theorem for geodesic Leech wheels
+2609.02575,train,328e65fc55674b1c8b58a130,2609.02575v1,2026-09-02,cs.RO,abstract,Pre-Lane-change Signal in Transitional Autonomous Vehicles: Results from Controlled Experiments
+2609.02576,train,398aad5b84f23719f6388c95,2609.02576v1,2026-09-02,math.CA,abstract,Sharp estimates for the Jacobi and trigonometric Dunkl heat kernels
+2609.02581,dev,7cacff35aa2a5f5dc92498de,2609.02581v2,2026-09-02,math.AP,abstract,Interior Curvature Estimates for the Graphical Scalar Curvature Equation in All Dimensions
+2609.02585,train,a4f49591e6dc9af6dcacbb49,2609.02585v1,2026-09-02,math.CO,abstract,Extremal Asymmetric Depth of Planar Graphs and Hidden Near-Mirror Symmetries of IPR Fullerenes
+2609.02590,train,130d9a15a0665647b1057689,2609.02590v1,2026-09-02,math.PR,abstract,Directional Optimal Sub-Gamma Scales for Infinitely Divisible Laws
+2609.02595,train,130d9a15a0665647b1057689,2609.02595v1,2026-09-02,math.PR,abstract,Minimal Radial Sub-Gamma Envelopes for Infinitely Divisible Random Vectors
+2609.02604,train,e9f716e0bfb02892daf7190f,2609.02604v2,2026-09-02,math.CO,abstract,Fourteen and fifteen lonely runners
+2609.02607,train,b1de1667d24c104e3b7c561f,2609.02607v1,2026-09-02,math.AP,abstract,Spatial inhomogeneity for a three-dimensional doubly degenerate nutrient system with indirect consumption
+2609.02610,dev,84f952a4b5d6d0c98229e66c,2609.02610v2,2026-09-02,math.FA,abstract,The frame set of the first Hermite function
+2609.02612,train,854901fb1944c67e47e1d248,2609.02612v1,2026-09-02,math.AP,abstract,Degeneracy Set Comparison Principle and Free Boundary Estimates for Hénon-type Infinity Laplace equations
+2609.02618,train,d7024820a879fa1c0c8af0f5,2609.02618v1,2026-09-02,math-ph,abstract,Asymptotic long-range order for the XY-model on random geometric graphs
+2609.02659,train,47a2e102d6f06ffc68c85a69,2609.02659v1,2026-09-02,math.PR,abstract,Dimension Dependent Correlation Gap Bounds under Restricted Independence
+2609.02695,train,434db1c0177e17788798f73e,2609.02695v1,2026-09-02,math.NA,abstract,Positivity loss in bandlimited spectral reproduction on spheres
+2609.02712,train,4ef9bb539e0bed3e29cca1ba,2609.02712v1,2026-09-02,math.OC,abstract,Insensitizing Control Problems for Coupled Stochastic Parabolic Systems with State and Gradient Observations
+2609.02727,train,be88c0e255c1b142f89ed00f,2609.02727v1,2026-09-02,math.NA,abstract,Neural operators approximate strongly continuous convex monotone semigroups
+2609.02732,train,a1a2117390881412fcdf6219,2609.02732v1,2026-09-02,math.AP,abstract,Conservation of mass for solutions of Leibenson's equation on Riemannian Manifolds
+2609.02743,train,2126ab7b36fba5e812f3857f,2609.02743v1,2026-09-02,math.PR,abstract,Sharp mean-field estimates for diffusive log/Riesz gases in the Hilbert--Schmidt regime
+2609.02755,train,ece0b58435e5205e8e53ebc1,2609.02755v1,2026-09-02,math.PR,abstract,The Sharp Rate of Probabilistically Strong Convergence to the KPZ Equation
+2609.02763,train,3005a68ebec35e1c7b016578,2609.02763v1,2026-09-02,math.CO,abstract,Bounded Twin-Width Tournaments are $\dchi$-Bounded
+2609.02778,train,1f853e196dfbd81bc5821691,2609.02778v1,2026-09-02,math.CO,abstract,"Most $(0,1)$-polytopes are not normal"
+2609.02779,dev,81925a63c8d2edca1c8e2f69,2609.02779v1,2026-09-02,math.AP,abstract,Sharp convergence rates for the vanishing discount problem with hyperbolic Aubry sets
+2609.02784,train,6a1eabb805687c1fd24bdf1f,2609.02784v1,2026-09-02,math.AP,abstract,Maximizing the fundamental Laplace--Neumann eigenvalue on quadrilaterals
+2609.02795,dev,dadec4ed2d15e0ef794aad4b,2609.02795v1,2026-09-02,math.AP,abstract,"Global smooth behavior in Kuznetsov and Westervelt type viscous wave equations: A unifying approach covering $W^{1,q}$-small initial data"
+2609.02801,train,7dccff7c760707399e5408ec,2609.02801v1,2026-09-02,math.CA,abstract,Ratio and limiting zero distribution asymptotics for symmetric multiple orthogonal polynomials
+2609.02820,train,a9f90ebdf4443ea38f5be471,2609.02820v1,2026-09-02,math.PR,abstract,Sharpness and critical scaling of parking
+2609.02829,train,a9f90ebdf4443ea38f5be471,2609.02829v1,2026-09-02,math.PR,abstract,Quantitative explosion and percolation of the divisible sandpile
+2609.02832,train,192a7d47b07b4fdef34782d9,2609.02832v2,2026-09-02,stat.ML,abstract,Copula Transformations for Data-Consistent Inversion
+2609.02842,train,7f854c1463cd0ac0cd337f21,2609.02842v1,2026-09-02,math.AP,abstract,Global Well-posedness and Asymptotic Analysis of a Damped Nonlinear Wave Equation with a Codimension-One Constraint
+2609.02845,train,e927f26519545b733aea9ff7,2609.02845v1,2026-09-02,math.CO,abstract,"Degeneracy bounds, stability, and a sharp gap for $B$-colorings"
+2609.02850,train,981e861e8da1ae83ab289aa6,2609.02850v4,2026-09-02,math.CO,abstract,Chern flow and Chern moment algebras
+2609.02851,train,838542a5287f532d9a0dada1,2609.02851v1,2026-09-02,cs.DS,abstract,Almost Linear 3-Spanners of Temporal Cliques
+2609.02855,train,b1c496220ba50daa07f52737,2609.02855v2,2026-09-02,math.OC,abstract,Improved Gradient Descent Lower Bounds Beyond Nesterov
+2609.02858,train,f25ce7ccb665f58310bc497e,2609.02858v1,2026-09-02,math.AC,abstract,Localized Persistent Commutative Algebra
+2609.02869,train,191bac7849a3b5a11129bc18,2609.02869v1,2026-09-02,stat.ME,abstract,Statistical Inference for Probability Barycenters and Kolmogorov Moments
+2609.02871,dev,2f6a812da5c56fb7e83a8559,2609.02871v1,2026-09-02,math.CA,abstract,Estimating the number of real zeros of linear combinations of radicals of polynomials
+2609.02879,train,bcfb48479df1a0fbd6aa506c,2609.02879v1,2026-09-02,math.AP,abstract,On the cut locus of Hamilton--Jacobi equations I: structure and propagation via the touching approach
+2609.02945,train,bbc380a2396c158d8a62207e,2609.02945v3,2026-09-01,math.GR,abstract,On embeddings of the difference graph of the intersection power graph and the power graph
+2609.02953,train,a5c9e66261ce4c6522332d58,2609.02953v1,2026-09-02,math.CO,abstract,Alon's Question on Connectivity Graph-Codes: $f(d)=2^d$ for Every $d\geq 4$
+2609.02993,train,e46de49322d29db362556476,2609.02993v1,2026-09-02,cs.LG,abstract,No-Regret Bayesian Optimization with Finite-Library Input-Warped Kernels
+2609.03034,train,7deb89b2c18f0863a76a90fc,2609.03034v1,2026-09-02,math-ph,abstract,"Estimating the asymptotics of integer partitions in intermediate dimensions ($d = 3,4,5,6$)"
+2609.03081,train,c13a8603789cb1b8a1a4faa4,2609.03081v1,2026-09-02,math.CO,abstract,Non-attacking rook placements on crossword grids
+2609.03084,train,6f68f498791aa92400ab3141,2609.03084v3,2026-09-02,math.AP,abstract,Convergence rates to traveling waves for an FKPP model with nonlinear advection
+2609.03087,train,55b4a6826169feb64426cde7,2609.03087v1,2026-09-02,math.CO,abstract,Confirmation of the Daykin-Frankl Conjecture
+2609.03094,train,94cd9da5dc1f304f9f7f0ad5,2609.03094v1,2026-09-02,math.ST,abstract,Discrete Gromov-Wasserstein Duality: Algorithms and Isomorphism Testing
+2609.03101,dev,ff2f0aacf8fdcf89cbf1fffc,2609.03101v1,2026-09-02,math.AP,abstract,The emergence of the Cauchy horizon from the crease for $3D$ compressible Euler flow
+2609.03116,train,c9d9bf033476eab88801119e,2609.03116v1,2026-09-02,math.CO,abstract,On the reconstruction of $n$-quasigroups of order $4$ and upper bounds on their number
+2609.03120,train,44733201e6f18d96828ea06c,2609.03120v2,2026-09-02,eess.SY,abstract,On a Gradation for Asymptotic Stability
+2609.03128,train,7f854c1463cd0ac0cd337f21,2609.03128v1,2026-09-02,math.AP,abstract,"Global existence and uniqueness of solutions in a chemotaxis system with density-suppressed motility, a $θ-$logistic source, and indirect signal production under a strong Allee effect"
+2609.03135,train,4d583c38b3b2df6c4e6fbf53,2609.03135v1,2026-09-02,math.AP,abstract,Existence of multi-peak solutions for singularly perturbed problems in the zero-mass case
+2609.03136,train,d52f277cb816e60b2d411696,2609.03136v1,2026-09-02,math.OC,abstract,Structural Compatibility and Uniform Stability of Temporally Degenerate Parabolic Systems
+2609.03164,train,d52f277cb816e60b2d411696,2609.03164v1,2026-09-02,math.AP,abstract,Energy Decay Induced by Localized Coercivity in the 3D Navier--Stokes Equations
+2609.03184,train,3b95528fe5738fa0c69a8d3a,2609.03184v1,2026-09-02,math.CO,abstract,On uniquely colorable Cayley graphs
+2609.03187,dev,c5d25a08831e080a47c0d4f1,2609.03187v1,2026-09-02,math.PR,abstract,Duality for a Martingale Transport Problem with Moment Constraints
+2609.03195,train,e2aad8b02f61e37ff6e1d39f,2609.03195v1,2026-09-02,math.CO,abstract,Lecture hall polytopes and Lakshmibai-Seshadri paths
+2609.03200,train,15dfcdb6167f020145b1b752,2609.03200v1,2026-09-02,math.FA,abstract,Stability of maximal relative projection constants
+2609.03205,train,23a8f2114100fd852b87c5f3,2609.03205v1,2026-09-02,cs.IT,abstract,Variational Probabilistic Quantization for Secret Key Generation
+2609.03208,train,191bac7849a3b5a11129bc18,2609.03208v1,2026-09-02,math.ST,abstract,G-Exponential Families through Probability Coordinates
+2609.03219,train,25d9ab1a09031a13cff2fc31,2609.03219v1,2026-09-02,math.OC,abstract,An Exact Combinatorial Branch-and-Bound Algorithm for the Job Sequencing and Tool Switching Problem
+2609.03245,train,408ebce740daf4b4f2791c78,2609.03245v1,2026-09-03,cs.IT,abstract,A Joint Power-Privacy Control Framework for Decentralized Learning over Heterogeneous Wireless Multicasting Networks
+2609.03264,train,c8dfff8effaa0483de6a58c9,2609.03264v2,2026-09-03,math.CA,abstract,Certified Spherical MUSIC for 3D Localization under Adversarial Subspace Perturbations
+2609.03268,train,ce01043136af92cf4700def6,2609.03268v2,2026-09-03,math.CO,abstract,Poincare Polynomials of Heavy-Light Hassett Spaces
+2609.03277,train,fedde069b8b000a460166b73,2609.03277v1,2026-09-03,math.OC,abstract,Mean-field optimal stopping with endogenous quantile cutoffs
+2609.03279,train,dcdff1d9f45094d6066e523e,2609.03279v1,2026-09-03,math.OC,abstract,Method of successive approximations for solving integral equations of actuarial mathematics
+2609.03281,train,97bd5534e0aa1bc7e69d85a9,2609.03281v1,2026-09-03,math.OC,abstract,A Unified Theory of H-Duality in First-Order Methods
+2609.03285,train,e11a6f42a0ab85904b09cb8d,2609.03285v1,2026-09-03,cs.DS,abstract,Assortment and Procurement Design in Dual-Mode Content Platforms
+2609.03287,train,9180d612078afd14c545a804,2609.03287v1,2026-09-03,math.DG,abstract,Spectral Improvements of Geometric Inequalities on Closed Kähler Manifolds
+2609.03319,train,86db35fcae71e989c98cac5b,2609.03319v2,2026-09-03,eess.SY,abstract,On the Degree of Safety: Beyond Safe or Unsafe with Control Barrier Functions
+2609.03323,train,0a4427a105a8a07ce05e3492,2609.03323v2,2026-09-03,quant-ph,abstract,Variable-Cliff Nielsen Geometry and an Exponent -4/3 Lower Bound for the Infinite-Cliff Diameter
+2609.03325,dev,0bc0370bc2c469d1c4d8da39,2609.03325v1,2026-09-03,eess.SP,abstract,Generalized Hankel/Toeplitz matrix for array signal processing
+2609.03326,dev,0fdbb38e33cad8949ad60041,2609.03326v2,2026-09-03,math.ST,abstract,Geometric Ergodicity of Affine Invariant Ensemble Langevin and its Discrete Time Variants
+2609.03327,train,468a87c7ccf1a9bcf0ad810a,2609.03327v2,2026-09-03,math.CO,abstract,Taylor Positivity of Ehrhart Polynomials
+2609.03339,train,c78da1d38c8c9d4be9926714,2609.03339v1,2026-09-03,math.AP,abstract,Exterior Serrin Rigidity for the Homogeneous{k}-Hessian Equation
+2609.03345,train,b93980d3d1800816d8c867f4,2609.03345v1,2026-09-03,eess.SY,abstract,Traffic Congestion Control for ARZ Model with an Arbitrarily Large Input Delay
+2609.03346,dev,87c0df53b451c26df159003f,2609.03346v1,2026-09-03,math.CO,abstract,Counterexamples to two conjectures on the diameter of clique-free graphs
+2609.03353,train,367e0c2df9d6bd2f3f7776a3,2609.03353v1,2026-09-03,math.NT,abstract,Resolving a conjecture on permutation polynomials over $\mathbb{F}_{2^n}$
+2609.03356,train,539bcdf4b473fed87c611bb5,2609.03356v1,2026-09-03,cs.IT,abstract,Finite-SNR Closed Form for the Square Marčenko-Pastur MIMO Capacity
+2609.03397,train,bdd0787de1ff2f66dc4a1c4c,2609.03397v1,2026-09-03,math.AP,abstract,The exterior Dirichlet problem for special Lagrangian equations
+2609.03400,train,f2149a7d19f1f86e6080e1d6,2609.03400v1,2026-09-03,math.CA,abstract,A thickness boundary and modular obstructions for two-set radial projections
+2609.03401,train,0680e6ba8da90f1bc5477578,2609.03401v1,2026-09-03,math.NA,abstract,Spectral Convergence of Random Feature Method in Multiple Dimensions
+2609.03405,train,d752f6e348d2be6332214de7,2609.03405v1,2026-09-03,math.NA,abstract,Semi-discrete quadratic Wasserstein energy and state-dependent Langevin exploration
+2609.03411,dev,ebc477e724c26bbe9725a068,2609.03411v1,2026-09-03,math.CO,abstract,Adjacent vertex distinguishing total chromatic number of graph products
+2609.03412,train,94cdb78ef96d81c91828c171,2609.03412v1,2026-09-03,math.CO,abstract,Toughness Bounds for Fractional Hamiltonicity and Resistance Positivity
+2609.03424,train,0b3f9e6e95f3d468fb3e8f61,2609.03424v1,2026-09-03,math.DG,abstract,Catenoid-sharp index-topology estimates for minimal hypersurfaces
+2609.03444,train,7ec0741109b8104ff742597f,2609.03444v2,2026-09-03,math.NT,abstract,Odd denominators in the Lonely Runner spectrum for six speeds
+2609.03466,train,857f2dbde5040b1773867586,2609.03466v1,2026-09-03,math.PR,abstract,Least-Favorable Location for Binomial Top-$t$ Selection
+2609.03492,dev,ae381e55ccc0cd27b98d34d9,2609.03492v2,2026-09-03,math.PR,abstract,A finite-graph conjecture related to $θ(p_c)=0$ for Bernoulli bond percolation on $\mathbb Z^d$
+2609.03532,train,e4c6046c153bf3e6236f3179,2609.03532v2,2026-09-03,math.PR,abstract,Airy limit for the Jack process and topological expansion
+2609.03558,dev,c71cc7beb671eb882b6062bf,2609.03558v1,2026-09-03,math.AP,abstract,Local well-posedness of the higher-order nonlinear Schrödinger equation on the half-line: the case of two boundary conditions
+2609.03589,train,c8a176cce801df645035592a,2609.03589v1,2026-09-03,math.PR,abstract,Correlated initialization of deep residual networks
+2609.03612,train,b56d02db671d074a93c0a59c,2609.03612v1,2026-09-03,math.OC,abstract,The Traveling Tournament Problem: An Overview
+2609.03617,train,5246cc960a245eae6af397db,2609.03617v2,2026-09-03,math.OC,abstract,On the $Ω(n)$ SDP relaxation gap for Submodular Box-Constrained Quadratic Programming
+2609.03626,dev,fffbf37b641c837a695a52f5,2609.03626v1,2026-09-03,math.NA,abstract,Residual neural networks overcome the curse of dimensionality for semilinear heat equations
+2609.03637,train,3754268d6c4b009da1d64b1d,2609.03637v1,2026-09-03,math.FA,abstract,On the abstract approach to spectral constants: a proof of the Clouâtre--Ostermann--Ransford conjecture
+2609.03647,dev,8f05e10a27e3f4921a65ccff,2609.03647v1,2026-09-03,math.AP,abstract,Extension Problems for the Vladimirov--Taibleson Operator and the Hierarchical Laplacian
+2609.03669,train,d067d061a81943535ef72e64,2609.03669v1,2026-09-03,math.PR,abstract,Volterra Integral Reduction for Boundary Diffusion Problems
+2609.03685,train,b7c22e7890a076206835a142,2609.03685v2,2026-09-03,cs.DS,abstract,A PTAS for Non-Adaptive Stochastic Top-$k$ Sum under General Combinatorial Constraints
+2609.03726,train,20134c915dd4b6041ec51a2f,2609.03726v1,2026-09-03,math.AP,abstract,Inverse Scattering for Single Photons in Quantum Optics
+2609.03736,train,f5254a445837f20e9e08258c,2609.03736v2,2026-09-03,math.CO,abstract,The half-rate linear programming bound for binary codes is $\frac12-\frac1π$
+2609.03738,train,6455ca17c0d32bbc9fdf99a9,2609.03738v1,2026-09-03,math.RT,abstract,Enumerating cores of charged multipartitions
+2609.03739,train,474937db76c44b67b63ea765,2609.03739v2,2026-09-03,math.DG,abstract,Rigidity and volume pinching for the sharp gradient estimate in positive Ricci curvature
+2609.03746,train,c8f2b55d7b62c1b447c407b3,2609.03746v1,2026-09-03,math.RT,abstract,Universal Plücker positivity and the Octopus inequality
+2609.03750,train,48e9f27c3f3158de63397a2f,2609.03750v1,2026-09-03,math.PR,abstract,"Pullback Measure Attractors, Zero-Noise Limits, and Moderate Deviations for 2D Stochastic Primitive Equations with Multiplicative Lévy Noise"
+2609.03751,train,da0d484142833be85e3afa13,2609.03751v2,2026-09-03,math.CA,abstract,Sparse bounds for maximal rough singular integrals
+2609.03755,dev,e57c0b3466cfa2a28eeb0478,2609.03755v2,2026-09-03,math.CO,abstract,The scramble number of outerplanar graphs
+2609.03785,train,29b45d3f72684607d6a86408,2609.03785v2,2026-09-03,math.CA,abstract,"Hausdorff-Choquet Angular Spaces and Weak-Type $(1,1)$ Bounds for Rough Maximal Operators"
+2609.03802,train,7d86a70f15234ff172d56530,2609.03802v1,2026-09-03,quant-ph,abstract,Quantum Query Complexity of Finding a Tarski Fixed Point on a High-Dimensional Grid
+2609.03803,dev,8c31c2f478fab026ae7b3bb2,2609.03803v1,2026-09-03,math.CO,abstract,List-distance consistent vertices in trees are confined to a path
+2609.03819,train,ed0e0886e27483390da42bf1,2609.03819v1,2026-09-03,math.PR,abstract,Stochastic damped wave and Euler-Bernoulli equations with singular locally Hölder continuous drift
+2609.03827,dev,edac618900c43905b76d309a,2609.03827v1,2026-09-03,math.AC,abstract,Graded Betti numbers of graded Möbius algebras of uniform matroids
+2609.03830,train,8e9081461196b7afa1a94fc2,2609.03830v2,2026-09-03,math.AP,abstract,Parabolic Poincaré inequalities and maximal function estimates for systems of partial differential equations
+2609.03831,dev,cf9a65480543e93fd95e5b1a,2609.03831v1,2026-09-03,math.AP,abstract,On flows generated by square-integrable vector fields
+2609.03840,train,ba88b47f113f9121e7c863e8,2609.03840v1,2026-09-03,math.CO,abstract,Haglund--Haiman--Loehr formula via Carlsson--Mellit Algebra
+2609.03856,train,16c8ddee10af1f165889b2af,2609.03856v1,2026-09-03,math.PR,abstract,Consensus time for asynchronous $\ell^p$ relaxation: graph dependence
+2609.03869,train,32a31cb4111061e6fd415483,2609.03869v1,2026-09-03,math.AP,abstract,Sharp asymptotics for a transport model with a nonlocal condition of the Fisher-KPP type at the boundary
+2609.03870,train,e71907113c0e9b26234b83ad,2609.03870v1,2026-09-03,math.OC,abstract,Data-Driven Brownian Reflection Control
+2609.03877,train,9fe82f3d7b752741655e7003,2609.03877v1,2026-09-03,math.AP,abstract,A Critical Chemin--Lerner Regularity Criterion via One Velocity Component for the Three-Dimensional Navier--Stokes Equations
+2609.03881,dev,c4404cb459850ff08d456565,2609.03881v1,2026-09-03,math.CO,abstract,Eulerian insertion operators and an Eulerian form of the Pieri rule
+2609.03904,train,8e71ff4d0f15d942e754fe13,2609.03904v1,2026-09-03,math.CO,abstract,Extremal Families for Matchings in Permutations
+2609.03916,train,f322dd525b685f142d8cda37,2609.03916v2,2026-09-03,math.AP,abstract,A Halfspace Theorem for Global Anisotropic Perimeter Minimizers
+2609.03924,train,3d2ce2e92ce80231556dc581,2609.03924v1,2026-09-03,math.PR,abstract,Beyond normal fluctuations in local laws for Wigner matrices
+2609.03934,train,e6726a3f5812aeef0f7140ae,2609.03934v1,2026-09-03,math.CO,abstract,A note on bounded ratios
+2609.03950,train,dd82801c22b39e78a15b751e,2609.03950v2,2026-09-03,math.OC,abstract,Asymptotic Analysis of Gradient Mapping-type Stationarity Measure for the Sum of Nonconvex Nonsmooth Functions and Applications to Proximal Gradient-type Algorithms
+2609.03958,dev,4ee20c57776ed41aff16a774,2609.03958v1,2026-09-03,math.AP,abstract,Interior Curvature Estimates of Semi-convex Solutions for the scalar curvature equation with Lipschitz Right-Hand Sides
+2609.03962,train,20c7c42fc4d892d5aee9ab90,2609.03962v1,2026-09-03,math.AP,abstract,$L^p$ isomorphisms for the fractional Laplacian on $\mathbb{R}^n$ and their application
+2609.03965,dev,aa4c93e6cd80fffe8f036f8f,2609.03965v1,2026-09-03,math.DS,abstract,The finiteness conjecture for equilibria of electric fields generated by point charges of one sign
+2609.03990,train,46491f7cea0323bb044a7106,2609.03990v2,2026-09-03,math.OC,abstract,Tight Heavy-Tailed Complexity Bounds for Optimizing Polyak--Łojasiewicz Objectives
+2609.04000,train,9fa555b625b1b5ea9dea7fbd,2609.04000v1,2026-09-03,math.CO,abstract,The type and cardinality of minimal presentations of numerical semigroups with embedding dimension four
+2609.04032,train,7d1b0d4df213063359e829cf,2609.04032v2,2026-09-03,math.OC,abstract,Stronger Lower Bounds for (Non-)Anytime Acceleration of Gradient Descent
+2609.04045,train,91f4e2762b4127f3378c235e,2609.04045v1,2026-09-03,math.PR,abstract,Heat content and spectrum for subordinated sub-Laplacians
+2609.04052,train,1b12814a832346d8ddd1725f,2609.04052v1,2026-09-03,math.AP,abstract,Caffarelli Estimates under Lipschitz Perturbations
+2609.04054,train,1f306b59e540e7076639da91,2609.04054v1,2026-09-03,math.AG,abstract,An obstruction to the maximal singularity of the Hilbert scheme of points on threefolds
+2609.04056,dev,409a811128b3bb3858f8d30c,2609.04056v1,2026-09-03,math.OC,abstract,Factor-parity Hall sets and controllability
+2609.04059,train,d1319d3727145a46a4c88ec1,2609.04059v1,2026-09-03,cs.DS,abstract,Batched Pandora's Box
+2609.04069,dev,ca20848c6a521251c4c5b56c,2609.04069v1,2026-09-03,math.CO,abstract,Positive and Negative Square Energies of $2$-Connected Graphs
+2609.04079,train,410de90c06072657fed08dc0,2609.04079v1,2026-09-03,cs.DS,abstract,Diffuse Gaussian Truncation For Deterministic Approximate Counting
+2609.04084,train,69e93044be756c466c6ca2e7,2609.04084v1,2026-09-03,math.OC,abstract,Transversality Conditions for Boundary Constraints Defined by Differential Equations
+2609.04087,train,2f08f81e6a42ec673d2cf159,2609.04087v2,2026-09-03,q-fin.CP,abstract,Global Multi-Maturity SPX-VIX Calibration Beyond Markovian Stitching
+2609.04095,dev,5df4781c9efb73f180c9ed5e,2609.04095v1,2026-09-03,math.AG,abstract,Log-concavity and unimodality of Hodge numbers of Hilbert schemes of points over a surface
+2609.04116,train,8f29d4ccf736fe7fb4cc10f6,2609.04116v1,2026-09-03,math.OC,abstract,A Stochastic Riemannian Alternating Descent Ascent Method for Nonsmooth Composite Expectation Optimization on Riemannian Manifolds
+2609.04122,train,a08845ad81cc0c4fa0c3de3c,2609.04122v2,2026-09-03,cs.IT,abstract,Synchronization Strings over the Optimal Alphabet
+2609.04124,train,15564f92157ef4f0d09eb033,2609.04124v1,2026-09-03,math.ST,abstract,Bernstein--von Mises theorems for Bayesian probabilistic numerics
+2609.04138,train,abc5612df63a1dfa79005818,2609.04138v1,2026-09-03,math.PR,abstract,The conformally invariant metric on CLE$_4$ I: subsequential limits of the non-simple CLE graph metric
+2609.04139,train,abc5612df63a1dfa79005818,2609.04139v1,2026-09-03,math.PR,abstract,The conformally invariant metric on CLE$_4$ II: existence of geodesics
+2609.04153,dev,7c434ad6f98b82ffe6ed2595,2609.04153v2,2026-09-03,math.AP,abstract,Smooth autonomous fast dynamo action on the three-torus
+2609.04161,dev,88647fc8f345b1ff11eb131b,2609.04161v2,2026-09-03,cs.DM,abstract,Minimizing the makespan in job shop scheduling under conflict graph constraints
+2609.04162,train,39497a09433bfef1d494b569,2609.04162v1,2026-09-03,cond-mat.stat-mech,abstract,Thermodynamic Concentration Inequalities: Controlling Uncertainty in Finite-Time and Small-Sample Thermodynamic Inference
+2609.04165,train,faba34c834cdbc6186e21e3b,2609.04165v1,2026-09-03,quant-ph,abstract,"Parameterised graph theory for tensor networks: entanglement rerouting, structural simplification, and agnostic tomography"
+2609.04188,train,e62d3ec5bc5ea9fc11e3bd16,2609.04188v2,2026-09-03,math.OC,abstract,Computation of Strong Solutions to Stochastic Variational Inequalities
+2609.04257,train,02dd8be3ef92f2234f06a9ab,2609.04257v1,2026-09-01,math.CO,abstract,A Counterexample to Teschner's Bondage-Number Conjecture
+2609.04299,train,91f4e2762b4127f3378c235e,2609.04299v1,2026-09-03,math.DG,abstract,Harmonic morphisms of sub-Riemannian Lie groups
+2609.04352,train,d61c3f0ed6fffd70f8ead5a5,2609.04352v1,2026-09-03,math.CO,abstract,Enumerating Pattern-Avoiding Involutions using Combinatorial Exploration
+2609.04382,train,051565939a6360c50604482d,2609.04382v1,2026-09-03,cs.CR,abstract,"Privacy Failure in Split-LLM Training, The Returned Gradient Nullifies the Decoys"
+2609.04401,train,ec64b7b8e7203c941313b29a,2609.04401v1,2026-09-03,math.OC,abstract,Multivariable Extremum Seeking for Locally Lipschitz Objectives
+2609.04414,train,a982b0e45d48b2ad44cb4ca0,2609.04414v1,2026-09-03,cs.DS,abstract,An iterative rounding $2$-approximation for Feedback Vertex Set via AI-assisted proof of an extreme point property
+2609.04418,train,f1928190df066eed2e61fd4d,2609.04418v1,2026-09-03,stat.ME,abstract,On tail-robust autocovariance matrix estimation for high-dimensional and potentially nonstationary time series
+2609.04430,dev,1d5a784207111574b7d4a7e3,2609.04430v2,2026-09-03,math.CT,abstract,Algebra of spectral duality structures
+2609.04456,train,afae2d169570db7ab813ecce,2609.04456v1,2026-09-03,math.AP,abstract,The Erdős similarity conjecture and Rajchman measures
+2609.04460,train,653aa97b6a3edc210cef4fe6,2609.04460v1,2026-09-03,math.OC,abstract,Distributed risk-averse optimization via CVaR
+2609.04471,train,6341c315682beee4ca30541a,2609.04471v1,2026-09-03,math.CA,abstract,Bourgain's proof of the circular maximal theorem: an exposition
+2609.04473,train,943fb65f12ab99fbb4b56a83,2609.04473v1,2026-09-03,math.NT,abstract,A counterexample to the Chung-Graham-Spiro gap-set conjecture
+2609.04497,train,d739cbf63275374931f737e1,2609.04497v1,2026-09-03,cs.GT,abstract,The Deterministic Hare Core Is Nonempty for Nine-Seat Approval Elections
+2609.04554,dev,fd404f2379e321302724f096,2609.04554v1,2026-09-03,math.CO,abstract,Universality in the algebra and topology of cographs
+2609.04573,train,5fac0439f4454b956280384f,2609.04573v1,2026-09-04,cs.DC,abstract,Improving Progressive Compression with Adaptive Interpolation and Coefficient Decomposition
+2609.04578,train,29cf64472d2f4e991ee7dbd2,2609.04578v1,2026-09-04,math.OC,abstract,"Centered Permutation Prefixes for SGD with Random Reshuffling: Sharp Rates, Hölder Geometry, and Composite Proximal Extensions"
+2609.04584,train,d99967309f7b5e788eda7a4f,2609.04584v1,2026-09-04,math.AP,abstract,Linear Growth and Nonlinear Stability of Two-Dimensional MHD Couette Flow with Vertical Dissipation
+2609.04588,train,2b65680fc1caa915efb8042b,2609.04588v2,2026-09-04,math.OC,abstract,Stochastic Maximum Principle for McKean-Vlasov Control with Discrete Path Dependence
+2609.04596,dev,ed0d1c3df802605471f2ac45,2609.04596v1,2026-09-04,math.CO,abstract,An Improved Upper Bound for Multicolour Ramsey Numbers
+2609.04599,dev,9364900d5896829d1cb66019,2609.04599v1,2026-09-04,math.AP,abstract,Three asymptotic regimes for a Keller--Segel system with volume-filling effect
+2609.04601,dev,f6f4a9565ac860d97d210b62,2609.04601v1,2026-09-04,math.PR,abstract,"Stochastic epidemic models with pulse vaccination, varying infectivity and waning immunity"
+2609.04613,dev,f6f4a9565ac860d97d210b62,2609.04613v1,2026-09-04,math.ST,abstract,Uniform Gaussian Approximation for The Quasi-Likelihood Estimator for a Weakly Dependent Nonlinear Time Series Models
+2609.04629,train,bc0f85b26f8d09f19198fb0e,2609.04629v1,2026-09-04,cs.AI,abstract,SiLR: Structure-Preserving Admission and Process Reward for LLM Tool Agents
+2609.04638,train,0e1f25adf5c7426c7853f046,2609.04638v1,2026-09-04,math.PR,abstract,Can we further improve the central limit theorem for stationary $ρ$-mixing sequences $?$
+2609.04654,train,b6197ca3e6347123455a29c5,2609.04654v1,2026-09-04,math.CO,abstract,Random independent sets and local sparsity
+2609.04657,dev,4830e2e3313feb84e02d2f7f,2609.04657v1,2026-09-04,math.CO,abstract,The Weighted Walks in Quadrant with Finite Groups: an Algebro-Geometric Approach
+2609.04671,dev,f6d4107ad014df99a8c8c069,2609.04671v3,2026-09-04,math.CO,abstract,Curvature Diffusion of Inverse-weight Lin--Lu--Yau Ricci Flow on Finite Trees
+2609.04675,train,c192202e46bb10956c4bbc83,2609.04675v1,2026-09-04,math.DG,abstract,A Bernstein problem for translating solutions to the mean curvature flow
+2609.04677,train,e0d841631c742e18ab9cd498,2609.04677v1,2026-09-04,math.CO,abstract,On the exact quantum chromatic number of generalized Johnson graphs
+2609.04682,dev,f8939fe9114429cc684ee1b5,2609.04682v2,2026-09-04,math.CA,abstract,Primes are Complete for a Class of Cantor Spectral Pair
+2609.04683,dev,933a103554b6ddc6af72fdd6,2609.04683v2,2026-09-04,cs.IT,abstract,The Cross-Correlation Distribution of the Niho-Type Decimation $d=4(2^m-1)+1$
+2609.04686,train,b7e71d185e8af263afbbd365,2609.04686v1,2026-09-04,math.CO,abstract,"Small graphs without power-of-two cycles: a lower bound of 24, a correction to a construction of Exoo, and explicit bounds for f(k)"
+2609.04688,dev,acfd77b971cf48da45ebc235,2609.04688v1,2026-09-04,cs.IT,abstract,Decoding Error Probability of the Random Code Ensemble over the Erasure Channel
+2609.04694,train,029b49bd58672ec675ed4153,2609.04694v1,2026-09-04,math.CO,abstract,Stability of independence polynomials of spiders
+2609.04713,train,8a4969a9bce2307a0bb5a638,2609.04713v2,2026-09-04,math.CO,abstract,The size-Ramsey numbers of $k$-uniform relaxed $\ell$-trees
+2609.04722,train,4f284172f1dd4f57cc3d0147,2609.04722v1,2026-09-04,math.PR,abstract,Annealed Survival Probability of Random Walk in an Inhomogeneous Poisson Environment of Mobile Traps
+2609.04723,train,27c7adc3fc52c9686ddb6a77,2609.04723v1,2026-09-04,gr-qc,abstract,Naked Singularities beyond Spherical Symmetry: Instability of $κ$-Self-Similar Solutions via an Iteration Scheme
+2609.04756,train,2903297031c7c0ebd3f2f9d6,2609.04756v1,2026-09-04,eess.SP,abstract,"What Selects, What Reconstructs: Repairing Exemplar-Based Complex-Spectrum Separation"
+2609.04762,train,dae77e16b3b6d969f70ba62c,2609.04762v1,2026-09-04,eess.SY,abstract,On the differential of the exponential map
+2609.04768,train,72aa31ebe51ba15bd4589053,2609.04768v1,2026-09-04,math.CO,abstract,Spectral properties of the resistance Laplacian with applications to data clustering and anomaly detection
+2609.04771,dev,b9161d4e33d5696d5566c22f,2609.04771v1,2026-09-04,math.CO,abstract,Albertson's Conjecture for Chromatic Numbers at Most 29
+2609.04780,dev,54fbc4b7f019a1427998739c,2609.04780v1,2026-09-04,math.AP,abstract,"On Liouville problems for $(p,q)$-Laplacian inequalities on Finsler measure spaces"
+2609.04787,train,5bdeec96744facae2b0e4d16,2609.04787v2,2026-09-04,cs.LG,abstract,"Learning-Augmented Algorithms: Guarantees, Construction Mechanisms, and System-Level Implications"
+2609.04789,dev,27cd79656e427690ddd76441,2609.04789v1,2026-09-04,math.PR,abstract,Height fluctuation for Lozenge Tilings of Polygons
+2609.04794,train,5e26c163e3c1a9aca26daa33,2609.04794v2,2026-09-04,math.OC,abstract,Policy Iteration for Domain Randomized Linear Quadratic Systems
+2609.04825,train,a7516e92ce594a8c0dba59b5,2609.04825v1,2026-09-04,cs.DS,abstract,Beyond Distance Ordering: Resource Complexity and Universal Optimality of Exact Labeled Directed Shortest Paths
+2609.04826,train,91d47edccd820fa07a75e899,2609.04826v1,2026-09-04,math.PR,abstract,Stochastic fractional diffusion equations with spatial Gaussian noise in the Stratonovich regime
+2609.04834,dev,41effba149d3174ac4736c59,2609.04834v1,2026-09-04,math.PR,abstract,Eco-evolutionary cycles in a matching type predator-prey interaction
+2609.04890,train,7e6a163c8e2f4ae45de521f8,2609.04890v1,2026-09-04,cs.SI,abstract,Finding Many Overlapping Dense Subgraphs Using Triadic Cohorts
+2609.04916,train,d0572b34fa0c493266faa434,2609.04916v2,2026-09-04,cs.IT,abstract,Minimum Schubert Codewords and Second-Minimum Grassmann Codewords
+2609.04922,train,15e6d16d7ef8f72849407f58,2609.04922v1,2026-09-04,math.CO,abstract,A Fixed-Point Worpitzky Identity and a Positive Binomial Transform for Type $B$ Involutions
+2609.04928,dev,290ec5244db529b12c7382c5,2609.04928v2,2026-09-04,math.OC,abstract,Open-Loop Stackelberg LQ Difference Games with Coupled-Affine Inequality Constraints: An Exact OCP--LCS/LCQP Reformulation
+2609.04933,train,2805923bfd22cbbec490cb15,2609.04933v1,2026-09-04,stat.ME,abstract,Goodness-of-fit testing for the Pareto type-I distribution based on a mean residual life characterization
+2609.04935,train,17ac593ce76b2b604812f078,2609.04935v2,2026-09-04,math.ST,abstract,Testing Equality of Distributions via Repeatedly Integrated Quantile Metrics Under Weak Moment Conditions
+2609.04936,dev,ca1db9a9bc0d0771c8c4756a,2609.04936v1,2026-09-04,math.PR,abstract,Homogenization of anisotropic diffusion on pre-Sierpiński carpets
+2609.04950,train,1968c6cc47b2dba8968fa1aa,2609.04950v1,2026-09-04,cs.DM,abstract,The fourth generalized Davenport constant of $C_5^3$
+2609.04953,train,38692ea884519fdb7fd59e59,2609.04953v1,2026-09-04,math.DS,abstract,Cone upgrade for effective equidistribution and weighted Khintchine--Schmidt theorem on fractals
+2609.04956,dev,9b52564a303acbcb14de5ab8,2609.04956v1,2026-09-04,math.CO,abstract,The Erdős-Pósa Property for Colorful Minors
+2609.04968,train,1ebfa76efb75febdd713d140,2609.04968v2,2026-09-04,eess.SP,abstract,Mutual-Coupling-Aware Movable and Fluid Antennas on Holographic Surfaces: A Wavenumber-Domain Circuit-Field Unification
+2609.04969,train,8ed71eec07201f6e901c2c81,2609.04969v2,2026-09-04,math.OC,abstract,Quantitative linear approximation for controllability of quasi-linear parabolic equations
+2609.04974,train,f232aec35cc7b02b21bdfe9c,2609.04974v1,2026-09-04,math.FA,abstract,Dimension-free $H^\infty$-calculus of angle $<π/2$ for UMD-valued Ornstein--Uhlenbeck operators
+2609.04980,train,97402d39aa05c2daba537cc5,2609.04980v1,2026-09-04,math.NT,abstract,On the Divisibility Relation $σ(n)\midσ(n+h)$ and a Generalized Erdős--Sierpiński Conjecture
+2609.05017,train,22fa13bfc874af81f079e982,2609.05017v1,2026-09-04,cs.IT,abstract,Algebraic Geometry Codes Approach the Half-Singleton Bound with Constant Field Size
+2609.05023,train,11b1bf46e5579429474e14ca,2609.05023v1,2026-09-04,math.AP,abstract,Failure of analyticity-radius growth in energy-canceling fluid models
+2609.05029,dev,34972eada50d4fd5d007e25c,2609.05029v1,2026-09-04,eess.SY,abstract,A Forward Model for Route- and Season-Dependent High-Pressure Compressor Efficiency Deterioration in Turbofan Engines
+2609.05033,train,55705f13596c90991b249c82,2609.05033v1,2026-09-04,quant-ph,abstract,Hadamard Rigidity of Positive Sojourn Time Distributions for Rotation Coins
+2609.05034,train,a7a56c589e955b7d315977f4,2609.05034v1,2026-09-04,math.ST,abstract,Faster Learning under Relaxed Local Differential Privacy
+2609.05041,train,b813d2a828a46fb831b6429c,2609.05041v1,2026-09-04,math.ST,abstract,Reconciling Universal and Uniform Learning with $Q$-Aggregation
+2609.05042,train,34ead35b1ae4cb8557afbe86,2609.05042v1,2026-09-04,math.CO,abstract,$L_2$ Turán Problems for Small Tournaments and Stability
+2609.05044,dev,df8690b53e5c6ad3a747bee0,2609.05044v1,2026-09-04,math.AC,abstract,A comparison of the v-number of a monomial ideal and its integral closure
+2609.05057,train,2b3f18c02837ddd4d990c1c6,2609.05057v1,2026-09-04,cs.DS,abstract,Online Matching in Convex Bipartite Graphs
+2609.05058,train,2891789230443194b112bb60,2609.05058v1,2026-09-04,math.CO,abstract,Rigidity of complements of bounded-degree graphs
+2609.05061,train,0f199f5fbfbfa6340a71da06,2609.05061v1,2026-09-04,math.NT,abstract,The Prouhet--Tarry--Escott problem for subsets with small doubling in integral domains
+2609.05062,train,fea4e516606b8027cb7a2de4,2609.05062v1,2026-09-04,math.OC,abstract,From plans to maps: Nonlocal regularization of optimal transport
+2609.05065,train,fedde069b8b000a460166b73,2609.05065v1,2026-09-04,math.ST,abstract,Convex order and preservation of convexity for Bayesian posterior updates
+2609.05068,train,8152b2301fffeee392a810b8,2609.05068v1,2026-09-04,cs.NI,abstract,On the Delay-Constrained Maximum Concurrent Flow Problem
+2609.05071,train,2e183c7f96aae0ff676a1218,2609.05071v1,2026-09-04,math.AP,abstract,A dispersive extension result for a class of nonlocal nonlinearities
+2609.05083,dev,f68167dad04da917eac90601,2609.05083v1,2026-09-04,math.OC,abstract,Trembling-Hand Perfection in Mean Field Games
+2609.05107,train,59474abf50a5185cb902e3c7,2609.05107v2,2026-09-04,math.AP,abstract,Monotonicity formulas in positively curved settings with applications to two-phase free boundary problems
+2609.05124,train,e88e3d430ca47bad3aaeac78,2609.05124v1,2026-09-04,math.AP,abstract,Sharp Propagation and the Local-to-Nonlocal Transition for Fractional Fisher-KPP Equations on Integer Lattices
+2609.05131,train,8066b43922780ae69e2c5e3d,2609.05131v2,2026-09-04,math.CO,abstract,Real-rootedness and interlacing for parking functions and Chow polynomials
+2609.05132,train,5b4aa03094376b1e27751629,2609.05132v1,2026-09-04,cs.GT,abstract,Strategic Facility Location in Euclidean Spaces
+2609.05158,train,ce151f7d5ed758016221f754,2609.05158v1,2026-09-04,eess.SY,abstract,Context-Enriched Performance Boosting via Operator Decomposition
+2609.05199,dev,c19b26633fbd6e3512d76c40,2609.05199v1,2026-09-04,eess.SY,abstract,Risk-Aware Optimal Control with Rulebooks
+2609.05225,train,8868fd271e942f0214e0331b,2609.05225v2,2026-09-04,quant-ph,abstract,The marginal is pretty good
+2609.05229,train,1287ee6e45f49c5b9e6b07ba,2609.05229v1,2026-09-04,cs.IT,abstract,Latency-Optimal Geo-Distributed Storage over Structured Networks
+2609.05259,train,603dd2a1bb8dc455531d982d,2609.05259v1,2026-09-04,math.CO,abstract,Order 14 is the largest order for which every 4-total coloring of every cubic graph is equitable
+2609.05268,train,e9e7aeeaaabf7f5bd01ac9f8,2609.05268v1,2026-09-04,math.CO,abstract,Ramsey properties of maximal (outer)planar graphs
+2609.05283,dev,6ed531bcde8cd1813ecef05c,2609.05283v1,2026-09-04,math.AP,abstract,Asymptotic expansion of the voltage potential under small Robin perturbations of its boundary conditions
+2609.05286,train,191c14275fdc2624b784d692,2609.05286v1,2026-09-04,math.ST,abstract,Statistical reduction before the target is known: two boundary results
+2609.05290,train,383968d765f260300edc57bf,2609.05290v1,2026-09-04,math.PR,abstract,Universal Exponent-Two Degree Laws in Range-Renewal Networks
+2609.05292,train,95e238c300a78bb9f0eb5c5a,2609.05292v1,2026-09-04,math.CO,abstract,On the lengths of MDS codes with a two-transitive permutation automorphism group
+2609.05302,train,6b13fe8da5362f384a1a7a1f,2609.05302v1,2026-09-04,math.NT,abstract,"Proof of a Conjecture of Cui, Gu and Tang on 18-Colored Generalized Frobenius Partitions"
+2609.05307,train,c3cc2e2ba633851e5aee05c1,2609.05307v1,2026-09-04,eess.SY,abstract,Forecast-Ensemble-Based Active Binary-Threshold Query Design for Interval Data Assimilation
+2609.05329,dev,9c222fbf5e0154502946c6b0,2609.05329v1,2026-09-04,cs.CR,abstract,Machine Unlearning as Private Retroactive Algorithms
+2609.05330,train,48906ff0c0c1d96ae7a0986f,2609.05330v1,2026-09-04,math.ST,abstract,Joint Distributions of Minimum and Maximum Angles on High-Dimensional Spheres
+2609.05338,dev,477538d1bfae3633faf287e6,2609.05338v1,2026-09-04,math.CA,abstract,A Log-Free $n^{1/5}$ Bound for Chowla's Cosine Problem
+2609.05341,train,b3ed4f47b5641977da4e1563,2609.05341v3,2026-09-04,math.CO,abstract,Bounded ratios for Lorentzian polynomials
+2609.05354,train,dbcd8c5c5ecd02ba90681527,2609.05354v1,2026-09-04,math.AP,abstract,Existence of thermodynamically consistent solutions for data-driven porous media problems
+2609.05360,train,6ffa98e105f3d2c05c8ce681,2609.05360v1,2026-09-04,math.ST,abstract,Finite-sample nonparametric mean tests: Leave-one-out duality and asymptotic optimality
+2609.05368,train,8290d7af51c5efbd4054765d,2609.05368v1,2026-09-04,math.CO,abstract,Integrality Gap Bounds for the Goemans-Linial SDP on Finite Abelian Cayley Graphs
+2609.05411,dev,d4871c919d844a124b8b2382,2609.05411v2,2026-09-04,math.CO,abstract,The extremal cases of the Erd\H os--Sós conjecture
+2609.05414,train,6b4daa6959585afcbcac0c8a,2609.05414v1,2026-09-04,math.CO,abstract,Non-Hamiltonian $\frac{3}{2}$-Tough Plane Triangulations
+2609.05417,dev,d4871c919d844a124b8b2382,2609.05417v2,2026-09-04,math.CO,abstract,The Erd\H os-Sós conjecture in dense graphs
+2609.05546,dev,b226409350cdc53bad955587,2609.05546v2,2026-09-02,cs.IT,abstract,Recursive overlap Bernoulli distributions and an entropy concavity conjecture
+2609.05572,train,0ce65156e34ccc9aa30aef1b,2609.05572v1,2026-09-04,cs.AI,abstract,Deep belief networks are exact
+2609.05581,train,bbb5df4b18570daa492e9590,2609.05581v2,2026-09-04,math.CO,abstract,Random Permutation Matrices Form a Basis with High Probability
+2609.05586,train,34ead35b1ae4cb8557afbe86,2609.05586v1,2026-09-04,math.PR,abstract,Extremal persistence probabilities of exchangeable sign-invariant random variables
+2609.05617,train,03915f39779acd8699a90737,2609.05617v1,2026-09-04,stat.ME,abstract,Bias-Corrected Subspace Intersection: Minimax-Optimal Shared Subspace Estimation in Multi-View Data
+2609.05622,train,694105c350b7f417d688e6d9,2609.05622v1,2026-09-04,math-ph,abstract,Distance Energies and Negative Type of Flat Tori
+2609.05635,train,3cfed14d463ad1070f163642,2609.05635v2,2026-09-04,cs.DC,abstract,Echo: Merging Host Device Buffers to Avoid Redundant Data Movement on Unified Memory SoCs
+2609.05641,train,702bace6cb06cfc8a29d9046,2609.05641v1,2026-09-04,cs.IT,abstract,A Nuclear-Norm Lower Bound for Dithered Scalar Quantization of Matrix Products
+2609.05657,train,e8a0021b0864ae1282bc7763,2609.05657v2,2026-09-04,quant-ph,abstract,Minimum Cardinalities of Multipartite Unextendible Product Bases
+2609.05669,dev,94bf5a6ab144287c31d2508e,2609.05669v1,2026-09-04,math.AP,abstract,The stability conjecture for the Bernoulli problem in dimension four
+2609.05679,train,2ac471c28b7709bf2a1d4d76,2609.05679v2,2026-09-04,quant-ph,abstract,Quantum lower bounds for convex optimization and real matrix-vector query problems
+2609.05681,train,ed870307614390b2e9154f8c,2609.05681v1,2026-09-04,math.CO,abstract,Stack Sorting on Words with Bounded-Repetition
+2609.05697,train,c66300bb1dbc559b974a7c4e,2609.05697v1,2026-09-04,math.AP,abstract,Global asymptotic stability of KdV-Burgers fronts in a weakly two-dimensional model
+2609.05710,train,78847cebe2f53e5617a12ecf,2609.05710v1,2026-09-04,math.OC,abstract,Can Acceleration in Gradient-Norm Minimization Be Anytime? Sharp Last-Iterate Limits in Smooth Convex Optimization
+2609.05715,train,6f393311fea8b7aa69127ea7,2609.05715v1,2026-09-04,math.DG,abstract,Interface foliation near a minimal isoparametric hypersurface for the Allen-Cahn equation
+2609.05718,train,ff3d6700248e2eac9f437095,2609.05718v1,2026-09-04,quant-ph,abstract,Tight Lower Bounds for State Tomography with Limited Entanglement
+2609.05720,dev,e10d199fe9afd296b1a6c591,2609.05720v4,2026-09-04,math.AP,abstract,On Decay of the Local Mean Oscillations of the Vorticity Direction in Critical Navier-Stokes Flows
+2609.05723,train,aa8510422e8a6aa156c36b55,2609.05723v1,2026-09-04,math.PR,abstract,Planar Obliquely Reflected BSVIs on General Filtered Spaces: Non-Symmetric Rotation Fields and Associated Control Problems
+2609.05727,train,f69d7828e4eb0a28b1fe0451,2609.05727v1,2026-09-04,cs.LG,abstract,Newton Matching for Generative Modeling: A Unified Framework for Fine-Tuning and Sampling
+2609.05735,train,642933bb7b702865176d8045,2609.05735v1,2026-09-04,math.FA,abstract,Can one feel the existence of a non-trivial invariant measure?
+2609.05750,dev,8bb66ebdd074c750fccfa3fa,2609.05750v1,2026-09-04,math.PR,abstract,Optimal mixing of the systematic scan dynamics via approximate tensorization of entropy
+2609.05769,train,b4204f0bfc001ad46b645cff,2609.05769v1,2026-09-04,math.DS,abstract,Uniform in time propagation of chaos for noisy mean-field coupled maps
+2609.05780,dev,af82b376f75820884fb3f845,2609.05780v2,2026-09-05,math.CO,abstract,"An infinite walk in $\mathbb{N}^{16}$, using only unit steps, with no three collinear points"
+2609.05787,dev,eddfb271b9def8a6af5e900a,2609.05787v1,2026-09-05,math.CO,abstract,Minor-Order Exponent Profiles of Oscillatory Matrices
+2609.05790,train,3403bdb82bc1c0741ece5fe2,2609.05790v1,2026-09-05,math.ST,abstract,Lehmer Transform
+2609.05795,train,1c9d2cea230c72879dc223cf,2609.05795v1,2026-09-05,cs.DS,abstract,Polynomial Lower Bounds for Distributed Graph Sketching with Tiny Error: Connectivity and Spanning Tree Construction
+2609.05796,train,6cdd0fcca2c885bffc25bf13,2609.05796v1,2026-09-05,stat.ML,abstract,Diagonal Attenuation: A Finite-Sample Correction for PCA
+2609.05810,train,b56d02db671d074a93c0a59c,2609.05810v1,2026-09-05,math.NT,abstract,Primes with Restricted-Digit Differences
+2609.05812,train,a2bc0676f7d0e39f33bd7e4e,2609.05812v1,2026-09-05,quant-ph,abstract,Quantum Query Algorithms for the Constructive Diagonal Ramsey Theorem
+2609.05819,dev,2e1bd609e2fa08f36d980c95,2609.05819v1,2026-09-05,math.AP,abstract,Global existence and finite-time blow-up for a strongly damped wave--MGT system with fully subcritical logarithmic nonlinearity
+2609.05830,train,0b6d3dc6fc6ee19c33fbaaea,2609.05830v1,2026-09-05,math.CA,abstract,Characterization on spectra of self-similar measures and the dual spectral set conjecture
+2609.05847,train,69ddebacca3f958b7be33bfe,2609.05847v4,2026-09-05,math.ST,abstract,A spectral gap for Metropolis-adjusted Langevin algorithm with a uniformly randomized step size
+2609.05848,train,a57aaa286e9161a79a37c3d4,2609.05848v1,2026-09-05,math.CO,abstract,On the Frankl--Tokushige conjecture and almost complete $r$-cross $t$-intersection theorems for vector spaces
+2609.05856,train,151708ca8e99f9073e73ced7,2609.05856v2,2026-09-05,math.OC,abstract,Transformation of Adaptive Multistage Sampling for Solving Finite-Horizon Markov Decision Processes with Unknown Model
+2609.05857,train,8868fd271e942f0214e0331b,2609.05857v2,2026-09-05,quant-ph,abstract,Quantum Message Passing Convergence and Vanishing Block-Error Probability for Random LDPC Codes
+2609.05863,train,dc2aded171d15b2b23360041,2609.05863v1,2026-09-05,math.OC,abstract,Endpoint Asymptotics of Optimal Stabilization Prefactors
+2609.05870,dev,ea602ed9e94bcef3aac5ddfc,2609.05870v1,2026-09-05,cs.IT,abstract,Algorithmic List Decoding at Capacity and Optimal Proximity Gaps for Reed-Solomon Codes
+2609.05873,train,ab293392782c5c5919efbc26,2609.05873v1,2026-09-05,math.AP,abstract,Long-time asymptotics of nonlinear Fokker-Planck equations with inhomogeneous diffusion and natural boundary conditions
+2609.05893,dev,da744fd74997baccb49b639a,2609.05893v1,2026-09-05,math.SP,abstract,Neumann--Dirichlet eigenvalue comparison at the first Dirichlet threshold in the plane
+2609.05914,dev,9e2647f00f8ef1e4d4072b0a,2609.05914v1,2026-09-05,math.PR,abstract,A Gamma envelope and sharp moment inequalities for Gaussian quadratic forms
+2609.05930,train,b72db7cb2e55109e6b5f689c,2609.05930v1,2026-09-05,math.AP,abstract,Sharp dispersive estimates for wave equation on lattice graphs with high dimension
+2609.05934,train,e60f3a4cf1242c84cc13bfad,2609.05934v1,2026-09-05,math.CO,abstract,Algebraic characterizations of generating and affinely generating $Γ$-magic maps and $Γ$-distance magic labelings on regular graphs
+2609.05936,train,907df1b525304499cf7e3226,2609.05936v2,2026-09-05,math.CO,abstract,The Negami Polynomial and Broken-Circuit Stanley--Reisner Rings
+2609.05943,dev,2fd7889657ce9e84b68373e7,2609.05943v1,2026-09-05,math.AP,abstract,Nonlinear profiles on solutions to the surface quasi-geostrophic equation
+2609.05945,train,043dc34ad95293825a1465b6,2609.05945v1,2026-09-05,math.AC,abstract,Comparisons between ordinary and symbolic powers of edge ideals with respect to regularity and depth
+2609.05948,dev,84cfca1aad64e682ed04b28d,2609.05948v1,2026-09-05,math.AP,abstract,Global Dynamic Patterns of Entropy Solutions for One-dimensional Pressureless Euler System
+2609.05951,train,ddf0bbbc1cdc0c9b58e78f8d,2609.05951v1,2026-09-05,math.CA,abstract,Regular closed gradient ranges and asymptotic gradient values
+2609.05962,train,f54f9e019cf28f7b2108ba4b,2609.05962v1,2026-09-05,cs.RO,abstract,Observation Design for Certified Control Authority: Projection--Estimability Separation and Active-Face Equivalence
+2609.05974,dev,1c620a2c85e0f68ef0eda1fc,2609.05974v2,2026-09-05,math.FA,abstract,Rough paths below the Young threshold: an exact scale calculus and the locality phase transition at one quarter
+2609.05991,train,190a68eda7b43ff4d36c6a6d,2609.05991v1,2026-09-05,math.DG,abstract,A sub-Riemannian endpoint map with no regular values
+2609.06008,train,47ec6ba9333998400aed582a,2609.06008v1,2026-09-05,cs.IT,abstract,Cadence: Error-Bounded Lossy Compression of Demand Time Series with a Time-Series Foundation Model
+2609.06013,train,4f481c62507b451a40f27cc7,2609.06013v1,2026-09-05,math.AP,abstract,Remarks on a Liouville-type theorem by Chae and Wolf for stationary Navier-Stokes equations
+2609.06022,train,58e84c714ca4470a4a8e23da,2609.06022v1,2026-09-05,cs.DS,abstract,Fast Evaluation of Polynomials with Rational Preprocessing
+2609.06029,train,d319553e4f9bcbb37af05fd7,2609.06029v1,2026-09-05,math.CO,abstract,A Conway-Coxeter theorem for decorated frieze patterns
+2609.06045,train,aa8510422e8a6aa156c36b55,2609.06045v1,2026-09-05,math.PR,abstract,Càdlàg Solutions to Backward Stochastic Dynamics featuring Oblique Subgradients and driven by Martingale Noise
+2609.06047,train,8058b293f34dff0a3ccd4ed1,2609.06047v1,2026-09-05,physics.optics,abstract,Representation of arbitrary rational functions and polynomials by non-Foster resistor-capacitor-inductor networks
+2609.06049,train,e832e92c1a1cd94520f9f420,2609.06049v1,2026-09-05,math.AP,abstract,Stability of Magnetizable Piezoelectric Beam Systems with Two Fractional Infinite Memory Terms
+2609.06050,dev,643113336fc7bdb05ea9bead,2609.06050v1,2026-09-05,math.CA,abstract,A solution to the Erdős Problem #1040
+2609.06064,train,1dcb1f52a23dbd233f7035d9,2609.06064v1,2026-09-05,math.OC,abstract,The Role of Gradient Modification in Heavy-Tailed Nonconvex Stochastic Min-Max Optimization
+2609.06066,dev,c700241cd7f382372b075306,2609.06066v1,2026-09-05,eess.SP,abstract,Scalability of Graph Neural Network Policies in Wireless Communication Networks
+2609.06067,train,56b4395835aca0ddf0efa607,2609.06067v1,2026-09-05,math.SP,abstract,Weinstock Inequality on Regular Trees
+2609.06088,train,faf6257b1581d926163f50ba,2609.06088v1,2026-09-05,math.OC,abstract,Dynamical Systems and Nonconvex Quadratic Programs
+2609.06096,train,b14f4f6cf4a561e8af9b0bca,2609.06096v2,2026-09-05,math.CO,abstract,"On the real-rootedness of Ehrhart $h^*$-polynomials of $(132,213)$-avoiding permutahedra"
+2609.06111,train,d752f6e348d2be6332214de7,2609.06111v1,2026-09-05,quant-ph,abstract,Measurement-Based Feedback of Open Quantum Systems: A Control-Theoretic Review and Tutorial
+2609.06113,train,bbc32e7e7df5eed65409846e,2609.06113v1,2026-09-05,math.AP,abstract,Qualitative analysis of positive radial singular solutions on hyperbolic space
+2609.06118,train,e7af4a0908b16bf027f99323,2609.06118v1,2026-09-05,math.PR,abstract,A Perron-Frobenius comonotonic approximation for sums of lognormals
+2609.06132,train,0e969af5a6e002b3dbb4d255,2609.06132v1,2026-09-05,math.PR,abstract,Generic Strong Well-Posedness for McKean--Vlasov SDEs with Jumps in a Krylov-Stable Coefficient Space
+2609.06136,train,6b710cd05d7106a66b2be3cb,2609.06136v1,2026-09-05,cs.IT,abstract,Fundamental Limits of Adaptive Beamforming Under Finite Training
+2609.06143,train,5359c6d02b69e80c63949a7f,2609.06143v2,2026-09-05,math.AP,abstract,Modified scattering for semiclassical Bose-Fermi mixtures
+2609.06146,dev,908df2ee6bc7d04887a1f913,2609.06146v1,2026-09-05,math.OC,abstract,Low-rank matrix recovery landscapes beyond RIP with application to rank-one measurements
+2609.06164,train,c257ff8dfd92922167351794,2609.06164v1,2026-09-05,math.AP,abstract,Well--posedness for the continuum Calogero--Moser equations by parabolic regularization
+2609.06175,train,7af828fb800ac8ebd18a541b,2609.06175v1,2026-09-05,math.CO,abstract,Sunflower-Free Uniform Families: Recursive Constructions and Explicit Bounds
+2609.06182,dev,f7e3bb7a6391f055363f3cbf,2609.06182v1,2026-09-05,stat.ML,abstract,Recovering linear images of sparse signals from indirect observations
+2609.06196,train,3d3a2da8391f1092474e779a,2609.06196v2,2026-09-05,math.OC,abstract,"Fast PAC Global Optimization via Restarted Langevin: Exploration, Exploitation, and Degenerate Cooling"
+2609.06197,dev,1cea4f10a64024104bc14009,2609.06197v1,2026-09-05,math.OC,abstract,Algorithmic Optimality Guarantees for Nonsmooth $H_\infty$ Output-Feedback Policy Search
+2609.06202,train,8749a0ee1ce5ed37af09ac3e,2609.06202v1,2026-09-05,math.OC,abstract,Weak Convexity and Proximal Bundle Methods for Nonsmooth Policy Optimization in Robust Control
+2609.06205,train,7de1af904e4de97eeccfc5b4,2609.06205v1,2026-09-05,math.AP,abstract,Logarithmic capacity and torsion in planar shape optimization
+2609.06206,train,2e324af4412541ea6ab5a4ca,2609.06206v1,2026-09-05,eess.SY,abstract,Non-parametric Formal Synthesis of Unknown Stochastic Systems: Asymptotic Convergence Guarantees
+2609.06220,train,798ab148460e772644a878a8,2609.06220v2,2026-09-05,math.GR,abstract,"Gallai Decomposition of Ordered Groups: Subgroups, Quotients, and the $N$-free Case"
+2609.06223,train,c0b2d03f3c2c84ad88d457bb,2609.06223v1,2026-09-05,math.AP,abstract,"Concavity Properties of Robin Solutions on $C^{3,1}$ Uniformly Convex Domains"
+2609.06227,train,0f74d5ef358417376670fdff,2609.06227v1,2026-09-05,math.AP,abstract,Notes on linear elliptic equations with $L^2$-gradient perturbations and singular zero-order coefficients
+2609.06228,train,35c0cf235d25024792511f19,2609.06228v1,2026-09-05,math.FA,abstract,Functional representation and functional calculus for controlled paths
+2609.06233,train,caabe2c7fa487ebfa20df22d,2609.06233v1,2026-09-05,math.OC,abstract,Quantitative comparison of closed- and open-loop linear-quadratic $N$-player differential games
+2609.06235,train,fec77291ef945022c78a8346,2609.06235v1,2026-09-05,cs.LO,abstract,Differentiable Horn Programs: A Constructive Expressivity Theorem for Latent Rule Operators
+2609.06240,train,301c9fba51aff0de79b92bd3,2609.06240v1,2026-09-05,math.CA,abstract,Exact Asymptotics of the Multidimensional Nikolskii Constant
+2609.06260,dev,a5573b2289071d1ee807d8fc,2609.06260v1,2026-09-05,math.OC,abstract,Regularized coordinate minimization for nonconvex composite optimization with application to quantized image compression
+2609.06277,train,47a8f8f1bb63b76d2c0aa535,2609.06277v2,2026-09-05,econ.GN,abstract,Optimal Transport in Economics
+2609.06290,train,73b02209f220f146116d3fe0,2609.06290v1,2026-09-05,math.AP,abstract,The entropy production is not always monotone for the Kac equation
+2609.06299,train,07507242606487f94784327c,2609.06299v2,2026-09-05,math.CA,abstract,Lifting curved Kakeya sets to linear Kakeya sets
+2609.06312,dev,8434ceaec47eb91cbd441841,2609.06312v1,2026-09-06,math.CO,abstract,On some k-fold generalizations of Lovász theta and their sandwich theorems
+2609.06313,train,18d96cca2562db54d108d59a,2609.06313v1,2026-09-06,math.AP,abstract,Ill-Posedness of the Euler Equations Linearized around Homogeneous Steady States
+2609.06319,train,15dfcdb6167f020145b1b752,2609.06319v1,2026-09-06,math.CO,abstract,Resolution of a problem of Mohar on non-positive inertia
+2609.06331,train,35172caecef537a002855b38,2609.06331v1,2026-09-06,cs.RO,abstract,Geometric Distributional Control: Learning Progress with Partial Structural Knowledge
+2609.06336,dev,43299b7e6b83c49fbeaa4dd3,2609.06336v1,2026-09-06,math.AP,abstract,Large-time behavior of solutions to bipolar Euler-Poisson equations with space-dependent damping
+2609.06337,dev,b8cdf70a9219c8a8e460ad17,2609.06337v1,2026-09-06,math.NA,abstract,Rough variational principles and applications to adjoint systems
+2609.06339,dev,7d629ad3d6dfb26c21ffb406,2609.06339v1,2026-09-06,math.RA,abstract,Generic Nullity of Generalized Commutators
+2609.06344,dev,27ce2c87c192e6f32e1671e9,2609.06344v2,2026-09-06,math.AP,abstract,Generalized Whiting transform and Flux Estimates for Wave Equations in Subextremal Kerr
+2609.06354,train,04d782c85cbb1f097fc49abb,2609.06354v2,2026-09-06,cond-mat.mes-hall,abstract,Continuum Limit of Nonlocal Electrostatics in Random Media
+2609.06358,train,b4c528a7dfe4b007c77fcede,2609.06358v3,2026-09-06,math.PR,abstract,The Berry-Esseen Constant Conjecture is Eventually True
+2609.06371,train,d43dab4522b60ce1a28c5bc2,2609.06371v1,2026-09-06,cs.CC,abstract,Exponential Sampling Lower Bounds for Polynomial Sources
+2609.06372,train,8f29d4ccf736fe7fb4cc10f6,2609.06372v1,2026-09-06,cs.IT,abstract,Optimal-Access Cooperative MSR Codes: Parity-Check Matrix Construction And a Unified Transformation
+2609.06378,train,2ef85419a1293f96d6a5f778,2609.06378v1,2026-09-06,math.CO,abstract,Multicolor Ramsey and list Ramsey numbers for star-like trees
+2609.06388,train,ffba7db19586736d8c1938fb,2609.06388v1,2026-09-06,cs.DC,abstract,Cops and Lethal Robber on Rings: A Distributed Perspective
+2609.06390,train,a37d88ac8fe45b830213f984,2609.06390v1,2026-09-06,math.AP,abstract,Quantitative Estimates of the Field Excited by an Emitter in the Narrow Region Between Two Strictly Convex Inclusions in Two Dimensions
+2609.06394,train,5a0fd8bad46728d3529471ad,2609.06394v1,2026-09-06,stat.ML,abstract,Beyond Worst-Case Coreset Bounds for $k$-Clustering via Determinantal Sampling
+2609.06397,dev,122a437341a023061c7f7320,2609.06397v1,2026-09-06,math.ST,abstract,Sharp Causal Bounds for Dynamic Treatment Regimes
+2609.06404,train,cf9976b0947dd5e302ecfbd9,2609.06404v1,2026-09-06,math.AP,abstract,Threshold for the existence of scattering states for inhomogeneous nonlinear Schrödinger equations without gauge invariance
+2609.06409,train,e7aae2ea6ee1610e2b3688a9,2609.06409v2,2026-09-06,math.OC,abstract,Averaged proximal reflected gradient method for monotone variational inequalities
+2609.06420,dev,d9dab198cabf5f8aa640f997,2609.06420v1,2026-09-06,math.OC,abstract,Fast Rates and Strong Convergence of Tikhonov-Regularized Mixed-Order Primal-Dual Dynamics for Linearly Constrained Optimization Without Eventual Ball Conditions
+2609.06429,train,4ff70ee468d56624e0790388,2609.06429v2,2026-09-06,eess.SP,abstract,"Active STAR-RIS-Aided RSMA IoT Systems: Performance Analysis, Model-Based and Data-Driven Resource Allocation Frameworks"
+2609.06432,train,ef7a1703b4d4cf2147682764,2609.06432v1,2026-09-06,cs.IT,abstract,From Tsallis to KL: Convergence and Error Estimates for Tsallis-Regularized Optimal Transport
+2609.06441,dev,73322614487c935d6cf433d5,2609.06441v1,2026-09-06,cs.IT,abstract,Random Algebraic Geometry Codes Approach the Half-Singleton Bound for Insertions and Deletions
+2609.06442,train,15dfcdb6167f020145b1b752,2609.06442v1,2026-09-06,math.CO,abstract,A proof of the maximum Laplacian energy conjecture for connected graphs via a sharp eigenvalue-sum bound
+2609.06449,train,2f854e7ce7fcdecc9346ff42,2609.06449v1,2026-09-06,cs.DS,abstract,PACO: A Fully Cache-Oblivious Parallel FFT with One Global Redistribution
+2609.06459,train,ac0e829b746fac69def29ff4,2609.06459v1,2026-09-06,math.NA,abstract,Rate of convergence of a fully discrete structure-preserving midpoint scheme for the stochastic Landau--Lifshitz--Gilbert equation
+2609.06462,train,95652b41add08c6c016c2d03,2609.06462v1,2026-09-06,math.CO,abstract,Feedback edge set in bipartite digraph
+2609.06464,train,2b3f18c02837ddd4d990c1c6,2609.06464v1,2026-09-06,cs.DS,abstract,Minimization Prophet Inequality with Bounded Costs
+2609.06481,train,097e3efc69affa9ec386c036,2609.06481v3,2026-09-06,math.CO,abstract,Induced Size-Ramsey Numbers of Odd Cycles via Spread Measures
+2609.06482,train,0b67d29275d966ce98c91fb1,2609.06482v1,2026-09-06,math.PR,abstract,Fluctuating Kinetic Theory: A Poissonian Stochastic Boltzmann Equation
+2609.06503,train,030d5871f5dae43e4b1c5c25,2609.06503v1,2026-09-06,math.DG,abstract,Short-time existence for the Schouten flow
+2609.06510,train,d62f3584c2d725687542c269,2609.06510v1,2026-09-06,math.AT,abstract,Central Limit Theorems for Persistent Betti Numbers
+2609.06511,dev,a8fff9d092fecbd213abd5ae,2609.06511v1,2026-09-06,cs.LG,abstract,Bi-HYCO: Bi-Objective Cooperative Learning for PDE Parameter Identification under Fragmented Observations
+2609.06523,train,fadc7caa8301c878cae52a05,2609.06523v1,2026-09-06,math.AP,abstract,On solutions of the modified Helmholtz equation in a planar domain
+2609.06526,train,aab2bd63ea0182254efb230e,2609.06526v1,2026-09-06,math.PR,abstract,Shifted Anticoncentration for Real Gram Hafnians and Symmetric Gaussian Hafnians
+2609.06529,train,c0da30911d4ef17458e91820,2609.06529v2,2026-09-06,math.ST,abstract,Bergsma--Dassios sign covariance with ties: a nonnegative decomposition and sharp bounds
+2609.06534,train,4a514f06a25a3597dc2c77c7,2609.06534v2,2026-09-06,math.AP,abstract,A quantitative convergence rate for torsional creep to the distance function as p tends to infinity
+2609.06553,train,fa72ce6805d75e93af812614,2609.06553v3,2026-09-06,math.MG,abstract,"The Converse Problem for the Morley Tetrahedron: Counterexamples, Conjectures, and Partial Results"
+2609.06560,dev,811ccd882f9e227f50a47b90,2609.06560v1,2026-09-06,eess.SP,abstract,Large-System Analysis of Sparse Bayesian Learning
+2609.06570,train,1e09d218ccc545f164ba1b2f,2609.06570v2,2026-09-06,cs.IT,abstract,The list size of random linear and LDPC codes at capacity
+2609.06572,dev,affa824b80ca7f85c8c8140a,2609.06572v1,2026-09-06,quant-ph,abstract,Quantum bivariate bicycle codes with weight-8 checks surpassing the BB benchmark
+2609.06574,dev,cdd16c76776aedff6ba17256,2609.06574v2,2026-09-06,math.FA,abstract,Equivalence between $N$-particle log-Sobolev inequalities and non-linear Łojasiewicz inequalities for a class of mean field systems
+2609.06580,train,6039321c88c4a6e60f6553c7,2609.06580v1,2026-09-06,math.OC,abstract,Stochastic Nonconvex Bilevel Optimization: Improved Rates Without Rare-Visit Assumption
+2609.06583,train,65779e8ae46964a39112a53a,2609.06583v1,2026-09-06,math.PR,abstract,A Functional Central Limit Theorem for Window Counts of Hardy--Szegő Zeros
+2609.06585,dev,57e98c64fd50f17eacd6e866,2609.06585v1,2026-09-06,eess.SY,abstract,Assessing Fixed-Batch Reporting for Deadline-constrained Inference in Intermittently Powered IoT
+2609.06594,train,82f8d44e3d57a7a78994f806,2609.06594v1,2026-09-06,math.CO,abstract,On the maximum number of triangles in tripartite graphs with no $4$-cycles between any two parts
+2609.06597,train,5a34a1eac1a16cd9a7d761de,2609.06597v1,2026-09-06,math.AG,abstract,Permutation Representations on Cohomology of Toric Varieties
+2609.06609,train,6439343100cbc0644334ca6c,2609.06609v1,2026-09-06,gr-qc,abstract,Semilinear wave equations on the Witten bubble spacetime
+2609.06616,train,db3aa3faf12c8eb3c2292708,2609.06616v2,2026-09-06,math.PR,abstract,Fluid and Diffusion Approximation of a Multiclass Proportional Processor Sharing Queue with Reneging and General Distributions
+2609.06637,train,98136279a3c50f5851a8267a,2609.06637v1,2026-09-06,math.ST,abstract,Global minimax risk and acquisition laws for heterogeneous information fusion
+2609.06641,train,f507ad747b24539923fb38e0,2609.06641v1,2026-09-06,math.PR,abstract,"Recurrence, Transience, and the Rate of Escape for Elephant Random Walks with Two Memory Channels"
+2609.06669,dev,9c222fbf5e0154502946c6b0,2609.06669v1,2026-09-06,cs.DS,abstract,Tight Bounds on the Cost of Adaptivity for the Meyerson Sketch
+2609.06673,dev,cb03d8b0f2c066bc58796aa3,2609.06673v1,2026-09-06,math.AP,abstract,Singular Extremal Solutions on Thin Ellipsoids with Varying Nonlinearities
+2609.06681,dev,a877645bc1b1842c610c10f1,2609.06681v1,2026-09-06,math.NA,abstract,A discontinuous Galerkin approximation of the Dean--Kawasaki equation
+2609.06692,train,604e99ff54164053b6342674,2609.06692v1,2026-09-06,math.AP,abstract,Gradient estimates for the Lagrangian mean curvature equation with Lipschitz critical phase
+2609.06696,train,c47dc5859cd6518ae59f853c,2609.06696v1,2026-09-06,stat.ME,abstract,Bayes Estimators with Performance Comparable to Empirical Bayes Estimators and Improved Local Robustness
+2609.06701,dev,55d142a4b0e9df458d18a1e5,2609.06701v1,2026-09-06,math.CO,abstract,Computing and Bounding the Number of Eulerian Orientations for Certain Classes of $4$-Regular Graphs
+2609.06706,dev,4c4a80c07e1e6ec57656ef81,2609.06706v2,2026-09-06,math.CO,abstract,Rainbow paths in directed graphs
+2609.06717,train,f55d5f3342d77d4a4df42033,2609.06717v2,2026-09-06,math.CO,abstract,Residual structure and growing inversion-monotonicity regions for 1324-avoiding permutations
+2609.06724,train,447bf00b2996fb8f3651d128,2609.06724v1,2026-09-06,math.CO,abstract,Cyclic Incidence Orderings of Complete Graphs and 3-Uniform Hypergraphs
+2609.06725,train,26123e54a6cb19351746858e,2609.06725v2,2026-09-06,cs.CC,abstract,A Lower Bound of 21 for $3\times3$ Matrix Multiplication over $\mathbb{F}_2$
+2609.06727,train,b157c7ae4573bde02b890bcb,2609.06727v1,2026-09-06,math.ST,abstract,Phase transitions and approximations of mean squared error for state-space models with fractional differencing
+2609.06735,train,6957740e209d5c8ca2529041,2609.06735v1,2026-09-06,math.PR,abstract,Identifiability of finite-state $ε$-machines from finite summaries
+2609.06741,train,73b02209f220f146116d3fe0,2609.06741v1,2026-09-06,math.AP,abstract,Uniform bounds for a thermo-diffusive system beyond exponential growth
+2609.06754,dev,dc88336712ee1910f3888637,2609.06754v1,2026-09-06,math.PR,abstract,Central limit theorem for real zeros of random Weyl polynomials with general coefficients
+2609.06762,train,0ca4f6512cfe9a5acaf667e7,2609.06762v1,2026-09-06,math.AP,abstract,Higher order KdV-type equations with Robin boundary conditions on $\mathbb{R}^+$
+2609.06775,train,408efa33b7cb551a30d3739f,2609.06775v1,2026-09-06,cs.CC,abstract,Improved Multilayered PCPs and Hypergraph Vertex Cover
+2609.06778,dev,ca20848c6a521251c4c5b56c,2609.06778v1,2026-09-06,math.CO,abstract,Positive Square Energy of Graphs with Minimum Degree at Least Two
+2609.06782,train,42d368fb6bdfef643fff45f1,2609.06782v1,2026-09-06,math.CO,abstract,A Uniform Product-Difference Theorem for Dense Subsets of $\mathbb Z^2$
+2609.06789,train,c5fc6f61fea6a19dda7f4021,2609.06789v1,2026-09-06,cs.IT,abstract,Improved Degree Tables for Secure Distributed Matrix Multiplication
+2609.06808,train,9180d612078afd14c545a804,2609.06808v1,2026-09-06,cs.IT,abstract,Quantum Advantage in Multiple Access Wiretap Channels with Entangled Transmitters
+2609.06817,train,84a13aae262c2bb2f0bf60bd,2609.06817v1,2026-09-06,math.AP,abstract,Sharp Hessian integrability for fully nonlinear elliptic supersolutions in low dimensions
+2609.06818,train,c8f2b55d7b62c1b447c407b3,2609.06818v2,2026-09-06,math.PR,abstract,The maximum relaxation time of a random walk on regular graphs
+2609.06822,train,56c8badfdd3054be05e93b6c,2609.06822v1,2026-09-06,math.NT,abstract,High dimensional Riemann--Roch spaces in linear spaces with small squares
+2609.06828,train,8d8fe37b32a54376e1745430,2609.06828v1,2026-09-06,cond-mat.stat-mech,abstract,Improved mean squared displacement analysis for anomalous single particle trajectories
+2609.06832,train,c1f6a398b066e6d55cb97708,2609.06832v1,2026-09-06,math.PR,abstract,Uniqueness for DLR equations of $\mathsf{Sine}_β$
+2609.06850,train,84cd460be7ff7afab2ea7386,2609.06850v1,2026-09-06,cs.DC,abstract,Don't Be Afraid to Die: Black Hole Search in Dynamic Graphs with Fewer Agents
+2609.06867,train,ff3d6700248e2eac9f437095,2609.06867v2,2026-09-06,math.CO,abstract,Beyond halfway to Hadwiger's conjecture
+2609.06878,dev,453b3a3ac584ca27fd6ba560,2609.06878v1,2026-09-06,eess.SY,abstract,Spectral Koopman-Hopf Formula for Reachability with Adversary
+2609.06881,dev,92a1736ab817715fb67cc815,2609.06881v1,2026-09-07,cs.LG,abstract,Learning Adaptive SED for heterogeneous load balancing
+2609.06883,train,d954c4a172098a7978eae7a6,2609.06883v1,2026-09-07,math.PR,abstract,"Strong Galerkin Approximation, Malliavin Regularity, and Blow-Up for a Mixed Local--Nonlocal Stochastic Wave Equation"
+2609.06892,train,b9af90dbdffa8d1637ff8433,2609.06892v1,2026-09-07,math.PR,abstract,Hydrodynamic limit of exclusion processes with killing on weighted Riemannian manifolds via a graph discretization
+2609.06904,train,0c63602fcba3331575aa3f9d,2609.06904v1,2026-09-07,math.PR,abstract,$q$-deformed polyanalytic Ginibre point processes:construction and central limit theorems for linear statistics
+2609.06906,train,cb17c7292e2aa0745794f2ca,2609.06906v2,2026-09-07,math.ST,abstract,Smoothed Picard Hamiltonian Monte Carlo
+2609.06946,train,029b49bd58672ec675ed4153,2609.06946v1,2026-09-07,math.OC,abstract,"First-Order Optimization under Uniform Nondegeneracy: Geometry, Computation, and Information"
+2609.06969,train,b56d02db671d074a93c0a59c,2609.06969v2,2026-09-07,eess.SP,abstract,Networked Embodied Communication: From Collective Distinguishability to Communication Reliability
+2609.06975,train,04fa7b3394292838758ff79c,2609.06975v1,2026-09-07,math.NT,abstract,Maximising the number of solutions to linear equations
+2609.06982,train,7780c4c4f06eb266bf7394c9,2609.06982v1,2026-09-07,cs.DC,abstract,TreeRedux: Separating Concerns in Spark's Distributed Tree Aggregation
+2609.06988,train,286d6d109ed8fff5687f522f,2609.06988v2,2026-09-07,math.ST,abstract,Almost Sharp Equivalence between Approximate Message Passing and Low-Degree Polynomials
+2609.07003,train,9f960ef968af5ec545f9b280,2609.07003v1,2026-09-07,stat.ME,abstract,Optimizer as Detector: Stochastic Gradient Descent for Latent Mixture Models
+2609.07014,train,c30c7479ca89d27daee318e6,2609.07014v1,2026-09-07,math.CO,abstract,Bounds for the Vertex Chromatic Number of Connected Triangle-Free Graphs
+2609.07026,train,277e8b3a5d1104c1a0fe6014,2609.07026v1,2026-09-07,math.PR,abstract,Locality of Bernoulli Site Percolation on Transitive Graphs
+2609.07041,train,439b0700d2ac84ce12a80197,2609.07041v2,2026-09-07,math.PR,abstract,"Gaussian Convolution, Internal Energies, and the Kneser--Poulsen Conjecture"
+2609.07044,dev,edac618900c43905b76d309a,2609.07044v1,2026-09-07,math.AP,abstract,Modified Scattering and Asymptotics for Perturbed One-Dimensional Cubic NLS
+2609.07045,train,4e02299d0a3d5b2430819de3,2609.07045v1,2026-09-07,math.OC,abstract,Equivalence Between Continuous-Time Risk-Sensitive Control and Rényi Divergence Minimization
+2609.07066,dev,2b682a842c3fa66e921a53ce,2609.07066v1,2026-09-07,math.PR,abstract,Optimal Sobolev Rate for Gaussian Density Approximation of Wiener Chaos Vectors
+2609.07067,train,ef276f788eafb18521170147,2609.07067v1,2026-09-07,math.PR,abstract,Optimal central limit theorem for bounded random variables in high dimensions
+2609.07071,train,a5070cf1085610a0eca8c890,2609.07071v1,2026-09-07,math.AP,abstract,Asymptotic stability of viscous shock for the outflow problem of 3D Navier-Stokes system
+2609.07121,train,029b49bd58672ec675ed4153,2609.07121v2,2026-09-07,math.PR,abstract,Uniform asymptotics and entropy structure of the Bingham distribution in arbitrary dimensions
+2609.07150,train,a2f7c42d45d94e88bc3e8051,2609.07150v1,2026-09-07,cs.IT,abstract,Conditional Fisher-Information Central Limit Theorems under Log-Concavity with Information-Theoretic Consequences
+2609.07158,train,da0461296a18fad4c7170fb3,2609.07158v2,2026-09-07,math.AP,abstract,The capillary $L_p$ dual Minkowski problem for $p>q$ in higher dimensions
+2609.07166,train,e3f508a0f7907bb442aa36c7,2609.07166v1,2026-09-07,math.ST,abstract,Optimal rates for aggregation of affine estimators
+2609.07187,train,4028231ab579cab365e4bdf7,2609.07187v1,2026-09-07,math.NA,abstract,Structure-Preserving Data-Driven Identification of Port-Hamiltonian Differential-Algebraic Systems
+2609.07193,dev,dc78c4356bb2bfaa8bf16036,2609.07193v1,2026-09-07,cs.DS,abstract,Maximum Matching-Match: Hardness and Approximation
+2609.07205,train,fed127651f060bcf6701968e,2609.07205v1,2026-09-07,cs.DS,abstract,Dasgupta's Hierarchical Clustering Objective: Geometry and the Price of the Cardinality Constraint
+2609.07227,train,16a295c38a4d7ab9ad39f21a,2609.07227v1,2026-09-07,math.OC,abstract,New Bounds for Limited Zarankiewicz Numbers from $K_{5t}$ Blocks
+2609.07230,train,5e7ab51833a4e1193ce79af6,2609.07230v1,2026-09-07,cs.LG,abstract,Robust Decentralized Federated Distillation via Multi-Modality Knowledge Collaboration
+2609.07239,train,f47794612f862deb80e4f76f,2609.07239v1,2026-09-07,math.PR,abstract,Critical and subcritical fusion asymptotics for Sine$_β$ correlation functions
+2609.07253,train,e89b1eb8b42ec9edfdcbd63d,2609.07253v1,2026-09-07,cs.DC,abstract,The Maximum Mutual Visibility Set on a Cactus Graph and the Self-stabilizing Constructions
+2609.07256,train,d10b9cbd3289ed1238d04ad8,2609.07256v1,2026-09-07,math.AP,abstract,Liouville Theorem for the Constant $Q/R$-Curvature Equation
+2609.07279,train,5c89deec2cecccbe42b90c81,2609.07279v1,2026-09-07,math.AP,abstract,Generalized functions in a Non-Archimedean field
+2609.07301,train,81656430a84220a61929439a,2609.07301v1,2026-09-07,math.ST,abstract,Glivenko--Cantelli Theorems for Integrated Volatility Functionals in Pure-Jump Semimartingales with an Application to Cryptocurrency Markets
+2609.07310,train,b5b68c91a528096a4ed9d52f,2609.07310v1,2026-09-07,math.PR,abstract,Christoffel transform and symplectic skew Howe duality
+2609.07312,train,5e7ab51833a4e1193ce79af6,2609.07312v1,2026-09-07,cs.LG,abstract,Robust Decentralized Personalized Federated Learning via Prediction-Constrained Neighborhood Collaboration
+2609.07322,train,26e1b397326f1d1f5a1eeb09,2609.07322v1,2026-09-07,math.AP,abstract,Asymptotic behavior for the damped Schrödinger equation with nonlinear dissipation
+2609.07351,dev,9147c45961914082eb50909a,2609.07351v1,2026-09-07,math.PR,abstract,"Fixed Points for the $q$-Bass Martingale: Existence, Stability, and Convergence"
+2609.07366,train,e0d841631c742e18ab9cd498,2609.07366v1,2026-09-07,math.AP,abstract,Low Mach number limit for a compressible two-fluid model with algebraic closure and ill-prepared initial data in critical Besov spaces
+2609.07402,dev,9c222fbf5e0154502946c6b0,2609.07402v1,2026-09-07,cs.DS,abstract,Better Late Than Never: Online Flow Time Scheduling with Online Estimates
+2609.07407,train,d996ee8e03edf1a49154b35e,2609.07407v1,2026-09-07,math.CA,abstract,Admissible characterization in delay equations and robustness of exponential dichotomies against small-delay perturbations
+2609.07411,train,1a0bab3644052c3fb48706bc,2609.07411v1,2026-09-07,math.AP,abstract,Threshold phenomena for least energy solutions of a doubly critical Neumann problem with a critical absorption term
+2609.07422,dev,88fcec3f4c23d7e4d98df01f,2609.07422v1,2026-09-07,math.CA,abstract,Two-parameter variational estimates for averages over tori
+2609.07431,train,d6f0d78836a8142726c726f2,2609.07431v1,2026-09-07,math.OC,abstract,On the Asymptotic Switching Density in Time-Optimal Control of Linear Systems
+2609.07435,train,7818a6d7e8d761eb0d429c44,2609.07435v2,2026-09-07,stat.ME,abstract,Quasi-randomization-based inference for multivariate Mann-Whitney effects under random missingness
+2609.07458,train,f024ea198d89fa710a7f7ba2,2609.07458v1,2026-09-07,math.AP,abstract,Geometric regularity for semi-convex viscosity solutions to the special Lagrangian equation
+2609.07479,train,2aba552e550a771c4344a192,2609.07479v1,2026-09-07,cs.IT,abstract,A Fundamental Limit in Decentralized Decision-Making
+2609.07484,train,de562e8dadf03e9cd8543aad,2609.07484v1,2026-09-07,eess.SP,abstract,Robust Multi-Source DoA Estimation under Weather-Induced Distortion: Structured Covariance Methods and Performance Bounds
+2609.07513,train,1a8327f0eb79e58e00efcf91,2609.07513v2,2026-09-07,math.CA,abstract,Boundedness of Multilinear Hilbert Transforms Along Moment Curves
+2609.07521,train,4ce67cf2ec4cdfda8cc0f559,2609.07521v1,2026-09-07,cs.DC,abstract,From Bracha to Coded MBRB: Benchmarking Byzantine Reliable Broadcast Implementations
+2609.07524,dev,3b8c93b29d8ca8a625c562da,2609.07524v1,2026-09-07,math.PR,abstract,Stationary solution for a fractional stochastic delay differential equations with multiple delays
+2609.07535,train,114cc5d9c019c230758af5e3,2609.07535v1,2026-09-07,math.AP,abstract,On Analyticity of Solitons for the Periodic Dispersion-Managed Nonlinear Schrödinger Equation
+2609.07553,train,a5222d948aade4a69d611e96,2609.07553v1,2026-09-07,math.AP,abstract,The equivalence of solutions to fractional and logarithmic Helmholtz equations
+2609.07566,train,e13b53ef91aeabc591966ca2,2609.07566v3,2026-09-07,cs.LG,abstract,No-Regret Mixing of LRU and LFU with Optimal Switching Cost
+2609.07580,train,c58059823be5e97fdf829dd8,2609.07580v1,2026-09-07,math.CO,abstract,The Neighbor Graph of Linear Complementary Dual (LCD) Codes
+2609.07585,train,bf0244a8d92d105416d01154,2609.07585v1,2026-09-07,math.AP,abstract,Strong and Weak-Type Dispersive Estimates for the Energy-Critical Nonlinear Schrödinger Equation with an Inverse-Square Potential
+2609.07593,train,4718d61e64c0cf3772047256,2609.07593v1,2026-09-07,math.AP,abstract,Littlewood--Paley operators and semigroup maximal operators on CMO spaces associated to Schödinger operators
+2609.07599,train,57de36fa59e04780b995fad1,2609.07599v1,2026-09-07,cs.DC,abstract,Fast Multidimensional Approximate Agreement with Optimal Resilience Using Ball Validity
+2609.07657,train,9180d612078afd14c545a804,2609.07657v1,2026-09-07,math.DG,abstract,Classification of Solutions to a Critical Fourth-Order Equation on Complete Non-compact Manifolds
+2609.07666,train,90f935b33f6fc83beb2b5129,2609.07666v1,2026-09-07,cs.LG,abstract,MpSub: A Momentum $p$-Dimensional Subspace Trust-Region Method for Derivative-Free Fine-Tuning of Large Language Models
+2609.07669,train,6fdbd13a1f98a6e3ce7cba69,2609.07669v1,2026-09-07,math.AP,abstract,Well-posedness and a sign-graph limit for an active Cahn--Hilliard equation on Riemannian manifolds
+2609.07671,dev,ed0d1c3df802605471f2ac45,2609.07671v1,2026-09-07,math.OC,abstract,On Minimax Optimality and Uniqueness of Fixed-Step First-Order Methods for Smooth Convex Optimization
+2609.07689,train,4498a3bdc7ec5320380da703,2609.07689v1,2026-09-07,cs.LG,abstract,Emergent Charging Coordination in Electric Delivery Fleets
+2609.07690,train,c5a41e00b5f8031be6b8fdfe,2609.07690v1,2026-09-07,eess.SY,abstract,Online Constrained Control of Storage Systems via Simplex Disturbance-Action Policies
+2609.07691,train,e7300f6961b1a073980119ba,2609.07691v1,2026-09-07,math.ST,abstract,Statistical Inference for Persistence Diagrams via Landmark Embeddings: Minimax Theory and Finite Approximation
+2609.07714,train,a6132728a11fa1ab47302edb,2609.07714v1,2026-09-07,math.NT,abstract,The spectrum of $(ξα^n)$ can be uncountable
+2609.07723,dev,2e1d192ccb58f34dcd3b9840,2609.07723v1,2026-09-07,math.OC,abstract,Efficient Optimization on the Euclidean Sphere: Riemannian Gradient Alignment as a Unifying Principle
+2609.07751,train,dc0552d172cb1b2669f767b9,2609.07751v1,2026-09-07,math.ST,abstract,Geometric Fluctuations of the $\sinΘ$ Distance in High-Dimensional Principal Subspace Estimation
+2609.07755,train,22b27fdddc109b8f3b2f50a1,2609.07755v1,2026-09-07,cs.LG,abstract,A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay
+2609.07767,train,bfcb3ea5a85307b230f1408e,2609.07767v1,2026-09-07,math.OC,abstract,Submodular Welfare under Routing Coupling: A Hierarchical Decomposition with Perturbation Guarantees
+2609.07768,train,f8d036dbc7c430415428325c,2609.07768v1,2026-09-07,math.PR,abstract,Weighted isoperimetry implies percolation
+2609.07770,train,fc096b4e253869be43d4517a,2609.07770v1,2026-09-07,math.AP,abstract,The Dirichlet problem for a non-commutative elliptic operator in the ball
+2609.07771,dev,454734e2e3978880b3c710e7,2609.07771v1,2026-09-07,math.PR,abstract,Efficient computation of the asymptotics of extensive-rank HCIZ integrals
+2609.07772,train,4c40ccd1725099e03d88b393,2609.07772v1,2026-09-07,math.AP,abstract,On the effective sharp stability of the Faber-Krahn inequality
+2609.07787,train,bfcb3ea5a85307b230f1408e,2609.07787v1,2026-09-07,math.OC,abstract,The Price of Feasibility: Greedy Approximation Bounds for String Supermodular Optimization over Oracle-Conditioned Greedoids
+2609.07802,train,5ab5850512bf288637257507,2609.07802v1,2026-09-07,math.PR,abstract,Non-asymptotic bounds for the average singular value of a complex Gaussian matrix
+2609.07806,train,1f5031d90ac01dd015119f09,2609.07806v1,2026-09-07,math.OC,abstract,Boundary null controllability of weakly coupled structurally damped beams
+2609.07813,train,772075b0f2664ab9c7e4a265,2609.07813v2,2026-09-07,math.AP,abstract,Nonlinear Schrödinger systems with all attractive forces
+2609.07877,train,588a9d9157d9756fd4a5208b,2609.07877v1,2026-09-07,math.AP,abstract,"An improved strong comparison principle for singular $p$-Laplace equations, with applications"
+2609.07880,train,d044f0f0d2316c204150d37f,2609.07880v1,2026-09-07,math.CA,abstract,A sharp covering theorem and Solyanik estimates for Euclidean balls
+2609.07909,train,dea1e2e6ca10f6006c694c81,2609.07909v1,2026-09-07,math.OC,abstract,Mean-field quadratic BSDEs and related mean-field portfolio games of controls
+2609.07913,dev,1cbd5deb70bb2223aefef590,2609.07913v1,2026-09-07,cs.DS,abstract,"Improved Upper Bounds for Dynamic Bin Packing of General, Unit-Fraction, and Power-Fraction Squares"
+2609.07914,train,4718d61e64c0cf3772047256,2609.07914v1,2026-09-07,eess.SY,abstract,Trajectory Optimization via Schrödinger Bridge Sampling
+2609.07924,dev,503e20ce05efe8e6cf0d6607,2609.07924v1,2026-09-07,math.AP,abstract,Completion of DNA replication is constrained by the spatiotemporal organisation of origin firing
+2609.07929,train,8699fb92227d849bcb9abd21,2609.07929v1,2026-09-07,math.OC,abstract,Symmetry breaking in the polygonal Szegö-Weinberger inequality as $p\to1^+$: the longest shortest-fence quadrilateral
+2609.07947,train,976774bd326850dea3640373,2609.07947v2,2026-09-07,math.AP,abstract,A counterexample to Kenig's conjecture for the Laplace double-layer operator
+2609.07949,dev,fd342562295e747cbc27ca83,2609.07949v1,2026-09-07,cs.DS,abstract,Improved Integrality Gap for Multicommodity Flow on Trees
+2609.07957,train,89ab962c1c4262999ace6675,2609.07957v1,2026-09-07,math.PR,abstract,Malliavin smoothness and density estimates for the third-order Hermite process
+2609.07960,train,9e04f4293a7c7808ad1bfd5d,2609.07960v1,2026-09-07,cs.CC,abstract,Accelerating Fourier--Motzkin elimination: redundancy removal and the choice of variable elimination order
+2609.07970,train,d7d4f20b4210a59fac5e9c65,2609.07970v1,2026-09-07,math.OA,abstract,A Non-commutative Individual Ergodic Theorem Along Sparse Random Subsequences
+2609.07994,dev,f6d4107ad014df99a8c8c069,2609.07994v1,2026-09-07,math.AP,abstract,Solvability of Semilinear Elliptic Equations on Infinite Graphs
+2609.07997,train,b8b6793e9bb5788cb961b270,2609.07997v1,2026-09-07,cs.LG,abstract,Sharp Structure-Agnostic Minimax Risk for Partial Linear Models
+2609.08001,train,369d545070105198a11a61e0,2609.08001v1,2026-09-07,cs.GT,abstract,Sequential Offering in On-Demand Platforms: On the Optimality of Greedy Ranking
+2609.08006,train,1ebfa76efb75febdd713d140,2609.08006v1,2026-09-07,eess.SP,abstract,Performance Analysis of RSMA-Enabled Bistatic ISAC in LEO Networks with Holographic Apertures and Fluid-Antenna Users
+2609.08018,train,b056d4b278beaa370dc0a4aa,2609.08018v1,2026-09-07,math.PR,abstract,Resolvent characteristics and quadratic mixing of Kac's walk on $SO(n)$
+2609.08021,train,edfc1c96a22824db2d7acf49,2609.08021v1,2026-09-07,math.OC,abstract,Bi-ZOL: Bilevel Zeroth-Order Learning with Nonsmooth Responses
+2609.08048,train,6bb07f5d40773b537e3d8457,2609.08048v1,2026-09-07,math.CA,abstract,An Askey-Type Confluence Scheme for Hahn-Like Multiple Orthogonality
+2609.08056,train,dbb2771ddb068b6718e3fc89,2609.08056v1,2026-09-07,math.CO,abstract,Energy Estimation of the Hamming Slice and its Applications
+2609.08074,train,5ce32e6cb0dbdcb1a0ef3173,2609.08074v1,2026-09-08,math.AC,abstract,Sparse Polynomial GCD Algorithms Asymptotically Linear in All Fundamental Parameters
+2609.08085,train,2af4001804fb80cdb2f9392d,2609.08085v1,2026-09-08,math.AP,abstract,Construction of three-solitons with logarithmic distance for the mass-critical gKdV equations
+2609.08112,train,14931d3c24441539fd09e737,2609.08112v1,2026-09-08,math.DG,abstract,Formation and structural stability of nondegenerate neckpinches
+2609.08121,train,e0f870b3faae224939d12ff6,2609.08121v1,2026-09-08,cs.CV,abstract,Hyperspectral Anomaly Detection via Group Sparse Low-Rank Tensor Factorization With Automatic Anomaly Grouping
+2609.08122,train,cf10795c77e305d45a6aff22,2609.08122v1,2026-09-08,math.PR,abstract,Target-adapted Green-Bessel SVGD: uniform-in-time propagation of chaos and last-iterate consistency
+2609.08132,train,c419f412c5988bcdef09b0d3,2609.08132v1,2026-09-08,math.PR,abstract,Thick points of log-correlated Gaussian fields do not depend on the mollifier
+2609.08138,train,eda4bfedd4daf1798ddf00ba,2609.08138v1,2026-09-08,math-ph,abstract,Energy diffusion in a pinned harmonic chain with free boundary condition and interactions of increasing range
+2609.08151,train,fd384722ac93e0d3880f9c71,2609.08151v1,2026-09-08,math.OC,abstract,M-duality in fixed-point problems for general normed spaces
+2609.08154,train,c5fc6f61fea6a19dda7f4021,2609.08154v1,2026-09-08,cs.IT,abstract,Function Tables for Secure Distributed Matrix Multiplication
+2609.08158,dev,ff2f0aacf8fdcf89cbf1fffc,2609.08158v1,2026-09-08,math.AP,abstract,Two global stability theorems for small-data $3D$ compressible Euler solutions: Unique maximal globally hyperbolic developments with gradient-blowup & smooth global existence in the entire spacetime
+2609.08169,train,ef9f1b20e6336e3754bf619f,2609.08169v1,2026-09-08,math.PR,abstract,On overlap concentration in the Curie-Weiss Random Field model
+2609.08177,train,fb8b9da0fdbe9d09438fa985,2609.08177v1,2026-09-08,cs.DS,abstract,Beyond Cut Balance: Spectral Sparsification of the Nonlinear Directed Laplacian
+2609.08193,train,4718d61e64c0cf3772047256,2609.08193v1,2026-09-08,math.AP,abstract,Fefferman--Stein type inequalities via area and maximal functions for Schrödinger operators with applications
+2609.08203,train,314eaf3c3bc23adc51effc4e,2609.08203v2,2026-09-08,cs.IT,abstract,Asymptotically good binary triorthogonal codes and higher-level transversal gates
+2609.08218,dev,55a6a1072933305c324d4e95,2609.08218v2,2026-09-08,eess.SY,abstract,Stabilizing Traffic Flow Via Autonomous Vehicles: A Less Conservative Approach
+2609.08229,train,81b6755d48f9a549993117c7,2609.08229v1,2026-09-08,cs.IT,abstract,Finite-Modal Realization and Operator-Norm Convergence of a Source-to-Observation Electromagnetic Scattering Green Operator
+2609.08245,dev,f57e33424c31cf133c081bec,2609.08245v2,2026-09-08,math.AP,abstract,On the Quadrature Surface Free Boundary Problem on Riemannian Manifolds: Sufficient Condition of Existence
+2609.08255,train,502210af8b33c17068ea6426,2609.08255v1,2026-09-08,math.AP,abstract,Existence and strong-field asymptotics of skyrmions in a fourth-order model of frustrated ferromagnets
+2609.08257,train,891eafb2d66836235a5d8253,2609.08257v1,2026-09-08,math-ph,abstract,Asymptotics of Ground States for Helium-Like and Bosonic Atoms in a Two-Cluster Region
+2609.08260,dev,f57e33424c31cf133c081bec,2609.08260v2,2026-09-08,math.AP,abstract,On the $p$-Laplacian Quadrature Surface Free Boundary Problem on Riemannian Manifolds: Sufficient condition of existence
+2609.08274,train,bc7ebf6490cc73fec74acbc3,2609.08274v1,2026-09-08,math.OC,abstract,"Risk-Averse Bayesian Games with an Unknown Type Distribution: Bayesian Learning, Equilibrium Analysis, and Finite-Sample Guarantees"
+2609.08284,train,2fbb43640ebc2dd242e72da9,2609.08284v1,2026-09-08,math.PR,abstract,Global Existence and Stability of 3D Stochastic NSEs in Bounded and Unbounded Domains Driven by a Special Multiplicative Wiener Process
+2609.08297,train,164c58c644cc107ad1101d14,2609.08297v1,2026-09-08,math.AP,abstract,"Interior $W^{2,p}$ regularity for the sigma-$2$ equation"
+2609.08298,train,75f8b0edf331910d9782c9cc,2609.08298v1,2026-09-08,math.GT,abstract,"Knots, black holes, databases, and birthdays: Collision entropy of knot invariants"
+2609.08312,train,f322dd525b685f142d8cda37,2609.08312v1,2026-09-08,cs.IT,abstract,"Non-Coherent Over-the-Air Federated Learning: Protocol, Convergence, and Device Scheduling"
+2609.08328,train,bb214a714fdb6c3395041b86,2609.08328v1,2026-09-08,math.PR,abstract,Radial Marchenko-Pastur laws: projection characterizations and rigidity
+2609.08380,train,ac9ad3acf73c64e5ad8431c2,2609.08380v1,2026-09-08,math.OC,abstract,How to Make the Gradient Mapping Small for Constrained Stochastic Min-Max Problems and Beyond
+2609.08395,dev,6d1bc4f6bf649938df231012,2609.08395v1,2026-09-08,math.PR,abstract,Planarity and number of crossings in general models of random geometric graphs
+2609.08403,train,5683e593491ccf0e254410d7,2609.08403v1,2026-09-08,math.ST,abstract,A note on a local entropy condition in the Wasserstein space
+2609.08433,train,0a382de4ae568d844c746c27,2609.08433v3,2026-09-08,math.CA,abstract,Full-radius dimension-free maximal inequalities for discrete Euclidean balls
+2609.08436,train,bc942529f5040a1d77b560db,2609.08436v1,2026-09-08,eess.SY,abstract,"A Two-Stage, Model-Based Reinforcement Learning Approach for Active Flow Control of Bluff Body Wakes"
+2609.08440,train,df211a3bf10724fbcf5cc997,2609.08440v1,2026-09-08,math.OC,abstract,Identification of forward models: a nonparametric approach
+2609.08448,train,8ffccdab49e18584a5be82a8,2609.08448v1,2026-09-08,math.ST,abstract,Statistical Inference for Additive Monotone Models under the Fixed Lattice Design
+2609.08454,train,653aa97b6a3edc210cef4fe6,2609.08454v1,2026-09-08,math.OC,abstract,Wasserstein Stability and Free Boundaries in Measure-Parameterized Bilevel Obstacle Problems
+2609.08480,train,3be8623f893e34140aca2524,2609.08480v1,2026-09-08,math.CA,abstract,Symmetric products of Laguerre zeros
+2609.08492,train,8fc1a1b191ce7ba291903310,2609.08492v1,2026-09-08,math.AP,abstract,Dimension free weak-type endpoint estimates for the vectors of the Dunkl--Riesz transform
+2609.08519,train,3d47372c5c4c85db2bc7964a,2609.08519v1,2026-09-08,math.PR,abstract,"Continuity for random walks in hyperbolic percolation: drift, entropy, and dimension"
+2609.08531,train,ce9f1786481bbe083d97d39f,2609.08531v1,2026-09-08,cs.IT,abstract,The Fusion Frame Phase Retrieval
+2609.08537,dev,725197b53e493ea938efadc7,2609.08537v1,2026-09-08,math.OC,abstract,The Exact Time-Uniform Rate Frontier for Stochastic Gradient Descent on Smooth Convex Objectives
+2609.08568,train,81fe710b2576e4f6c9b101f7,2609.08568v2,2026-09-08,math.CA,abstract,Intersections and Minkowski Sums of Four-Corner Cantor Dusts with the Unit Circle
+2609.08611,train,1ea8659b9045973a7f5043b6,2609.08611v1,2026-09-08,cs.IT,abstract,Sequential Lossy Compression With Causal Conditional Perception
+2609.08614,dev,b5c51ee8aca3c51b4e95e6ae,2609.08614v1,2026-09-08,math.OC,abstract,McCormick relaxations for PDE-constrained optimization on multi-dimensional domains
+2609.08643,train,20f7a55bdaeac4cc633b7631,2609.08643v1,2026-09-08,math.AP,abstract,An Inverse Random Source Problem for the Moore-Gibson-Thompson Equation Driven by Fractional Brownian Motion
+2609.08645,train,918cbb4384f4175b6e416dab,2609.08645v1,2026-09-08,math.PR,abstract,Polynomial mixing for the 3D damped cubic nonlinear Schrödinger equation with degenerate noise
+2609.08647,train,a26cbfafc44392e5329d0926,2609.08647v1,2026-09-08,math.CO,abstract,Monotone Diameters of Lattice Polytopes
+2609.08680,train,dc3570ee2baf6fa47d4eee43,2609.08680v1,2026-09-08,math.PR,abstract,A geometrically linear approximation of min-max optimal matching
+2609.08714,train,30410996536af9a44b35ba8b,2609.08714v1,2026-09-08,math.PR,abstract,A large-deviation principle for the empirical distribution of a regular branching random walk
+2609.08717,train,ebad83832116ae9c45addbf6,2609.08717v2,2026-09-08,math.PR,abstract,Exact Asymptotics for the 2D Euclidean Random Matching Problem
+2609.08718,train,662edd65967039fd8d524d15,2609.08718v1,2026-09-08,math.PR,abstract,Sharp regularity and small ball probabilities for the stochastic heat equation on bounded domains
+2609.08726,train,dc3570ee2baf6fa47d4eee43,2609.08726v1,2026-09-08,math.PR,abstract,Asymptotics of a planar isoperimetric problem with a white-noise volume term
+2609.08733,train,0d50edc95bb038adbc792b0f,2609.08733v2,2026-09-08,quant-ph,abstract,On the Power of Adaptivity in Testing Quantum States in Fidelity
+2609.08751,train,4b42270950e355773162e01f,2609.08751v1,2026-09-08,math.OC,abstract,Optimal input design via Frank-Wolfe
+2609.08794,train,177cce47e4b8e3732116eac4,2609.08794v1,2026-09-08,math.PR,abstract,MA(1) processes with Laplace innovations conditioned to stay positive
+2609.08817,train,49030d8b663860c5f5f830dd,2609.08817v1,2026-09-08,math.ST,abstract,Risk Equivalence between RKHS Regression and Sequence Models for Lipschitz Spectral Algorithms
+2609.08827,train,d64f88a9715bdeb1c3550ee0,2609.08827v1,2026-09-08,cs.IT,abstract,Hybrid Continuous DoA Estimation with Shared-Radius Co-Prime Circular Arrays
+2609.08829,train,6a99c6825adf9f4153944cc5,2609.08829v1,2026-09-08,math.AP,abstract,Low-Temperature Large Deviations for the Two-Dimensional Wick-Ordered Cubic Wave Equation
+2609.08864,train,91dd65f14790f47b32c5bb3f,2609.08864v1,2026-09-08,quant-ph,abstract,Distributed Quantum Property Testing with Quantum Carrier Pigeons
+2609.08889,train,9795c828410b009e4f540663,2609.08889v1,2026-09-08,cs.IT,abstract,On Weighted Mathai-Haubold Entropy Measures
+2609.08912,train,2949a759dd4dacf392f74655,2609.08912v1,2026-09-08,math.NA,abstract,On the well-posedness and efficient approximation for the classical Melan equation in suspension bridges
+2609.08916,train,4c40ccd1725099e03d88b393,2609.08916v2,2026-09-08,math.CA,abstract,Estimates for $L^p$ variants of Gowers norms
+2609.08922,train,13b1c4f7ee2034f92b2cfd36,2609.08922v1,2026-09-08,math.CA,abstract,Endpoint bounds for the Born-Jordan distribution
+2609.08975,dev,e450da0948b4e617730c7402,2609.08975v1,2026-09-08,math.CA,abstract,On the Two-Weight Problem for One-Sided Maximal Operators in Higher Dimensions
+2609.08986,dev,b208746a9ec929d760082777,2609.08986v1,2026-09-08,math.AP,abstract,Well-posedness and exponential stability for abstract evolution equations with delay in the nonlinear source: frictional and viscoelastic cases
+2609.08998,train,0d50edc95bb038adbc792b0f,2609.08998v1,2026-09-08,quant-ph,abstract,No information transmission through quantum channels above capacity
+2609.09035,train,2f08f81e6a42ec673d2cf159,2609.09035v2,2026-09-08,quant-ph,abstract,Near-Optimal Quantum Lower Bounds for Convex Optimization via Fourier Rank
+2609.09064,train,1381c73041a727d9971d97fd,2609.09064v1,2026-09-08,cs.DS,abstract,Parity and Pattern Detection in Permutation Streams
+2609.09089,train,daf4d7cd2d4eb61ff9dca795,2609.09089v2,2026-09-08,math.ST,abstract,Sieve Estimation of Optimal Transport Maps from Paired Data in Gaussian Spaces
+2609.09239,dev,4f6406b94538d009a0414aae,2609.09239v1,2026-09-08,cs.IT,abstract,Optimality of Kløve Arrays within the Symmetric Kløve-Mossige Class
+2609.09252,train,bcd2cb94b24b68897de9c102,2609.09252v1,2026-09-08,math.RA,abstract,Linear Preservers of Infinitely Divisible Matrices
+2609.09258,train,dd97eb705e717e4f400984bc,2609.09258v1,2026-09-08,stat.ML,abstract,Tensor Network Moral Graph Recovery of Discrete Probability Distributions
+2609.09358,train,642daa22cbc164fd923af6a3,2609.09358v1,2026-09-08,cs.IT,abstract,On the Sequential Test and Distributed Detection
+2609.09361,train,fbdf74474d1939009398097b,2609.09361v2,2026-09-08,math.OC,abstract,Communication-efficient ADMM over Hierarchical Networks
+2609.09390,train,aaaf54c0e3f23a683a8a2683,2609.09390v1,2026-09-08,eess.SP,abstract,Forward-Scatter Bistatic RCS of a PEC Sphere: A Mie-Theory Analysis
+2609.09397,dev,e8d539af410dcf319e0051c3,2609.09397v2,2026-09-08,cs.IT,abstract,Degree Sequence Reconstruction from Subgraph Traces
+2609.09427,train,b7092f51516f4c6b78b56063,2609.09427v1,2026-09-08,cs.DS,abstract,Approximate Nearest Neighbor in Ultra-High Dimensional $\ell_\infty$
+2609.09440,dev,c383a51f56130457df4737fd,2609.09440v2,2026-09-08,math.PR,abstract,The anisotropic local law for sample covariance matrices under quadratic-form concentration
+2609.09493,train,d8cecc557e08005f4a6b2a4c,2609.09493v1,2026-09-08,eess.SY,abstract,Strategic Dispatching Equilibrium under Competition in Multi-Regional Ride-Hailing Markets
+2609.09524,dev,2e1d192ccb58f34dcd3b9840,2609.09524v1,2026-09-08,math.OC,abstract,Oracle Complexity of Stochastic Fixed-Point Equations with Nonexpansive Maps
+2609.09538,dev,355b32d9965bd065760deb0d,2609.09538v1,2026-09-08,math.ST,abstract,Central limit theorems and bootstrap for sparse regularized multimarginal optimal transport and barycenters
+2609.09541,train,a3c132b1feb60264ba49c474,2609.09541v1,2026-09-08,math.OC,abstract,A Function-Space Framework for BDDC Preconditioning in Control- and State-Constrained Sparse Optimal Control
+2609.09588,train,5be0d316e7859fc6c03c868f,2609.09588v1,2026-09-09,math.ST,abstract,"Signal Correlation, IC, and PnL Dependence"
+2609.09602,train,25d9ab1a09031a13cff2fc31,2609.09602v1,2026-09-09,math.OC,abstract,The Car Resequencing Problem with Makespan Minimization
+2609.09622,train,02742bce432853962c93636a,2609.09622v1,2026-09-09,cs.DS,abstract,Streaming Algorithms for Gaussian Kernel Density Statistics
+2609.09623,train,f4b5d90fe25b83e0f6e7492b,2609.09623v1,2026-09-09,cs.CR,abstract,Scalable Composition of Byzantine Agreements under Reorder Attacks
+2609.09629,train,18cb6cb8ab9b0b676d9b34f4,2609.09629v2,2026-09-09,quant-ph,abstract,A Sum-of-Squares Hierarchy with Quadratic Convergence for Quantum Channel Coding
+2609.09667,dev,154f22b07e0e008ce6fdceba,2609.09667v1,2026-09-09,cs.IT,abstract,Fundamental Limits of Joint Target Detection and Parameter Estimation - Characterizing Mixed-State Sensing Limits via Posterior Entropy Volume
+2609.09731,train,0d50edc95bb038adbc792b0f,2609.09731v1,2026-09-09,cs.IT,abstract,Conditions for Global Optimality in Quantum Arimoto-Blahut Algorithms
+2609.09740,train,ed835b21cbf872ec6b425184,2609.09740v2,2026-09-09,math.CA,abstract,Mockenhaupt's Three-Term Hardy-Littlewood Majorant Conjecture
+2609.09746,dev,6b266028c3666ad98bf04baa,2609.09746v1,2026-09-09,cs.AR,abstract,Minimal Deadlock-Free Routing for Degree-Six Triangular-Lattice Meshes and Tori with Two Forbidden Turns
+2609.09770,train,732e5bd0ebd8dbddd3b986aa,2609.09770v1,2026-09-09,math.CA,abstract,"Optimal dimension-dependent $\ell^p$ and $\ell^{1,\infty}$ estimates of the second-order discrete Riesz transforms"
+2609.09784,train,111b5f9222a267da78ecf5c1,2609.09784v1,2026-09-09,eess.SP,abstract,"Cooperative LEO-Terrestrial Multistatic ISAC: CRLB Analysis, Scaling Laws, and Satellite Selection"
+2609.09809,train,dbe2768b53f4dd795fcb48d3,2609.09809v2,2026-09-09,cs.LG,abstract,Online Inverse Integer Linear Optimization via Small-Gradient Skipping: Constant Regret and Finite Mistakes
+2609.09829,train,2579d2d850955ca37869fae4,2609.09829v1,2026-09-09,eess.SY,abstract,Entropy-Regularized Optimal Transport for Time-Varying Multi-Agent Coverage Control
+2609.09831,train,0ec04354a72da00646686b51,2609.09831v1,2026-09-09,math.ST,abstract,Proportional-limit asymptotics for Diaconis-Ylvisaker-penalised logistic regression with fitted intercept
+2609.09838,train,7551922830315008cb80f68d,2609.09838v2,2026-09-09,cs.IT,abstract,Proximity Gaps for Gabidulin Codes and Applications
+2609.09839,train,0d50edc95bb038adbc792b0f,2609.09839v1,2026-09-09,quant-ph,abstract,Minimax games for quantum channel discrimination
+2609.09930,train,f908adbb3a46862f6b71fa92,2609.09930v1,2026-09-09,math.OC,abstract,The Global Asymptotic Stability Problem for Linear MPC Is Undecidable
+2609.09934,train,05bad7fdbf8328b070fb6fe6,2609.09934v3,2026-09-09,cs.IT,abstract,Collision-Free Schedule Acquisition through Slotted ALOHA: Scaling Laws and Fluctuations
+2609.10004,train,43879bde581006d68de58b41,2609.10004v2,2026-09-09,cs.DS,abstract,Minimum-makespan completion and vertex selection leave the Wang-Sitters constant at 11/6
+2609.10038,train,7a907bea2b8182cee87ec763,2609.10038v1,2026-09-09,math.ST,abstract,Parametric bootstrap simultaneous confidence interval based on doubly type-II censoring
+2609.10039,dev,e42d7cc7d762194bbcf1e148,2609.10039v1,2026-09-09,cs.IT,abstract,On the Evolution of the Capacity-Achieving Input Support for the Amplitude-Constrained AWGN Channel
+2609.10072,train,0d50edc95bb038adbc792b0f,2609.10072v1,2026-09-09,quant-ph,abstract,Haar-Bayesian Pure-State Prediction under Relative-Entropy Loss: Arbitrary-Effect Reduction and Global Optimality
+2609.10083,train,c13bddc001b7c19a5c0b6d82,2609.10083v2,2026-09-09,math.CA,abstract,Dimension-free estimates for the full discrete Euclidean ball maximal function
+2609.10091,train,c13bddc001b7c19a5c0b6d82,2609.10091v1,2026-09-09,math.CA,abstract,Loomis-Whitney inequalities on Reiter-Heisenberg groups
+2609.10136,train,d24eb9bf9a9cd8f9097faca4,2609.10136v1,2026-09-09,eess.SP,abstract,Low-Complexity Maximum Likelihood Detection for Type-Based Over-the-Air Computation
+2609.10267,train,ab9f2721d7b71dcde35ace20,2609.10267v1,2026-09-09,cs.DS,abstract,Optimal Non-Adaptive Vantage Point Selection
+2609.10273,train,aab2a20ab60cf3bf00b584b2,2609.10273v1,2026-09-09,cs.IT,abstract,Frame-Coded Legged Locomotion over Noisy Terrain
+2609.10291,train,26b69ea3af2bd9e6816301c0,2609.10291v1,2026-09-09,math.ST,abstract,Parameter Estimation for Diffusive Stochastic Master Equations in Continuously Observed Quantum Systems
+2609.10300,train,42a8eedddd5c55f32dc2bd65,2609.10300v1,2026-09-09,eess.SP,abstract,Shaping Delay-Doppler Ambiguity in Practical OFDM-ISAC
+2609.10328,dev,dc969235434d76c1df7786b4,2609.10328v1,2026-09-09,math.CA,abstract,Positivity and Asymptotics for Chenevier's Orthogonal Polynomials
+2609.10367,train,fa508505c485eaee98e90cbf,2609.10367v1,2026-09-09,math.AG,abstract,When Finite Free Curves Split
+2609.10388,train,653aa97b6a3edc210cef4fe6,2609.10388v1,2026-09-09,eess.SY,abstract,Economic Evaluation of V2G-Enabled Fast Charging Stations Under Endogenous EV Adoption Dynamics
+2609.10436,train,57ed6d1a721bdb2f845b1fe3,2609.10436v1,2026-09-09,cs.IT,abstract,Mobility Information Capacity in the Sky: A Gaussian Channel Perspective
+2609.10467,train,856df918a3c4d62cd800e3ef,2609.10467v1,2026-09-09,math.PR,abstract,Couplings Farthest from the Independent Gaussian
+2609.10471,train,9fa640ed2aac816a5c28d2e8,2609.10471v1,2026-09-09,math.FA,abstract,Whitney extension theorem and intrinsic rectifiability of jump sets in Carnot-Carathéodory spaces
+2609.10514,train,07647936dea3887ec8ebb694,2609.10514v2,2026-09-09,quant-ph,abstract,Optimal Low-Rank Quantum State Tomography with Bounded-Sample Joint Measurements
+2609.10516,train,ff3d6700248e2eac9f437095,2609.10516v1,2026-09-09,cs.DS,abstract,Subexponential Approximation of the Permanent in Deterministic Polynomial Time
+2609.10576,train,4214a8ba337c1dc168471e24,2609.10576v1,2026-09-04,cs.GT,abstract,Strategic Information Transmission over Gossip Networks
+2609.10598,dev,c8ae87078f9c3d49b59dca4c,2609.10598v2,2026-09-07,math.CA,abstract,Finite Hardy Phase Theory for Power Means: An exact analytic shooting family through the Carleman parameter
+2609.10599,train,c537205c2c65a08e13f4f8b4,2609.10599v1,2026-09-07,math.PR,abstract,Quantitative propagation of chaos for particle systems with memory and their long-time behaviour
+2609.10605,train,6923498f43337aec974432c5,2609.10605v2,2026-09-08,math.AP,abstract,Confined elastic wires of large length: the sharp second-order asymptotics
+2609.10763,train,4c40ccd1725099e03d88b393,2609.10763v1,2026-09-09,math.CA,abstract,Dimension-free estimates for full discrete maximal functions associated with Euclidean balls and spheres
+2609.10808,dev,5db5720f70583d92dd76331e,2609.10808v2,2026-09-09,quant-ph,abstract,Tight Time-Space Lower Bounds for Collision Finding and Element Distinctness under Label Symmetry
+2609.10877,dev,f42fd7ecc8e412f51b1ef285,2609.10877v1,2026-09-09,cs.DS,abstract,Lower Bounds for Private Graph Optimization Problems using Reconstruction Attacks
+2609.10885,train,1c9d2cea230c72879dc223cf,2609.10885v1,2026-09-09,cs.DC,abstract,Navigating Small-World Networks with Distance Predictions
+2609.10889,dev,8bfc1fbc79ecc651270d5e08,2609.10889v1,2026-09-09,math.ST,abstract,Online Change-Point Monitoring for Object-valued Time Series
+2609.10904,train,136d7ad17599e75a8c37bba7,2609.10904v1,2026-09-09,stat.ME,abstract,Agnostic Model-Assisted Estimation with Machine Learning for Survey Data
+2609.10921,train,f6efd8db9da0a63af898283c,2609.10921v1,2026-09-10,cs.DS,abstract,Quasi-Monte Carlo Beyond Hardy-Krause II: $(1 + \varepsilon)n$ Samples Suffice
+2609.10989,train,1ed15eda087458818d004cca,2609.10989v1,2026-09-10,cs.IT,abstract,Data Protection in Function-Correcting Symbol-Pair Codes: Redundancy Bounds and Protection Profiles
+2609.11013,train,2643be8b2c96f685b586a1d8,2609.11013v1,2026-09-10,cs.DC,abstract,Online Treasure Hunt in Vertex-Permuted Dynamic Rings
+2609.11142,train,a4d669c6de262087eaf58274,2609.11142v1,2026-09-10,eess.SP,abstract,"Radio Map Construction with Post-Hoc Location Calibration under Quasi-Static Positioning Errors: Joint Estimation, Performance Bounds, and GNSS-Based Evaluation"
+2609.11186,train,347806328536b5b4e0b7707a,2609.11186v1,2026-09-10,math.CA,abstract,Riesz capacity ratios with negative exponents
+2609.11187,train,f959464029aeb9821548a617,2609.11187v1,2026-09-10,cs.IT,abstract,Physics of Information Geometry - Part II: Small-Step Active Inference on the Probability Simplex
+2609.11222,train,c37c2a66eb16e3d38327b58e,2609.11222v2,2026-09-10,stat.ME,abstract,Optimal Covariate Adjustment beyond the Average Treatment Effect: Treated-Population and Overlap-Weighted Estimands
+2609.11251,train,482f46e097843f8234b28b4a,2609.11251v2,2026-09-10,cs.CR,abstract,"A BUD You Can Count On: Efficient, Verifiable Membership Proofs"
+2609.11289,train,0f935fb05ae2322688b46337,2609.11289v1,2026-09-10,cs.IT,abstract,Occupancy-Domain Over-the-Air Computation
+2609.11301,train,80f90cac865d529390a5d95b,2609.11301v1,2026-09-10,math.PR,abstract,A threshold for full packing dimension of Hölder images of sets and measures
+2609.11362,dev,33c2298c15dd2da4268e9e5a,2609.11362v1,2026-09-10,cs.IT,abstract,Maximal Kolmogorov Complexity in a Hamming Ball
+2609.11368,dev,20087920d1cd5dd63bda1ee0,2609.11368v1,2026-09-10,cs.IT,abstract,A Tight Second-Order Converse Bound for Variable-Length Feedback Codes
+2609.11418,train,4b19fc5f6908d173d270b09c,2609.11418v2,2026-09-10,cs.IT,abstract,Near-Gaussian counterexamples to the Ball-Nayar-Tkocz entropy concavity conjecture
+2609.11537,train,ec5e06c2bcdc40661c751df6,2609.11537v2,2026-09-10,math.CA,abstract,Shorter proof of dimension-free $L^p$ estimates for maximal Riesz transforms
+2609.11557,train,e26a37ca1fa971c8516f8578,2609.11557v1,2026-09-10,math.PR,abstract,Martingale central limit theorems in $p$-Wasserstein distance
+2609.11606,train,80d47db449642756c7954a0b,2609.11606v1,2026-09-10,stat.ML,abstract,Identifiability of Nonnegative Tensor Decompositions via Positive Scattering
+2609.11644,train,7981d2bc52239fe6c30c7c83,2609.11644v1,2026-09-10,math.AP,abstract,Gaussians Do Not Always Maximize Mixed-Norm Strichartz Inequalities for the Schrödinger Equation
+2609.11662,train,4b19fc5f6908d173d270b09c,2609.11662v2,2026-09-10,math.PR,abstract,Counterexamples to the Mao-Wu-Xu spectral conjecture and a three-scale boundary for spherical random graphs
+2609.11670,dev,2e3f470d9a3e2398a41f9f50,2609.11670v1,2026-09-10,math.ST,abstract,"Gromov-Wasserstein Barycenter Surrogates: Statistical Methodology, Distributional Limits and Applications"
+2609.11740,dev,ed3c7d28e6534e2f3462f1f4,2609.11740v1,2026-09-10,math.ST,abstract,From Good Starts to Optimal Inference: Generalized Latent Factor Models with Missingness and Implicit Regularization
+2609.11794,train,0d50edc95bb038adbc792b0f,2609.11794v1,2026-09-10,cs.IT,abstract,Second-Order Expansion of Privacy Amplification Under f-Divergence Criteria
+2609.11982,train,d1356c748f6c993827feca56,2609.11982v2,2026-09-07,cs.DS,abstract,Directed Hamiltonian-Cycle Parity in $O^*((3/2)^n)$ Deterministic Time and Polynomial Space
+2609.12069,train,4f859af55fb96c2fe425a6c2,2609.12069v1,2026-09-10,cs.IT,abstract,Feedback Capacity of Stationary Gaussian Channels: An Optimal Schalkwijk-Kailath Scheme
+2609.12117,train,be39a1fcacccdbb701e48bf5,2609.12117v1,2026-09-10,math.CA,abstract,Martingale Transforms and Compensated Bellman Estimates for Dunkl Riesz Transforms
+2609.12150,train,3403bdb82bc1c0741ece5fe2,2609.12150v1,2026-09-10,math.PR,abstract,Lehmer-Lambert Distribution
+2609.12183,train,684c5ecfda280176d0b266e4,2609.12183v1,2026-09-10,cs.DS,abstract,A Tight $\widetilde Ω(\sqrt{m})$ Information-Theoretic Lower Bound for Randomized Online Set Cover
+2609.12211,train,ab9f2721d7b71dcde35ace20,2609.12211v1,2026-09-10,cs.DS,abstract,Exponential Lower Bounds for Integer-Weighted Shortest-Paths Preservers of DAGs
+2609.12226,train,84ab13ce9471b3bdbd7fd961,2609.12226v1,2026-09-10,math.CA,abstract,Trace-defect bounds for discrete Fourier concentration operators
+2609.12271,dev,cb5bfa659827ee9d8cc09e31,2609.12271v1,2026-09-10,math.ST,abstract,A Sharp Signal-to-Noise Threshold for Quasi-Maximum Likelihood Breakpoint Estimation
+2609.12283,train,5d1f8c375a56f4b2dc6ecbf1,2609.12283v2,2026-09-10,math.CA,abstract,An Elementary Proof of the Hambly-Lyons Uniqueness Theorem
+2609.12301,train,a6a8367e6c036ac90beceac7,2609.12301v1,2026-09-11,math.ST,abstract,PDE-constrained inverse problems at the $\sqrt{n}$ rate via debiased physics-informed neural networks
+2609.12361,train,048807ceff0d6c8793b13442,2609.12361v1,2026-09-11,math.CA,abstract,Weighted Endpoint Variational and Jump Inequalites for Rough Singular Integrals
+2609.12421,train,5677d11733d8e5767a7468a6,2609.12421v1,2026-09-11,stat.ML,abstract,Inference for Newton Methods with Accelerated Sketch-and-Project via Random Scaling
+2609.12440,train,7981d2bc52239fe6c30c7c83,2609.12440v2,2026-09-11,math.CA,abstract,The norm of the centered Hardy--Littlewood maximal operator
+2609.12445,train,cb2239ee72600edc75a6beef,2609.12445v1,2026-09-11,cs.SI,abstract,Exact Community Recovery in Bipartite Networks
+2609.12481,train,ca85dc2ffbfff0717d94c4a8,2609.12481v1,2026-09-11,eess.SP,abstract,Secrecy Sum-Rate Maximization in Finite Blocklength IRS-aided Systems With Perfect and Imperfect CSI
+2609.12566,train,e5fb05bf06bb1a8afa806a77,2609.12566v1,2026-09-11,math.CA,abstract,Bourgain's Lambda(p) selection theorem: a greedy proof with polynomial failure bounds
+2609.12601,train,466ff92d9d13e63798298c3b,2609.12601v1,2026-09-11,math.ST,abstract,Closed-form estimation of the exponential scale under two-sided informative random censorship
+2609.12667,train,66c27cd9ebb79c341874a8ab,2609.12667v3,2026-09-11,quant-ph,abstract,"Log-Sobolev inequality, von Neumann entropy and Entanglement of Formation"
+2609.12670,train,d2ad1df5d7f9f4390af319bd,2609.12670v1,2026-09-11,eess.SP,abstract,Unified Constrained Geometric Configuration Optimization for Source Localization Systems: A Riemannian Manifold-Based Approach
+2609.12714,train,0270164bd16d6e4d22bd9a31,2609.12714v2,2026-09-11,math.MG,abstract,Minimal central slices of the regular simplex
+2609.12717,train,7dccff7c760707399e5408ec,2609.12717v1,2026-09-11,math.CA,abstract,"Asymptotics of the coefficients of polynomials, asymptotic zero distribution and free probability"
+2609.12722,dev,307cf9a07a5be089bf797fce,2609.12722v2,2026-09-11,math.CA,abstract,Littlewood-Paley theory for orthogonal expansions associated with root systems
+2609.12755,dev,81a17bb69f784d59bc5a7591,2609.12755v3,2026-09-11,math.AP,abstract,Cumulative angular cancellation in Maz'ya's endpoint inequalities
+2609.12844,train,8cf5930e6668cc499420abe5,2609.12844v1,2026-09-11,math.CA,abstract,Hardy--Littlewood Maximal Operator and Two-Layer Muckenhoupt Weights on Infinite Rooted $k$-Ary Trees
+2609.12866,train,de562e8dadf03e9cd8543aad,2609.12866v1,2026-09-11,eess.SP,abstract,Learning the Topology of a Simplicial Complex Using Noisy Simplicial Signals
+2609.13023,train,e3b72d7b6583e37f1689aea9,2609.13023v1,2026-09-11,math.CA,abstract,Sharp $L^2 \to L^4$ extension inequality for quadratic surfaces in finite fields
+2609.13030,train,3be8623f893e34140aca2524,2609.13030v1,2026-09-11,math.CA,abstract,Equal-Phase Monotonicity for Weighted Jacobi-Radau Functions and Jacobi Lebesgue Constants
+2609.13105,dev,39c0337e79f301dcce043777,2609.13105v1,2026-09-11,math.CA,abstract,Diameter-free reverse inequalities and superorthogonality
+2609.13138,train,05dbef12852adeeed07b043f,2609.13138v1,2026-09-11,cs.DS,abstract,Rank-1-perturbed trickledown theorems: Mixing time of Glauber dynamics for the Sherrington-Kirkpatrick model up to $β\leq \frac{1}{2}+\varepsilon$
+2609.13270,train,51d147724f91690271f62ba9,2609.13270v1,2026-09-07,cs.RO,abstract,Conflict-Predictive Variable Horizons in Multi-Drone Distributed Model Predictive Control
+2609.13284,train,be7c36ab0a4d2d68ded97f4c,2609.13284v1,2026-09-08,cs.LO,abstract,Decoupling Evidence Sources in Paraconsistent Logic: A Generalized PAL2v Framework for Educational Assessment
+2609.13313,dev,a07112f6b1265b309a98d78a,2609.13313v1,2026-09-10,math.CA,abstract,A Lower Bound on the Blob
+2609.13329,train,42a8eedddd5c55f32dc2bd65,2609.13329v1,2026-09-11,cs.IT,abstract,When Do Pilots Matter for OFDM Sensing? Pilot-Data Resource Design for ISAC
+2609.13336,train,bf7c9366f27037e60311ecc1,2609.13336v1,2026-09-11,cs.DS,abstract,"NOC NOC, who's there? Clustering systems of tree-child and normal networks"
+2609.13416,dev,4c453c2da97681923e34d8fd,2609.13416v1,2026-09-11,math.PR,abstract,Coloured Epidemic Models: Functional Law of Large Numbers and Propagation of Chaos
+2609.13418,train,f32f2d4c9cdba88f617d9b05,2609.13418v1,2026-09-11,quant-ph,abstract,High quantum local differential privacy breaks entanglement
+2609.13471,train,95d045387d1006c309e3cce4,2609.13471v1,2026-09-11,math.ST,abstract,Generative bootstrap processes
+2609.13492,train,d5dd31f8617fa617e84ea9a3,2609.13492v2,2026-09-11,cs.IT,abstract,From Priors to Projections: Geometry and simplified MIMO demodulation of probabilistic shaping
+2609.13573,dev,8265b5aba5a64d9519d42a4c,2609.13573v2,2026-09-11,math.PR,abstract,The sharp $L^p$ bound for the imaginary part of the Beurling-Ahlfors operator on the lattice
+2609.13608,train,1dbb0f38965e4ae486a5d88c,2609.13608v2,2026-09-11,math.CO,abstract,A lattice family with kissing numbers $τ(\mathcal{L}_n) \ge e^{2 \sqrt{n}}$
+2609.13692,train,98c514ac3675fa82dd777165,2609.13692v2,2026-09-12,cs.DS,abstract,Prefix Sharing Is a Sorting Problem
+2609.13698,dev,c8ac9de07779e05a7da5238a,2609.13698v1,2026-09-12,stat.ME,abstract,Spectral Design of Random-Duration Switchbacks
+2609.13832,train,0d50edc95bb038adbc792b0f,2609.13832v1,2026-09-12,cs.IT,abstract,Adaptive Coding for Two-Way Wiretap Channels with One-Sided Strong Secrecy
+2609.13855,train,2ca31c880f4add2eddb3de26,2609.13855v1,2026-09-12,math.ST,abstract,A dynamic residual measure of inaccuracy based on varextropy
+2609.13861,train,571420d4e057406649b8b549,2609.13861v1,2026-09-12,stat.ME,abstract,Restart Degeneration of the Swing Filter and a Simple Repair
+2609.13862,train,aaf68d5a3ec2ba6c4c3553c5,2609.13862v1,2026-09-12,stat.ME,abstract,Asymptotic Theory for Restricted Maximum Likelihood Estimators in Generalized Linear Mixed Models
+2609.13877,train,113e22a58bb0af590e8debff,2609.13877v1,2026-09-12,cs.DS,abstract,Tight Hardness for Temporal Path Covers at Vertex-Cover Number Two
+2609.13891,train,4718d61e64c0cf3772047256,2609.13891v1,2026-09-12,math.CA,abstract,Polynomial corners in finite fields beyond the distinct-degree case
+2609.13898,train,c385e75f9dd392b172bc4f8a,2609.13898v2,2026-09-12,math.ST,abstract,Risk comparison theorems and application to deep learning of diffusion coefficients
+2609.13926,dev,e9cf04a54148a8c550ec9838,2609.13926v1,2026-09-12,math.ST,abstract,Can one regularizer reproduce posterior means at two noise levels?
+2609.13968,train,332066ce36c1222ad97b54b2,2609.13968v1,2026-09-12,cs.IT,abstract,A Novel Approach to Counterexamples of the Polujan-Pott Conjecture via Set-Partition Permutations
+2609.14032,train,6e18348ed546f1a9f6eed5c4,2609.14032v2,2026-09-12,cs.DS,abstract,Should Tables Be Sorted? Revisited with a Large Language Model
+2609.14126,train,8e102a17fec87ca098ee2cf1,2609.14126v1,2026-09-12,cs.DS,abstract,Maximum Matching on Regular Nonbipartite Graphs
+2609.14170,train,6848904ed93ea63be19ff690,2609.14170v3,2026-09-12,stat.ME,abstract,Finite-Sample FDR Control for Greedy Aggregation over Networks
+2609.14206,train,162fd6ae8ed284d626b6fb2f,2609.14206v1,2026-09-13,math.DG,abstract,"The two cubic separable minimal surfaces: $\mathcal D_1\mathcal D_2\mathcal D_3=1$ and $\mathcal C_1+\mathcal C_2+\mathcal C_3=3\,\mathcal C_1\mathcal C_2\mathcal C_3$"
+2609.14246,train,a1313f03241474cbeaacb72b,2609.14246v1,2026-09-13,cs.DC,abstract,Joint Optimization for Federated Learning and Transmission over Unreliable Wireless Networks with Heterogeneous Data
+2609.14266,train,a08845ad81cc0c4fa0c3de3c,2609.14266v1,2026-09-13,math.PR,abstract,Sharp Norms from Finite Structure: Graph Matrices and Structured Chaoses
+2609.14298,train,4718d61e64c0cf3772047256,2609.14298v1,2026-09-13,math.CA,abstract,Non-radial Dunkl multipliers at the $L^2$-Sobolev threshold
+2609.14394,train,0d50edc95bb038adbc792b0f,2609.14394v1,2026-09-13,cs.DS,abstract,Private Graph Property Testing
+2609.14395,train,e38cd935ffb2b950d047d1ab,2609.14395v1,2026-09-13,math.ST,abstract,Hermite Spectra and Kernel Factorization for Gaussian-Weighted Tests of Normality
+2609.14434,train,5c73537d2531887124e2bb37,2609.14434v1,2026-09-13,cs.IT,abstract,Hermitian Duality and Syndrome Structure of CSS-Type Codes over the ring $\mathbb{Z}_q[i]$
+2609.14442,train,a7e97dc9f67d3bc438366b59,2609.14442v2,2026-09-13,cs.DS,abstract,Toward Optimal Time-Space Tradeoffs for Set Reconciliation
+2609.14477,train,1881f36c9d8e61011e884af2,2609.14477v1,2026-09-13,cs.IT,abstract,On the Generalized Packing and Covering Radii of Codes
+2609.14485,train,a94f37fe3de6d395b92a46cb,2609.14485v1,2026-09-13,cs.LG,abstract,Retrieval-Guided Fine-Tuning as Noisy Estimation: Risk bounds and Architectural Analysis
+2609.14486,train,5839012a52aa5c9f6bc43aff,2609.14486v1,2026-09-13,cs.DS,abstract,Degree-Parameterized Analysis of Sampling-Based Online Matching
+2609.14489,train,71ee119c50a0965af829ce54,2609.14489v1,2026-09-13,math.CA,abstract,The `1/9'-problem for the $\varphi$-functions
+2609.14506,train,795446303c1f0f11e85fad0f,2609.14506v1,2026-09-13,stat.ME,abstract,Bootstrap-Calibrated Spectral Divergence Tests for Online Detection of Covariance Matrix Changes
+2609.14555,train,5dd580a829b223cfd2162af4,2609.14555v2,2026-09-13,cs.DS,abstract,The Matroid Secretary Conjecture is True
+2609.14562,train,ede99f0dbb152c45d076b2c5,2609.14562v1,2026-09-13,math.DG,abstract,Equivalence on exponential families as Hessian manifolds and classification of exponential families of order 1 with constant Hessian sectional curvature
+2609.14584,train,042e91fee1de5e86b38166cc,2609.14584v2,2026-09-13,math.CA,abstract,On the matrix $A_p$ conjecture
+2609.14607,train,30b869b357dc6bef85a317cc,2609.14607v1,2026-09-13,math.ST,abstract,Unrestricted conditional maximum likelihood estimation for a Fréchet regression model
+2609.14610,dev,faf7a46047191fb7fa9854f2,2609.14610v1,2026-09-13,math.ST,abstract,Two short proofs of incompatibility for correlation matrices
+2609.14621,train,0d50edc95bb038adbc792b0f,2609.14621v2,2026-09-13,quant-ph,abstract,The classical capacity of generalized amplitude-damping channels and its strong-converse exponent
+2609.14680,train,aab2a20ab60cf3bf00b584b2,2609.14680v1,2026-09-13,cs.IT,abstract,Fast-Slow Communication with Endogenous Transport
+2609.14682,train,86803a9589fafc15e1643032,2609.14682v1,2026-09-13,cs.DS,abstract,Counting Paths and Trees via Exterior Algebra
+2609.14769,train,df3033b9e196e6053c438ede,2609.14769v1,2026-09-13,math.CA,abstract,Erdős's Robust Polynomial Interpolation Problem: the Optimal Exponential Scale
+2609.14801,train,e7af9845ea9b07f787601a61,2609.14801v1,2026-09-13,cs.IT,abstract,Task-Aware Beamforming for Semantic Wireless Localization
+2609.14837,dev,a74e400b068ed6bea74433b6,2609.14837v1,2026-09-13,math.ST,abstract,Low Dimensional Sampling under Reconstructed Constraints
+2609.14909,dev,64b0303c892abc2b900aab42,2609.14909v2,2026-09-14,math.FA,abstract,Hardy--Littlewood Constants Beyond Polarization
+2609.14932,train,eda4bfedd4daf1798ddf00ba,2609.14932v2,2026-09-14,cs.DS,abstract,The Complexity of Weak Partition Connectivity in Hedgegraphs
+2609.14975,train,e421bbcb1d19b273d9c7ff76,2609.14975v1,2026-09-14,math.PR,abstract,The threshold for online balancing of i.i.d. binary vectors
+2609.15025,dev,b968c615f91e915d8cc4479e,2609.15025v2,2026-09-14,cs.DS,abstract,Matrix Spencer: Eight Standard Deviations Suffice and an Almost-Linear Time Algorithm for Dense Input
+2609.15048,train,a93e712478b45dc071a08c42,2609.15048v1,2026-09-14,cs.IT,abstract,Zero-SNR Analyticity of the Scalar MMSE Is Equivalent to Gaussianity
+2609.15208,train,2b3f18c02837ddd4d990c1c6,2609.15208v1,2026-09-14,cs.GT,abstract,Tight Subsidy Bounds for Weighted Proportional Allocation of Mixed Manna
+2609.15220,train,d1356c748f6c993827feca56,2609.15220v1,2026-09-14,cs.DS,abstract,A Deterministic $(2+\varepsilon)$-Approximation for Weighted Feedback Vertex Set in Tournaments
+2609.15254,train,f322dd525b685f142d8cda37,2609.15254v1,2026-09-14,stat.ML,abstract,Conformal Individual Treatment Effect Estimation under Networked Interference
+2609.15268,train,7b24a1edaab60fc8601f89ad,2609.15268v1,2026-09-14,cs.LG,abstract,Learning CNF Formulas from Uniform Random Solutions: Near-Tight Sample Complexity for Valiant's Algorithm
+2609.15423,train,1ee2ad06672aa430a84c7f8a,2609.15423v1,2026-09-14,cs.IT,abstract,Free and projective LCD codes
+2609.15473,train,3be8623f893e34140aca2524,2609.15473v2,2026-09-14,math.CA,abstract,The lower envelope of ultraspherical polynomials
+2609.15492,train,4ca76c8431ba815abae7f152,2609.15492v1,2026-09-14,cs.DS,abstract,Single-Machine Scheduling with Interval Predictions and Costly Preemption
+2609.15525,train,5054905fbe846cf77586b0a5,2609.15525v1,2026-09-14,cs.IT,abstract,Infinite families of 3-designs from linear and nonlinear codes
+2609.15560,train,a2bc053d8173ae66c4847146,2609.15560v1,2026-09-14,math.CA,abstract,Besicovitch's covering theorem in the parabolic metric
+2609.15580,dev,a8fff9d092fecbd213abd5ae,2609.15580v1,2026-09-14,cs.IT,abstract,An Overview of Rate-Distortion-Perception Theory
+2609.15585,train,afd3cff99ebde71f0c099acf,2609.15585v1,2026-09-14,math.ST,abstract,Extension of Likelihood Ratio Analysis Method to Skorokhod $M_1$ Topology (with Application to Poissonian Smooth Change-Point Model)
+2609.15595,train,249f9eb95e88b0555ed942d3,2609.15595v1,2026-09-14,math.ST,abstract,Resolvable Fourier Degree and Minimax Estimation on theBoolean Hypercube
+2609.15610,train,048807ceff0d6c8793b13442,2609.15610v1,2026-09-14,math.CA,abstract,BMO-Type characterizations and endpoint estimates for commutators of intrinsic square functions on Orlicz-Hardy spaces
+2609.15753,train,6093b103fb4c3249da4bf1b9,2609.15753v2,2026-09-14,math.ST,abstract,Covariance and Principal Component Analysis on Riemannian Manifolds and Graphs
+2609.15767,train,434db1c0177e17788798f73e,2609.15767v1,2026-09-14,math.NA,abstract,Nested QMC designs on spheres
+2609.15793,train,f11afaf9adc1de7e79ccdf18,2609.15793v1,2026-09-14,math.ST,abstract,A Threshold Constant for Exact Community Recovery in the Degree-Corrected Poisson Stochastic Block Model
+2609.15811,train,88a8d94dc26c11c079d9aa20,2609.15811v2,2026-09-14,math.ST,abstract,When Is a Relevance Threshold Statistically Resolvable? Minimax Limits for Effect Classification
+2609.15847,train,aab927980b679fe5ab8fd88a,2609.15847v1,2026-09-14,cs.NI,abstract,Proportional-Fair Resource Allocation and Dual-Threshold Early-Exit Inference for Secure Cooperative Multi-Layer Edge Intelligence
+2609.15848,train,0f51ff441041142a97921d5d,2609.15848v1,2026-09-14,cs.DS,abstract,Scalable Triangle Counting: The Threshold Algorithm
+2609.15875,train,dd37e86525652f1ceff611d9,2609.15875v1,2026-09-14,cs.IT,abstract,Private Information Retrieval With Arbitrary Privacy Requirements: Introduction and Capacity Results
+2609.15884,train,5a7fe88c1c181f94e29dbf8a,2609.15884v1,2026-09-14,cs.DS,abstract,Thin-shell stability of Gaussian cooling: logconcave sampling with sesteric complexity from a cold start
+2609.15955,train,4a004d7a547a01fc05d5216a,2609.15955v1,2026-09-14,cs.NI,abstract,Understanding the oversubscription behaviour of DragonFly+ networks
+2609.15979,train,305b022cfbda271aeb8ba3da,2609.15979v1,2026-09-14,cs.DS,abstract,The $k$-server conjecture is true
+2609.16078,train,3674ff4efe8065e9f17e0d73,2609.16078v2,2026-09-13,cs.IT,abstract,Further results on binary linear covering codes and saturating sets in projective spaces
+2609.16099,train,9e48f68ba7a5f6149460b973,2609.16099v2,2026-09-14,cs.LG,abstract,SWB-DM: A Calibrated Sliced-Wasserstein-Barycenter Aggregator with Delayed-Momentum Caching for Byzantine-Robust Federated Learning under Partial Participation
+2609.16188,train,cf462a6c178d0f61b94c749c,2609.16188v1,2026-09-14,cs.IT,abstract,Two variants of Twisted Reed-Solomon Codes
+2609.16198,train,ff39293ac901c5ef9d007621,2609.16198v1,2026-09-14,quant-ph,abstract,Utility-Based Path Selection and Configuration in Quantum Networks via Layered Shortest Paths
+2609.16303,train,3262633fccc02a032e39ebc3,2609.16303v1,2026-09-14,cs.DS,abstract,SETH-based Lower Bound for Dynamic Degeneracy
+2609.16332,train,3830f4e863be111ff219e74c,2609.16332v1,2026-09-14,cs.IT,abstract,Amortized Relaxed Locally Decodable Codes
+2609.16370,train,5209cfd1875f5379dc61503c,2609.16370v1,2026-09-14,cs.NI,abstract,Fast-Convergent Meta-RL via Gradient-Clustered BS Sampling for Edge Caching
+2609.16377,train,0c67d5ef598ebe23a05125ab,2609.16377v1,2026-09-14,math.NT,abstract,Rational Points near Monofractal Curves and the Strong Oscillation Principle
+2609.16426,train,8ec9cdd047a987bb322fb594,2609.16426v1,2026-09-14,math.CA,abstract,Sharp bounds in Ionescu--Wainger multiplier theorem for canonical fractions
+2609.16481,train,a46b0254679f66ec79c664c3,2609.16481v2,2026-09-15,math.AP,abstract,Finite inverse nodal problems for singular weighted Sturm--Liouville equations: variational selection and spectral matching
+2609.16497,train,a4d6b269f25bb110631dd64f,2609.16497v1,2026-09-15,stat.ME,abstract,"Locally calibrated and mesh-free inference for spatial point distributions: closed-form null, contamination law, and detectability threshold"
+2609.16569,train,1d5a7d690ba8f97edddb32c6,2609.16569v1,2026-09-15,eess.SY,abstract,Joint Freshness and Age-Dispersion Control over Finite-State Markov Wireless Channels
+2609.16608,train,352416d972f9ad0bbf776452,2609.16608v1,2026-09-15,quant-ph,abstract,Strong converse for the quantum capacity of the pure-loss bosonic channel
+2609.16622,train,6d24914aeb12977db1b5a1ea,2609.16622v1,2026-09-15,math.ST,abstract,Characterizing Heterogeneous Rates in Finite Mixture Estimation via Partial Optimal Transport
+2609.16653,train,7b5ce545141858acd41280ba,2609.16653v1,2026-09-15,math.ST,abstract,Marginal maximum likelihood estimation and asymptotic theory for latent variable models in high dimensions
+2609.16674,train,7d325cd32b3f4d0ffeec91e2,2609.16674v1,2026-09-15,math.CA,abstract,Sets with no Riesz bases of exponentials
+2609.16712,train,403f250bc2ace403ab0b0819,2609.16712v1,2026-09-15,quant-ph,abstract,Phase Transition in Binary Compressed Sensing via Annealing with Adaptive Regularization
+2609.16723,train,d1356c748f6c993827feca56,2609.16723v1,2026-09-15,cs.DS,abstract,A deterministic $(2 + \varepsilon)$-approximation for directed feedback vertex sets in tournaments
+2609.16762,train,883cacfbd267f0bae8513106,2609.16762v1,2026-09-15,stat.ME,abstract,Equitable Partition Realizability for Dynamics-preserving and Privacy-aware Network Reconstruction
+2609.16895,train,49030d8b663860c5f5f830dd,2609.16895v1,2026-09-15,math.ST,abstract,Exact Asymptotic Efficiency under zCDP: Diameter-Constrained Information Geometry
+2609.16897,train,9c7d097aed80f3bcc18d93f2,2609.16897v1,2026-09-15,math.ST,abstract,The Equivariance Criterion in a Linear Model for Random-$X$ Cases
+2609.17020,train,a20f37ed4719694fc6e5eb3d,2609.17020v1,2026-09-15,cs.IT,abstract,"List Decoding, Linear Hashing, and Furstenberg over $\mathbb{F}_q$"
+2609.17286,train,bff1a846455563ed2aaee236,2609.17286v1,2026-09-15,cs.DS,abstract,High Probability Streaming Lower Bounds for $F_2$ Estimation
+2609.17296,train,2a4b2238eb3e9ebb841bfef7,2609.17296v1,2026-09-15,stat.ME,abstract,Conformal Policy Learning with Distribution-Free Safety Guarantees
+2609.17343,train,5dd580a829b223cfd2162af4,2609.17343v1,2026-09-15,cs.DS,abstract,Online Allocation using Few Samples
+2609.17356,train,c192202e46bb10956c4bbc83,2609.17356v1,2026-09-15,math.NT,abstract,On Sarnak--Strömbergsson conjecture
+2609.17364,train,0b1615fae751488069df2f6a,2609.17364v1,2026-09-15,cs.DS,abstract,The Classical Weisfeiler-Leman Algorithm Stabilizes in $O(n)$ Rounds
+2609.17368,dev,992d916f791330fef01f7a6a,2609.17368v1,2026-09-15,cs.DS,abstract,PrecPack: An Efficient Open-Source Exact Solver for Bin Packing with Generalized Precedence Constraints
+2609.17406,dev,be8a40066ea6d84541903144,2609.17406v1,2026-09-15,cs.GT,abstract,On testing the incentive compatibility of single-parameter allocation mechanisms
+2609.17456,train,6814a4e9b392516a9c02e358,2609.17456v1,2026-09-15,math.ST,abstract,Finite-Sample Hausdorff Bounds and Hadamard Sensitivity for Regressions with MNAR Covariates
+2609.17474,train,b8b6793e9bb5788cb961b270,2609.17474v2,2026-09-15,cs.LG,abstract,Iterative Calibration and Learning: Mitigating Teacher Bias in LLM Distillation without Target-Domain Reward Feedback
+2609.17487,dev,f42fd7ecc8e412f51b1ef285,2609.17487v1,2026-09-15,cs.DS,abstract,Stuffed IBLTs: Optimal Linear Multiset Sketches
+2609.17529,dev,af1010763f21ce4294885323,2609.17529v1,2026-09-15,math.PR,abstract,An Alon-Boppana Bound for the Non-Backtracking Operator
+2609.17609,train,7f4e87972c1e46174c9e3f70,2609.17609v1,2026-09-14,q-fin.PM,abstract,"Separated Signal Libraries: Packing, Saturation, and Joint Spectral Limits"
+2609.17614,train,84ee7a733bc51d13e5aa8d34,2609.17614v1,2026-09-14,cs.DS,abstract,Low-Degree Polynomial Approximation of the Cross-Polytope
+2609.17624,train,62a2fb7bc47ca877e11142b4,2609.17624v1,2026-09-15,cs.DS,abstract,Intrinsic-Dimensional Wasserstein Guarantees for Private Synthetic Measures
+2609.17629,train,211cd0dfb0ee9fc29b78c406,2609.17629v1,2026-09-15,math.OC,abstract,Fenchel-Young Duality Gaps: Certified Early Stopping for Regularized Inverse Problems
+2609.17845,train,5695ededbf66aef48ecfdeb5,2609.17845v1,2026-09-15,stat.ML,abstract,Sharp margin-based generalization bounds for realizable SVM
+2609.17932,train,af066cc55d918a03e99b8f47,2609.17932v1,2026-09-15,cs.DS,abstract,A Better-Than-$3$ Approximation Algorithm for Demand Matching via Knapsack Intersection LP and Contention Resolution
+2609.17939,train,ea3daea12d3e91174eed2093,2609.17939v1,2026-09-15,math.ST,abstract,Recursive-Head Geometry and Order-Free Efficient Inference in Finite-State Nested Markov Models
+2609.17999,train,b66577700b276d832da47aca,2609.17999v3,2026-09-16,stat.ME,abstract,Drift Inference for Unit-Root Galton-Watson Processes with Immigration
+2609.18023,train,f25a8c3a3c9c98c1d22505b7,2609.18023v3,2026-09-16,math.PR,abstract,A quantitative tree-likeness bound from average hyperbolicity
+2609.18024,train,6e18348ed546f1a9f6eed5c4,2609.18024v1,2026-09-16,cs.DS,abstract,Systematic Data Structure Lower Bounds via the Query-with-Sketch Model
+2609.18067,train,a07360dd10a47a0b21e97f91,2609.18067v1,2026-09-16,math.DG,abstract,"Generalized Einstein Laurent polynomials, Toric Kähler-Einstein Rigidity, and Finite Exponential Families"
+2609.18132,train,0ddafd86dcecb6f6fcbf0c9b,2609.18132v1,2026-09-16,cs.CC,abstract,Hidden Circuits and Exact Counting in Ordered Graphs
+2609.18255,train,9e3f397f664c83c92eaa7168,2609.18255v1,2026-09-16,math.CA,abstract,Connection Formulae for a Generalised Ramanujan Entire Function
+2609.18290,train,130d9a15a0665647b1057689,2609.18290v2,2026-09-16,math.AP,abstract,Endpoint eigenfunction restriction estimates in codimension two
+2609.18309,train,8068d247fecb09b1659897fc,2609.18309v1,2026-09-16,cs.GT,abstract,Equilibria of Round-Robin: Computational Hardness and Fairness for Few Subadditive Agents
+2609.18312,train,4889135f9e3f8b5a6b9b8263,2609.18312v1,2026-09-16,math.PR,abstract,RDT based upper bounds on the largest average submatrix values
+2609.18322,train,78acdd05248d98895022b6fe,2609.18322v1,2026-09-16,math.ST,abstract,On the continuity of the Tukey depth function for fuzzy data
+2609.18397,dev,dc78c4356bb2bfaa8bf16036,2609.18397v1,2026-09-16,cs.DS,abstract,NP-Hardness and a Fixed-Parameter Algorithm for Translocation Distance
+2609.18426,train,a4db01e04a08823fec372f29,2609.18426v2,2026-09-16,math.CA,abstract,There are no Riesz bases of exponentials in balls and triangles
+2609.18491,train,1d8d5832e16c00601a7521a6,2609.18491v2,2026-09-16,math.CA,abstract,On Kolmogorov's rearrangement problem and Garsia's conjecture
+2609.18519,train,0744bbc68d2aac4f23affa02,2609.18519v1,2026-09-16,cs.DC,abstract,COMPASS-ABS: Reducing Fragmentation in Shared GPU Clusters for Deep Learning Training Workloads
+2609.18586,train,0da06aa8deaa9f0986b45d3b,2609.18586v1,2026-09-16,math.ST,abstract,Randomization Inference with Concentration Inequalities
+2609.18635,train,021055f82a96db9764d9353b,2609.18635v2,2026-09-16,cs.DS,abstract,Deterministic Streaming Lower Bounds for Approximate Maximum Clique and Maximum Independent Set
+2609.18670,train,cb7c289d058743fc7755be9b,2609.18670v2,2026-09-16,math.AP,abstract,Sharp Strichartz estimates on the one-dimensional torus
+2609.18802,dev,6c39c16c95222424fd1de5f8,2609.18802v1,2026-09-16,cs.DS,abstract,Routing Multiple Agents Below the Sum of Distances
+2609.18818,train,58b4c4831cd152c25b1b0d3b,2609.18818v1,2026-09-16,math.CA,abstract,Multilinear Mikhlin Multipliers with Degenerate Singularities
+2609.18855,train,35c0cf235d25024792511f19,2609.18855v1,2026-09-16,math.PR,abstract,$p$-roughness of paths and invariance of $p$-th variation
+2609.18857,train,f3ec63bd75b78f23201214c1,2609.18857v1,2026-09-16,cs.NI,abstract,Taming the Agentic RAN: Stability-Guaranteed Arbitration of Autonomous AI Agents in O-RAN
+2609.19076,train,4ed3a8fa16871e897b8fd3b0,2609.19076v2,2026-09-16,cs.LG,abstract,Double descent is the principle of least action
+2609.19089,dev,c9823b9b1a9ab836c110c605,2609.19089v1,2026-09-16,cs.DS,abstract,A Near-Optimal Space Lower Bound for Euclidean Diameter Estimation in Dynamic Streams
+2609.19118,dev,346aa1ac411b48ab165fd356,2609.19118v1,2026-09-16,cs.DS,abstract,On the Strong Matroid Secretary Conjecture and Beyond
+2609.19129,train,bc9b284395f47da9d6498ef8,2609.19129v1,2026-09-16,cs.DS,abstract,A $2$-Approximation for Directed Feedback Vertex Set in Locally Semicomplete and Quasi-Transitive Digraphs
+2609.19186,train,3be8623f893e34140aca2524,2609.19186v1,2026-09-15,math.CA,abstract,Complete Bernstein functions and scaled ultraspherical zeros
+2609.19299,train,2f36668ed9cb24dbc242db66,2609.19299v1,2026-09-16,math.CO,abstract,Sumsets of Ahlfors--David regular sets
+2609.19306,train,9a54532a8842fa68e978ac55,2609.19306v1,2026-09-16,stat.ME,abstract,Laplacian U-Processes for Multiple Change-Point Detection in Dependent Text Networks: An Application to Historical Chinese Articles
+2609.19397,train,0fea9330ef97bf51aa22e38e,2609.19397v1,2026-09-16,cs.SD,abstract,"A State-Space Model of Figured-Bass Realization: Local Constraints, Coupled Voices, and Polynomial-Time Solvability"
+2609.19411,train,24e37dca0937dad56e325d0d,2609.19411v1,2026-09-16,math.CA,abstract,Rigorous analysis of giant magnetic vortex strings
+2609.19418,train,9946b5d0544c0d136a8274e6,2609.19418v1,2026-09-16,econ.EM,abstract,Stable Policy Learning
+2609.19473,train,7adb8afd3aee1dddfadff5ed,2609.19473v1,2026-09-16,math.CA,abstract,Product-profile anti-concentration for block-structured multi-affine polynomials
+2609.19514,train,7b24a1edaab60fc8601f89ad,2609.19514v1,2026-09-17,cs.DS,abstract,Spectral Gap of Down-Up Walks via Trickle-Down: A Simplified and Sharpened Analysis
+2609.19528,train,a982b0e45d48b2ad44cb4ca0,2609.19528v1,2026-09-17,cs.DS,abstract,Universal set families for maximization of nonnegative submodular and XOS functions
+2609.19529,dev,ee1329106b3ff52720a1c23c,2609.19529v1,2026-09-17,stat.ML,abstract,Next-token functional estimation
+2609.19599,train,4a60b5dd375cac2fdcb3e8ac,2609.19599v2,2026-09-17,math.ST,abstract,Human-Anchored Inference for Ranking New Models with Large Language Model Judges
+2609.19691,train,b52ad5f4dff5b4d765e4e6d1,2609.19691v1,2026-09-17,math.CA,abstract,The divergence set for the wave equation in higher dimensions
+2609.19746,train,8f9a3439ae335536e6706968,2609.19746v2,2026-09-17,cs.DS,abstract,A Refined Analysis of the Sequential Access Theorem for Splay Trees
+2609.19889,train,9bf1825aa00a7eeb2a42784f,2609.19889v2,2026-09-17,math.ST,abstract,Optimal estimation and goodness-of-fit testing of the mean for sparse longitudinal functional data
+2609.19899,train,739b537d83bc164690fdf6de,2609.19899v2,2026-09-17,cs.MM,abstract,"Trigger Timing, Deadline Readiness, and Event-Aligned Accounting for Dynamic Ad Insertion"
+2609.19960,train,c638b0752ab51909198558cc,2609.19960v1,2026-09-17,cs.DS,abstract,Exact Greedy Influence Maximization in Linear Time on Bounded-Treewidth Graphs
+2609.19967,train,9dce97af1d76365990da977f,2609.19967v1,2026-09-17,cs.DM,abstract,Integrality gap preserving reductions
+2609.20061,train,460c4f3baa3e95f565237732,2609.20061v1,2026-09-17,cs.DS,abstract,Emergency Vertex Cover
+2609.20065,train,47d2a2653d1baeb0524f855b,2609.20065v1,2026-09-17,math.ST,abstract,Inference for two-stage sampling in spatial surveys
+2609.20108,train,e3056c5f6a67bbeb91e0b9bb,2609.20108v2,2026-09-17,math.CA,abstract,$L^p$ Decay Estimates for Circular Means of Fractal Measures in $\mathbb{R}^2$
+2609.20337,train,7b24a1edaab60fc8601f89ad,2609.20337v1,2026-09-17,cs.DS,abstract,Optimal Simulated Annealing for Partition Function Estimation
+2609.20361,dev,5fbded18a8af220e66930d1b,2609.20361v2,2026-09-17,math.AG,abstract,An exponential Lojasiewicz inequality for semi-Pfaffian sets
+2609.20512,train,2fc1d0489c000d532c2e0aca,2609.20512v4,2026-09-17,math.PR,abstract,Copula Operad and Copula Entropy
+2609.20531,train,0a210bef9ecd48e09244f62e,2609.20531v1,2026-09-17,math.CA,abstract,Sharp mixed $A_p$-$A_\infty$ estimates for sparse operators on filtered and nonhomogeneous measure spaces
+2609.20539,train,77454aab477c207cfc53ac3f,2609.20539v2,2026-09-17,cs.LG,abstract,"Parallelism, critical windows, and separations among diffusion language models"
+2609.20610,dev,b46a024dd856ea3ede85d572,2609.20610v1,2026-09-17,cs.DS,abstract,An $\tilde Ω(\log n \log m)$ Information-Theoretic Lower Bound for Randomized Online Set Cover
+2609.20713,train,7b0d53f85085d28322db74c7,2609.20713v1,2026-09-17,math.NA,abstract,A Unified Framework for Wasserstein Convergence of ULMC Methods beyond Log-Concavity: Old and New
+2609.20717,train,7b24a1edaab60fc8601f89ad,2609.20717v2,2026-09-17,cs.DS,abstract,An $\widetilde{O}(n^3)$-time FPRAS for the Permanent
+2609.20733,train,24a11d23a024b7468b1e405d,2609.20733v1,2026-09-17,math.ST,abstract,Robust Multi-Task Learning for Principal Component Analysis
+2609.20866,dev,3fd3c46ced8586f3ee4bdc43,2609.20866v1,2026-09-15,math-ph,abstract,Critical and near-critical influence bounds for ferromagnetic Ising models
+2609.20883,train,ba26737df4f2715a4bda3c0c,2609.20883v1,2026-09-16,cs.LG,abstract,Sparse Priors for Efficient Distribution Learning
+2609.20895,train,77b2733a23928870bf0d0c6f,2609.20895v1,2026-09-17,cs.DS,abstract,Target-Stratified Fair Range Summaries: Improved Fair $\varepsilon$-Nets and Geometric Hitting Sets
+2609.20939,train,a982b0e45d48b2ad44cb4ca0,2609.20939v1,2026-09-17,cs.DS,abstract,Prophet Inequalities and Online Contention Resolution for Matchoids
+2609.20999,dev,96574c5fc340a5935db43fd7,2609.20999v1,2026-09-17,stat.ME,abstract,Aggregated Posterior Predictive Checks for Generative Modeling
+2609.21017,train,1a4b9527b854a355d320dceb,2609.21017v1,2026-09-17,stat.ML,abstract,A Smoothed Discrepancy Principle for Random Feature Methods and Neural Networks
+2609.21049,train,5695ededbf66aef48ecfdeb5,2609.21049v1,2026-09-17,math.PR,abstract,Total Variation Distance between Product Distributions: an Analytic Proxy
+2609.21210,train,9ffbd33b9466e0054e2b791e,2609.21210v1,2026-09-18,math.CA,abstract,"Strict Total Positivity of a Gauss Hypergeometric Kernel, and the Sharp Threshold for the One-Dimensional $SL(2,\mathbb{R})$ Conformal Block"
+2609.21233,train,f4366aecd5252df46ad5ea6a,2609.21233v1,2026-09-18,math.DS,abstract,Complete characterization of planar $C^1$ linearizability and optimal conjugacy regularity
+2609.21311,dev,feca9ed9d6ee05a956980dde,2609.21311v2,2026-09-18,math.ST,abstract,Manifold Hypothesis: Conditional Certificates and Consistent Intrinsic Dimension Estimation
+2609.21458,train,8fc1a1b191ce7ba291903310,2609.21458v2,2026-09-18,math.FA,abstract,"Dimension-free weak $(1,1)$ estimates for Riesz transforms with constant drift"
+2609.21931,train,d6a360a93caa5665e36406de,2609.21931v1,2026-09-18,math.SG,abstract,Periodic Magnetic Geodesics with Every Low Energy: Existence and Localization
+2609.21949,train,2b4ae2a5835774cb8ea140e6,2609.21949v1,2026-09-18,math.CA,abstract,A boundedness result for degenerate parabolic Riesz transforms with rough coefficients
+2609.21960,train,c77ca3f945a7c5dfd602b844,2609.21960v2,2026-09-18,math.ST,abstract,Schedule optimization for tau-leaping in masked discrete diffusion
+2609.21985,dev,a1c035c94f7196f671333cc9,2609.21985v1,2026-09-18,stat.ME,abstract,Consistency of Optimal Matching-based Clustering for Mixtures of Markov Chains
+2609.22035,dev,2f6a812da5c56fb7e83a8559,2609.22035v1,2026-09-18,math.CA,abstract,Kakeya and Furstenberg problems for sticky sets of tubes
+2609.22050,dev,1c3b5dd63309118a38468912,2609.22050v1,2026-09-18,math.FA,abstract,Projection Constants of Polynomial Spaces via Representation Theory
+2609.22240,train,0d6b5e84601927fb9ceb497e,2609.22240v1,2026-09-04,cs.LG,abstract,Statistical Inference for Adversarial Training: Central Limit Theorems via Optimal Transport
+2609.22292,train,9d0b99dce372a543ca6721e6,2609.22292v1,2026-09-14,cs.NI,abstract,Toward Mission-Critical ISAC: Reliable Energy-Aware Coordination in UAV Swarms
+2609.22407,train,1fa5072b3c3df47aedfd519b,2609.22407v1,2026-09-18,math.CA,abstract,Rectifiability of the straight visible boundary and the limits of segment-based Hardy criteria
+2609.22465,train,a166db0ae5ed5737b5ce9f88,2609.22465v1,2026-09-18,math.CO,abstract,Collision Positivity for Three-Variable Symmetric Monomial Inequalities
+2609.22485,dev,ccedde3b3463a78f3d518c96,2609.22485v2,2026-09-18,math.CA,abstract,"P-adic Curved Kakeya Sets, Projection Theorem and Covering Numbers"
+2609.22498,dev,fb38e5c83bd5ffff104dec7b,2609.22498v1,2026-09-18,math.PR,abstract,On variation functions of lacunary series
+2609.22568,train,e5fb05bf06bb1a8afa806a77,2609.22568v3,2026-09-18,cs.IT,abstract,Fourier Ratio and Restricted Isometry via Entropic Descent
+2609.22617,train,c60c5bb8983cc70a34ca644a,2609.22617v1,2026-09-18,math.ST,abstract,Exact maximum likelihood inference for drifted multi-sub-fractional Brownian motion at discrete observation
+2609.22626,train,c8490e6b2a42f9d7ce23e384,2609.22626v1,2026-09-18,math.AP,abstract,Sharp $L^2$-stability and gradient stability hierarchies of the $L^2$-Poincaré inequalities on Euclidean balls and Gaussian Poincaré inequality
+2609.22642,train,7d1820f86c03a6246523c365,2609.22642v2,2026-09-18,stat.ML,abstract,Locally Private Inference for Riemannian Stochastic Optimization
+2609.23163,train,ccf2542cad3cac465cd2dc5a,2609.23163v1,2026-09-19,stat.ML,abstract,"Toscani-Fourier Distance on Probability Measures: Wasserstein Control, Topological Equivalence on Model Classes, and Duality"
+2609.23332,train,6d24914aeb12977db1b5a1ea,2609.23332v2,2026-09-20,stat.ME,abstract,Streaming PCA: averaging from a geometric perspective
+2609.23339,train,b66577700b276d832da47aca,2609.23339v2,2026-09-20,math.ST,abstract,Consistent intercept estimation and inference for unit-root INAR(2) processes
+2609.23350,train,cdf0be46cc5a754b4741d272,2609.23350v1,2026-09-20,math.ST,abstract,Retrieving predictive densities from conformal predictive distributions
+2609.23474,train,8a5755c1871e5ef2814ce93b,2609.23474v1,2026-09-20,math.CA,abstract,On the Rajchman property of homogeneous self-affine measures
+2609.23502,train,a46b0254679f66ec79c664c3,2609.23502v2,2026-09-20,math.AP,abstract,Finite-data inverse nodal optimization in angular-momentum sectors of Schrödinger operators
+2609.23503,dev,c58f62670c332e0be51e17cf,2609.23503v1,2026-09-20,math.CA,abstract,The Coulhon--Duong conjecture for the Riesz transform on complete Riemannian manifolds
+2609.23545,train,b353bf4fdf3372740bd138f9,2609.23545v1,2026-09-20,math.ST,abstract,On the convolution theorem for directionally pathwise differentiable functionals
+2609.23617,train,5849516184e2341844a12abe,2609.23617v1,2026-09-20,math.ST,abstract,Inference for sparsely sampled Gauss-Markov processes under outcome-dependent dropout
+2609.23662,train,85d99f44c8d8107802a60f0f,2609.23662v1,2026-09-20,math.CA,abstract,Endpoint estimates for commutators of singular integral operators associated with admissible functions
+2609.23672,train,85d99f44c8d8107802a60f0f,2609.23672v1,2026-09-20,math.CA,abstract,Endpoint Estimates for Commutators of the Dirichlet Riesz Transform on the Half-Space
+2609.23743,dev,74bbbb5088f524c258b1b635,2609.23743v1,2026-09-20,math.DS,abstract,Exponential separation of self-conformal systems
+2609.23789,train,3e851fc1f63a7ae741f1139b,2609.23789v1,2026-09-20,cs.LG,abstract,Belted Engression: Sufficient Dimension Reduction for Generative Distributional Regression
+2609.23835,train,e5d1a86f02c4676c6e516f1a,2609.23835v1,2026-09-20,eess.SY,abstract,Minimax-Optimal Robust Identification of Continuous-Time Systems: Handling Narrow-Band Disturbances in the Frequency Domain
+2609.23903,train,74aab72156e3f3a995072a0c,2609.23903v1,2026-09-20,math.ST,abstract,Almost-sure uniqueness of the Gaussian location NPMLE
+2609.23927,train,a8492445076878cde5753f8c,2609.23927v1,2026-09-20,math.NA,abstract,Time-uniform accuracy of ensemble Kalman filters with localization
+2609.24030,train,4c40ccd1725099e03d88b393,2609.24030v1,2026-09-21,math.CA,abstract,Dimension-free estimates for discrete maximal functions over cubes in $\mathbb Z^d$
+2609.24135,dev,2f6a812da5c56fb7e83a8559,2609.24135v1,2026-09-21,math.CA,abstract,Establishing the Polynomial Wolff Axioms for $δ$-Separated $δ$-Tubes With #o-minimality
+2609.24148,dev,2f6a812da5c56fb7e83a8559,2609.24148v1,2026-09-21,math.NT,abstract,Sharp zero estimates for trajectories of polynomial vector fields
+2609.24307,train,c8dfe3e8121feec469a52534,2609.24307v1,2026-09-21,math.CA,abstract,Uniqueness sets in weighted $\ell^2$-spaces via simultaneous approximation
+2609.24520,train,e50aada7283b1bd6b9b5b70f,2609.24520v1,2026-09-21,math.FA,abstract,A purely metric characterization of supercritical Sobolev spaces
+2609.25060,train,eb78b4239dc4117548f6772c,2609.25060v1,2026-09-13,math.CA,abstract,A reciprocal-Gamma Mehler--Heine limit for Krawtchouk--Sobolev type orthogonal polynomials with an exterior mass point
+2609.25309,train,13f7f578074159550214994c,2609.25309v1,2026-09-21,math.DG,abstract,The dHYM equation on crepant resolutions of Calabi-Yau cones
+2609.25472,dev,e079d0f2a639ee10df678f45,2609.25472v1,2026-09-21,math.CA,abstract,Dynamical Sampling in Graph Paley--Wiener Spaces
+2609.27045,train,2d48716ab5759438839b361c,2609.27045v1,2026-09-22,math.CA,abstract,On $C^k$ convex variants of Stein's Weighted $L^2$ Conjecture for Bochner-Riesz means
+2609.27322,train,57b855a191a694316013cbe4,2609.27322v1,2026-09-23,math.NT,abstract,Geometric lifting and Freiman's $3k-4$ theorem in compact connected abelian groups
+2609.27364,dev,54ecf1934a4d190e4a18cba1,2609.27364v1,2026-09-23,math.CA,abstract,Spectrality of Weighted Measures on Two Line Segments
+2609.27591,train,da0d484142833be85e3afa13,2609.27591v1,2026-09-23,math.CA,abstract,Sparse bounds and joint oscillation for bilinear rough commutators
+2609.27708,train,a4db01e04a08823fec372f29,2609.27708v1,2026-09-23,math.CA,abstract,A set of points with optimal $L^2$ spherical cap discrepancy
+2609.27818,train,32bc895c2459be7a6333759d,2609.27818v2,2026-09-05,cs.DS,abstract,Dense Interprocedural Dominance in Acyclic Graphs: Context Bounds and Compact Queries
+2609.27918,dev,c23cb1d7b6abe1351818f1d6,2609.27918v1,2026-09-02,math.AP,abstract,Semi-differentiability of generalised $L^\infty$ envelopes with applications to supremal functionals
+2609.28088,train,141f4ec9891b6a4216eb28ba,2609.28088v2,2026-09-23,math.CA,abstract,Complex median method
+2609.28311,train,4c40ccd1725099e03d88b393,2609.28311v2,2026-09-23,math.CV,abstract,"Sharp Higher Integrability Theory, Part I: The $L^p$-norm of the Beurling--Ahlfors transform"
+2609.28332,train,167716b0971987b0ab56b361,2609.28332v1,2026-09-23,math.CA,abstract,Besicovitch Compression and a Quantitative Failure of Endpoint Fourier Restriction
+2609.28531,dev,dc6120509134f3e9d3d97b84,2609.28531v1,2026-09-22,math.CA,abstract,Endpoint Riesz transforms on normalized graphs
+2609.28707,train,31fb2a60278f19be75be0011,2609.28707v1,2026-09-23,math.CA,abstract,On the Alzer-Berg problem: an optimal Bernstein boundary and a uniqueness conjecture
+2609.28814,dev,923004ba92df20a8be7efb9b,2609.28814v3,2026-09-23,math.CV,abstract,Wiman-Valiron inequalities in the unit disk outside sets of finite logarithmic measure
+2609.28944,train,e3d146c2f8f7402f1cf90226,2609.28944v1,2026-09-24,math.CA,abstract,Sharp power-mean comparisons for Gauss hypergeometric functions
+2609.29038,train,5146304cccd6e5931109950a,2609.29038v2,2026-09-24,math.CA,abstract,Spectral eigenvalue problem of Cantor measures and Artin's primitive root conjecture
+2609.29301,dev,d91ed96ae00ea59ab0ee99b0,2609.29301v2,2026-09-24,math.DS,abstract,Absolute continuity of projections and dimension conservation for self-similar sets and measures
+2609.29597,train,a72302fb426f6a5a43a2a833,2609.29597v3,2026-09-01,math.OC,abstract,KAYROS: An Anytime and Exact Solver for the Time-Dependent Vehicle Routing Problem with Time Windows - Extended Version
+2609.29653,train,2b227006858cd82894ef1d89,2609.29653v1,2026-09-02,math.NT,abstract,Arithmetic progressions in dense subsets of primitive elements of finite fields
+2609.29882,train,7981d2bc52239fe6c30c7c83,2609.29882v1,2026-09-24,math.CA,abstract,Sharp endpoint extension inequalities for the moment curve on finite fields II: an extremal property of the uniform distribution
+2609.29944,dev,4dcad0073daf4acc28e82d1e,2609.29944v1,2026-09-24,math.CA,abstract,"Method I revisited: extension, continuity, and applications"
+2609.29953,train,32f417e92dac610642fb1e98,2609.29953v1,2026-09-24,math.CA,abstract,"Hausdorff-Young inequalities for $\mathrm{SU}(1,1)$ Fourier products indexed by binary cubes"
+2609.29980,train,29676e120706ac1e1e646175,2609.29980v1,2026-09-24,math.FA,abstract,Preduals of weighted homogeneous Bourgain-Morrey Besov-Triebel-Lizorkin spaces associated with operators
+2609.30511,train,4c40ccd1725099e03d88b393,2609.30511v1,2026-09-24,math.AP,abstract,Phase retrieval for Schrödinger evolutions
+2609.30531,dev,c773b4908a9d9a61d235dc12,2609.30531v1,2026-09-24,math.AP,abstract,Extremals and stability for the Folland-Stein inequality on H-type groups
+2609.30726,train,9f0de7a5e54f2d9be43b012f,2609.30726v1,2026-09-25,math.CA,abstract,Almost-orthogonal Strichartz estimates and radial improvements
+2609.31124,train,0270164bd16d6e4d22bd9a31,2609.31124v3,2026-09-25,math.MG,abstract,An elementary solution of the polarization problem
+2609.31249,train,81fe710b2576e4f6c9b101f7,2609.31249v1,2026-09-25,math.NT,abstract,The derivative function of the zeta-star correspondence
+2609.31493,train,34c9f4c53a3171a102c24571,2609.31493v1,2026-09-25,math.CA,abstract,Sharp weighted weak-type bounds for commutators of singular integrals
+2609.31579,train,c8490e6b2a42f9d7ce23e384,2609.31579v1,2026-09-25,math.AP,abstract,Optimal stability hierarchies of the Heisenberg Uncertainty Principle for solenoidal fields and of the second order Caffarelli--Kohn--Nirenberg inequalities
+2609.31592,train,db1552dc42cccc0d8f53b4a9,2609.31592v2,2026-09-25,math.CO,abstract,"Riesz kernels of hyperbolic polynomials: positivity, admissible exponents and Jordan rigidity"
+2609.31602,dev,4d55b92973c2b0c9bb13dac0,2609.31602v1,2026-09-25,math.CA,abstract,Prescribed projections for a general class of maps and efficient covering by variable plane curves
+2609.31805,train,d0c793709145c05771dc64ff,2609.31805v1,2026-09-25,math.CA,abstract,Hahn-Type Orthogonality for the Resolvent Delta Operator $\mathscr L=D(I-D)^{-1}$
+2609.31949,train,c8490e6b2a42f9d7ce23e384,2609.31949v1,2026-09-25,math.AP,abstract,A Fourier approach to the sharp stability of Heisenberg Uncertainty Principles of higher and fractional orders: a new perspective
+2609.31979,train,7981d2bc52239fe6c30c7c83,2609.31979v1,2026-09-25,math.CA,abstract,A component-wise inequality for permutation matches
+2609.32072,train,301c9fba51aff0de79b92bd3,2609.32072v1,2026-09-25,math.CA,abstract,Sharp Bernstein--Nikolskii inequalities for polynomials and entire functions of exponential type
+2609.32090,train,34a565767c27f2eea23399ac,2609.32090v1,2026-09-25,math.CA,abstract,Sharp lower bounds for the periodic maximal Schrödinger operator in higher dimensions
+2609.32246,train,ee55b43a4700b41b9430cebf,2609.32246v1,2026-09-26,math.CA,abstract,Gabor frames with no Gabor duals
+2609.35798,train,02742bce432853962c93636a,2609.35798v1,2026-09-17,cs.DS,abstract,Optimal Passes and Perfect Sampling for Similarity Graph Statistics
+2610.00033,dev,46262fe157bb117c732fdaf0,2610.00033v1,2026-09-02,math.OC,abstract,Inverse Optimal Control with Convex Features and Box Constraints
+2610.00044,dev,fdcde9002bd279726746ffd5,2610.00044v1,2026-09-03,math.OC,abstract,Improved upper bounds for five IHTC-2024 benchmark instances via exact reoptimization of the nurse-to-room layer
+2610.00103,dev,ed0d1c3df802605471f2ac45,2610.00103v1,2026-09-08,math.PR,abstract,Exact Universality of Online Discrepancy
+2610.00117,train,0d50edc95bb038adbc792b0f,2610.00117v1,2026-09-09,quant-ph,abstract,Exact Posterior Prediction from Product Haar Measurements and a Randomized-Mesh Maximum-Likelihood Bridge
+2610.00142,train,bfdd3f8ebe0de23acfa77a04,2610.00142v2,2026-09-10,cs.IT,abstract,"The kernel-block rank profiles of the $\mathbb{Z}_2\mathbb{Z}_4$-linear and the $\mathbb{Z}_{2^s}$-linear Hadamard codes, and a complete classification of the $\mathbb{Z}_2\mathbb{Z}_4\mathbb{Z}_8$-linear Hadamard codes"
+2610.00177,train,a982b0e45d48b2ad44cb4ca0,2610.00177v1,2026-09-16,cs.DS,abstract,Improved Lower Bound for Steiner Point Removal
+2610.03729,dev,39e8dd5ffb8cd5bc7bbf2e44,2610.03729v1,2026-09-04,math.CO,abstract,All polyhedral graphs with at most 16 vertices are Schurian: a computational verification
+2610.06872,train,b8dc4cacb32d9f1e91ccd9eb,2610.06872v1,2026-09-04,math.CA,abstract,Some New Sharp Boundedness Result Concerning Linear functionals on Banach spaces
+2610.06873,train,795446303c1f0f11e85fad0f,2610.06873v1,2026-09-08,math.ST,abstract,Entropy-Based Goodness-of-Fit Tests for Generalized $κ$ -Gaussian Distributions
+2610.06879,train,f322dd525b685f142d8cda37,2610.06879v1,2026-09-17,math.ST,abstract,History-Conditioned Inference of Memory and Stochastic Forcing in Generalized Langevin Equations under Lévy Noise
+2610.35882,train,7a7534f51da7699ab09a6c7d,2610.35882v1,2026-09-04,math.FA,abstract,A Counterexample to a Bourgain-Brezis Sum-Space Estimate
+2611.01384,dev,2742dfb129531edaf0c8aefd,2611.01384v1,2026-11-01,math.OC,reported_lean,Benign population landscapes do not transfer to empirical risk minimization in nonsmooth optimization
+2611.01761,dev,f50d58fff677cb155ac49aa8,2611.01761v1,2026-11-01,cs.DC,reported_lean,Computation in Anonymous Directed Dynamic Networks: Exact Worst-Case Termination Time and Network-Wise Intractability
+2611.02057,dev,99a6129f0e2c516d1350cd37,2611.02057v1,2026-11-01,cs.DS,reported_lean,Paying for Fractional Error: Tight Constant-Round Approximation of Covering Problems with Short Broadcasts
+2611.02169,dev,5e0b1f579969ec13493c016d,2611.02169v2,2026-11-01,math.OC,reported_lean,Split Cuts in Fixed Integer Dimensions
+2611.02256,dev,755da60828c8cd139dce6c89,2611.02256v1,2026-11-01,cs.DC,reported_lean,Exact Shortest Paths and Maximum Flow in Planar Networks in the CONGEST Model
+2611.02465,dev,8cb00af9e5855468e5fa43eb,2611.02465v1,2026-11-02,math.CA,reported_lean,Pointwise Ergodic Theorems Along $\lfloor p^c\rfloor$ for Every $c>1$
+2611.04545,dev,6c12d6210eda7e665ac997db,2611.04545v1,2026-11-03,cs.GT,reported_lean,"Coercive at the equilibrium, monotone nowhere: exact convergence certificates for learning in first-price auctions"
+2611.04561,dev,ab0794f5ce97e01470f47591,2611.04561v1,2026-11-03,cs.DC,reported_lean,Distributed LTL Synthesis under Arbitrary Message Adversaries
+2611.04575,dev,c1675c242b134ebcdd98617b,2611.04575v1,2026-11-03,math.CO,reported_lean,Polynomial configurations and pointwise averages along Piatetski--Shapiro primes
+2611.04876,dev,39b3b5cf71dc0a785df48640,2611.04876v1,2026-11-03,cs.CR,reported_lean,Leakage-Resilient Computation via Matrix Refreshing
+2611.04934,dev,3b43d044d6cdf8c3cfae287f,2611.04934v1,2026-11-03,cs.GT,reported_lean,The Complexity of Continuous Contract Design over Polymatroids
+2611.05136,dev,859e4edbd2ba5f37a88356d3,2611.05136v2,2026-11-03,cs.CC,reported_lean,Information Loss Is All You Need: $TC^0$ Pseudorandomness from Worst-Case Lattices
+2611.05221,dev,e40555b347b75055bab62a74,2611.05221v1,2026-11-03,cs.GT,reported_lean,Efficient Equilibrium Computation in Colonel Blotto Games
+2611.05243,dev,e6a371aa944ad00c5307b3ee,2611.05243v1,2026-11-03,cs.LG,reported_lean,Logarithmic Regret for Alternating Mirror Descent
+2611.06106,dev,2f40d4b5823c71cd424ba0e2,2611.06106v2,2026-11-04,math.AG,reported_lean,PCF All The Way Down
+2611.06896,dev,346aa1ac411b48ab165fd356,2611.06896v1,2026-11-04,cs.DS,reported_lean,Online Edge-Weighted Matching Beyond 0.55
+2611.07395,dev,73fa68b59b15ba101ce05b13,2611.07395v1,2026-11-05,math.AP,reported_lean,Rigorously Certified Neural-Network Computation of Nonlinear Water Waves at Near-Machine Precision
+2611.07494,dev,bbe8f45af3aba28c69a4f15e,2611.07494v1,2026-11-05,cs.GT,reported_lean,Transparency in Team Contracts
+2611.07818,dev,545cd1cc628ea8c448f86615,2611.07818v2,2026-11-05,math.DS,reported_lean,Thurston algorithm for real entire maps: existence and uniqueness
+2611.08172,dev,3f8a85febae2986c880fc4f1,2611.08172v1,2026-11-05,cs.IT,reported_lean,Uniform Three-Fold Product Expansion of Algebraic-Geometry Codes over a Fixed Field
+2611.08591,dev,83bde4e92df848e16288f536,2611.08591v1,2026-11-05,math-ph,reported_lean,Conley index theory for asymptotically autonomous systems and UV-to-IR connections
+2611.09050,dev,6f2e551f68488bf38b5a943e,2611.09050v1,2026-11-06,math.OC,reported_lean,Resolvent-Diagonal Energy of Isospectral Jacobi Matrices
+2611.09066,dev,74bbbb5088f524c258b1b635,2611.09066v2,2026-11-06,math.DS,reported_lean,Hausdorff dimension of planar box-like self-affine sets with rotations
+2611.09169,dev,7e04758d6eb4943bf895cb47,2611.09169v1,2026-11-06,math.OC,reported_lean,The multiplier step size in classical two-block ADMM: convergence and counterexamples
+2611.09615,dev,9c222fbf5e0154502946c6b0,2611.09615v1,2026-11-06,cs.GT,reported_lean,Contextual Search and Bilateral Trade with a Trace-Square-Root Potential
+2611.10902,dev,d9990820aa97194781cd1b9a,2611.10902v1,2026-11-07,eess.SY,reported_lean,Bisect-Index-Choose: A Fast and Exact Algorithm for EV Charging under Minimum Charging Rates
+2611.11424,dev,346aa1ac411b48ab165fd356,2611.11424v2,2026-11-08,cs.GT,reported_lean,"The Query Complexity of Envy-Free Division: Cake, Chores, and Mixed Resources"
+2611.11641,dev,b94dd42a18231064053495b0,2611.11641v1,2026-11-08,cs.LO,reported_lean,"Spectral Stability, Fatou Basin Contraction, and Machine-Checked Multipliers in Holomorphic Extensions of Generalized Syracuse Dynamics"
+2611.11713,dev,2d33adbaf4afb96fc13271dc,2611.11713v1,2026-11-09,cs.IT,reported_lean,"Binary Belief Propagation Fixed Points: Finiteness, Rigidity, and Topological Complexity"
+2611.11805,dev,fc9b4010b4901455140a5ee3,2611.11805v1,2026-11-09,math.NA,reported_lean,Operator Learning of Microstructure-Dependent Internal-Variable Models for Inelastic Homogenization: Approximation and Complexity
+2611.12585,dev,dc679ed30c901c97ecad9a3c,2611.12585v2,2026-11-09,math.NA,reported_lean,A Large Gap between Galerkin Errors with and without Mesh-Uniform Regularity for the KdV Equation with Boundary Dissipation
+2611.12680,dev,cc367d6b2b3debcb5e529d81,2611.12680v2,2026-11-09,math.OC,reported_lean,Wolfe's Minimum-Norm-Point Method Generalizes the Simplex Method
+2611.12862,dev,21c5f85249283d5aeda24e6c,2611.12862v1,2026-11-09,math.AP,reported_lean,Quantitative global regularity for Navier--Stokes equations with odd viscosity on the cubic three-torus
+2611.13584,dev,6f2e551f68488bf38b5a943e,2611.13584v1,2026-11-10,math.OC,reported_lean,Exact (Non-)Accelerations of Heavy-Ball Discretizations
+2611.13585,dev,8434ceaec47eb91cbd441841,2611.13585v1,2026-11-10,cs.DS,reported_lean,Approximating graphic TSP by b-matchings
+2611.14475,dev,1eedb4dbd2ab16b812d48646,2611.14475v1,2026-11-10,math.FA,reported_lean,Explicit restricted isometries with $k=m^{2/3-o(1)}$
+2611.14586,dev,04a4ff11e035670a6706e6cf,2611.14586v1,2026-11-10,stat.ML,reported_lean,Finite-Cadence Refresh Equilibria for Streaming Prior-Anchored Ridge: A Closed-Form Forgetting Window and Spectral Correction
+2611.14756,dev,0834528a94898c8d5e754ae8,2611.14756v1,2026-11-10,math.DS,reported_lean,Stability of equilibria in discrete-time modified-gradient systems and the multivariate breeder's equation
+2611.15128,dev,fcdc9fd952069b547c60d29d,2611.15128v2,2026-11-11,cs.IT,reported_lean,Affine Combiners for Reed-Solomon Proximity Gaps
+2611.15201,dev,2aef8c6f0982bc7573b06a54,2611.15201v1,2026-11-11,cs.DC,reported_lean,Sparse Matrix Multiplication Exponent 1.5 in the Low-bandwidth Model
+2611.15431,dev,3234a79aec017e7f13985f23,2611.15431v1,2026-11-11,quant-ph,reported_lean,Subadditivity and the failure of strong subadditivity in the Nichols--Wootters family of entropies
+2611.15711,dev,3bbd86f7f87c756984acbfa4,2611.15711v1,2026-11-11,cs.DS,reported_lean,Beyond Worst-Case Online Algorithms via Input Subsampling
+2611.15751,dev,73449656e52de1361645069e,2611.15751v1,2026-11-11,math.CO,reported_lean,"Shift-Symmetric Configurations in $d$-Dimensional Cellular Automata: Enumeration, Bounds, Irreversibility, and Detection"
+2611.16690,dev,3c87eac0f0f489b57d72f724,2611.16690v1,2026-11-12,math.AG,reported_lean,Hilbert's 17th problem for symmetric functions: undecidability and a counterexample
+2611.16763,dev,eea0e5a45362453c8042d712,2611.16763v1,2026-11-12,math.AG,reported_lean,"Composition loci, invariant Bezoutians, and finite-orbit correspondences"
+2611.16781,dev,76b226fdc7e87c643b117528,2611.16781v2,2026-11-12,math.OC,reported_lean,"Boundary Actuation of a Chain Fountain - Physically Admissible Tracking, Stochastic Limits and Zero-Gravity Circulation"
+2611.17223,dev,9c222fbf5e0154502946c6b0,2611.17223v1,2026-11-12,cs.DS,reported_lean,Combinatorial Bernoulli Factories with Polynomially Many Coins
+2611.17277,dev,c54133321a544ed840ed6d87,2611.17277v1,2026-11-12,math.DS,reported_lean,On $L^p$ density of self-similar measures and Bernoulli convolutions
+2611.17292,dev,346aa1ac411b48ab165fd356,2611.17292v1,2026-11-12,cs.DS,reported_lean,"The Submodular Secretary Problem: Tight $1-1/e$ for Monotone Objectives, and Strictly Between $1/e$ and $1/2$ in General"
+2611.18220,dev,b660858849e3da8019f63667,2611.18220v1,2026-11-13,eess.SY,reported_lean,From Pen-and-Paper to Machine-Checked Proofs: Lean for System Identification
+2611.18455,dev,c1f72176aff7b6055e0bd5b4,2611.18455v1,2026-11-13,stat.ML,reported_lean,Mesh-Free Weak-Form Regression for Learning Interaction Kernels from Particle Trajectories
+2611.19243,dev,8204114d2bb2202d5391cb51,2611.19243v1,2026-11-14,math.DS,reported_lean,Veech dichotomy for specific covering surface over Veech surface
+2611.20131,dev,3066e165e4e27d3d030d0aba,2611.20131v1,2026-11-15,math.NA,reported_lean,Quadrature-Induced Local Minima in Structure-Preserving Lotka-Volterra Control
+2611.20890,dev,e44f0c75dbcd4bfe198fcd93,2611.20890v2,2026-11-16,cs.GT,reported_lean,Nearly Settling the Complexity of Connected $\varepsilon$-Envy-Free Cake Cutting
+2611.20966,dev,f7ce767c8dc3988097f3c6c4,2611.20966v1,2026-11-16,math.DS,reported_lean,Finite-order exponential mixing does not imply the central limit theorem for unique equilibrium states
+2611.22216,dev,346aa1ac411b48ab165fd356,2611.22216v1,2026-11-17,cs.GT,reported_lean,Settling the Time and Structural Complexity of Bertrand Networks
+2611.22468,dev,d9b77e2a30f684bbffe5a1b8,2611.22468v2,2026-11-17,math.OC,reported_lean,"A 5/2 Guarantee for Echelon Stock (s,S) Policies in One-Warehouse Multi-Retailer Systems"
+2611.22732,dev,431afefdfd7aa43720f91970,2611.22732v1,2026-11-17,cs.CR,reported_lean,Provable Mixing Properties of Parallel Mixnets Revisited
+2611.23244,train,bf57d64365e9ab070998687f,2611.23244v1,2026-09-04,cs.LG,abstract,Goemans's Unsplittable-Flow Conjecture: The Anatomy of AI-Assisted Counterexample Discovery
+2611.23246,train,ba0d7ff94fbceaadfc9d5f55,2611.23246v1,2026-09-04,cs.LG,abstract,Chebyshev Polynomial Zonotope Abstractions for Certified Reachability of Learning-Enabled Systems
+2611.23762,dev,c80ddf6ff08a40912ad034c1,2611.23762v1,2026-11-18,quant-ph,reported_lean,Addressable transversal CCZ gates on almost good quantum LDPC codes and nearly optimal magic state protocols
+2611.24787,dev,f1002dc71a59c0d596b61b1d,2611.24787v1,2026-11-18,math.OA,reported_lean,A Poisson boundary solution to Connes' bicentralizer conjecture and Kadison's problem on MASA
+2611.24920,dev,79c4104856d574775f914dc0,2611.24920v1,2026-11-18,cs.GT,reported_lean,The Optimal Competitive Ratio for Subadditive Online Combinatorial Auctions is Less Than 1/2
+2611.26140,dev,63898ecc06c3f6899b35e055,2611.26140v1,2026-11-19,math.OC,reported_lean,Optimal Patrol Widths in the Infinite-Corridor Barrier-Guarding Game
+2612.15559,train,e5dc36706ff1e9755287e630,2612.15559v1,2026-09-03,math.OC,abstract,A selection principle for submodular potential mean field games
+2612.17363,train,6ea30cbfdab1a90277ae3c33,2612.17363v1,2026-09-10,cs.NI,abstract,Frontier Evaluation for Delay-Aware Two-Link Reinforcement of Tree Networks
+2612.17408,train,23def2be38f11d2d531e483a,2612.17408v1,2026-09-18,stat.ME,abstract,Effects of infinite parameter limits on the structural identifiability of linear compartment models

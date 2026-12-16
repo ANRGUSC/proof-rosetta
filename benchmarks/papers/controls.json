@@ -1,0 +1,22 @@
+{
+  "miniF2F": {
+    "repository": "facebookresearch/miniF2F",
+    "commit": "e4f113090ad82d64f8ce064d2f55b613a9b6bded",
+    "scope": "Validation controls, including the five previously ported problems in benchmarks/tasks.py"
+  },
+  "ProofNet": {
+    "repository": "zhangir-azerbayev/ProofNet",
+    "commit": "509ad79710ed4f46ff5c282ed5640c1aa9ac3f30",
+    "scope": "Translation and proof controls, original benchmark"
+  },
+  "ProofNet-Verified": {
+    "repository": "marcusm117/ProofNet-Verified",
+    "commit": "57c4e00534b242138713909050dcaf2162e34c4b",
+    "scope": "Lean 4 corrected controls. Treat as the same family as ProofNet."
+  },
+  "PutnamBench": {
+    "repository": "trishullab/PutnamBench",
+    "commit": "5fb50bbcdc24954889e571005dee91c199384360",
+    "scope": "Competition mathematics proof controls"
+  }
+}
