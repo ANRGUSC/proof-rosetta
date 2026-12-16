@@ -133,7 +133,7 @@ class Parser:
             rhs, rhs_prop = self.expr(p + int(op not in ("→", "↔", "∨", "∧", "^")))
             if prop != rhs_prop or prop != (p < 5):
                 raise ValueError("ill-typed operand or chained comparison")
-            if op == "^" and (rhs[0] != "num" or rhs[1] > 16):
+            if op == "^" and (rhs[0] != "num" or rhs[1] > 128):
                 raise ValueError("expected a small constant exponent")
             t, prop = (op, t, rhs), p <= 5
         return t, prop

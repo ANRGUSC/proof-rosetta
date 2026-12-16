@@ -69,7 +69,10 @@ def generate(i, left, right, report, expected=None):
                                       for c in (left, right))+")"
             pr = ("by\n  " + (f"intro {binders}\n  " if binders else "") +
                   f"change {pair('guard')} ∧ {pair('output')}\n  " +
-                  "constructor <;> first | rfl | omega | grind")
+                  "constructor <;> first | rfl | omega | (rw [squareOrder]; omega) "
+                  "| (simp only [ne_eq, Nat.mul_eq_zero]; omega) "
+                  "| (simp only [Nat.mul_comm]; omega) "
+                  "| (simp only [Nat.mul_add, twicePairs]; grind) | grind")
         prove("agreement", "aligned paper candidate", pr)
         prove("bridge", "close paper ↔ close candidate", "sound agreement")
     parts.append(f"end {name}")

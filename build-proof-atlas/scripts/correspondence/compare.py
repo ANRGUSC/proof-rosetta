@@ -2,7 +2,7 @@
 import hashlib
 import itertools
 import random
-from collections import Counter
+from math import isqrt
 from .language import nodes, render
 
 
@@ -65,6 +65,41 @@ def samples(left, right, budget):
             yield e
             if len(seen) >= budget:
                 return
+
+
+def roots(left, right):
+    """Probe algebraic slices. Exact interpolation proposes roots, replay handles non-polynomials."""
+    n = len(left.slots)
+    if not 1 <= n <= 4:
+        return
+    terms = set(t for c in (left, right) for t in nodes(("∧", c.guard, c.output)))
+    values = {0, 1} | {t[1] for t in terms if t[0] == "num"}
+    if left.domain == "Int":
+        values |= {-v for v in values}
+    for op, a, b in sorted(t for t in terms if t[0] in ("=", "≠", "≤", "<", ">", "≥")):
+        for i in range(n):
+            if ("var", i) not in set(nodes(a)) | set(nodes(b)):
+                continue
+            for v in sorted(values)[:48]:
+                env = [v]*n
+                def f(x):
+                    env[i] = x
+                    return evaluate(a, env, left.domain) - evaluate(b, env, left.domain)
+                c, f1, f2 = f(0), f(1), f(2)
+                u = (f2 - 2*f1 + c)//2
+                w = f1 - c - u
+                if u:
+                    det = w*w - 4*u*c
+                    if det < 0:
+                        continue
+                    candidates = [(-w+sign*isqrt(det))//(2*u) for sign in (-1, 1)]
+                else:
+                    candidates = [-c//w] if w else []
+                for x in candidates:
+                    for k in (x, x-1, x+1):
+                        if k >= 0 or left.domain == "Int":
+                            env[i] = k
+                            yield tuple(env)
 
 
 def solve(left, right, timeout):
@@ -203,6 +238,11 @@ def compare(left, right, *, budget=144, smt=False, timeout=200):
         for env in samples(left, right, budget):
             test(env, "enumeration/boundary/random")
             if match and report["feasible"] and not found:
+                break
+    if budget and not match and not found:
+        for env in itertools.islice(roots(left, right), 2048):
+            test(env, "integer root probe")
+            if found:
                 break
     if smt and (not match or len(report["feasible"]) < 2):
         report["smt"] = solve(left, right, timeout)

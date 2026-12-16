@@ -48,6 +48,17 @@ theorem sound {s t : Spec} (h : aligned s t) : close s ↔ close t := by
     cases t <;> try exact False.elim h
     exact (curryRow ps p).trans ((imp_congr h.1 h.2).trans (curryRow _ _).symm)
 
+theorem squareOrder (x y : Int) : (x^2 ≤ y^2) ↔ x.natAbs ≤ y.natAbs := by
+  have sq (a : Int) : a ^ 2 = ((a.natAbs ^ 2 : Nat) : Int) := by
+    rw [Int.pow_succ, Nat.pow_succ, Int.pow_one, Nat.pow_one, Int.natAbs_mul_self]
+  rw [sq x, sq y, Int.ofNat_le, Nat.pow_le_pow_iff_left (by decide : 2 ≠ 0)]
+
+theorem twicePairs (n : Nat) : 2 * (n * (n - 1) / 2) = n * (n - 1) := by
+  apply Nat.mul_div_cancel'
+  apply Nat.dvd_of_mod_eq_zero
+  rw [Nat.mul_mod]
+  rcases Nat.mod_two_eq_zero_or_one n with h|h <;> rw [h] <;> omega
+
 -- A provable statement can lose admissible inputs while preserving truth.
 example : ¬ aligned (.allN (fun x => .row [] (x = x)))
     (.allN (fun x => .row [0 < x] (x = x))) :=

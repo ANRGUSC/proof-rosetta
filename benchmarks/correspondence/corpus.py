@@ -87,3 +87,7 @@ def historical():
 
 def blind():
     return json.loads(Path(__file__).with_name("challenge.json").read_bytes())
+
+
+def prospective():
+    return json.loads(Path(__file__).with_name("prospective.json").read_bytes())

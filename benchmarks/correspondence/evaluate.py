@@ -117,8 +117,16 @@ def run(split, *, lean=False, smt=False, size=80, limit=None):
                 repaired.append(i)
         if split == "mutations" and parse(ref) != a:
             raise AssertionError("corpus source inconsistency")
-        if lean and decision != "defer":
+        if lean:
             snippet, names = generate(i, a, b, d)
+            if split in ("blind", "prospective"):
+                # Trusted benchmark inputs, screened by the closed parser above. Verify the
+                # actual Lean expressions too, independently of tokenization and precedence.
+                for side, raw in (("paper", ref), ("candidate", cand)):
+                    name = f"{side}Original{i}"
+                    snippet += (f"theorem {name} : close RCase{i}.{side} = ({raw}) := rfl\n"
+                                f"#print axioms {name}\n")
+                    names.append(name)
             # Separate proof of a corrupted target. Never available to the comparator.
             if split == "mutations" and i < 18*12 and row["family"] in {
                 "extra", "upper-open", "lower-open", "empty", "missing-conjunct",
@@ -127,7 +135,7 @@ def run(split, *, lean=False, smt=False, size=80, limit=None):
                 names.append(f"mutant{i}")
                 proof_tests.append(i)
             jobs.append((i, snippet, names))
-        if split in ("historical", "blind") or decision != ("flag" if labels[i] else "pass"):
+        if split in ("historical", "blind", "prospective") or decision != ("flag" if labels[i] else "pass"):
             observations.append(dict(id=i, family=row["family"], decision=decision,
                                      examples=d["counterexamples"], issues=d["diagnostics"],
                                      concerns=d["concerns"], tested=d["tested"]))
@@ -138,7 +146,7 @@ def run(split, *, lean=False, smt=False, size=80, limit=None):
               file=sys.stderr, flush=True)
     elapsed = time.perf_counter()-start
     if lean:
-        arms["kernel"] = [("defer" if str(i) in failures else v) for i, v in enumerate(arms["combined"])]
+        arms["kernel"] = [("defer" if str(i) in failures else ("pass" if v == "defer" and any(i in b["ids"] for b in batches) else v)) for i, v in enumerate(arms["combined"])]
     primary = arms["kernel" if lean else "combined"]
     return dict(split=split, count=len(data), drift=sum(labels),
                 dataset_sha256=digest(json.dumps(data, sort_keys=True).encode()),
@@ -158,7 +166,7 @@ def run(split, *, lean=False, smt=False, size=80, limit=None):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
-    cli.add_argument("split", choices=["historical", "mutations", "transfer", "blind"])
+    cli.add_argument("split", choices=["historical", "mutations", "transfer", "blind", "prospective"])
     cli.add_argument("output", type=Path)
     cli.add_argument("--lean", action="store_true")
     cli.add_argument("--smt", action="store_true")
