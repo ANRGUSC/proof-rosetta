@@ -1,0 +1,180 @@
+{
+  "revision": "43e9c0b1556e4fee4560b6154cd3cd470ec18f9f",
+  "inventory": 11,
+  "results": {
+    "prop:phase": {
+      "binding": {
+        "paper": "92e6a0e9164f05c0bb94cc86b78ad56c7cbd2bfce0e775ea334f6664bbebbab0",
+        "statement": "860019b1a448ca09f1c246afc9e761937185c520f4f9a234aa3d58e75327a760",
+        "expected": "BlockHierarchy.FirstChangeStatement",
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "manifest": "984e6f3ba9445eee088548e4e882f3a21bb2cc35008253314249cc344d3f8bf4",
+        "definitions": "da3f75d36c88c980dcf2831412620c146f5148a735cbbf3facb3028fa4b831d6",
+        "dependencies": "60a14346f8d974fd7d8b58b5be937bab95e3870d476e9cae40ee752e6909a210",
+        "defaults": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "paired_clauses": 8,
+      "leads": 4,
+      "reachable": 20,
+      "automatic_status": "unresolved"
+    },
+    "thm:two": {
+      "binding": {
+        "paper": "daaaf8dc4feb03fbaf6c0495a9d18ef17442820a5145d56276c6d14526916b5b",
+        "statement": "a8ad24b5eea6022fe9023a478cd0fe4793823737c76784d64015f43b1a9d59e4",
+        "expected": "BlockHierarchy.PersistentPairStatement",
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "manifest": "984e6f3ba9445eee088548e4e882f3a21bb2cc35008253314249cc344d3f8bf4",
+        "definitions": "977e74aca4d61254daea16b52a447fb5c60f854619a92e9229564ea7d3773616",
+        "dependencies": "60a14346f8d974fd7d8b58b5be937bab95e3870d476e9cae40ee752e6909a210",
+        "defaults": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "paired_clauses": 8,
+      "leads": 3,
+      "reachable": 32,
+      "automatic_status": "unresolved"
+    },
+    "thm:three": {
+      "binding": {
+        "paper": "c7537008d71309dbde3918e74aa10e7cdbcf72bedcdc8a2299ffce5bb27a793c",
+        "statement": "8e404ea17f0a9b36eb4a50a825c38ba4fed03ef53c49537138c54667cdf1e272",
+        "expected": "BlockHierarchy.PairVariance.ThreeFullStatement",
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "manifest": "984e6f3ba9445eee088548e4e882f3a21bb2cc35008253314249cc344d3f8bf4",
+        "definitions": "5f278ddee1000d599632ac9089148801f1b490b42a23c5330c72694c3c47bd04",
+        "dependencies": "60a14346f8d974fd7d8b58b5be937bab95e3870d476e9cae40ee752e6909a210",
+        "defaults": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "paired_clauses": 8,
+      "leads": 4,
+      "reachable": 41,
+      "automatic_status": "unresolved"
+    },
+    "thm:four": {
+      "binding": {
+        "paper": "b0a18e01109cf9a4deb5a4edb166094d91599a0aa1c294dc8f22aea6d2617b17",
+        "statement": "a0b26b521e31edc6cc908918aa932e7bb03050c77af8731a51f526e7c245a966",
+        "expected": "BlockHierarchy.PairVariance.FourFullStatement",
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "manifest": "984e6f3ba9445eee088548e4e882f3a21bb2cc35008253314249cc344d3f8bf4",
+        "definitions": "53f027a781dd6a0c6ba549517033ae1a6151fd510107d4307bd0504b30968c62",
+        "dependencies": "60a14346f8d974fd7d8b58b5be937bab95e3870d476e9cae40ee752e6909a210",
+        "defaults": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "paired_clauses": 8,
+      "leads": 4,
+      "reachable": 56,
+      "automatic_status": "unresolved"
+    },
+    "prop:rec": {
+      "binding": {
+        "paper": "0e8756601680ac161a8e47c806efd535a342c6a1f5a511cdbc82b35e485339c1",
+        "statement": "186ecfccb14aaca0b65ca0e056467229d1493c34bcefd287dd0002bafc874de2",
+        "expected": "BlockHierarchy.Recurrence.RecurrenceStatement",
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "manifest": "984e6f3ba9445eee088548e4e882f3a21bb2cc35008253314249cc344d3f8bf4",
+        "definitions": "ccfc24a68ff879529015aa2dd8415133be466ea403c7b3c975d6877c150d3c1d",
+        "dependencies": "60a14346f8d974fd7d8b58b5be937bab95e3870d476e9cae40ee752e6909a210",
+        "defaults": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "paired_clauses": 8,
+      "leads": 4,
+      "reachable": 18,
+      "automatic_status": "unresolved"
+    },
+    "thm:varentropy": {
+      "binding": {
+        "paper": "4b2f4bb0e3ee7fca182aa37943b54a1237de850e7b189c169872e0e15d4b26b0",
+        "statement": "035d9a649319580a0604e8e052851eed8df91c47fe24fe8fcaee2b26973e39e0",
+        "expected": "BlockHierarchy.Varentropy.FiniteBlockVarentropyStatement",
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "manifest": "984e6f3ba9445eee088548e4e882f3a21bb2cc35008253314249cc344d3f8bf4",
+        "definitions": "36875dd8de1f348e4c0d0c28d566174fb71cf74cc38adf2b2a41204e88363521",
+        "dependencies": "60a14346f8d974fd7d8b58b5be937bab95e3870d476e9cae40ee752e6909a210",
+        "defaults": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "paired_clauses": 8,
+      "leads": 4,
+      "reachable": 33,
+      "automatic_status": "unresolved"
+    },
+    "lem:cut": {
+      "binding": {
+        "paper": "64c2402ac444ca725320fd9f7ea24287f0469dbd9c08c188bfcd00b6cef40156",
+        "statement": "1dff2509a8adef15358d05fc79e789b398df9656cd954e9859329f15fd3eefa6",
+        "expected": "BlockHierarchy.Cut.OneCutStatement",
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "manifest": "984e6f3ba9445eee088548e4e882f3a21bb2cc35008253314249cc344d3f8bf4",
+        "definitions": "0ca49a6afc3f61c8351ce1f1f5d867ed92d9d0add9328299100961dc2582be42",
+        "dependencies": "60a14346f8d974fd7d8b58b5be937bab95e3870d476e9cae40ee752e6909a210",
+        "defaults": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "paired_clauses": 8,
+      "leads": 3,
+      "reachable": 19,
+      "automatic_status": "unresolved"
+    },
+    "thm:common": {
+      "binding": {
+        "paper": "45446f2211ea44cf7eb93cb65a3afd68e024c6bc57ff907d1d000f70f7984ed6",
+        "statement": "a55be991e64d4e4eafd931d68394b276c34f4183568c2a6466496743fa8e5285",
+        "expected": "BlockHierarchy.VarianceLimit.VarianceLimitStatement",
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "manifest": "984e6f3ba9445eee088548e4e882f3a21bb2cc35008253314249cc344d3f8bf4",
+        "definitions": "4ac3ab32a742e60a9fbef5fe070a1f4c8b13989879adbbefb9a5301d0d14d813",
+        "dependencies": "60a14346f8d974fd7d8b58b5be937bab95e3870d476e9cae40ee752e6909a210",
+        "defaults": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "paired_clauses": 8,
+      "leads": 4,
+      "reachable": 23,
+      "automatic_status": "unresolved"
+    },
+    "cor:positive": {
+      "binding": {
+        "paper": "08ae487499c606e77316c9d49861e272c1c84254fb84c37e5ec028b9bd4c995c",
+        "statement": "8ba7fcbbaf227bb92809352f3210dccfe2a8b1511a5dcd351ddc58274408d874",
+        "expected": "BlockHierarchy.VarianceLimit.QuantitativePositivityStatement",
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "manifest": "984e6f3ba9445eee088548e4e882f3a21bb2cc35008253314249cc344d3f8bf4",
+        "definitions": "4dc644b730499c775999622c6892890d3a39cc784e5d051bcca2d69979102b01",
+        "dependencies": "60a14346f8d974fd7d8b58b5be937bab95e3870d476e9cae40ee752e6909a210",
+        "defaults": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "paired_clauses": 8,
+      "leads": 3,
+      "reachable": 17,
+      "automatic_status": "unresolved"
+    },
+    "prop:converse": {
+      "binding": {
+        "paper": "e70540337ed89045803a5e4e8e4c0bc394e908b2bb6f3d5919b664be15952803",
+        "statement": "07800c8a1bdbb09b1702254802871f4b8397f71f0d2415be415b3385ac8318ed",
+        "expected": "BlockHierarchy.Converse.LowDistortionConverseStatement",
+        "toolchain": "leanprover/lean4:v4.33.1",
+        "manifest": "984e6f3ba9445eee088548e4e882f3a21bb2cc35008253314249cc344d3f8bf4",
+        "definitions": "ff6349e2f791969a28a28c5f9bcffbbfb2fb2e6d988ca4241cc67baed70aede1",
+        "dependencies": "60a14346f8d974fd7d8b58b5be937bab95e3870d476e9cae40ee752e6909a210",
+        "defaults": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "paired_clauses": 8,
+      "leads": 4,
+      "reachable": 21,
+      "automatic_status": "unresolved"
+    }
+  },
+  "H": [
+    "0",
+    "1/3",
+    "2/15",
+    "73/75",
+    "244/1425",
+    "2599/825"
+  ],
+  "restarted_H6": "6881/3075",
+  "sha256": {
+    "paper": "75d8833bfc8263425e2b4290733e8f9fe960e04bb30653f762b2fe4446b5d2f1",
+    "lean": "a175c36094c2a2a7640257c7e2c55ceb5338962f9d39cc81df01b7a542d5fb59",
+    "adversary": "1308604543bbbb30c4a48be8d4ad1bf4044a3f41c920f0ced9b484ac881c8a77"
+  }
+}

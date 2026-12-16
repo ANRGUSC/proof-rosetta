@@ -1,0 +1,49 @@
+{
+  "original": "∀ n : Nat, n < 3 → n ≤ 4",
+  "blocked": {
+    "base": "correspondence discrepancy",
+    "child": "missing or disputed prerequisite"
+  },
+  "assignment": [
+    {
+      "role": "inputs",
+      "assignment": [
+        3
+      ],
+      "paper": true,
+      "lean": false,
+      "method": "enumeration/boundary/random"
+    }
+  ],
+  "rechecked": [
+    "base",
+    "child"
+  ],
+  "assembly": "import Statements.Base\nimport Statements.Source0afbc7c3c11c0f7d\ntheorem rosetta_cae662172fd450bb : Base := by\n  unfold Base; intros\n  omega\n\ntheorem rosetta_ddc9e669194254ce : RosettaSource.Source0afbc7c3c11c0f7d := by\n  have pr0 := rosetta_cae662172fd450bb; unfold RosettaSource.Source0afbc7c3c11c0f7d; intros\n  omega\n",
+  "locks": {
+    "base": "9af8c761a64ce5b59cc07c532ab4de92c6a9a61e7584117c451345cb65f32cfc",
+    "child": "41e67a71fe748298219adc53a7de98f86aa6917eb539b60b7f63d11794ea8e96"
+  },
+  "proof_axioms": {
+    "Base": [
+      "propext",
+      "Quot.sound"
+    ],
+    "RosettaSource.Source0afbc7c3c11c0f7d": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "final": {
+    "base": {
+      "status": "aligned",
+      "certificate": "f15f0bdd7e2927c6e7ed6fefb6a198f2fbdc812648a56410448f1d4bc8a417b6"
+    },
+    "child": {
+      "status": "aligned",
+      "certificate": "a1b5b45a9b69ad83242d3411f9db8f5f000042a889c3b8df4f12d0150c29486b"
+    }
+  },
+  "seconds": 999.1301488419995,
+  "llm_calls": 0
+}
