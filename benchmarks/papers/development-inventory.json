@@ -1,0 +1,2593 @@
+{
+  "freeze": "8d7172a9799e09c86f23c765e3603ddf047a6318c5c6624a5b90ae60307b9a1e",
+  "records": [
+    {
+      "archive_sha256": "386af08a0cbe9c4f47a49805140722cb00f745cbc8dce2f984e8567b5f044c97",
+      "candidate_dependencies": [
+        {
+          "claim": "prop.tight",
+          "prerequisite": "lem.lamperti"
+        },
+        {
+          "claim": "cor.conv.nb.zeros",
+          "prerequisite": "thm.salem.func.gen.functional"
+        },
+        {
+          "claim": "cor.conv.nb.zeros",
+          "prerequisite": "lm.nd.kac"
+        },
+        {
+          "claim": "pro.kolmorogo",
+          "prerequisite": "cor.char"
+        },
+        {
+          "claim": "prop.eq.int",
+          "prerequisite": "lem.controlL2"
+        },
+        {
+          "claim": "prop.eq.int",
+          "prerequisite": "thm.salem.func.gen"
+        },
+        {
+          "claim": "prop.eq.int",
+          "prerequisite": "pro.kolmorogo"
+        }
+      ],
+      "category": "math.PR",
+      "claims": [
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "aeec627c42173bc24390af144eaa56426b2485bf064a3bbc193caa87eff4328c",
+          "file": "manuscript/tex/APP_revision.tex",
+          "id": "thm.IMRN",
+          "kind": "theorem",
+          "line": 186,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "c35d747fd6747357511c46faf9d9181d5642ad2329effc76a620e95e8e43d9f5",
+          "file": "manuscript/tex/APP_revision.tex",
+          "id": "thm.salem.func.gen",
+          "kind": "theorem",
+          "line": 222,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "cd92f3f523ee975eb7b31e4026a77bba22d53ce1d92dda97a19f726dcb6c9b6a",
+          "file": "manuscript/tex/APP_revision.tex",
+          "id": "thm.salem.func.gen.functional",
+          "kind": "theorem",
+          "line": 235,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "021cd554f44da4052cba4a50660d9ca74f28fc77cefa391c2dfdfae7423073ca",
+          "file": "manuscript/tex/APP_revision.tex",
+          "id": "thm.mean.num",
+          "kind": "theorem",
+          "line": 267,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "c072eec1025c8f3a79993f1353664134e77e36645fc597d6372610d86a8b15bd",
+          "file": "manuscript/tex/APP_revision.tex",
+          "id": "lem.delta",
+          "kind": "lemma",
+          "line": 311,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "1bc39451121a6d05d5449d41bc9c78a182558be60c0c460ff32837e89e1f17be",
+          "file": "manuscript/tex/APP_revision.tex",
+          "id": "lem.controlL2",
+          "kind": "lemma",
+          "line": 335,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "acb8372bcf0e763cacb1d835c03c77447500c7b38fce94e542e9423c8f75ccb6",
+          "file": "manuscript/tex/APP_revision.tex",
+          "id": "prop.finite.marg",
+          "kind": "proposition",
+          "line": 377,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "85eb66e1d875b6284e95c38cecf17126460d0854a52168ee0d14b3f058824537",
+          "file": "manuscript/tex/APP_revision.tex",
+          "id": "lem.first reduc",
+          "kind": "lemma",
+          "line": 392,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "a6970f688a15e09ebe7000ec25d4d324bd8476611ef2e6651fc33576b2565566",
+          "file": "manuscript/tex/APP_revision.tex",
+          "id": "lem.varZ",
+          "kind": "lemma",
+          "line": 399,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "28aa2b2e7427107684cbdb02d5d332eb3ce27d6428e1dfa2e57584469763999c",
+          "file": "manuscript/tex/APP_revision.tex",
+          "id": "lem.delta2",
+          "kind": "lemma",
+          "line": 410,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "a46aedc5251f64e393948b0b3d6ec0a4e4c9ae675a277a3bfab81c623d4a7e02",
+          "file": "manuscript/tex/APP_revision.tex",
+          "id": "lma.ssuite.est",
+          "kind": "lemma",
+          "line": 421,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "ba2a722e872320164cdb7d979be534459515883da8bda8b56e6cc0294673b5d3",
+          "file": "manuscript/tex/APP_revision.tex",
+          "id": "prop.tight",
+          "kind": "proposition",
+          "line": 434,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "7d1c12bd5d4b114d35aeb1689e9caff49aadf843ff4fc41cf0184af24f46380b",
+          "file": "manuscript/tex/APP_revision.tex",
+          "id": "lem.lamperti",
+          "kind": "lemma",
+          "line": 449,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "f9bb53efc3c512cfbcc7f6aea4b0edb78774d91f5a9df1ae2cfe7bd831f88fcf",
+          "file": "manuscript/tex/APP_revision.tex",
+          "id": "lm.nd.kac",
+          "kind": "lemma",
+          "line": 467,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "00d9d819a779ac3ec9537ec12447772f8a3f568f13622f5391db354bb08ef1c9",
+          "file": "manuscript/tex/APP_revision.tex",
+          "id": "draft-0-504",
+          "kind": "lemma",
+          "line": 504,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "09eca4305c3737b5715b2477465a9aeaf301a0a0c4ecf92addd7ce4753e3e697",
+          "file": "manuscript/tex/APP_revision.tex",
+          "id": "cor.conv.nb.zeros",
+          "kind": "corollary",
+          "line": 516,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "cc1610870b7f7e34667127915d5a4b92e6fdd6c498436a22ca9f1cfddc78c492",
+          "file": "manuscript/tex/APP_revision.tex",
+          "id": "lem.nondeg",
+          "kind": "lemma",
+          "line": 549,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "12bef2c20f8efddf4a796fc0d19ef6458c6f0249372cb807b5bb94a8bbd074f5",
+          "file": "manuscript/tex/APP_revision.tex",
+          "id": "cor.char",
+          "kind": "corollary",
+          "line": 584,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "1be0423fdc907a3f80dd35b16b30b9e6c2f4bc5c141c49ffc09c5f1a4ef990d3",
+          "file": "manuscript/tex/APP_revision.tex",
+          "id": "pro.kolmorogo",
+          "kind": "proposition",
+          "line": 600,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "f50036e582c282d67e2991b764025c04c03cbcc07347a5e68683e0a33985d899",
+          "file": "manuscript/tex/APP_revision.tex",
+          "id": "lm.apriori",
+          "kind": "lemma",
+          "line": 627,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "cb19e40040d04a2f175bdc518002ab5cfa898b99d579ae303cf8088fe6c527b7",
+          "file": "manuscript/tex/APP_revision.tex",
+          "id": "prop.eq.int",
+          "kind": "proposition",
+          "line": 638,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "0066a719d93d6bad3e882a79ba39b4afbd80836e6db9e9c002bd0e901a625f26",
+          "file": "manuscript/tex/APP_revision.tex",
+          "id": "lm.est.bir.gen",
+          "kind": "lemma",
+          "line": 681,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "0a1aa6bd8d38f4e7601edebe9955062237f67fa04598ac6af72ba4ea0146b315",
+          "file": "manuscript/tex/APP_revision.tex",
+          "id": "cor.conv.mom",
+          "kind": "corollary",
+          "line": 744,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "7058f81db589df1498ccbd14dd41b62936cce70c5efbd05bfad425090a485c0f",
+          "file": "manuscript/tex/APP_revision.tex",
+          "id": "draft-0-823",
+          "kind": "lemma",
+          "line": 823,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "a9f1df729627e2fabdca8eaaa99996ce8c3a99792bd7d548699da3e499fbf7ed",
+          "file": "manuscript/tex/APP_revision.tex",
+          "id": "draft-0-1082",
+          "kind": "lemma",
+          "line": 1082,
+          "nested_proof": false
+        }
+      ],
+      "edition": "2609.01007v1",
+      "longest_candidate_chain": 3,
+      "paper": "2609.01007",
+      "source_mappings": {
+        "manuscript/tex/APP_revision.tex:1082": "draft-0-1082",
+        "manuscript/tex/APP_revision.tex:504": "draft-0-504",
+        "manuscript/tex/APP_revision.tex:823": "draft-0-823"
+      },
+      "unused_tex": 0
+    },
+    {
+      "archive_sha256": "0ef40d2a742e4b28488caf74c9534c9a349999c04ecd873eed328c2d1089d734",
+      "candidate_dependencies": [
+        {
+          "claim": "lem:weightedore",
+          "prerequisite": "lem:mass"
+        },
+        {
+          "claim": "lem:connected",
+          "prerequisite": "lem:weightedore"
+        },
+        {
+          "claim": "lem:pretil",
+          "prerequisite": "lem:weightedore"
+        },
+        {
+          "claim": "lem:pretil",
+          "prerequisite": "lem:tree"
+        },
+        {
+          "claim": "lem:clusterclosed",
+          "prerequisite": "lem:pretil"
+        },
+        {
+          "claim": "lem:clusterclosed",
+          "prerequisite": "lem:tree"
+        },
+        {
+          "claim": "lem:evenmerge",
+          "prerequisite": "lem:clusterclosed"
+        },
+        {
+          "claim": "lem:evenmerge",
+          "prerequisite": "lem:transferral"
+        },
+        {
+          "claim": "lem:evenmerge",
+          "prerequisite": "lem:merge"
+        },
+        {
+          "claim": "lem:evenmerge",
+          "prerequisite": "lem:connected"
+        },
+        {
+          "claim": "lem:evenmerge",
+          "prerequisite": "lem:tree"
+        },
+        {
+          "claim": "cor:globalclosed",
+          "prerequisite": "lem:evenmerge"
+        },
+        {
+          "claim": "cor:globalclosed",
+          "prerequisite": "lem:transferral"
+        },
+        {
+          "claim": "cor:globalclosed",
+          "prerequisite": "lem:merge"
+        },
+        {
+          "claim": "cor:oreabsorber",
+          "prerequisite": "cor:globalclosed"
+        },
+        {
+          "claim": "cor:oreabsorber",
+          "prerequisite": "lem:absorber"
+        },
+        {
+          "claim": "lem:profilehall",
+          "prerequisite": "lem:weightedore"
+        },
+        {
+          "claim": "lem:almost",
+          "prerequisite": "lem:profilehall"
+        },
+        {
+          "claim": "lem:almost",
+          "prerequisite": "lem:slicing"
+        },
+        {
+          "claim": "lem:almost",
+          "prerequisite": "lem:transferral"
+        }
+      ],
+      "category": "math.CO",
+      "claims": [
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "3c5f9431983fc6b38c6374343bd99952dc386c393a5cd16dfff10d08a8675053",
+          "file": "manuscript/tex/Dominant-Degree_Conditions.tex",
+          "id": "draft-0-86",
+          "kind": "theorem",
+          "line": 86,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "0c52506f6fd288e84017acbf3aa5b0723372ae9cb3c1378aef1f4831f826f1a4",
+          "file": "manuscript/tex/Dominant-Degree_Conditions.tex",
+          "id": "draft-0-101",
+          "kind": "theorem",
+          "line": 101,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "f03120e13cfe421a9ea4c725bbcf5d91b13bc41fbb761f0db079a5075c6f1318",
+          "file": "manuscript/tex/Dominant-Degree_Conditions.tex",
+          "id": "thm:main",
+          "kind": "theorem",
+          "line": 137,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "a67990615ab8917f45a392dbb5556db42ade3716b04de6ebeb2cb3f27ca94cb2",
+          "file": "manuscript/tex/Dominant-Degree_Conditions.tex",
+          "id": "thm:no-additive-intro",
+          "kind": "theorem",
+          "line": 149,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "bcd96ec221691679a8e0b28a30158adada7588ef18a8dc2b0f3036bfb27591da",
+          "file": "manuscript/tex/Dominant-Degree_Conditions.tex",
+          "id": "lem:transferral",
+          "kind": "lemma",
+          "line": 277,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "4c1b594dc6003e523d9c6b2889a8e250d074deac061c132cb25c997797ccbc75",
+          "file": "manuscript/tex/Dominant-Degree_Conditions.tex",
+          "id": "lem:merge",
+          "kind": "lemma",
+          "line": 316,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "aa5f35d0563e842704d71398b44de863c065e0a9233a6d0661a5d64349f95fbb",
+          "file": "manuscript/tex/Dominant-Degree_Conditions.tex",
+          "id": "lem:absorber",
+          "kind": "lemma",
+          "line": 320,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "ffabd93bf2c6e0410fd5fea9dcf1375b5a2b036d17ccb2882e6448073e1fe87f",
+          "file": "manuscript/tex/Dominant-Degree_Conditions.tex",
+          "id": "lem:tree",
+          "kind": "lemma",
+          "line": 329,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "1c4992b45aa897b399a6fbb5a8d31adcf59a68000a6d2d9e313713a9299dfc7e",
+          "file": "manuscript/tex/Dominant-Degree_Conditions.tex",
+          "id": "lem:slicing",
+          "kind": "lemma",
+          "line": 349,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "6512a4217d66836ac17780b508689e149b57ae63dc4214dd1dd816f7c24f334b",
+          "file": "manuscript/tex/Dominant-Degree_Conditions.tex",
+          "id": "lem:regularity",
+          "kind": "lemma",
+          "line": 358,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "317851180b926e64e505438611fe979dbf7237f82349cf86bd24341f97829ea4",
+          "file": "manuscript/tex/Dominant-Degree_Conditions.tex",
+          "id": "lem:mass",
+          "kind": "lemma",
+          "line": 411,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "c012291b4b4a1a6a17632f16982bfda2631854c34ca4f7d2bfc1c423096528a7",
+          "file": "manuscript/tex/Dominant-Degree_Conditions.tex",
+          "id": "lem:weightedore",
+          "kind": "lemma",
+          "line": 436,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "89f3fd7ca62dc00a95f6551fa49192949c90ecf5c7c8f666cbe640adbebe6eaf",
+          "file": "manuscript/tex/Dominant-Degree_Conditions.tex",
+          "id": "lem:connected",
+          "kind": "lemma",
+          "line": 509,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "18151502be834528b4112c899cde71334d82508fd3a3991415f3d224252e1f16",
+          "file": "manuscript/tex/Dominant-Degree_Conditions.tex",
+          "id": "lem:pretil",
+          "kind": "lemma",
+          "line": 585,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "6670b43bb6bc5de20ea662ba9321850e0998ae39467ea17d67b72a3c845d4c4b",
+          "file": "manuscript/tex/Dominant-Degree_Conditions.tex",
+          "id": "lem:clusterclosed",
+          "kind": "lemma",
+          "line": 614,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "d3938cfa70415ac1bbe26320806611e2a11feb9535805feb481b6817d7c607f1",
+          "file": "manuscript/tex/Dominant-Degree_Conditions.tex",
+          "id": "lem:evenmerge",
+          "kind": "lemma",
+          "line": 638,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "fa97d61560ecde5af77c903491401b60f4f1f3212994ec6ac27f59ffa812ffdd",
+          "file": "manuscript/tex/Dominant-Degree_Conditions.tex",
+          "id": "cor:globalclosed",
+          "kind": "corollary",
+          "line": 716,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "264177ba70db914ed838d416d7497bd9bc6c2d05e30cd44662cacb37f9e1587b",
+          "file": "manuscript/tex/Dominant-Degree_Conditions.tex",
+          "id": "cor:oreabsorber",
+          "kind": "theorem",
+          "line": 731,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "e5893e8089907466b25935bc64b7fe08c9d84602479494cde29d681582a6263c",
+          "file": "manuscript/tex/Dominant-Degree_Conditions.tex",
+          "id": "draft-0-763",
+          "kind": "lemma",
+          "line": 763,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "1f30ec78d121814d510847cb253b729234991253439236194d5a2c61e83fca14",
+          "file": "manuscript/tex/Dominant-Degree_Conditions.tex",
+          "id": "lem:profilehall",
+          "kind": "lemma",
+          "line": 777,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "a636ea6409a40eecad1b3561a6329ad483181769cf4f9580ad0ff6b1a01899bf",
+          "file": "manuscript/tex/Dominant-Degree_Conditions.tex",
+          "id": "lem:almost",
+          "kind": "theorem",
+          "line": 827,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "cce3099b1edc792bfbcecf8b35120d06bce77389e73918c16b0c6548c54fb979",
+          "file": "manuscript/tex/Dominant-Degree_Conditions.tex",
+          "id": "lem:host",
+          "kind": "lemma",
+          "line": 895,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "b6b3bc63eb96b920fa7045efe85d395a75476d3f37546115ae005beeb6dfaf1a",
+          "file": "manuscript/tex/Dominant-Degree_Conditions.tex",
+          "id": "lem:root",
+          "kind": "lemma",
+          "line": 922,
+          "nested_proof": false
+        }
+      ],
+      "edition": "2609.00889v1",
+      "longest_candidate_chain": 7,
+      "paper": "2609.00889",
+      "source_mappings": {
+        "manuscript/tex/Dominant-Degree_Conditions.tex:101": "draft-0-101",
+        "manuscript/tex/Dominant-Degree_Conditions.tex:763": "draft-0-763",
+        "manuscript/tex/Dominant-Degree_Conditions.tex:86": "draft-0-86"
+      },
+      "unused_tex": 0
+    },
+    {
+      "archive_sha256": "1926f656a65f997c3dffbbcb60a65afae35fbe7cb490dff56b970c084db44748",
+      "candidate_dependencies": [
+        {
+          "claim": "cor:Wirtinger_rectangular",
+          "prerequisite": "pro:dilation"
+        },
+        {
+          "claim": "cor:Wirtinger_rectangular",
+          "prerequisite": "pro:Wirtinger"
+        },
+        {
+          "claim": "pro:Janssen_tail",
+          "prerequisite": "lem:tail_estimate"
+        },
+        {
+          "claim": "pro:Janssen_main",
+          "prerequisite": "lem:ellipse_lattice_count"
+        },
+        {
+          "claim": "thm:Wirtinger_test",
+          "prerequisite": "cor:Wirtinger_rectangular"
+        },
+        {
+          "claim": "thm:Wirtinger_test",
+          "prerequisite": "claim:k_0_N_X"
+        }
+      ],
+      "category": "math.CA",
+      "claims": [
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "413db26565f89b4d07a6e24c8f378716a9a82799da8e08aa5ea72da5b29434b1",
+          "file": "manuscript/tex/arxiv.tex",
+          "id": "thm:main",
+          "kind": "theorem",
+          "line": 189,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "668f01c5e2e1f2708a386b6d3d0dff640898c70a520075ab53dd53041ad81b27",
+          "file": "manuscript/tex/arxiv.tex",
+          "id": "pro:Janssen",
+          "kind": "proposition",
+          "line": 271,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "977cb39ba48ab7560b1fb12bb1647cf50d276f964978eb7491f95be21045a218",
+          "file": "manuscript/tex/arxiv.tex",
+          "id": "pro:Wirtinger",
+          "kind": "proposition",
+          "line": 281,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "b30c93995b3cccc2b66c28e14ef223b5f12453fa36ea97ae5fac3d97700f4721",
+          "file": "manuscript/tex/arxiv.tex",
+          "id": "pro:dilation",
+          "kind": "proposition",
+          "line": 295,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "b29a430d36198a9cf602d9ccfc9862b6c35278e1ce275b221d841e650c6fcabc",
+          "file": "manuscript/tex/arxiv.tex",
+          "id": "cor:Wirtinger_rectangular",
+          "kind": "corollary",
+          "line": 300,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "6817b30c1b27d4005d9c94006403040fd00e82eb1097e292a5967380b4766fad",
+          "file": "manuscript/tex/arxiv.tex",
+          "id": "lem:tail_estimate",
+          "kind": "lemma",
+          "line": 424,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "fe40b0cd0e7a0525ad20aba7c692c37931fe860275f091c5fdd0bb7f8fdc8ae5",
+          "file": "manuscript/tex/arxiv.tex",
+          "id": "lem:ellipse_lattice_count",
+          "kind": "lemma",
+          "line": 462,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "ba3ab71e6312104fe943697fcd29f29ab228bf95eb8ac0ab183773792218037a",
+          "file": "manuscript/tex/arxiv.tex",
+          "id": "thm:Janssen_test",
+          "kind": "theorem",
+          "line": 524,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "38e7d44c8f0a23860fa27c68ad2d95bb9128396f8ae3e99d7804fd179ade488e",
+          "file": "manuscript/tex/arxiv.tex",
+          "id": "pro:Janssen_tail",
+          "kind": "proposition",
+          "line": 582,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "cdc85b937677a6f89755077dd7bca88fd79d5dba2d73983bd9486e8e2bcdd23a",
+          "file": "manuscript/tex/arxiv.tex",
+          "id": "pro:Janssen_main",
+          "kind": "proposition",
+          "line": 708,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "2d2be29ffedc2f051a9eba25330d39df5f49a598da0c696e287b57891254f918",
+          "file": "manuscript/tex/arxiv.tex",
+          "id": "thm:Wirtinger_test",
+          "kind": "theorem",
+          "line": 932,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "aec0f345bd88c660331d07ee3666e7805ae926d2b21e104e514c8a0f149f4103",
+          "file": "manuscript/tex/arxiv.tex",
+          "id": "claim:k_0_N_X",
+          "kind": "claim",
+          "line": 1007,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "9bb6d993621805e8deff988e5cf5ec2852be3fd5b3cde9828f4abc8688d9dbc7",
+          "file": "manuscript/tex/arxiv.tex",
+          "id": "claim:k_0_claim",
+          "kind": "claim",
+          "line": 1040,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "8f16fb3396e19e679e40fa5fb8a95706a765c063613c579d334883d7ccbea818",
+          "file": "manuscript/tex/arxiv.tex",
+          "id": "draft-0-1146",
+          "kind": "claim",
+          "line": 1146,
+          "nested_proof": false
+        }
+      ],
+      "edition": "2609.01296v1",
+      "longest_candidate_chain": 3,
+      "paper": "2609.01296",
+      "source_mappings": {
+        "manuscript/tex/arxiv.tex:1146": "draft-0-1146"
+      },
+      "unused_tex": 0
+    },
+    {
+      "archive_sha256": "4efae42fcf79c6bbb448416510c7449cce6fbc8e30e79ffdd0be83453a8fb500",
+      "candidate_dependencies": [
+        {
+          "claim": "lem:wp_coeff_bounds",
+          "prerequisite": "lem:wp_operator_bounds"
+        },
+        {
+          "claim": "prop:wp_linear_stability",
+          "prerequisite": "prop:appA_stability"
+        },
+        {
+          "claim": "prop:wp_linear_stability",
+          "prerequisite": "lem:wp_birth_bounds"
+        },
+        {
+          "claim": "prop:wp_linear_stability",
+          "prerequisite": "lem:wp_coeff_bounds"
+        },
+        {
+          "claim": "lem:wp_selfmap",
+          "prerequisite": "lem:wp_resource_bounds"
+        },
+        {
+          "claim": "lem:wp_contraction",
+          "prerequisite": "prop:wp_linear_stability"
+        },
+        {
+          "claim": "thm:wp_local",
+          "prerequisite": "lem:wp_selfmap"
+        },
+        {
+          "claim": "thm:wp_local",
+          "prerequisite": "lem:wp_contraction"
+        },
+        {
+          "claim": "thm:wp_local",
+          "prerequisite": "lem:wp_Linfty"
+        },
+        {
+          "claim": "thm:wp_global",
+          "prerequisite": "thm:wp_local"
+        },
+        {
+          "claim": "thm:wp_global",
+          "prerequisite": "lem:wp_L1"
+        },
+        {
+          "claim": "thm:wp_global",
+          "prerequisite": "lem:wp_Linfty"
+        },
+        {
+          "claim": "thm:wp_continuous_dependence",
+          "prerequisite": "thm:wp_local"
+        },
+        {
+          "claim": "thm:wp_continuous_dependence",
+          "prerequisite": "prop:appA_Linfty_stability"
+        },
+        {
+          "claim": "thm:r0_basic",
+          "prerequisite": "prop:r0_compact"
+        },
+        {
+          "claim": "prop:r0_local_threshold",
+          "prerequisite": "thm:r0_sign"
+        },
+        {
+          "claim": "thm:stationary_existence",
+          "prerequisite": "prop:r0_compact"
+        },
+        {
+          "claim": "thm:stationary_existence",
+          "prerequisite": "thm:r0_cont"
+        },
+        {
+          "claim": "prop:ocp_J_continuous",
+          "prerequisite": "thm:wp_continuous_dependence"
+        },
+        {
+          "claim": "thm:ocp_existence",
+          "prerequisite": "thm:wp_global"
+        },
+        {
+          "claim": "thm:ocp_existence",
+          "prerequisite": "prop:ocp_J_continuous"
+        },
+        {
+          "claim": "thm:ocp_existence",
+          "prerequisite": "lem:ocp_compact"
+        },
+        {
+          "claim": "prop:appA_stability",
+          "prerequisite": "prop:appA_adjoint"
+        }
+      ],
+      "category": "math.AP",
+      "claims": [
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "aabc95fa1f91f56cf60532f61da965bae863d529d442bc7bc7b4020e95d9b3b0",
+          "file": "manuscript/tex/1arxiv.tex",
+          "id": "lem:wp_operator_bounds",
+          "kind": "lemma",
+          "line": 684,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "8324bddb7dbbb3dedf4995d0911f3ab85bc5fe3ddb7602779a8cd82f6dcca7ab",
+          "file": "manuscript/tex/1arxiv.tex",
+          "id": "lem:wp_birth_bounds",
+          "kind": "lemma",
+          "line": 713,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "28e393b47681ea8a85954b052b6488a2d1f221d546c9114d7426734af8105121",
+          "file": "manuscript/tex/1arxiv.tex",
+          "id": "lem:wp_coeff_bounds",
+          "kind": "lemma",
+          "line": 740,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "8682cad4dc0a2546f3144147b3c93b7d53c4bdd3a4558513a89274da5cb3a906",
+          "file": "manuscript/tex/1arxiv.tex",
+          "id": "prop:wp_linear_package",
+          "kind": "proposition",
+          "line": 865,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "b08a58beca3f1a2664b80f22b9b57dc201608f8d14f808f8584fad104fd1e89d",
+          "file": "manuscript/tex/1arxiv.tex",
+          "id": "prop:wp_linear_stability",
+          "kind": "proposition",
+          "line": 935,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "b0c8f63cdd0d9c3332b8a8a9c49f1849c900b853342dbff0fd01b0576d9a8c8a",
+          "file": "manuscript/tex/1arxiv.tex",
+          "id": "lem:wp_resource_bounds",
+          "kind": "lemma",
+          "line": 991,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "5e6959fa72b38af88c9b22910ebd2e5330e3f41b33a413cede2e316239c65047",
+          "file": "manuscript/tex/1arxiv.tex",
+          "id": "lem:wp_selfmap",
+          "kind": "lemma",
+          "line": 1005,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "f24ecde0032ff7b0ed29e880582c620ca67cdd713ac713ca28043b2bedbf020e",
+          "file": "manuscript/tex/1arxiv.tex",
+          "id": "lem:wp_contraction",
+          "kind": "lemma",
+          "line": 1022,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "1730f5053629fe21665cb44784c832bbf48c4765005aa0f563ea10288504e1c0",
+          "file": "manuscript/tex/1arxiv.tex",
+          "id": "thm:wp_local",
+          "kind": "theorem",
+          "line": 1046,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "39ee5051b6647bd57857aae29f35b38136ab991b1e7b561112e4c8b1c474a30e",
+          "file": "manuscript/tex/1arxiv.tex",
+          "id": "lem:wp_L1",
+          "kind": "lemma",
+          "line": 1091,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "135bf94e8940bd416d70a14423825cf73f0363c924208f8c9f1c57c4fb14952e",
+          "file": "manuscript/tex/1arxiv.tex",
+          "id": "lem:wp_Rbound",
+          "kind": "lemma",
+          "line": 1114,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "3ce6d9d76b63c3363432096cb114769f3fedc36ba5b3564f95494232cdeb0f1c",
+          "file": "manuscript/tex/1arxiv.tex",
+          "id": "lem:wp_Linfty",
+          "kind": "lemma",
+          "line": 1118,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "a3895dccbae432689ee4e1d39c4387fc3f9b80d8a2183430ccdb3592982e87d1",
+          "file": "manuscript/tex/1arxiv.tex",
+          "id": "thm:wp_global",
+          "kind": "theorem",
+          "line": 1147,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "f6e62eed685ca53d6c674610de0d932cfb417ac3ba03028c15506ab5071d9607",
+          "file": "manuscript/tex/1arxiv.tex",
+          "id": "thm:wp_continuous_dependence",
+          "kind": "theorem",
+          "line": 1169,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "fad0e311ef659735e77e5bf158ad9f9015ff44f081f64c167f876c471bc05219",
+          "file": "manuscript/tex/1arxiv.tex",
+          "id": "prop:r0_compact",
+          "kind": "proposition",
+          "line": 1299,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "3f623498318d705227c932637a49d6babf118704ff691863724ea4aa4d333ffd",
+          "file": "manuscript/tex/1arxiv.tex",
+          "id": "thm:r0_basic",
+          "kind": "theorem",
+          "line": 1321,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "6b31bafc63949a181bcd6fdd28e92f66eb0460d2bdbce3cdd484f4d36850e0c7",
+          "file": "manuscript/tex/1arxiv.tex",
+          "id": "thm:r0_cont",
+          "kind": "theorem",
+          "line": 1353,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "e58c9c63fdaf97980ba829b04e45c1c036088b06291626b6c90eb5da51c1f5e1",
+          "file": "manuscript/tex/1arxiv.tex",
+          "id": "thm:r0_sign",
+          "kind": "theorem",
+          "line": 1412,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "11fae9dd9f1cb97728039ab08546e9095785ba847229b1745fd2a5b6ed583b67",
+          "file": "manuscript/tex/1arxiv.tex",
+          "id": "prop:r0_local_threshold",
+          "kind": "proposition",
+          "line": 1434,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "82b034a2402143d9b7619c5a596e4e1ceb75c78436bb9a962fea2a01b58c6731",
+          "file": "manuscript/tex/1arxiv.tex",
+          "id": "thm:stationary_existence",
+          "kind": "theorem",
+          "line": 1515,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "0119e7dd0b2246e7e0ba97d2944fd24c8be7dbb938c5cea5c58dad33e1289217",
+          "file": "manuscript/tex/1arxiv.tex",
+          "id": "lem:ocp_compact",
+          "kind": "lemma",
+          "line": 1577,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "13d6e152b88178b9f66fd8e6140de48edab1919039296efc1654fe7d864b0e4b",
+          "file": "manuscript/tex/1arxiv.tex",
+          "id": "prop:ocp_J_continuous",
+          "kind": "proposition",
+          "line": 1586,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "b3dd310bb5b3ff8e974518f323180bc211b1bd81b8f5a9113149c086f1471e99",
+          "file": "manuscript/tex/1arxiv.tex",
+          "id": "thm:ocp_existence",
+          "kind": "theorem",
+          "line": 1598,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "fe0d93eb234f30419611321b2334f8c0fe8031e74caabb7b2fd07f20513809d1",
+          "file": "manuscript/tex/1arxiv.tex",
+          "id": "prop:appA_representation",
+          "kind": "proposition",
+          "line": 1692,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "c4ed8ed0a82e582c21711909f71e7f4d0ec99103163189d523ca82cbe49c96bf",
+          "file": "manuscript/tex/1arxiv.tex",
+          "id": "prop:appA_adjoint",
+          "kind": "proposition",
+          "line": 1714,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "71de3c44b6eec35e59a9f40d9c3a5201283f51534373b6b96d2aec4eca6f86e3",
+          "file": "manuscript/tex/1arxiv.tex",
+          "id": "prop:appA_stability",
+          "kind": "proposition",
+          "line": 1752,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "b4928dd5920c7ca7feff98a896fbbbd1bd29ab799ea84286fc888ea812dfb004",
+          "file": "manuscript/tex/1arxiv.tex",
+          "id": "prop:appA_Linfty_stability",
+          "kind": "proposition",
+          "line": 1843,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "3f81b59635fa282af5abf348857ec3b77be3ade7b0b0572377c9fa408da907d9",
+          "file": "manuscript/tex/1arxiv.tex",
+          "id": "prop:appD_verify",
+          "kind": "proposition",
+          "line": 1936,
+          "nested_proof": false
+        }
+      ],
+      "edition": "2609.00735v1",
+      "longest_candidate_chain": 8,
+      "paper": "2609.00735",
+      "source_mappings": {},
+      "unused_tex": 0
+    },
+    {
+      "archive_sha256": "5a2ee28740c697cb9f1dbb2792ad7e2b78af239abd073e9fca0381f130883b37",
+      "candidate_dependencies": [
+        {
+          "claim": "prop:mean-field-limit",
+          "prerequisite": "lem:one-column-drift-bound"
+        },
+        {
+          "claim": "cor:threshold-upper",
+          "prerequisite": "prop:mean-field-limit"
+        },
+        {
+          "claim": "cor:threshold-upper",
+          "prerequisite": "lem:brownian-projection"
+        },
+        {
+          "claim": "prop:conditional-coupling",
+          "prerequisite": "lem:one-column-steering"
+        },
+        {
+          "claim": "prop:finite-transfer",
+          "prerequisite": "prop:conditional-coupling"
+        },
+        {
+          "claim": "prop:finite-transfer",
+          "prerequisite": "lem:euler-follmer"
+        },
+        {
+          "claim": "prop:achievability",
+          "prerequisite": "lem:strict-slack"
+        },
+        {
+          "claim": "prop:achievability",
+          "prerequisite": "prop:finite-observation-approximation"
+        },
+        {
+          "claim": "prop:achievability",
+          "prerequisite": "prop:finite-transfer"
+        },
+        {
+          "claim": "thm:weighted-recursion",
+          "prerequisite": "lem:entropic-identity"
+        },
+        {
+          "claim": "prop:zero-lower",
+          "prerequisite": "lem:weighted-lower-bound"
+        },
+        {
+          "claim": "prop:zero-lower",
+          "prerequisite": "thm:weighted-recursion"
+        },
+        {
+          "claim": "prop:zero-lower",
+          "prerequisite": "lem:weighted-certificate"
+        },
+        {
+          "claim": "prop:zero-upper",
+          "prerequisite": "lem:certified-profile"
+        },
+        {
+          "claim": "prop:large-margin",
+          "prerequisite": "lem:elementary-E-bounds"
+        },
+        {
+          "claim": "prop:large-margin",
+          "prerequisite": "lem:estar-lipschitz"
+        },
+        {
+          "claim": "prop:large-margin",
+          "prerequisite": "thm:main"
+        },
+        {
+          "claim": "prop:large-negative-upper",
+          "prerequisite": "lem:localized-follmer"
+        },
+        {
+          "claim": "prop:large-negative-lower",
+          "prerequisite": "lem:large-negative-bivariate"
+        },
+        {
+          "claim": "lem:coupling-filtration",
+          "prerequisite": "lem:one-column-steering"
+        },
+        {
+          "claim": "lem:coupling-one-step",
+          "prerequisite": "lem:one-column-steering"
+        },
+        {
+          "claim": "lem:state-box",
+          "prerequisite": "lem:follmer-derivative-bounds"
+        },
+        {
+          "claim": "lem:feedback-evaluation",
+          "prerequisite": "lem:state-box"
+        },
+        {
+          "claim": "lem:repair-rounding",
+          "prerequisite": "lem:follmer-derivative-bounds"
+        },
+        {
+          "claim": "prop:upper-certificate-soundness",
+          "prerequisite": "lem:certified-profile"
+        },
+        {
+          "claim": "prop:upper-certificate-soundness",
+          "prerequisite": "prop:zero-upper"
+        },
+        {
+          "claim": "prop:lower-certificate-soundness",
+          "prerequisite": "lem:heat-curvature"
+        },
+        {
+          "claim": "prop:lower-certificate-soundness",
+          "prerequisite": "lem:weighted-lower-bound"
+        },
+        {
+          "claim": "prop:lower-certificate-soundness",
+          "prerequisite": "thm:weighted-recursion"
+        }
+      ],
+      "category": "cs.DS",
+      "claims": [
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "bbf7bde386b3622987c45b00321b4c2fd6a1bafd938dc9820108bfec29b69840",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "thm:main",
+          "kind": "theorem",
+          "line": 158,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "2e8d22f464b71e1a4d2311ced49ff39e2574cd3593ffa19abbe45d2c0e915d65",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "thm:zero",
+          "kind": "theorem",
+          "line": 192,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "7701a577ca622f0bba84d04bdb06784fc28a72b1fffff44028a19290d124e471",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "lem:elementary-E-bounds",
+          "kind": "lemma",
+          "line": 398,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "6f2024d4fbb2e72d8021d81865a01a6e051cf92c2c414ebb83e3e55c375ea3c2",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "lem:one-column-drift-bound",
+          "kind": "lemma",
+          "line": 504,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "9e75c2880e438342c215e6443f74132db33dffbcbbefce28ba2365a6b0c1d74f",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "lem:one-column-steering",
+          "kind": "lemma",
+          "line": 545,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "b7ab2ef38e0cf12290bdb9d1326bf4055a3c8d447ea46268bd3748a7717858d3",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "prop:mean-field-limit",
+          "kind": "proposition",
+          "line": 677,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "7b88e730163b534373a277fac5df953e98d0ed0c20238006383f4c7da6a4a033",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "lem:brownian-projection",
+          "kind": "lemma",
+          "line": 735,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "437fb92720d589a9cd3c613493449e6155620230ee5331efce8b75ba80443f76",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "cor:threshold-upper",
+          "kind": "corollary",
+          "line": 792,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "bc65c3638c5d9c98bdf2585e12579e52abc481febaf591ba5b1c642d9f7e0457",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "lem:strict-slack",
+          "kind": "lemma",
+          "line": 833,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "161a450e70bc57f94f720d0e948b66be4055f9ac373ef265042bc15ec8245e06",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "prop:finite-observation-approximation",
+          "kind": "proposition",
+          "line": 887,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "dbe7977e6c36fcbb1666d84fd1c21962f8c3c1fe36585efcf6d20ce8ac8e5c31",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "lem:euler-follmer",
+          "kind": "lemma",
+          "line": 949,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "acfa812a8445cff25e20977b30b49bfcc0e010d01c43b37322e8a6a526f5a6f8",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "prop:conditional-coupling",
+          "kind": "proposition",
+          "line": 1065,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "1f0e38c181ca3b990863f008a5a2b423a9ee1e848d35b62e0f821d76af3445ca",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "prop:finite-transfer",
+          "kind": "proposition",
+          "line": 1107,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "991a745a0cbc657afcdcdec182c354e19423951b087c164ffcafe407236d2933",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "prop:achievability",
+          "kind": "proposition",
+          "line": 1269,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "e6778873038c982f7e98ef8806e1d631f376cb298bbb4b0eafd11f56d5f3208c",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "lem:weighted-lower-bound",
+          "kind": "lemma",
+          "line": 1324,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "5dfd1f0e9597bc9b90b6c394a7d8de36cb26770d398a20e5cd5adf36dc25028b",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "lem:entropic-identity",
+          "kind": "lemma",
+          "line": 1347,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "ebc0211bf24df4ed5d7a568d2a34979c234f48d7bd89c87abb25553924717f69",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "thm:weighted-recursion",
+          "kind": "theorem",
+          "line": 1445,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "4e99de552e5d6c3f530e1d8875e86541f8d01a1ee5277bf1023d77a068a593e8",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "lem:hjb-monotone-envelopes",
+          "kind": "lemma",
+          "line": 1509,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "f9b767802a0e1948e8779080bec2ab2db9ee2c95ac13ebf643330b0b1306c672",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "lem:weighted-certificate",
+          "kind": "lemma",
+          "line": 1531,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "88ab560e247da50773c7d44f9620121b12214143a0298b657d5693d68c2dac70",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "prop:zero-lower",
+          "kind": "proposition",
+          "line": 1550,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "6aa78bc2711bc838601c92524ad222e24d8b24b7b2aac42762dd7c87078f7d79",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "lem:certified-profile",
+          "kind": "lemma",
+          "line": 1566,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "1d2e2fd1b225ebe9fc1a91c46f5704784c816e7b5474aaff40d739297f0048cb",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "prop:zero-upper",
+          "kind": "proposition",
+          "line": 1662,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "6ccbc9ddc05f73f139e177cdc399d468f933d20e7b0220a504b643a7946c212b",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "lem:estar-lipschitz",
+          "kind": "lemma",
+          "line": 1919,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "47f37b87e44ed2402da5479083bebf11ca4604d2e2874f720cc65f851e9dba85",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "prop:large-margin",
+          "kind": "proposition",
+          "line": 1939,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "c0942854e1e8f740a8147442882373d43abb17a8b016116fe9226d743d2454ae",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "thm:large-negative",
+          "kind": "theorem",
+          "line": 2030,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "0b2e9d08679d04bc8395e8cef1dad1534e6cf8ea25d583c0209f8e3656c1a0ed",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "prop:large-negative-upper",
+          "kind": "proposition",
+          "line": 2055,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "07bc18f6c6be8e599f3623dc83fdabb36c15a7a12987d235e18a3955c9b866b6",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "lem:large-negative-bivariate",
+          "kind": "lemma",
+          "line": 2143,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "9efa9f799bc3e5615bd748e909f5f3090dc727e6b103b337b5e14053d01d62b2",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "prop:large-negative-lower",
+          "kind": "proposition",
+          "line": 2297,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "d621c3df2a6f8681bfc4999144a562056ca759416cf9d05abfef4fd0db6c7600",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "lem:coupling-filtration",
+          "kind": "lemma",
+          "line": 2653,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "d7f9f453a9747cd0f752c982664a18fa7b7e8a7ee587778a1ac2ea15c7d5b899",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "lem:coupling-one-step",
+          "kind": "lemma",
+          "line": 2708,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "4740b0110c967d5e3bb4bb171447ae875cc2808a6e2df00cc6abbbce5defdd95",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "lem:localized-follmer",
+          "kind": "lemma",
+          "line": 2993,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "a69c81abf86efaf50954dad7593dd70b6418b7be3f08bf569858f5d892b7786b",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "lem:compact-follmer",
+          "kind": "lemma",
+          "line": 3175,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "ab34b6a19005a4fd46e1cc1c26bc8351d0d4cac2c244b85cb2c09c3cac044831",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "lem:follmer-derivative-bounds",
+          "kind": "lemma",
+          "line": 3330,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "e4ff7705b013afb941e613721543b332fa09807ab7d086a5878bfef035e5d964",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "lem:dissipative-recursion",
+          "kind": "lemma",
+          "line": 3405,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "b983833fc4110ecb03427e4bdf2b3733de572486300be1a69902205300a77301",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "thm:finite-precision",
+          "kind": "theorem",
+          "line": 3691,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "2c79aae3c355a10a0593a0f702879ce652c1748765fa16b4878cb6a4848f808c",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "lem:state-box",
+          "kind": "lemma",
+          "line": 3799,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "eaf3639a7c6878f1e113e0968ed88b520b0ff94feef4648ed7ddd906de12003e",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "lem:feedback-evaluation",
+          "kind": "lemma",
+          "line": 3842,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "d6131a355adaa12b9375c0a6ba19a653acb62f131ee88c20d2ca2b47386a8dbc",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "lem:switching-ambiguity",
+          "kind": "lemma",
+          "line": 3870,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "f5f15888246aac2a63ed0915b8a17bf646540afefaa25eaf8f086cb42ae60ab6",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "lem:first-stage-rounding",
+          "kind": "lemma",
+          "line": 3903,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "3ebb01517666a6f30946ed5fbb0245979b021dde6c7e53a2c5cab77c1b9d1fba",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "lem:repair-rounding",
+          "kind": "lemma",
+          "line": 3933,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "9d4b9f428eff2ffd6d429bce586f7a98e70330f2ded5a11f93df896ca2c8d21a",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "prop:upper-certificate-soundness",
+          "kind": "proposition",
+          "line": 4192,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "d259e05bf34cae15ed247dc2f52e0a85ef050fc47e82fdc88c430aa72ceaf6a4",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "lem:heat-curvature",
+          "kind": "lemma",
+          "line": 4225,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "2b7413af947f886719090d367413d0ce79ed75b821d1a68aa6abbd4735b4c75f",
+          "file": "manuscript/tex/v8__4_.tex",
+          "id": "prop:lower-certificate-soundness",
+          "kind": "proposition",
+          "line": 4338,
+          "nested_proof": false
+        }
+      ],
+      "edition": "2609.02124v1",
+      "longest_candidate_chain": 4,
+      "paper": "2609.02124",
+      "source_mappings": {},
+      "unused_tex": 0
+    },
+    {
+      "archive_sha256": "5b6e8c4e5f48e050b122e7978b3a5e212e69c8bb34b02e6f73bcd2acd46e8c73",
+      "candidate_dependencies": [
+        {
+          "claim": "lem:sampler-identity",
+          "prerequisite": "lem:path-law"
+        },
+        {
+          "claim": "thm:sampler-correct",
+          "prerequisite": "lem:block_empirical_loss_lipschitz"
+        },
+        {
+          "claim": "thm:sampler-correct",
+          "prerequisite": "lem:sampler-identity"
+        },
+        {
+          "claim": "cor:sampler-free-energy",
+          "prerequisite": "thm:sampler-correct"
+        },
+        {
+          "claim": "cor:sampler-free-energy",
+          "prerequisite": "thm:main-slt"
+        },
+        {
+          "claim": "thm:universal-aware",
+          "prerequisite": "thm:sampler-correct"
+        },
+        {
+          "claim": "thm:universal-aware",
+          "prerequisite": "thm:dominance"
+        },
+        {
+          "claim": "thm:universal-aware",
+          "prerequisite": "thm:main-slt"
+        }
+      ],
+      "category": "cs.IT",
+      "claims": [
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "83eaa0308824d3c52fe693a3b98b3ce29ade83ee783489e5fcecfc8363ef5240",
+          "file": "manuscript/tex/main.tex",
+          "id": "lem:block_empirical_loss_lipschitz",
+          "kind": "lemma",
+          "line": 372,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "ea2b839d1a838d3592ff4e9e12ea9f6019b9b7baafc79bacb0354ee1e4095da0",
+          "file": "manuscript/tex/main.tex",
+          "id": "lem:path-law",
+          "kind": "lemma",
+          "line": 591,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "f1051866741d88c06a397f7ec5e2cd3a118f71e5cf71308147323583bd39970c",
+          "file": "manuscript/tex/main.tex",
+          "id": "lem:sampler-identity",
+          "kind": "lemma",
+          "line": 618,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "8a812ab40bfe37f67973658aef9da3eef67cccc0975892ba95f538380b4da0f9",
+          "file": "manuscript/tex/main.tex",
+          "id": "thm:sampler-correct",
+          "kind": "theorem",
+          "line": 668,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "12d7f863cd2adbf2ceb435589c4abadd42e58205b0cc3bc0feec2a66c4de0f79",
+          "file": "manuscript/tex/main.tex",
+          "id": "cor:sampler-free-energy",
+          "kind": "corollary",
+          "line": 699,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "9c220655b3afb99895a4e2b567c128a1bd837333e0504820cab7edb44a7d144d",
+          "file": "manuscript/tex/main.tex",
+          "id": "thm:universal-aware",
+          "kind": "theorem",
+          "line": 716,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "a87b661e045ddbc6e4d372e27709ab1edbe01ddca5f1c79ff61c25ba569e3802",
+          "file": "manuscript/tex/main.tex",
+          "id": "thm:dominance",
+          "kind": "theorem",
+          "line": 978,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "ce306c80d3669940eefdd106f3087eb62e1e4cbe3378835ce321e146aa3b4d36",
+          "file": "manuscript/tex/main.tex",
+          "id": "thm:main-slt",
+          "kind": "theorem",
+          "line": 1172,
+          "nested_proof": false
+        }
+      ],
+      "edition": "2609.01666v1",
+      "longest_candidate_chain": 4,
+      "paper": "2609.01666",
+      "source_mappings": {},
+      "unused_tex": 0
+    },
+    {
+      "archive_sha256": "88a905eb3ed1e9681d4b10076cea1da28af9b90c6ca2290c845672e21a1ed49e",
+      "candidate_dependencies": [
+        {
+          "claim": "thm:L-closure-hered",
+          "prerequisite": "lemma:face-decomposition"
+        },
+        {
+          "claim": "lemma:ls-family",
+          "prerequisite": "lemma:ls-first-strengthen"
+        },
+        {
+          "claim": "cor3",
+          "prerequisite": "lemma:ls-family"
+        },
+        {
+          "claim": "cor3",
+          "prerequisite": "lemma:ls-psd-strengthen"
+        },
+        {
+          "claim": "cor:ls-hered",
+          "prerequisite": "thm:L-closure-hered"
+        },
+        {
+          "claim": "cor:ls-hered",
+          "prerequisite": "cor3"
+        },
+        {
+          "claim": "lemma:sa-strengthen",
+          "prerequisite": "lemma:bodur-3.9"
+        },
+        {
+          "claim": "lemma:sa-as-L",
+          "prerequisite": "lemma:sa-strengthen"
+        },
+        {
+          "claim": "cor:sa-hered",
+          "prerequisite": "lemma:sa-order-r"
+        },
+        {
+          "claim": "cor:sa-hered",
+          "prerequisite": "thm:L-closure-hered"
+        },
+        {
+          "claim": "cor:sa-hered",
+          "prerequisite": "lemma:sa-as-L"
+        },
+        {
+          "claim": "lemma:lasserre-psd-strengthen",
+          "prerequisite": "lemma:ls-psd-strengthen"
+        },
+        {
+          "claim": "cor:lasserre-hered",
+          "prerequisite": "cor:sa-hered"
+        },
+        {
+          "claim": "cor:lasserre-hered",
+          "prerequisite": "thm:L-closure-hered"
+        },
+        {
+          "claim": "cor:lasserre-hered",
+          "prerequisite": "lemma:lasserre-face-redundancy"
+        },
+        {
+          "claim": "lemma:lifting-taxonomy",
+          "prerequisite": "lemma:basis-correspondence"
+        },
+        {
+          "claim": "lemma:dantzig-compatible",
+          "prerequisite": "lemma:basis-correspondence"
+        },
+        {
+          "claim": "lemma:dantzig-compatible",
+          "prerequisite": "lemma:basis-extension"
+        },
+        {
+          "claim": "cor:dantzig-hered",
+          "prerequisite": "lemma:dantzig-compatible"
+        },
+        {
+          "claim": "cor:dantzig-hered",
+          "prerequisite": "thm:corner-cut-hered"
+        }
+      ],
+      "category": "math.OC",
+      "claims": [
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "94a9e6d389c2667f7c29ad824991dd83bd47f28218d9f2280b488b8838e1490c",
+          "file": "manuscript/tex/main.tex",
+          "id": "lemma:face-decomposition",
+          "kind": "lemma",
+          "line": 159,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "174be6dbe3c5c7a374e981bfa696fb969cd4df29daef8f656cd1302367facece",
+          "file": "manuscript/tex/main.tex",
+          "id": "thm:L-closure-hered",
+          "kind": "theorem",
+          "line": 167,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "813d2f0e21223b0abe751b30f7f06d0e30c2a3a6841d4a6bf452c31a09acc7fb",
+          "file": "manuscript/tex/main.tex",
+          "id": "cor:split-hered",
+          "kind": "corollary",
+          "line": 230,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "0df829a814af2cf1a1698579840efa7ab33e55c187b10b7953623b6258b9a04b",
+          "file": "manuscript/tex/main.tex",
+          "id": "cor:lp-hered",
+          "kind": "corollary",
+          "line": 266,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "bd3f8009538091ab0a98a79b127dcc2ba6d621c1fc7016b80992dfb363b2a944",
+          "file": "manuscript/tex/main.tex",
+          "id": "lemma:ls-first-strengthen",
+          "kind": "lemma",
+          "line": 315,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "60263004ea3e3843847dd94a8160e6aaff56472b734a8b5f2007b5c9c1172f37",
+          "file": "manuscript/tex/main.tex",
+          "id": "lemma:ls-family",
+          "kind": "lemma",
+          "line": 350,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "ffbcdb27f7e6eef20586eaac78c6d016df6f49d28ca4ff34e6c797b0fff761c4",
+          "file": "manuscript/tex/main.tex",
+          "id": "lemma:ls-psd-strengthen",
+          "kind": "lemma",
+          "line": 379,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "ddad14e9ebcf36726130c6116f7603ea9a3d21481f4c1bdcc0e568fb571ea281",
+          "file": "manuscript/tex/main.tex",
+          "id": "cor3",
+          "kind": "corollary",
+          "line": 403,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "6f3a2b458b2f0182e93f60010705786e3fc2e60ccedfaad1869e0c0f1d42101e",
+          "file": "manuscript/tex/main.tex",
+          "id": "cor:ls-hered",
+          "kind": "corollary",
+          "line": 424,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "4b37d195280e05546df275657b8ab87c7c0d21f02a5482df81072fc6e29c1039",
+          "file": "manuscript/tex/main.tex",
+          "id": "lemma:sa-order-r",
+          "kind": "lemma",
+          "line": 497,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "4330007624fca6cb2454caab9c3211b401689df251195f69b0a434d51dc5cf77",
+          "file": "manuscript/tex/main.tex",
+          "id": "lemma:bodur-3.9",
+          "kind": "lemma",
+          "line": 508,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "f13ba69c3006e359103d603ef0d4880bf8def05316aabf14b5cc6b62c10abe94",
+          "file": "manuscript/tex/main.tex",
+          "id": "lemma:sa-strengthen",
+          "kind": "lemma",
+          "line": 521,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "24d60a424e5f691869d57e872740c77d801abe36b7103cbc5401b8bc3c15ef03",
+          "file": "manuscript/tex/main.tex",
+          "id": "lemma:sa-as-L",
+          "kind": "lemma",
+          "line": 540,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "7743c2c76f815168ad9c91775de7d635e77f200cc8c7ed6384362983adddcb81",
+          "file": "manuscript/tex/main.tex",
+          "id": "cor:sa-hered",
+          "kind": "corollary",
+          "line": 552,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "4d797b6bd1967997bb2e1eabf2900bba33fac4e6297bfc5725ae57787e3f511f",
+          "file": "manuscript/tex/main.tex",
+          "id": "lemma:lasserre-psd-strengthen",
+          "kind": "lemma",
+          "line": 621,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "3c30169867b55bd8aa2b7d3919f935f40e9797bd54f3c6f07487f98af0d54653",
+          "file": "manuscript/tex/main.tex",
+          "id": "lemma:lasserre-face-redundancy",
+          "kind": "lemma",
+          "line": 638,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "889382ea63d7eeefff3da82b9ea9f5f588a89a8d80615959fb50cb3d5291c58c",
+          "file": "manuscript/tex/main.tex",
+          "id": "cor:lasserre-hered",
+          "kind": "corollary",
+          "line": 654,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "be3ad5aab1526d6e7644e5e5ba623602ed0c9f1ecf129902d2e7004add65e7c1",
+          "file": "manuscript/tex/main.tex",
+          "id": "lemma:corner-valid",
+          "kind": "lemma",
+          "line": 893,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "3c83c08ee95b7448bb5a0cda77746093ec6c83565820dfda988dacf74ad06ad9",
+          "file": "manuscript/tex/main.tex",
+          "id": "lemma:A_F-rank",
+          "kind": "lemma",
+          "line": 902,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "a543b1bae656bce0e149798e8e5a20a87b3de7e385b1f9043a0c2b8bb8927fc4",
+          "file": "manuscript/tex/main.tex",
+          "id": "lemma:basis-correspondence",
+          "kind": "lemma",
+          "line": 919,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "dad086700230198c7068aed13c9806c049e67fa670164fcf9a483e8ce6df1e11",
+          "file": "manuscript/tex/main.tex",
+          "id": "lemma:basis-extension",
+          "kind": "lemma",
+          "line": 937,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "dcb838d302c24377eef8f066b1b360bb9cfdf498a2bb6cc96332d39d4fd90f0f",
+          "file": "manuscript/tex/main.tex",
+          "id": "thm:corner-cut-hered",
+          "kind": "theorem",
+          "line": 968,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "ea2df9fb48f0bee8b5491adc0e07c6186d5f96f20fd4f0a0538b3408c6586217",
+          "file": "manuscript/tex/main.tex",
+          "id": "lemma:lifting-taxonomy",
+          "kind": "lemma",
+          "line": 999,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "1ef1ae2c61d62e1d686041468d5b6bb7fbf335458c1e9a7e36e6d957cc3753ff",
+          "file": "manuscript/tex/main.tex",
+          "id": "lemma:dantzig-compatible",
+          "kind": "lemma",
+          "line": 1060,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "5e92ee75998707863f6782a30aac9f93b527ecdebe82357b827e392c9f86402b",
+          "file": "manuscript/tex/main.tex",
+          "id": "cor:dantzig-hered",
+          "kind": "corollary",
+          "line": 1068,
+          "nested_proof": false
+        }
+      ],
+      "edition": "2609.02038v1",
+      "longest_candidate_chain": 5,
+      "paper": "2609.02038",
+      "source_mappings": {},
+      "unused_tex": 0
+    },
+    {
+      "archive_sha256": "dae2d42f1536b7b17f888628b5b94dd4b4fe8ca9fe7515b4794afe33b030753f",
+      "category": "eess.SY",
+      "edition": "2609.05029v1",
+      "error": "No theorem environments recognized",
+      "paper": "2609.05029"
+    },
+    {
+      "archive_sha256": "69155e60aa113bf5d7a5f09f65ab025bd5b81dced4f7e18a81eb11474dee4c4b",
+      "candidate_dependencies": [],
+      "category": "cs.NI",
+      "claims": [
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "a6b8d36e3677c4f40f88f07d14b308446fb139ae7f4e3b0d8191d0490c4987c7",
+          "file": "manuscript/tex/main.tex",
+          "id": "draft-0-377",
+          "kind": "theorem",
+          "line": 377,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "a2e8e08e5da7585556793ed8dcc2ff1f1f67e50349efc83e0a32fc8e2cc6f88f",
+          "file": "manuscript/tex/main.tex",
+          "id": "draft-0-405",
+          "kind": "theorem",
+          "line": 405,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "57338d4ac99d94a26df59a493b4759c6ffc1243ce156e7daac4e8aae8f090341",
+          "file": "manuscript/tex/main.tex",
+          "id": "draft-0-417",
+          "kind": "lemma",
+          "line": 417,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "07d33803a546e5d229a1a8875b3972f7f87828fd01795e541718ee686d125f9c",
+          "file": "manuscript/tex/main.tex",
+          "id": "draft-0-429",
+          "kind": "lemma",
+          "line": 429,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "cf555cbee5ee6384d5dc34fe6359e56d363f74c0309a1f79d2309bea82fc88b6",
+          "file": "manuscript/tex/main.tex",
+          "id": "draft-0-459",
+          "kind": "corollary",
+          "line": 459,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "d15019faee015ddcbae5728d9c4c9b6d410b5362cfb9fb6a81564129328a533a",
+          "file": "manuscript/tex/main.tex",
+          "id": "draft-0-480",
+          "kind": "theorem",
+          "line": 480,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "55d6a2103d49d11ef9d03650f548e4faf2b7c126ed1dc60d231b7605d8fa4201",
+          "file": "manuscript/tex/main.tex",
+          "id": "draft-0-516",
+          "kind": "theorem",
+          "line": 516,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "bb17ff46d8264affd6af4818a5e403c2e1e1f7e45413317d645c7bed5f4f1054",
+          "file": "manuscript/tex/main.tex",
+          "id": "draft-0-557",
+          "kind": "lemma",
+          "line": 557,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "c475ce629275a5609bac919397bc3ef62d50cef181e43203a9a0dbbd9b50a069",
+          "file": "manuscript/tex/main.tex",
+          "id": "draft-0-576",
+          "kind": "lemma",
+          "line": 576,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "b6f067a374979ab19e5bbed0d8d1631f39b89291f7e7597e10b52f393d4b9eba",
+          "file": "manuscript/tex/main.tex",
+          "id": "draft-0-604",
+          "kind": "theorem",
+          "line": 604,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "a8a8aeb1e2644d6b370b6fb2ffa215e0abdaa0ef74c51b0e3636886fd6029b58",
+          "file": "manuscript/tex/main.tex",
+          "id": "draft-0-651",
+          "kind": "theorem",
+          "line": 651,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "8c8757d0496d778dfdb8fe6d730653696357230dee47944ccb3f26efdee0e797",
+          "file": "manuscript/tex/main.tex",
+          "id": "draft-0-687",
+          "kind": "lemma",
+          "line": 687,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "ad74dc1b73b637fa1d1b5fe336830b4d36d7ff23a4038044069a042646682854",
+          "file": "manuscript/tex/main.tex",
+          "id": "draft-0-703",
+          "kind": "lemma",
+          "line": 703,
+          "nested_proof": false
+        }
+      ],
+      "edition": "2609.02536v1",
+      "longest_candidate_chain": 1,
+      "paper": "2609.02536",
+      "source_mappings": {
+        "manuscript/tex/main.tex:377": "draft-0-377",
+        "manuscript/tex/main.tex:405": "draft-0-405",
+        "manuscript/tex/main.tex:417": "draft-0-417",
+        "manuscript/tex/main.tex:429": "draft-0-429",
+        "manuscript/tex/main.tex:459": "draft-0-459",
+        "manuscript/tex/main.tex:480": "draft-0-480",
+        "manuscript/tex/main.tex:516": "draft-0-516",
+        "manuscript/tex/main.tex:557": "draft-0-557",
+        "manuscript/tex/main.tex:576": "draft-0-576",
+        "manuscript/tex/main.tex:604": "draft-0-604",
+        "manuscript/tex/main.tex:651": "draft-0-651",
+        "manuscript/tex/main.tex:687": "draft-0-687",
+        "manuscript/tex/main.tex:703": "draft-0-703"
+      },
+      "unused_tex": 0
+    },
+    {
+      "archive_sha256": "fbb783c73806e735cbab0c0265ee70dffc88c3f31e590e54b05011b1ddc4738f",
+      "candidate_dependencies": [
+        {
+          "claim": "cor:stability_multidim_segmented",
+          "prerequisite": "thm:segmented-vandermonde"
+        },
+        {
+          "claim": "cor:stability_multidim_segmented",
+          "prerequisite": "lem:stability_ghm_music"
+        },
+        {
+          "claim": "lem:localization",
+          "prerequisite": "prop:decomposition"
+        },
+        {
+          "claim": "lem:localization",
+          "prerequisite": "thm:well_separated_segmented"
+        },
+        {
+          "claim": "lem:localization",
+          "prerequisite": "lem:interpolation_via_svd"
+        },
+        {
+          "claim": "lem:neighborset_segmented",
+          "prerequisite": "lem:freq_quantization"
+        }
+      ],
+      "category": "eess.SP",
+      "claims": [
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "19e53bf3d5e7f60e49e987c34318959584c9ff437e7681fa47f4a8e6ec297f95",
+          "file": "manuscript/tex/main.tex",
+          "id": "lem:uniform-Vandermonde",
+          "kind": "lemma",
+          "line": 1043,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "d1a6db76096f83bf055a5c1a9a2d9ba8f08dc7112b6069ce5f2f8fb60c897eac",
+          "file": "manuscript/tex/main.tex",
+          "id": "thm:segmented-vandermonde",
+          "kind": "theorem",
+          "line": 1352,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "2d1ed02f9286daf90c48a2bb680661cd86c0a3984683825d20dd8348a50def19",
+          "file": "manuscript/tex/main.tex",
+          "id": "thm:resolutionrandghmnumber1",
+          "kind": "theorem",
+          "line": 1558,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "189d396e5a4c894c9b965c30c0a2c92454c49334e2844a19c87860b625512893",
+          "file": "manuscript/tex/main.tex",
+          "id": "thm:nonuniform_vdm_scaling",
+          "kind": "theorem",
+          "line": 1580,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "7bf14964bf1bfefe1ec8f5b5d36d45309c3b212776da16b4d48c1caffdc365ac",
+          "file": "manuscript/tex/main.tex",
+          "id": "lem:stability_ghm_music",
+          "kind": "lemma",
+          "line": 1951,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "60d08ad12e649609f3ab1ddd89e5f544b1aa41d7172a237975415bec54ff0e49",
+          "file": "manuscript/tex/main.tex",
+          "id": "cor:stability_multidim_segmented",
+          "kind": "corollary",
+          "line": 1967,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "a7f1a73a68cac57d122d95631f9d556bd4624631b1c2405f68e16cd1f96dce48",
+          "file": "manuscript/tex/main.tex",
+          "id": "lem:nonnegative_to_centered",
+          "kind": "lemma",
+          "line": 2469,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "3da185f4686985854047f67eb850c85229bcd1c2e7374ef0fa5b57a98f6f6fa4",
+          "file": "manuscript/tex/main.tex",
+          "id": "lem2:uniform-Vandermonde",
+          "kind": "lemma",
+          "line": 2506,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "56d760d95ced91f7b30c3a03c5f19eb250d149bc34e34320250aa099521b1da9",
+          "file": "manuscript/tex/main.tex",
+          "id": "lem:minsvd_bound_by_lagInterp_high_dim",
+          "kind": "lemma",
+          "line": 2676,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "dcdf99e272afd33767f065681c03bf1632da0d3f72e8e4e5436d944511d568fa",
+          "file": "manuscript/tex/main.tex",
+          "id": "lem:interpolation_via_svd",
+          "kind": "lemma",
+          "line": 2705,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "0d24b7720e276f8254586b413018ff19c05a0be4ed9b7c37ebb17ade29f8eadc",
+          "file": "manuscript/tex/main.tex",
+          "id": "thm:well_separated_segmented",
+          "kind": "theorem",
+          "line": 2746,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "22055872b15535b7e1afa893e40ef19054bd15b64f9306c3442c8ba25949cb43",
+          "file": "manuscript/tex/main.tex",
+          "id": "prop:decomposition",
+          "kind": "proposition",
+          "line": 2831,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "ea002e88f5a9fa9a63b8604b1cba11d553a930a14a72d06d7a1d4f40e7fa919e",
+          "file": "manuscript/tex/main.tex",
+          "id": "lem:localization",
+          "kind": "lemma",
+          "line": 2851,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "06cff72e566289b159dbde4a054c4f5e9cd96bb4b4b8f394fe43553b352c067d",
+          "file": "manuscript/tex/main.tex",
+          "id": "lem:freq_quantization",
+          "kind": "lemma",
+          "line": 2929,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "64cd4a3befb1f2697577b0f1962e8561211f8ff3ffd0c974cf3369c3771af395",
+          "file": "manuscript/tex/main.tex",
+          "id": "lem:neighborset_segmented",
+          "kind": "lemma",
+          "line": 3021,
+          "nested_proof": false
+        }
+      ],
+      "edition": "2609.03325v1",
+      "longest_candidate_chain": 2,
+      "paper": "2609.03325",
+      "source_mappings": {},
+      "unused_tex": 0
+    },
+    {
+      "archive_sha256": "7cd8819ee69fbb70c8c5648e9343aa2673b9cf43637f91a1dfc81ab323ff0a69",
+      "candidate_dependencies": [],
+      "category": "math.ST",
+      "claims": [
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "b1f24996156b91293b48518e0348247d5afcfaacfbba27d3d568190e80e861ce",
+          "file": "manuscript/tex/tex/frame.tex",
+          "id": "thm: stop_prop",
+          "kind": "theorem",
+          "line": 101,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "e0f0950bd8f5a2dbc43027aa83f7eb51f54d8558bf2f429cfa9bee01f320e986",
+          "file": "manuscript/tex/tex/frame.tex",
+          "id": "thm: asymp_valid",
+          "kind": "theorem",
+          "line": 135,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "f50598c7b56b442952d8c5b6a78b2f1ba30b454a3ebb30d4db8ba1cd4ef03478",
+          "file": "manuscript/tex/tex/frame.tex",
+          "id": "thm: consistency",
+          "kind": "theorem",
+          "line": 228,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "b70bee8c19e14248cf5373951938634d321fab82e3b33437d114531d9d5d3006",
+          "file": "manuscript/tex/tex/alt.tex",
+          "id": "thm: iid_finite",
+          "kind": "theorem",
+          "line": 22,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "80e1449d9cbaed4aa9c41a8f1f3cbd4796c84a60b3596e1dbc8b86538a37a2aa",
+          "file": "manuscript/tex/tex/alt.tex",
+          "id": "thm: iid_infinite",
+          "kind": "theorem",
+          "line": 37,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "9cf0f78ed41f46801be4216aaec3f772dee0eb91803e3beb0a30e2d8c2db81d8",
+          "file": "manuscript/tex/tex/alt.tex",
+          "id": "thm: replication",
+          "kind": "theorem",
+          "line": 72,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "1eb378b57fd3c8583ada33c6fe41c51534d5ec90753b7043ab748341cdba08e8",
+          "file": "manuscript/tex/tex/alt.tex",
+          "id": "thm: batch_mean",
+          "kind": "theorem",
+          "line": 93,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "67f887fd9d85f5dda80201da592e2f357ca6d1d0f6560ec23a10cebd5cede084",
+          "file": "manuscript/tex/tex/alt.tex",
+          "id": "thm: random_scaling",
+          "kind": "theorem",
+          "line": 114,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "6e42888e5a07f6912c30a698a704db7a2dd30adc48985bfcbc9278e1fdefd361",
+          "file": "manuscript/tex/tex/alt.tex",
+          "id": "thm: stop_prop_rep",
+          "kind": "theorem",
+          "line": 160,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "fe3fd25f346b2ac14aa8c3d75434be0017e8e52162b8324b6ff2549fb65b4425",
+          "file": "manuscript/tex/tex/alt.tex",
+          "id": "thm: asymp_valid_rep",
+          "kind": "theorem",
+          "line": 173,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "5ec9eeed9c656f8a677cb36d7a54a6cfb4aefdf908faf007a3fb5d4665077e57",
+          "file": "manuscript/tex/tex/example.tex",
+          "id": "thm: time",
+          "kind": "theorem",
+          "line": 20,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "e58fb6bc81a0e396a1cc19a8100f4e1bb7a9cbea296c7859e205c00b3b89cfe9",
+          "file": "manuscript/tex/tex/example.tex",
+          "id": "thm: fbm",
+          "kind": "theorem",
+          "line": 46,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "e4b53551bdf4e88482add714d74990ef5930d5e3e4c72d54c307a08ffb4caee4",
+          "file": "manuscript/tex/tex/example.tex",
+          "id": "prop:scheduled_sectioning",
+          "kind": "proposition",
+          "line": 80,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "1e66dbefcc262fd708539a82581dc8e201dc0e9c7e4f19635673dd0c8c5c1784",
+          "file": "manuscript/tex/tex/example.tex",
+          "id": "thm: pa_limit",
+          "kind": "theorem",
+          "line": 114,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "cf9544be99d06548c11a344bd0d0abf47e9441ef9ca349f6491eab03648da2fe",
+          "file": "manuscript/tex/tex/example.tex",
+          "id": "thm: queue_reward_tail",
+          "kind": "theorem",
+          "line": 198,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "30d80a6d9cd66b5caada72e20ca421e02b901c8044f32434bc273e98ec700331",
+          "file": "manuscript/tex/tex/example.tex",
+          "id": "thm: queue",
+          "kind": "theorem",
+          "line": 216,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": false,
+          "environment_sha256": "c8907b7e33b9d545df9a02a21084229853413d28ba66921c5826064b07e13c57",
+          "file": "manuscript/tex/tex/example.tex",
+          "id": "thm: queue_early_stopping",
+          "kind": "theorem",
+          "line": 238,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "23c0e94ac4b3f96f1b3eb90b426ba5d24f4ac752b4646fa25d1a4a77806b2d4f",
+          "file": "manuscript/tex/tex/appendix.tex",
+          "id": "lem: phi_cont",
+          "kind": "lemma",
+          "line": 2,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "f624c3a3ceee882d16f8c402f27b6a4dad0285750619732ac6b68de66a84548c",
+          "file": "manuscript/tex/tex/appendix.tex",
+          "id": "lem: continuity_stop",
+          "kind": "lemma",
+          "line": 160,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "0119309c81101ec760c92d9dc7a42a9440b66fe4b3dabf992775de70f8861515",
+          "file": "manuscript/tex/tex/appendix.tex",
+          "id": "lem:subquadratic_squares",
+          "kind": "lemma",
+          "line": 179,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "323d8e73872252bf090d549bcb066f27d2306aa7538c0555c8355f97142695ea",
+          "file": "manuscript/tex/tex/appendix.tex",
+          "id": "lem: kolmogorov_rogozin",
+          "kind": "lemma",
+          "line": 208,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "b552b83f5cc9db91bd4271d2eefba204701609d8304f9d2cdf9e36e8d449cc68",
+          "file": "manuscript/tex/tex/appendix.tex",
+          "id": "lem: q_est",
+          "kind": "lemma",
+          "line": 221,
+          "nested_proof": false
+        },
+        {
+          "adjacent_proof": true,
+          "environment_sha256": "d2cfe61fd6783893f1ad466a745fa221ffcaec335b77b0267375b7bf21933b16",
+          "file": "manuscript/tex/tex/appendix.tex",
+          "id": "lem: q_square",
+          "kind": "lemma",
+          "line": 260,
+          "nested_proof": false
+        }
+      ],
+      "edition": "2609.00717v1",
+      "longest_candidate_chain": 1,
+      "paper": "2609.00717",
+      "source_mappings": {},
+      "unused_tex": 0
+    }
+  ]
+}

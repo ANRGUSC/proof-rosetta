@@ -126,6 +126,107 @@ class Protocol(unittest.TestCase):
         with self.assertRaises(ValueError):
             paired(a, {})
 
+    def test_shared_audit_boundaries(self):
+        import batch
+        import sys
+        from unittest.mock import Mock
+        suite = pilot()
+        suite["shared_audit"] = True
+        _, catalog, check = run.corpus(suite)
+        with self.assertRaises(ValueError):
+            run.validate(suite, catalog, check)
+        suite["tracks"] = {"proof": suite["tracks"]["proof"]}
+        run.validate(suite, catalog, check)
+        with tempfile.TemporaryDirectory() as d:
+            pkg = Path(d)
+            (pkg/"Proofs").mkdir()
+            cells = [dict(rows=dict(k=dict(proposal=dict(proof=["rfl"]), lock="lock", expected="spec_p0_k")))
+                     for _ in range(2)]
+            receipt = dict(expected="spec_p0_k", statement=dict(sha256="lock"), used_local_theorems=[], axioms=[])
+            verifier = Mock()
+            verifier.audit_batch.return_value = [receipt]*2
+            with patch.dict(sys.modules, {"audit_lean": verifier}):
+                batch.assemble(pkg, cells)
+                self.assertEqual(verifier.audit_batch.call_count, 1)
+                for i, cell in enumerate(cells):
+                    self.assertTrue(cell["rows"]["k"]["ok"])
+                    source = (pkg/f"Proofs/Cell{i}.lean").read_text()
+                    self.assertNotIn("import Proofs", source)
+                    self.assertIn(f"namespace Cell{i}", source)
+                receipt["used_local_theorems"] = ["Cell1.trial_k"]
+                with self.assertRaises(ValueError):
+                    batch.assemble(pkg, cells)
+
+    @unittest.skipUnless(os.environ.get("STUDY_AUDIT"), "runs both Lean audit gates")
+    def test_shared_real(self):
+        fixture = pilot()
+        fixture.update(shared_audit=True, tracks={"proof": fixture["tracks"]["proof"]})
+        with tempfile.TemporaryDirectory() as d:
+            directory = Path(d)
+            spec, lock, out = (directory/n for n in ("suite", "lock", "out"))
+            spec.write_bytes(run.encode(fixture))
+            run.freeze(spec, lock)
+            run.execute(lock, out)
+            report = run.report(out)["result"]
+            self.assertEqual(report["status"], "finished", report)
+            self.assertEqual(len(report["cells"]), 4)
+            self.assertEqual(report["arms"]["adaptive"]["verified"], 4)
+
+    def test_prepared_subset_refinement(self):
+        from prepare import configuration
+        from refinement import generate, introduce
+        from unittest.mock import Mock
+        import sys
+
+        suite = configuration()
+        _, catalog, check = run.corpus(suite)
+        run.validate(suite, catalog, check)
+        self.assertEqual(sum(len(c["claims"]) for c in suite["cases"]), 29)
+        for case in suite["cases"]:
+            for claim in case["claims"]:
+                self.assertTrue(introduce(claim["reference"]).startswith("intro "))
+        j = job()
+        rows = public_input(j)
+        rows["claims"][0]["statement"] = "∀ (n : Nat), n = n"
+        rows["claims"][1]["statement"] = "∀ (f : Nat → Nat) (h : ∀ n, f n = n), f 0 = 0"
+        search = Mock()
+        search.sweep.return_value = [dict(proof=["rfl"]), dict(proof=None)]
+        search.refine.return_value = [dict(proof=["intro f h", "exact h 0"])]
+        with patch.dict(sys.modules, {"proof_search": search, "draft_lean": Mock()}), \
+             patch("refinement.subprocess.run"), tempfile.TemporaryDirectory() as tmp:
+            replies = generate(Path(tmp), rows)
+        self.assertEqual(search.refine.call_args.kwargs["starts"], ["intro f h"])
+        self.assertEqual(replies["claims"]["weight"]["proof"], ["rfl"])
+        self.assertEqual(replies["claims"]["positive"]["proof"][-1], "exact h 0")
+
+    def test_v1_artifact_screen(self):
+        suite = pilot()
+        suite["corpus"] = "v1"
+        freeze, catalog, check = run.corpus(suite)
+        train = next(k for k,v in catalog.items() if v["split"] == "train")
+        arm = suite["tracks"]["proof"][0]
+        payload = b"fixture"
+        record = dict(freeze=freeze, kind="index", sha256=run.digest(payload), papers=[train], types=["a"*64])
+        arm.update(mode="external", adapter="my_adapter.py",
+                   artifacts=[dict(path="index", sources=[train], provenance=record)])
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root/"index").write_bytes(payload)
+            run.validate(suite, catalog, check)
+            with self.assertRaises(ValueError):
+                run.checked_inputs(suite, root)
+            for case in suite["cases"]:
+                for claim in case["claims"]:
+                    claim["type_hashes"] = ["b"*64]
+            run.checked_inputs(suite, root)
+            claim["type_hashes"].append("a"*64)
+            with self.assertRaises(ValueError):
+                run.checked_inputs(suite, root)
+            claim["type_hashes"].pop()
+            (root/"index").write_bytes(b"changed")
+            with self.assertRaises(ValueError):
+                run.checked_inputs(suite, root)
+
     def test_blinded_review(self):
         j = job("paper")
         j["case"]["scope"] = "paper"

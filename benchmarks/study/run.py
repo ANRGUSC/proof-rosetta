@@ -28,7 +28,7 @@ TRACKS = {
     "correspondence": {"flags", "defeq"},
     "paper": {"adaptive", "basic", "grind"},
 }
-ENGINE = ("adapter.py", "worker.py", "report.py", "run.py")
+ENGINE = ("adapter.py", "worker.py", "report.py", "run.py", "batch.py", "review.py")
 
 
 def encode(data):
@@ -103,12 +103,16 @@ def validate(suite, catalog, check_sources):
         raise ValueError("Invalid repetitions, thread count or timeout")
     if not suite["tracks"] or not suite["cases"] or not isinstance(suite["seed"], int):
         raise ValueError("Missing trial inventory, track or seed")
+    if suite.get("shared_audit") and set(suite["tracks"]) != {"proof"}:
+        raise ValueError("Shared audit supports only proof trials")
     ids = set()
     for case in suite["cases"]:
         key = case["id"]
         if key in ids or key not in catalog or catalog[key]["split"] != "dev":
             raise ValueError(f"Expected a unique development paper ID: {key}")
         ids.add(key)
+        if "family" in case and case["family"] != catalog[key]["family"]:
+            raise ValueError("Wrong paper family")
         if case["scope"] not in ("fragment", "paper") or not case.get("claims") or not case.get("source"):
             raise ValueError("Missing task inventory or provenance")
         if case["scope"] == "paper" and not (case.get("inventory_reviewer") and case.get("inventory_sha256")
@@ -132,6 +136,8 @@ def validate(suite, catalog, check_sources):
                 raise ValueError(f"Invalid {track} adapter")
             if arm["mode"] == "external" and not arm.get("adapter"):
                 raise ValueError("External adapter required")
+            if arm.get("artifacts") and arm["mode"] != "external":
+                raise ValueError("Built-in generators cannot use training artifacts")
             for artifact in arm.get("artifacts", []):
                 if not artifact["sources"]:
                     raise ValueError("Unattributed retrieval, model or training artifact")
@@ -152,19 +158,40 @@ def corpus(suite):
     return FREEZE_SHA256, load(), validate_sources
 
 
+def checked_inputs(suite, base):
+    """Check provenance, coverage of aliases and bytes when freezing or resuming."""
+    if suite["corpus"] != "v1":
+        return
+    from papers import checked_artifact
+    for arms in suite["tracks"].values():
+        for arm in arms:
+            for artifact in arm.get("artifacts", []):
+                record = artifact["provenance"]
+                if record["papers"] != artifact["sources"]:
+                    raise ValueError("Conflicting artifact provenance")
+                path = (base/artifact["path"]).resolve(strict=True)
+                for case in suite["cases"]:
+                    blocked = []
+                    for c in case["claims"]:
+                        if not c.get("type_hashes") or not isinstance(c["type_hashes"], list):
+                            raise ValueError("Audit every reference and equivalent before retrieval")
+                        blocked.extend(c["type_hashes"])
+                    checked_artifact(case["id"], blocked, path, record)
+                artifact.update(path=str(path), sha256=record["sha256"])
+
+
 def freeze(suite_path, target):
     suite = json.loads(suite_path.read_bytes())
     corpus_hash, catalog, validate_sources = corpus(suite)
     validate(suite, catalog, validate_sources)
+    checked_inputs(suite, suite_path.parent)
     suite["verifier"] = revision(suite["verifier"])
     for arms in suite["tracks"].values():
         for arm in arms:
             arm["commit"] = revision(arm["commit"])
             if arm["mode"] == "external":
                 arm["code"] = (suite_path.parent/arm["adapter"]).read_text()
-            for i, artifact in enumerate(arm.get("artifacts", [])):
-                path = (suite_path.parent/artifact.pop("path")).resolve(strict=True)
-                artifact.update(path=str(path), sha256=digest(path.read_bytes()))
+                arm["adapter"] = Path(arm["adapter"]).name
     for case in suite["cases"]:
         case["family"] = catalog[case["id"]]["family"]
     current = runtime()
@@ -194,6 +221,19 @@ def stage(path, ref):
         (path/name).write_bytes(content)
 
 
+def stage_generator(gen, arm):
+    stage(gen/"scripts", arm["commit"])
+    if arm["mode"] == "external":
+        (gen/"adapter.py").write_text(arm["code"])
+    else:
+        (gen/"adapter.py").write_bytes((HERE/"adapter.py").read_bytes())
+    for i, artifact in enumerate(arm.get("artifacts", [])):
+        data = Path(artifact["path"]).read_bytes()
+        if digest(data) != artifact["sha256"]:
+            raise ValueError("Changed training artifact")
+        (gen/f"artifact-{i}").write_bytes(data)
+
+
 def trial(job):
     # Preparation copies trusted engines. Both the adapter and independent verifier
     # get new directories per cell. No other run's files are supplied.
@@ -202,42 +242,37 @@ def trial(job):
         gen = root/"generator"
         arm = job["arm"]
         stage(root/"verifier", job["verifier"])
-        stage(gen/"scripts", arm["commit"])
-        if arm["mode"] == "external":
-            (gen/"adapter.py").write_text(arm["code"])
-        else:
-            (gen/"adapter.py").write_bytes((HERE/"adapter.py").read_bytes())
-        for i, artifact in enumerate(arm.get("artifacts", [])):
-            data = Path(artifact["path"]).read_bytes()
-            if digest(data) != artifact["sha256"]:
-                raise ValueError("Changed training artifact")
-            (gen/f"artifact-{i}").write_bytes(data)
+        stage_generator(gen, arm)
         (root/"worker.py").write_bytes((HERE/"worker.py").read_bytes())
-        env = {k: os.environ[k] for k in ("PATH", "LANG", "ELAN_HOME", "HOME") if k in os.environ}
-        env.update(LEAN_NUM_THREADS=str(job["threads"]), GIT_ALLOW_PROTOCOL="file",
-                   MATHLIB_NO_CACHE_ON_UPDATE="1")
-        started = time.monotonic()
-        proc = subprocess.Popen([sys.executable, "-I", "worker.py"], cwd=root, env=env,
-                                stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                stderr=subprocess.PIPE, start_new_session=True)
-        try:
-            out, err = proc.communicate(input=encode(job), timeout=job["timeout_s"])
-        except subprocess.TimeoutExpired:
+        return supervise("worker.py", root, job, job["timeout_s"], job["threads"])
+
+
+def supervise(source, root, data, timeout, threads):
+    env = {k: os.environ[k] for k in ("PATH", "LANG", "ELAN_HOME", "HOME") if k in os.environ}
+    env.update(LEAN_NUM_THREADS=str(threads), GIT_ALLOW_PROTOCOL="file",
+               MATHLIB_NO_CACHE_ON_UPDATE="1")
+    started = time.monotonic()
+    proc = subprocess.Popen([sys.executable, "-I", str(source)], cwd=root, env=env,
+                            stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE, start_new_session=True)
+    try:
+        out, err = proc.communicate(input=encode(data), timeout=timeout)
+    except subprocess.TimeoutExpired:
+        os.killpg(proc.pid, signal.SIGKILL)
+        proc.communicate()
+        result = dict(status="timeout")
+    except BaseException:
+        if proc.poll() is None:
             os.killpg(proc.pid, signal.SIGKILL)
-            proc.communicate()
-            result = dict(status="timeout")
-        except BaseException:
-            if proc.poll() is None:
-                os.killpg(proc.pid, signal.SIGKILL)
-                proc.wait()
-            raise
+            proc.wait()
+        raise
+    else:
+        if proc.returncode:
+            result = dict(status="error", diagnostic=err.decode(errors="replace")[-1200:])
         else:
-            if proc.returncode:
-                result = dict(status="error", diagnostic=err.decode(errors="replace")[-1200:])
-            else:
-                result = dict(status="finished", **json.loads(out))
-        result["wall_s"] = time.monotonic()-started
-        return result
+            result = dict(status="finished", **json.loads(out))
+    result["wall_s"] = time.monotonic()-started
+    return result
 
 
 def execute(path, output):
@@ -246,12 +281,24 @@ def execute(path, output):
     if locked["corpus"] != corpus_hash or locked["runtime"] != runtime():
         raise ValueError("Corpus, compiler, Python or harness drift")
     validate(locked["suite"], catalog, validate_sources)
+    checked_inputs(locked["suite"], path.parent)
     manifest = output/"manifest.json"
     expected = dict(locked=locked, machine=machine())
     if not manifest.exists():
         store(manifest, expected)
     if read(manifest) != expected:
         raise ValueError("Cannot mix protocols or machines")
+    if locked["suite"].get("shared_audit"):
+        target = output/"batch.json"
+        if not target.exists():
+            suite = locked["suite"]
+            with tempfile.TemporaryDirectory() as tmp:
+                result = supervise(HERE/"batch.py", Path(tmp),
+                                   dict(locked=locked, output=str(output.resolve())),
+                                   suite["timeout_s"], suite["threads"])
+            store(target, dict(protocol=digest(encode(locked)), result=result))
+        print(read(target)["result"]["status"], flush=True)
+        return
     for job in jobs(locked):
         key = digest(encode(job))
         checkpoint = output/(key + ".json")
@@ -268,6 +315,11 @@ def execute(path, output):
 def report(output):
     manifest = read(output/"manifest.json")
     locked = manifest["locked"]
+    if locked["suite"].get("shared_audit"):
+        batch = read(output/"batch.json")
+        if batch["protocol"] != digest(encode(locked)):
+            raise ValueError("Wrong batch")
+        return dict(machine=manifest["machine"], **batch)
     trials = []
     for job in jobs(locked):
         key = digest(encode(job))

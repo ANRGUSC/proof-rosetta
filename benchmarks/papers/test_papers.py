@@ -1,0 +1,188 @@
+"""Offline tests. No final IDs, source papers or screening artifacts required."""
+from collections import Counter
+from hashlib import sha256
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from . import (load, load_pair, _snapshot, validate_sources, ROOT, FREEZE_SHA256,
+               checked_artifact)
+from .build import families, partition, h
+from .final_release import resolve
+from .inventory import inventory, sample
+from .screen import build_index, clean_rows, type_digest
+
+
+def mock_row(k, **kwargs):
+    row = dict(authors=[k], title=k, edition=k+"v1", abstract="", repos=[], group="early")
+    return dict(row, **kwargs)
+
+
+class Papers(unittest.TestCase):
+    def test_frozen_counts_and_families(self):
+        info, _ = _snapshot()
+        rows = load()
+        self.assertEqual(info["counts"], dict(train=905, dev=293, held_out=195))
+        self.assertEqual(Counter(r["split"] for r in rows.values()), dict(train=905, dev=293))
+        train = {r["family"] for r in rows.values() if r["split"] == "train"}
+        dev = {r["family"] for r in rows.values() if r["split"] == "dev"}
+        self.assertFalse(train & dev)
+        self.assertEqual(len(train), 777)
+        self.assertEqual(len(dev), 259)
+        self.assertEqual(load_pair(), {k: rows[k] for k in ("tina", "markov")})
+        self.assertTrue(all(r["split"] == "dev" for r in load_pair().values()))
+        self.assertTrue(all(r["split"] == "dev" for r in rows.values()
+                            if r.get("evidence") == "reported_lean"))
+
+    def test_tamper(self):
+        with TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            manifest = (ROOT / "freeze.json").read_bytes()
+            (target / "freeze.json").write_bytes(manifest)
+            for name in json.loads(manifest)["sha256"]:
+                (target / name).write_bytes((ROOT / name).read_bytes())
+            path = target / "papers.csv"
+            path.write_bytes(path.read_bytes().replace(b",dev,", b",train,", 1))
+            with self.assertRaisesRegex(ValueError, "papers.csv"):
+                _snapshot(target)
+            (target / "freeze.json").write_bytes(manifest + b" ")
+            with self.assertRaisesRegex(ValueError, "freeze.json"):
+                _snapshot(target)
+
+    def test_transitive_families(self):
+        text = " ".join("word" + str(n) for n in range(50))
+        rows = dict(a=mock_row("a", title="My paper!", authors=["Á. Smith"]),
+                    b=mock_row("b", authors=["A Smith"], repos=["Owner/Proof.git"]),
+                    c=mock_row("c", repos=["owner/proof"]), d=mock_row("d", edition="cv2"),
+                    e=mock_row("e", title="my paper", abstract=text),
+                    f=mock_row("f", abstract=text + "  extra text"),
+                    g=mock_row("g", title="A theorem about stochastic time delays"),
+                    i=mock_row("i", title="A theorem about deterministic time delays"))
+        roots = families(rows)
+        self.assertEqual(len({roots[k] for k in "abcdef"}), 1)
+        self.assertEqual(roots["g"], roots["i"])
+        self.assertNotEqual(roots["g"], roots["a"])
+
+    def test_reserve_collision_and_synthetic_release(self):
+        rows = dict(tina=mock_row("ta", group="exposed"), markov=mock_row("ma", group="exposed"),
+                    later=mock_row("lt", authors=["ta"], group="reserve"),
+                    isolated=mock_row("it", group="reserve"))
+        public, commits, excluded = partition(rows)
+        self.assertEqual(excluded, 1)
+        self.assertEqual(set(public), {"tina", "markov"})
+        self.assertEqual(set(commits), {h("itv1")})
+        test = dict(sampled_records=[dict(arxiv_id="lt"), dict(arxiv_id="it")])
+        self.assertEqual(resolve(test, commits)[0]["edition"], "itv1")
+        with self.assertRaises(ValueError):
+            resolve(dict(sampled_records=[]), commits)
+
+    def test_provenance(self):
+        rows = load()
+        train = next(k for k, v in rows.items() if v["split"] == "train")
+        validate_sources("tina", [train])
+        for key, origins in (("unknown", []), ("tina", ["markov"]), (train, [train]),
+                             ("markov", [train, "unknown"]), ("tina", "x")):
+            with self.assertRaises(ValueError):
+                validate_sources(key, origins)
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "index"
+            path.write_bytes(b"draft")
+            record = dict(freeze=FREEZE_SHA256, kind="index", papers=[train],
+                          sha256=sha256(b"draft").hexdigest(), types=[h("x")])
+            self.assertEqual(checked_artifact("tina", [h("y")], path, record), b"draft")
+            with self.assertRaises(ValueError):
+                checked_artifact("tina", [h("x")], path, record)
+            path.write_bytes(b"changed")
+            with self.assertRaises(ValueError):
+                checked_artifact("tina", [h("y")], path, record)
+
+    def test_semantic_exclusion_before_indexing(self):
+        train = next(k for k, v in load().items() if v["split"] == "train")
+
+        def decl(name, module="A", typ=":Nat", deps=()):
+            return [name, module, "thm", "", [typ], [], deps, []]
+
+        rows = [decl("ok"), decl("duplicate", typ=":Bool"), decl("caller", deps=["duplicate"]),
+                decl("alias", typ=":caller"), decl("missing", deps=["Other.hidden"]),
+                decl("dev", module="B"), decl("forbidden")]
+        clean, bad = clean_rows(rows, "markov", {"A": [train]}, [[":Bool"]],
+                                trusted_names=["Bool", "Nat"], blocked_names=["forbidden"])
+        self.assertEqual(clean, [rows[0]])
+        self.assertEqual(len(bad), 6)
+        self.assertNotEqual(type_digest(["$0"]), type_digest(["$1"]))
+        with self.assertRaises(ValueError):
+            clean_rows(rows, "markov", {"A": ["tina"]}, [[":Bool"]])
+
+    def test_screened_sqlite_and_descriptor(self):
+        import sqlite3
+        train = next(k for k, v in load().items() if v["split"] == "train")
+        rows = [
+            ["keep", "Pilot", "thm", "True", [":True"], [], [], []],
+            ["omit", "Pilot", "thm", "False", [":False"], [], [], []],
+            ["alsoOmit", "Pilot", "thm", "True", [":True"], ["omit"], ["omit"], []],
+        ]
+        policy = dict(targets=["tina", "markov"], origins={"Pilot": [train]},
+                      blocked_types=[[":False"]], trusted_names=["True", "False"])
+        with TemporaryDirectory() as tmp:
+            export = Path(tmp) / "rows"
+            export.write_text("".join("ROSETTA_DECL " + json.dumps(r) + "\n" for r in rows)
+                              + "ROSETTA_END 3 0\n")
+            db_path = Path(tmp) / "index.db"
+            descriptor = build_index(export, db_path, policy)
+            self.assertEqual(descriptor["sources"], [train])
+            self.assertEqual(descriptor["provenance"]["types"], [type_digest([":True"])])
+            db = sqlite3.connect(db_path)
+            try:
+                self.assertEqual(db.execute("SELECT name,uses FROM semantic_decls").fetchall(),
+                                 [("keep", 0)])
+            finally:
+                db.close()
+            with self.assertRaises(ValueError):
+                checked_artifact("tina", [type_digest([":True"])], db_path, descriptor["provenance"])
+
+    def test_inventory_does_not_copy_text(self):
+        tex = rb"""\documentclass{article}
+\newtheorem{thm}{Theorem}
+\begin{thm}\label{a} First text\end{thm}
+\begin{thm} Second text\end{thm}
+\begin{proof}Hidden details, by \ref{a}.\end{proof}
+"""
+        report = inventory(tex)
+        self.assertNotIn("Hidden details", json.dumps(report))
+        self.assertNotIn("First text", json.dumps(report))
+        self.assertEqual(len(report["candidate_dependencies"]), 1)
+        self.assertEqual(len(report["source_mappings"]), 1)
+
+    def test_cutoff_is_not_cleanliness(self):
+        from datetime import date
+        from .temporal import sensitivity, classify
+
+        self.assertEqual(sensitivity(date(2026, 10, 31))["reserved_after_min"], 195)
+        mid = sensitivity(date(2026, 11, 5))
+        self.assertEqual((mid["reserved_after_min"], mid["reserved_after_max"]), (0, 195))
+        self.assertEqual(sensitivity(date(2026, 11, 30))["reserved_after_max"], 0)
+        row = dict(known_overlap=False, independent_review="review", cutoff="2026-09-01",
+                   earliest_circulation="2026-09-01", circulation_evidence="source", model_id="vendor-pin")
+        self.assertEqual(classify(row), "uncertain")
+        row.update(cutoff_evidence="provider-doc")
+        self.assertEqual(classify(row), "possibly_seen")
+        row.update(earliest_circulation="2026-09-02")
+        self.assertEqual(classify(row), "post_cutoff_candidate")
+        self.assertEqual(classify(dict(row, known_overlap=True)), "exclude")
+        self.assertEqual(classify(dict(row, private=True)), "uncertain")
+
+    def test_dev_sample_only(self):
+        rows = load()
+        records = json.loads((ROOT / "development-inventory.json").read_bytes())["records"]
+        self.assertEqual([r["paper"] for r in records], sample(rows))
+        self.assertEqual(len(records), 11)
+        self.assertEqual(sum(len(r.get("claims", [])) for r in records), 217)
+        self.assertEqual(sum("error" in r for r in records), 1)
+        for row in records:
+            self.assertEqual(rows[row["paper"]]["split"], "dev")
+            self.assertEqual(rows[row["paper"]]["edition"], row["edition"])
+
+
+if __name__ == "__main__":
+    unittest.main()

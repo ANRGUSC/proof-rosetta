@@ -18,6 +18,14 @@ STUDY_LEAN=1 python -m unittest discover -s benchmarks/study
 
 Each cell has its own working directories, Lean processes and checksummed checkpoint. Resume after interruption using the same `run` command. The runner preserves completed observations including errors and timeouts. It rejects a mismatched manifest, environment drift in the recorded fields and changed artifact bytes. `summarize` requires every scheduled cell. Jobs are serial, with starting arm rotated by paper and repetition. Each arm sees the same seed for a given repetition. Keep the case order, budgets and seeds fixed. A retry after changing hardware, implementation or limits is a separately labeled run. Do not append to the old one.
 
+The [larger fragment suite](../claims/) can be prepared with `python benchmarks/study/prepare.py /tmp/fragments.json`. The preparer checks all 29 locked types against independently written readings in Lean and emits only a proof track. Use the same `freeze`, `run`, `summarize` sequence with new paths. It compares stock automation, the pre-change adaptive sweep, the committed current sweep and [unresolved-only refinement](refinement.py). It preserves source anchors privately and assigns opaque IDs. The refinement adapter names the explicit binders, then invokes composition and search only on remaining obligations. Attach a screened index as its first artifact to test retrieval. The 4-hour cap applies to each paper and arm. This full two-gate variant is separate from the [lighter comparison](../compare.py). No throughput or solve count is inferred from preparing the inputs.
+
+### Sharing the audit
+
+Use `python benchmarks/study/prepare.py --shared-audit /tmp/shared.json` or set `"shared_audit": true` in a **proof-only** suite before freezing. The timeout is then a single budget for the entire batch. The runner audits a union of statements once. Each arm, paper and repetition still has a separate fresh generator. Candidate lines are namespaced in separate Lean modules importing only the locked statements. A joint contract imports those modules and runs one fresh batched proof audit, including transitive dependency checks that reject cross-cell proof references. A failing build, missing receipt or invalid lock invalidates the joint result. A missing proposal remains unsolved. The independent-cell mode above isolates failures more precisely.
+
+The shared report gives the entire batch's wall, CPU and maximum individual RSS, each cell's generator time, proposals, usage and counts, and the two common audit times. Staging is included in the batch wall time. There is no valid per-arm allocation of shared verification costs. Do not mix the two modes in a paired speed comparison. Interrupted runs retain private generator checkpoints and rerun both audits. A resumed batch's wall and CPU describe only its final invocation, with resumed cells explicitly marked. Never publish those timings as a cold run. `STUDY_AUDIT=1 python -m unittest discover -s benchmarks/study` exercises the shared pilot.
+
 ## Track boundaries
 
 | Track | Supplied to the generator | Criterion for each assigned claim |
@@ -37,11 +45,13 @@ Copy the pilot JSON. For the larger frozen inventory, use `"corpus": "v1"` with 
 
 Use `scope: "fragment"` unless an independent reviewer has reconciled a **complete** paper inventory. A `paper` scope additionally requires the name in `inventory_reviewer` and `inventory_sha256`, the SHA-256 of the ordered claims encoded with UTF-8, sorted keys, no ASCII escaping and compact JSON separators. The loader can enforce those fields. A custodian must verify their provenance and the completeness of definitions, statements and prerequisites.
 
-For external automation, declare an arm such as the following. Paths are relative to the suite. An external adapter is one trusted Python file, executed as `python -I adapter.py`. It can explicitly import the staged `scripts/`. Every supplied retrieval, history or model artifact requires the full list of provenance IDs. The runner validates train-only sources against every target using the paper catalog, pins the bytes and stages them as `artifact-0`, `artifact-1` and so on. Omit artifacts for stateless systems.
+For external automation, declare an arm such as the following. Paths are relative to the suite. An external adapter is one trusted Python file, executed as `python -I adapter.py`. It can explicitly import the staged `scripts/`. Every supplied retrieval, history or model artifact requires the full list of provenance IDs. The runner validates train-only sources against every target using the paper catalog, pins the bytes and stages them as `artifact-0`, `artifact-1` and so on. Supply `type_hashes` on each claim, including its normalized reference, known aliases and equivalent formulations. The artifact's `provenance` uses the [paper registry](../papers/__init__.py) schema. Use the same normalization for all SHA-256 type hashes. Both the inventory and the provenance must be independently checked. A hash cannot detect equivalents omitted from both lists. Omit artifacts for stateless systems.
 
 ```json
 {"id":"candidate","mode":"external","commit":"HEAD","adapter":"my_adapter.py",
- "artifacts":[{"path":"train-index.db","sources":["REPLACE_WITH_TRAIN_ID"]}]}
+ "artifacts":[{"path":"train-index.db","sources":["TRAIN_ID"],
+   "provenance":{"kind":"index","freeze":"FREEZE_SHA256","papers":["TRAIN_ID"],
+                 "types":["NORMALIZED_TYPE_SHA256"],"sha256":"INDEX_SHA256"}}]}
 ```
 
 Read one JSON object on stdin with `track`, `claims`, `seed`, `pin` and `mode`. Emit exactly one JSON object on stdout. For a proof obligation, return a list of tactic lines after the scorer unfolds the specification. Refer to earlier generated results as `trial_<id>`. An absent proposal is an abstention. The paper track requires both `statement` and `proof`. In the correspondence track return `matches` as a boolean or null. Claims with no proposal can be omitted.
