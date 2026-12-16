@@ -1,0 +1,1760 @@
+{
+  "split": "prospective",
+  "count": 60,
+  "drift": 30,
+  "dataset_sha256": "896d917c72298a3c5b2b23fdca8722cde1d2c659765e135d9bc7665825f9471b",
+  "checker_sha256": {
+    "Contract.lean": "0db7b0afbd159bdfb2157f56aa0cb4d58462561cab9e1d142f17fa576478fc36",
+    "Scope.lean": "da5740f7004bd855a59150c69037162176fcf5c25986dcf55ffbe9466621f243",
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compare.py": "f276b22191077571d567f4e988f9f08f6e050ebf30ed8d7cf6e935e59760cc3e",
+    "context.py": "a5d6c9a92d2c0e6a9d5b3f799d5bcee0f8f9b360477ff9e653c6c7cbafb28661",
+    "kernel.py": "6812e7362f4476d2c7d9350cb60c5489182769bd489a6b474e3747a795e92ff5",
+    "language.py": "83c24557011de01e82c53748436d93ff4fe58a60c7a91506c89e81dfd3a375f8",
+    "project.py": "f480460709a2691ca408a8eda55ab0fba734fc1fc539f484927acaefe53f5db1",
+    "readers.py": "93467d7d1c7e4cbfd3e13c642a37d09275e98065a1dfb91d1e5dd90e9e1ff206",
+    "repair.py": "a636bf019dcd2cb93673d5cae886159398d435e10f68a4eb258048fe585f60bd",
+    "transport.py": "db2fe12e711023ea1094a5d033978d66bc47ee5becbae5ace4115076466e5e67",
+    "workflow.py": "d4cfb3267618ee126a11a7cfa95d59471990dcee8667ed36407274128379065a"
+  },
+  "smt": true,
+  "metrics": {
+    "text": {
+      "flagged_drift": 30,
+      "flagged_control": 30,
+      "passed_control": 0,
+      "passed_drift": 0,
+      "deferred_drift": 0,
+      "deferred_control": 0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "false_acceptance": 0.0,
+      "false_rejection": 1.0,
+      "control_coverage": 0.0,
+      "decided": 1.0,
+      "hypothetical_iid_fa_upper95": 0.09503385285530414
+    },
+    "alpha": {
+      "flagged_drift": 30,
+      "flagged_control": 30,
+      "passed_control": 0,
+      "passed_drift": 0,
+      "deferred_drift": 0,
+      "deferred_control": 0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "false_acceptance": 0.0,
+      "false_rejection": 1.0,
+      "control_coverage": 0.0,
+      "decided": 1.0,
+      "hypothetical_iid_fa_upper95": 0.09503385285530414
+    },
+    "shape": {
+      "flagged_drift": 30,
+      "flagged_control": 30,
+      "passed_control": 0,
+      "passed_drift": 0,
+      "deferred_drift": 0,
+      "deferred_control": 0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "false_acceptance": 0.0,
+      "false_rejection": 1.0,
+      "control_coverage": 0.0,
+      "decided": 1.0,
+      "hypothetical_iid_fa_upper95": 0.09503385285530414
+    },
+    "search": {
+      "flagged_drift": 27,
+      "flagged_control": 0,
+      "passed_control": 0,
+      "passed_drift": 0,
+      "deferred_drift": 3,
+      "deferred_control": 30,
+      "recall": 0.9,
+      "precision": 1.0,
+      "false_acceptance": 0.0,
+      "false_rejection": 0.0,
+      "control_coverage": 0.0,
+      "decided": 0.45,
+      "hypothetical_iid_fa_upper95": 0.09503385285530414
+    },
+    "combined": {
+      "flagged_drift": 30,
+      "flagged_control": 0,
+      "passed_control": 0,
+      "passed_drift": 0,
+      "deferred_drift": 0,
+      "deferred_control": 30,
+      "recall": 1.0,
+      "precision": 1.0,
+      "false_acceptance": 0.0,
+      "false_rejection": 0.0,
+      "control_coverage": 0.0,
+      "decided": 0.5,
+      "hypothetical_iid_fa_upper95": 0.09503385285530414
+    },
+    "kernel": {
+      "flagged_drift": 30,
+      "flagged_control": 0,
+      "passed_control": 17,
+      "passed_drift": 0,
+      "deferred_drift": 0,
+      "deferred_control": 13,
+      "recall": 1.0,
+      "precision": 1.0,
+      "false_acceptance": 0.0,
+      "false_rejection": 0.0,
+      "control_coverage": 0.5666666666666667,
+      "decided": 0.7833333333333333,
+      "hypothetical_iid_fa_upper95": 0.09503385285530414
+    }
+  },
+  "paired_vs_final": {
+    "text": {
+      "gains": 17,
+      "losses": 0,
+      "tied": 43
+    },
+    "alpha": {
+      "gains": 17,
+      "losses": 0,
+      "tied": 43
+    },
+    "shape": {
+      "gains": 17,
+      "losses": 0,
+      "tied": 43
+    },
+    "search": {
+      "gains": 20,
+      "losses": 0,
+      "tied": 40
+    },
+    "combined": {
+      "gains": 17,
+      "losses": 0,
+      "tied": 43
+    },
+    "kernel": {
+      "gains": 0,
+      "losses": 0,
+      "tied": 60
+    }
+  },
+  "exact_repairs": 27,
+  "spurious_repairs": 0,
+  "observations": [
+    {
+      "id": 0,
+      "family": "scheduling",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "zero divisor convention in (((n + k) - 1) / k)",
+          "truncated subtraction in ((n + k) - 1)"
+        ],
+        "lean": [
+          "zero divisor convention in ((a + (b - 1)) / b)",
+          "truncated subtraction in (b - 1)"
+        ]
+      },
+      "tested": 171
+    },
+    {
+      "id": 1,
+      "family": "queues",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "inputs",
+          "assignment": [
+            1,
+            0,
+            0
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "truncated subtraction in (k - n)"
+        ],
+        "lean": [
+          "truncated subtraction in (y - x)"
+        ]
+      },
+      "tested": 121
+    },
+    {
+      "id": 2,
+      "family": "wireless",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 312
+    },
+    {
+      "id": 3,
+      "family": "codes",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            1,
+            2
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        },
+        {
+          "role": "output",
+          "assignment": [
+            1,
+            3
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": [
+          "truncated subtraction in (n - k)"
+        ]
+      },
+      "tested": 57
+    },
+    {
+      "id": 4,
+      "family": "online algorithms",
+      "decision": "flag",
+      "examples": [],
+      "issues": [
+        "quantifier order, count or domain changed"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": [
+          "truncated subtraction in (v - d)"
+        ]
+      },
+      "tested": 0
+    },
+    {
+      "id": 5,
+      "family": "storage",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 230
+    },
+    {
+      "id": 6,
+      "family": "scheduling",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "truncated subtraction in (n - 1)"
+        ],
+        "lean": []
+      },
+      "tested": 147
+    },
+    {
+      "id": 7,
+      "family": "queues",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 265
+    },
+    {
+      "id": 8,
+      "family": "energy harvesting",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "truncated subtraction in ((b + r) - c)",
+          "truncated subtraction in (b - c)"
+        ],
+        "lean": [
+          "truncated subtraction in ((b + r) - c)"
+        ]
+      },
+      "tested": 147
+    },
+    {
+      "id": 9,
+      "family": "codes",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            1,
+            0,
+            1
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        },
+        {
+          "role": "output",
+          "assignment": [
+            1,
+            1,
+            0
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 148
+    },
+    {
+      "id": 10,
+      "family": "online algorithms",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 337
+    },
+    {
+      "id": 11,
+      "family": "wireless",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "truncated subtraction in (n - 1)"
+        ],
+        "lean": [
+          "truncated subtraction in (m - 1)"
+        ]
+      },
+      "tested": 70
+    },
+    {
+      "id": 12,
+      "family": "synchronization",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "inputs",
+          "assignment": [
+            -1,
+            0
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": [
+          "conclusion assumed directly"
+        ]
+      },
+      "tested": 145
+    },
+    {
+      "id": 13,
+      "family": "storage",
+      "decision": "flag",
+      "examples": [],
+      "issues": [
+        "quantifier order, count or domain changed"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 0
+    },
+    {
+      "id": 14,
+      "family": "signal processing",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 228
+    },
+    {
+      "id": 15,
+      "family": "network monitoring",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "inputs",
+          "assignment": [
+            30
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 40
+    },
+    {
+      "id": 16,
+      "family": "packetization",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "zero divisor convention in (((n + k) - 1) / k)",
+          "truncated subtraction in ((n + k) - 1)",
+          "zero divisor convention in ((n - 1) / k)",
+          "truncated subtraction in (n - 1)"
+        ],
+        "lean": [
+          "zero divisor convention in (((u + v) - 1) / v)",
+          "truncated subtraction in ((u + v) - 1)",
+          "zero divisor convention in ((u - 1) / v)",
+          "truncated subtraction in (u - 1)"
+        ]
+      },
+      "tested": 105
+    },
+    {
+      "id": 17,
+      "family": "load balancing",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 476
+    },
+    {
+      "id": 18,
+      "family": "quantization",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            0,
+            0
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 87
+    },
+    {
+      "id": 19,
+      "family": "graph algorithms",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "truncated subtraction in ((n ^ 2) - n)"
+        ],
+        "lean": []
+      },
+      "tested": 129
+    },
+    {
+      "id": 20,
+      "family": "ring buffers",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "zero divisor convention in ((b + a) % a)"
+        ],
+        "lean": [
+          "zero divisor convention in (j % m)"
+        ]
+      },
+      "tested": 101
+    },
+    {
+      "id": 21,
+      "family": "streaming",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "inputs",
+          "assignment": [
+            0,
+            3,
+            2
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "zero divisor convention in (x % p)",
+          "zero divisor convention in (y % p)",
+          "zero divisor convention in ((x + y) % p)",
+          "zero divisor convention in ((2 * x) % p)"
+        ],
+        "lean": [
+          "zero divisor convention in (((x + p) - y) % p)",
+          "truncated subtraction in ((x + p) - y)",
+          "zero divisor convention in ((x + y) % p)",
+          "zero divisor convention in ((2 * x) % p)"
+        ]
+      },
+      "tested": 119
+    },
+    {
+      "id": 22,
+      "family": "online algorithms",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "truncated subtraction in ((r - a) - b)",
+          "truncated subtraction in (r - a)"
+        ],
+        "lean": [
+          "truncated subtraction in (n - x)",
+          "truncated subtraction in (n - (y + x))"
+        ]
+      },
+      "tested": 140
+    },
+    {
+      "id": 23,
+      "family": "distributed systems",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "inputs",
+          "assignment": [
+            0,
+            0
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "truncated subtraction in ((2 * q) - n)"
+        ],
+        "lean": [
+          "truncated subtraction in ((q + q) - n)"
+        ]
+      },
+      "tested": 60
+    },
+    {
+      "id": 24,
+      "family": "memory allocation",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            4294967296,
+            4294967296
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 142
+    },
+    {
+      "id": 25,
+      "family": "scheduling",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 326
+    },
+    {
+      "id": 26,
+      "family": "synchronization",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 308
+    },
+    {
+      "id": 27,
+      "family": "routing",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "inputs",
+          "assignment": [
+            1,
+            0,
+            0
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 119
+    },
+    {
+      "id": 28,
+      "family": "geometric packing",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 142
+    },
+    {
+      "id": 29,
+      "family": "inventory control",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            0,
+            0
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 147
+    },
+    {
+      "id": 30,
+      "family": "channel coding",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 114
+    },
+    {
+      "id": 31,
+      "family": "inverse problems",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "inputs",
+          "assignment": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 147
+    },
+    {
+      "id": 32,
+      "family": "queues",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "inputs",
+          "assignment": [
+            1,
+            1,
+            2
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "zero divisor convention in (x % k)",
+          "zero divisor convention in (y % k)",
+          "zero divisor convention in ((x + y) / k)",
+          "zero divisor convention in (x / k)",
+          "zero divisor convention in (y / k)"
+        ],
+        "lean": [
+          "zero divisor convention in (x % k)",
+          "zero divisor convention in (y % k)",
+          "zero divisor convention in (x / k)",
+          "zero divisor convention in (y / k)",
+          "zero divisor convention in ((y + x) / k)"
+        ]
+      },
+      "tested": 127
+    },
+    {
+      "id": 33,
+      "family": "graph algorithms",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "truncated subtraction in (n - k)"
+        ],
+        "lean": []
+      },
+      "tested": 185
+    },
+    {
+      "id": 34,
+      "family": "load balancing",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            1,
+            1,
+            0
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": [
+          "truncated subtraction in (y - x)"
+        ]
+      },
+      "tested": 127
+    },
+    {
+      "id": 35,
+      "family": "accounting",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            0,
+            0
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "no joint witness found"
+        ],
+        "lean": [
+          "trivial conclusion",
+          "no joint witness found"
+        ]
+      },
+      "tested": 72
+    },
+    {
+      "id": 36,
+      "family": "throughput analysis",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "truncated subtraction in (((h * k) + k) - 1)",
+          "zero divisor convention in (n / k)"
+        ],
+        "lean": []
+      },
+      "tested": 181
+    },
+    {
+      "id": 37,
+      "family": "counters",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            18446744073709551616
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "integer root probe"
+        }
+      ],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "zero divisor convention in ((n + 1) % (2 ^ 64))"
+        ],
+        "lean": []
+      },
+      "tested": 39
+    },
+    {
+      "id": 38,
+      "family": "algebraic codes",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "zero divisor convention in (x % k)",
+          "zero divisor convention in (((x ^ 16) - 1) % k)",
+          "truncated subtraction in ((x ^ 16) - 1)"
+        ],
+        "lean": [
+          "zero divisor convention in (a % m)",
+          "zero divisor convention in ((((a ^ 8) + 1) * ((a ^ 8) - 1)) % m)",
+          "truncated subtraction in ((a ^ 8) - 1)"
+        ]
+      },
+      "tested": 223
+    },
+    {
+      "id": 39,
+      "family": "signal processing",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 524
+    },
+    {
+      "id": 40,
+      "family": "frequency planning",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            0,
+            1,
+            0
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "zero divisor convention in (a % p)",
+          "zero divisor convention in (b % p)"
+        ],
+        "lean": [
+          "zero divisor convention in (a % p)",
+          "zero divisor convention in (b % p)"
+        ]
+      },
+      "tested": 147
+    },
+    {
+      "id": 41,
+      "family": "robust scheduling",
+      "decision": "flag",
+      "examples": [],
+      "issues": [
+        "quantifier order, count or domain changed"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 0
+    },
+    {
+      "id": 42,
+      "family": "parallel processing",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            0,
+            0
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "zero divisor convention in ((n * p) / p)"
+        ],
+        "lean": []
+      },
+      "tested": 56
+    },
+    {
+      "id": 43,
+      "family": "inventory control",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "truncated subtraction in (n - (n - t))",
+          "truncated subtraction in (n - t)"
+        ],
+        "lean": []
+      },
+      "tested": 95
+    },
+    {
+      "id": 44,
+      "family": "online ranking",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 265
+    },
+    {
+      "id": 45,
+      "family": "fair allocation",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 356
+    },
+    {
+      "id": 46,
+      "family": "routing",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "inputs",
+          "assignment": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 147
+    },
+    {
+      "id": 47,
+      "family": "database systems",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": [
+          "truncated subtraction in (a - b)",
+          "truncated subtraction in (b - a)"
+        ]
+      },
+      "tested": 211
+    },
+    {
+      "id": 48,
+      "family": "clock correction",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            1
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 45
+    },
+    {
+      "id": 49,
+      "family": "cache indexing",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 233
+    },
+    {
+      "id": 50,
+      "family": "wireless",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "inputs",
+          "assignment": [
+            1,
+            1
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        },
+        {
+          "role": "output",
+          "assignment": [
+            1,
+            1
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 54
+    },
+    {
+      "id": 51,
+      "family": "time series",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 218
+    },
+    {
+      "id": 52,
+      "family": "data acquisition",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            72
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 28
+    },
+    {
+      "id": 53,
+      "family": "sensor arrays",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "truncated subtraction in ((a + b) - 1)"
+        ],
+        "lean": []
+      },
+      "tested": 97
+    },
+    {
+      "id": 54,
+      "family": "telemetry",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "inputs",
+          "assignment": [
+            0,
+            0,
+            0
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 118
+    },
+    {
+      "id": 55,
+      "family": "matching",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 106
+    },
+    {
+      "id": 56,
+      "family": "calibration",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            -1,
+            -1
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 93
+    },
+    {
+      "id": 57,
+      "family": "random access",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "zero divisor convention in (n % k)"
+        ],
+        "lean": [
+          "unused binder i",
+          "trivial conclusion"
+        ]
+      },
+      "tested": 78
+    },
+    {
+      "id": 58,
+      "family": "combinatorial testing",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            1
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 30
+    },
+    {
+      "id": 59,
+      "family": "signal processing",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 220
+    }
+  ],
+  "kernel_batches": [
+    {
+      "ids": [
+        1,
+        2
+      ],
+      "sha256": "7465ddac44c69ba8f363cbb4ef4d09189a9b9865eefb3acc0e357c04a3c0fef8",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "ids": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "sha256": "d3b61ffbf09a3f6570090b033e2386384787cfcd74fc0ba90d110349fa6aa054",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "ids": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "sha256": "f51169f0bda48892f39ceab4aaf50dd01005e03e44b46196502f77a8e649695d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "ids": [
+        11,
+        12
+      ],
+      "sha256": "37ab88c303887c30ace75ea8c5a227b15462c5d4c01a9e01c542e1eb4e3ec2ed",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "ids": [
+        13
+      ],
+      "sha256": "17155b3c5778b259a19974d14e7eec2ea7841e66dd683c8e4b711a08dab4ca12",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "ids": [
+        15
+      ],
+      "sha256": "52950084684ec2eb901086be43a38473ec485061302b7071812080a5253dc7da",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "ids": [
+        17
+      ],
+      "sha256": "16d6d7cf81848212e3277c31977fd443227234fa8ce3539dcaef0ce24f4df4d2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "ids": [
+        18
+      ],
+      "sha256": "f18a77f6039f4a19bd8c4e4a7f9ebd4979bf3776c506bd388774818396cfc21c",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "ids": [
+        21
+      ],
+      "sha256": "2b11aefff309ac56eb51d7836209cb5e4597cdfca08970b37dd44713f3d2d849",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "ids": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "sha256": "b584d9df51f47e5eb6a9dd236ff0ed27e839aedcc1379ff874bfecb89229fc06",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "ids": [
+        31,
+        32
+      ],
+      "sha256": "fb077bb6ee40bbfd02dc1876de5d7baa0e12ce7308822f2a1b3d7f3de2055887",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "ids": [
+        34
+      ],
+      "sha256": "0a4b504290f08a02294fe9b4da6363a863ac2a9fd7f7fce15f50eb5b5330b91d",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "ids": [
+        35
+      ],
+      "sha256": "7eaeb4c38d642d1d0dd1c0e962e161afe728d41ad2b871e7bcabd340c54697e5",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "ids": [
+        37
+      ],
+      "sha256": "b577719f1c6d844ac44921a8c1b2586d9ede4c3bd378a22396342af54847d201",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "ids": [
+        39,
+        40
+      ],
+      "sha256": "ab72e3c2347174e82be51d56c03192b9d97652354acae8a8c79c52d8f7759dc8",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "ids": [
+        41,
+        42
+      ],
+      "sha256": "8975bf93640717e6e3dba384e0b9a5924e9090ad91f625a218f26593a5f050aa",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "ids": [
+        43
+      ],
+      "sha256": "a20fb5d17bb54a02d8810c3ced53bf62c4c310a09db5ad08c7aa228e71579686",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "ids": [
+        45,
+        46,
+        47
+      ],
+      "sha256": "a2e52dceee3b255361c8942da8e4cb403e67a5de8bc591f1031958d0450c16d1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "ids": [
+        48
+      ],
+      "sha256": "32090f5629335533eceb14ffbd33732bcb256129148e3f51417c12fe5efd8755",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "ids": [
+        50,
+        51
+      ],
+      "sha256": "9e644316692afa3a6d2c0095fa6509b5c4ce7397658ffac0f6648940206edf00",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "ids": [
+        52,
+        53,
+        54,
+        55
+      ],
+      "sha256": "202478c7dd2c6c666cd14afd1b77283a17c05f4012bb6eb812b329504ee8180e",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "ids": [
+        56
+      ],
+      "sha256": "b49226ddf9737c0394c004bcddd3b6d7e076b2ad6260cd450418ec959f59af5d",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "ids": [
+        58
+      ],
+      "sha256": "27503b331dc1cfa5f27e645521594196b07887be5f12eb09dbeaaa7f55c9cf40",
+      "axioms": [
+        "propext"
+      ]
+    }
+  ],
+  "kernel_failures": {
+    "0": "Lean rejected certificate\n<stdin>:82:87: warning: This simp argument is unused:\n  Nat.mul_eq_zero\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [ne_eq]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+    "14": "Lean rejected certificate\n<stdin>:82:197: error: `grind` failed\ncase grind.1.1\n_v0 _v1 : Int\nh : (-1 * (_v0 * _v1) ≤ 0) = ((_v0 + 1 ≤ 0 ∨ _v1 + 1 ≤ 0) ∧ (-1 * _v0 + 1 ≤ 0 ∨ -1 * _v1 + 1 ≤ 0))\nleft : -1 * (_v0 * _v1) ≤ 0\nleft_1 : _v0 + 1 ≤ 0 ∨ _v1 + 1 ≤ 0\nright_1 : -1 * _v0 + 1 ≤ 0 ∨ -1 * _v1 + 1 ≤ 0\nh_2 : -1 * _v0 + 1 ≤ 0\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] (-1 * (_v0 * _v1) ≤ 0) = ((_v0 + 1 ≤ 0 ∨ _v1 + 1 ≤ 0) ∧ (-1 * _v0 + 1 ≤ 0 ∨ -1 * _v1 + 1 ≤ 0))\n    [prop] -1 * (_v0 * _v1) ≤ 0\n    [prop] _v0 + 1 ≤ 0 ∨ _v1 + 1 ≤ 0\n    [prop] -1 * _v0 + 1 ≤ 0 ∨ -1 * _v1 + 1 ",
+    "16": "Lean rejected certificate\n<stdin>:82:197: error: `grind` failed\ncase grind.1\n_v0 _v1 : Nat\nh : (1 ≤ _v0 ∧ 1 ≤ _v1) = (_v0 * _v1 = 0)\nleft : 1 ≤ _v0\nleft_1 : 1 ≤ _v1\nright_1 : _v0 * _v1 = 0\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] (1 ≤ _v0 ∧ 1 ≤ _v1) = (_v0 * _v1 = 0)\n    [prop] 1 ≤ _v0\n    [prop] 1 ≤ _v1\n    [prop] _v0 * _v1 = 0\n  [eqc] True propositions\n    [prop] 1 ≤ _v0 ∧ 1 ≤ _v1\n    [prop] (1 ≤ _v0 ∧ 1 ≤ _v1) = (_v0 * _v1 = 0)\n    [prop] _v0 * _v1 = 0\n    [prop] 1 ≤ _v0\n    [prop] 1 ≤ _v1\n  [eqc] Equivalence classes\n    [eqc] {0, _v0 * _v1}\n    [eqc] others\n    ",
+    "19": "Lean rejected certificate\n<stdin>:82:197: error: `grind` failed\ncase grind.2.1.2.2.1\n_v0 _v1 : Nat\nh : (_v0 * _v1 ≤ _v0 ^ 2 - _v0) = (_v0 * _v0 + 1 ≤ _v0 * (_v1 + 1))\nh_1 : ¬↑_v0 + -1 * ↑_v0 ^ 2 ≤ 0\nleft : _v0 * _v1 ≤ _v0 ^ 2 - _v0\nright : _v0 * _v0 + 1 ≤ _v0 * (_v1 + 1)\nh_3 : ¬_v0 = _v1 + 1\nh_4 : ¬↑_v0 = ↑_v1 + 1\nh_5 : _v0 = _v1\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] (_v0 * _v1 ≤ _v0 ^ 2 - _v0) = (_v0 * _v0 + 1 ≤ _v0 * (_v1 + 1))\n    [prop] ↑(_v0 ^ 2 - _v0) = if ↑_v0 + -1 * ↑_v0 ^ 2 ≤ 0 then -1 * ↑_v0 + ↑_v0 ^ 2 else 0\n    [prop] ¬↑_v0 + -1 * ↑_v0 ^ 2 ≤ 0\n    [pr",
+    "20": "Lean rejected certificate\n<stdin>:82:197: error: `grind` failed\ncase grind.1.2.2\n_v0 _v1 : Nat\nh : ((_v0 + _v1) % _v0 = _v1) = ¬_v1 % _v0 = _v1\nleft : (_v0 + _v1) % _v0 = _v1\nright : ¬_v1 % _v0 = _v1\nh_2 : ¬_v1 = _v0 + _v1\nh_3 : ¬↑_v1 = ↑_v0 + ↑_v1\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] ((_v0 + _v1) % _v0 = _v1) = ¬_v1 % _v0 = _v1\n    [prop] (_v0 + _v1) % _v0 = _v1\n    [prop] ¬_v1 % _v0 = _v1\n    [prop] ¬_v1 = _v0 + _v1\n    [prop] ¬↑_v1 = ↑_v0 + ↑_v1\n  [eqc] True propositions\n    [prop] ¬_v1 % _v0 = _v1\n    [prop] ((_v0 + _v1) % _v0 = _v1) = ¬_v1 % _v0 = _v1\n    [",
+    "30": "Lean rejected certificate\n<stdin>:82:197: error: `grind` failed\ncase grind.2.1\n_v0 : Nat\nh : (_v0 ^ 2 % 4 = 0) = (_v0 * _v0 % 4 = 1)\nleft : ¬_v0 ^ 2 % 4 = 0\nright : ¬_v0 * _v0 % 4 = 1\nh_2 : _v0 * _v0 = _v0 ^ 2\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] (_v0 ^ 2 % 4 = 0) = (_v0 * _v0 % 4 = 1)\n    [prop] ↑_v0 * ↑_v0 % 4 + -3 ≤ 0\n    [prop] -1 * (↑_v0 * ↑_v0 % 4) ≤ 0\n    [prop] 4 * (↑_v0 * ↑_v0 / 4) + ↑_v0 * ↑_v0 % 4 + -1 * (↑_v0 * ↑_v0) = 0\n    [prop] ↑_v0 ^ 2 % 4 + -3 ≤ 0\n    [prop] -1 * (↑_v0 ^ 2 % 4) ≤ 0\n    [prop] 4 * (↑_v0 ^ 2 / 4) + ↑_v0 ^ 2 % 4 + -1 * ↑_v0 ^ 2 = ",
+    "33": "Lean rejected certificate\n<stdin>:82:197: error: `grind` failed\ncase grind.1.1.1.2.2\n_v0 _v1 _v2 : Nat\nh : (_v2 * (_v0 - _v2) ≤ _v1) = (_v1 + _v2 ^ 2 + 1 ≤ _v0 * _v2)\nh_1 : -1 * ↑_v0 + ↑_v2 ≤ 0\nleft : _v2 * (_v0 - _v2) ≤ _v1\nright : _v1 + _v2 ^ 2 + 1 ≤ _v0 * _v2\nh_3 : _v2 = _v0 - _v2\nh_4 : ¬_v0 = _v2\nh_5 : ¬↑_v0 = if -1 * ↑_v0 + ↑_v2 ≤ 0 then ↑_v0 + -1 * ↑_v2 else 0\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] (_v2 * (_v0 - _v2) ≤ _v1) = (_v1 + _v2 ^ 2 + 1 ≤ _v0 * _v2)\n    [prop] ↑(_v0 - _v2) = if -1 * ↑_v0 + ↑_v2 ≤ 0 then ↑_v0 + -1 * ↑_v2 else 0\n    [prop] -1 * ↑_v0 + ",
+    "36": "Lean rejected certificate\n<stdin>:82:197: error: `grind` failed\ncase grind.1\n_v0 _v1 _v2 : Nat\nh : (_v0 / _v1 ≤ _v2) = (¬_v1 = 0 ∧ (_v2 + 1) * _v1 ≤ _v0)\nleft : _v0 / _v1 ≤ _v2\nleft_1 : ¬_v1 = 0\nright_1 : (_v2 + 1) * _v1 ≤ _v0\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] (_v0 / _v1 ≤ _v2) = (¬_v1 = 0 ∧ (_v2 + 1) * _v1 ≤ _v0)\n    [prop] _v0 / _v1 ≤ _v2\n    [prop] ¬_v1 = 0\n    [prop] (_v2 + 1) * _v1 ≤ _v0\n  [eqc] True propositions\n    [prop] ¬_v1 = 0\n    [prop] ¬_v1 = 0 ∧ (_v2 + 1) * _v1 ≤ _v0\n    [prop] (_v0 / _v1 ≤ _v2) = (¬_v1 = 0 ∧ (_v2 + 1) * _v1 ≤ _v0)\n    [prop] _v",
+    "38": "Lean rejected certificate\n<stdin>:82:197: error: `grind` failed\ncase grind.1.2.1.2.2\n_v0 _v1 : Nat\nh : ((_v0 ^ 16 - 1) % _v1 = 0) = ¬(_v0 ^ 8 + 1) * (_v0 ^ 8 - 1) % _v1 = 0\nh_1 : -1 * ↑_v0 ^ 16 + 1 ≤ 0\nh_2 : ¬-1 * ↑_v0 ^ 8 + 1 ≤ 0\nleft : (_v0 ^ 16 - 1) % _v1 = 0\nright : ¬(_v0 ^ 8 + 1) * (_v0 ^ 8 - 1) % _v1 = 0\nh_4 : ¬(_v0 ^ 8 + 1) * (_v0 ^ 8 - 1) = _v0 ^ 16 - 1\nh_5 : ¬0 = if -1 * ↑_v0 ^ 16 + 1 ≤ 0 then ↑_v0 ^ 16 + -1 else 0\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] ((_v0 ^ 16 - 1) % _v1 = 0) = ¬(_v0 ^ 8 + 1) * (_v0 ^ 8 - 1) % _v1 = 0\n    [prop] ↑(_v0 ^ 8 - 1) = if -1",
+    "44": "Lean rejected certificate\n<stdin>:82:197: error: `grind` failed\ncase grind.1\n_v0 _v1 : Int\nh : (_v0 ^ 3 + -1 * _v1 ^ 3 ≤ 0) = (-1 * _v0 + _v1 + 1 ≤ 0)\nleft : _v0 ^ 3 + -1 * _v1 ^ 3 ≤ 0\nright : -1 * _v0 + _v1 + 1 ≤ 0\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] (_v0 ^ 3 + -1 * _v1 ^ 3 ≤ 0) = (-1 * _v0 + _v1 + 1 ≤ 0)\n    [prop] _v0 ^ 3 + -1 * _v1 ^ 3 ≤ 0\n    [prop] -1 * _v0 + _v1 + 1 ≤ 0\n  [eqc] True propositions\n    [prop] (_v0 ^ 3 + -1 * _v1 ^ 3 ≤ 0) = (-1 * _v0 + _v1 + 1 ≤ 0)\n    [prop] -1 * _v0 + _v1 + 1 ≤ 0\n    [prop] _v0 ^ 3 + -1 * _v1 ^ 3 ≤ 0\n  [cases] Case analyse",
+    "49": "Lean rejected certificate\n<stdin>:82:87: warning: This simp argument is unused:\n  Nat.mul_eq_zero\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [ne_eq]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+    "57": "Lean rejected certificate\n<stdin>:82:197: error: `grind` failed\ncase grind\n_v0 _v1 : Nat\nleft : _v1 ≤ _v0 % _v1\nright : ¬_v1 = 0\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] _v1 ≤ _v0 % _v1\n    [prop] ¬_v1 = 0\n  [eqc] True propositions\n    [prop] _v1 ≤ _v0 % _v1\n  [eqc] False propositions\n    [prop] _v1 = 0\n  [cutsat] Assignment satisfying linear constraints\n    [assign] _v0 := 0\n    [assign] _v1 := 1\n<stdin>:89:59: warning: Variable name `i` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, pre",
+    "59": "Lean rejected certificate\n<stdin>:82:197: error: `grind` failed\ncase grind.2.1\n_v0 _v1 : Int\nh : (-1 * _v0 ^ 2 + -1 * _v1 ^ 2 + 1 ≤ 0) = (_v0 = 0 ∧ _v1 = 0)\nleft : _v0 ^ 2 + _v1 ^ 2 ≤ 0\nright : ¬_v0 = 0 ∨ ¬_v1 = 0\nh_2 : ¬_v0 = 0\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] (-1 * _v0 ^ 2 + -1 * _v1 ^ 2 + 1 ≤ 0) = (_v0 = 0 ∧ _v1 = 0)\n    [prop] _v0 ^ 2 + _v1 ^ 2 ≤ 0\n    [prop] ¬_v0 = 0 ∨ ¬_v1 = 0\n    [prop] ¬_v0 = 0\n  [eqc] True propositions\n    [prop] (-1 * _v0 ^ 2 + -1 * _v1 ^ 2 + 1 ≤ 0) = (_v0 = 0 ∧ _v1 = 0)\n    [prop] ¬_v0 = 0\n    [prop] ¬_v0 = 0 ∨ ¬_v1 = 0\n    [prop]"
+  },
+  "mutant_proofs": 0,
+  "formal_pair_certificates": 47,
+  "compare_and_repair_s": 4.369643571000779,
+  "total_s": 932.8866115499986,
+  "median_pair_ms": 29.194999,
+  "p95_pair_ms": 432.046209,
+  "inference": {
+    "calls": 0,
+    "tokens": 0,
+    "model_fees_usd": 0
+  }
+}

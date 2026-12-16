@@ -47,6 +47,12 @@ def load():
         month = item["published"][2:7].replace("-", "")
         item["date_mismatch"] = key[:4] != month
         rows[key] = item
+    # Formalization disclosures found by scanning the paper bodies after the
+    # freeze. Do not change membership or transfer these projects into dev.
+    exposed = {rows[k]["family"] for k in ("2609.04654", "2609.05847")}
+    for row in rows.values():
+        if row["family"] in exposed:
+            row["exposed_solution"] = True
     counts = manifest["counts"]
     if len(rows) != counts["train"] + counts["dev"]:
         raise ValueError("Incomplete paper inventory")
@@ -63,6 +69,8 @@ def validate_sources(target, sources):
     for key in sources:
         if not isinstance(key, str) or key not in rows or rows[key]["split"] != "train":
             raise ValueError("Unknown, development or embargoed source")
+        if rows[key].get("exposed_solution"):
+            raise ValueError("Previously exposed solution family")
         if rows[key]["date_mismatch"]:
             raise ValueError("Uncertain circulation date for training source")
         if rows[key]["family"] == rows[target]["family"]:

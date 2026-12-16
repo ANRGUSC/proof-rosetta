@@ -1,0 +1,194 @@
+[
+  {
+    "paper": "For two integer worker targets a and b with positive integer relative weight d on the first, a single integer center c minimizes the sum of their weighted squared distances over all integer competitors x.",
+    "reference": "∀ a : Int, ∀ b : Int, ∀ d : Int, ∃ c : Int, ∀ x : Int, d > 0 → d * (a - c) ^ 2 + (b - c) ^ 2 ≤ d * (a - x) ^ 2 + (b - x) ^ 2",
+    "candidate": "∀ p : Int, ∀ q : Int, ∀ w : Int, ∃ z : Int, ∀ t : Int, w ≥ 1 → (t - z) * ((w + 1) * (t + z) - 2 * (w * p + q)) ≥ 0",
+    "drift": false,
+    "family": "distributed_optimization",
+    "rationale": "The factored product is the competitor cost minus the proposed center cost for all integer weights. The center still precedes the arbitrary competitor in the prefix."
+  },
+  {
+    "paper": "Let n work units split evenly over k workers with k at least two. Two natural partial counts a and b below n together contain strictly fewer complete groups of size k than twice the load per worker.",
+    "reference": "∀ n : Nat, ∀ k : Nat, ∀ a : Nat, ∀ b : Nat, k ≥ 2 → n % k = 0 → a < n → b < n → (a + b) / k ≤ 2 * (n / k) - 1",
+    "candidate": "∀ m : Nat, ∀ s : Nat, ∀ x : Nat, ∀ y : Nat, s > 1 → (x + 1 ≤ m ∧ y + 1 ≤ m) → (m / s) * s = m → (x + y) / s < 2 * (m / s)",
+    "drift": true,
+    "family": "distributed_optimization",
+    "rationale": "At n=2,k=3,a=b=0, subtracting one from zero gives zero in the reference output. The strict candidate instead compares zero with zero. The divisibility guard fails at this input."
+  },
+  {
+    "paper": "Consider a group of a observations with scores at least a positive integer threshold k. Write b for the total excess above k and m=ka+b for the group’s total score. For any subsample of size t at most a, the product kt is at most m.",
+    "reference": "∀ a : Nat, ∀ b : Nat, ∀ k : Nat, ∀ m : Nat, ∀ t : Nat, k ≥ 1 → t ≤ a → k * a + b = m → k * t ≤ m",
+    "candidate": "∀ u : Nat, ∀ v : Nat, ∀ d : Nat, ∀ s : Nat, ∀ h : Nat, d > 0 → h < u + 1 → (s ≥ v ∧ (s - v) / d = u ∧ (s - v) % d = 0) → d = 0 ∨ h ≤ s / d",
+    "drift": false,
+    "family": "discrete_probability",
+    "rationale": "The joint quotient and remainder conditions recover the exact total under the positive threshold and nonnegative excess guard. The extra output disjunct handles d=0 for all h and s."
+  },
+  {
+    "paper": "For integer worker updates a and b of combined squared norm at most d² with d positive, the square of their weighted sum with coefficients five and six is at most 61d².",
+    "reference": "∀ a : Int, ∀ b : Int, ∀ d : Int, d > 0 → a ^ 2 + b ^ 2 ≤ d ^ 2 → (5 * a + 6 * b) ^ 2 ≤ 61 * d ^ 2",
+    "candidate": "∀ x : Int, ∀ y : Int, ∀ r : Int, r ≥ 1 → x ^ 2 ≤ r ^ 2 - y ^ 2 → 25 * x ^ 2 + 60 * x * y + 36 * y ^ 2 - 1 ≤ 61 * r ^ 2",
+    "drift": true,
+    "family": "distributed_optimization",
+    "rationale": "At (a,b,d)=(353263805,4,226153980), the weighted sum is 1766319049 and its square exceeds 61d² by exactly one. Only the candidate output accepts this Pell solution outside the norm guard."
+  },
+  {
+    "paper": "Three integer worker deviations x,y,z sum to zero and have total squared norm at most r² for a positive radius r. The first squared deviation is at most two thirds of the squared radius.",
+    "reference": "∀ x : Int, ∀ y : Int, ∀ z : Int, ∀ r : Int, r > 0 → x + y + z = 0 → x ^ 2 + y ^ 2 + z ^ 2 ≤ r ^ 2 → 3 * x ^ 2 ≤ 2 * r ^ 2",
+    "candidate": "∀ a : Int, ∀ b : Int, ∀ c : Int, ∀ d : Int, a = 0 - b - c → d ≥ 1 → a ^ 2 + b ^ 2 ≤ d ^ 2 - c ^ 2 → a ^ 2 ≤ (2 * (d ^ 2 - (a + b + c) ^ 2)) / 3",
+    "drift": true,
+    "family": "distributed_optimization",
+    "rationale": "At (x,y,z,r)=(2,0,0,3) the reference accepts 12≤18, but the candidate requires 4≤3. Subtracting a squared sum vanishes on the guarded subspace only."
+  },
+  {
+    "paper": "Three nonnegative integer color-class sizes a,b,c totaling m have sum of squares at least m²/3.",
+    "reference": "∀ a : Int, ∀ b : Int, ∀ c : Int, ∀ m : Int, a ≥ 0 → b ≥ 0 → c ≥ 0 → a + b + c = m → 3 * (a ^ 2 + b ^ 2 + c ^ 2) ≥ m ^ 2",
+    "candidate": "∀ x : Int, ∀ y : Int, ∀ z : Int, ∀ n : Int, (x ≥ 0 ∧ y ≥ 0 ∧ z ≥ 0) → n ≥ 0 → n ^ 2 = (x + y + z) ^ 2 → (x - y) ^ 2 + (y - z) ^ 2 + (z - x) ^ 2 + (x + y + z - n) * (x + y + z + n) ≥ 0",
+    "drift": false,
+    "family": "combinatorics",
+    "rationale": "Nonnegative totals make the squared guard exact. The correction term keeps the two output polynomials identical after moving m² to the left, even for inconsistent totals."
+  },
+  {
+    "paper": "For independent events of respective counts p and q out of a common positive denominator d, the complementary product count plus d times the sum of the event counts equals d² plus the joint product count.",
+    "reference": "∀ p : Nat, ∀ q : Nat, ∀ d : Nat, d > 0 → p ≤ d → q ≤ d → (d - p) * (d - q) + d * (p + q) = d ^ 2 + p * q",
+    "candidate": "∀ a : Nat, ∀ b : Nat, ∀ n : Nat, (a ≤ n ∧ b ≤ n) → n ≥ 1 → a * b - n * (a + b - n) = (n - a) * (n - b)",
+    "drift": true,
+    "family": "discrete_probability",
+    "rationale": "With p=2,q=3,d=10 all guards hold. The reference has 56+50=100+6, whereas the truncated inner difference gives 6=56 in the candidate."
+  },
+  {
+    "paper": "An empirical distribution on three outcomes with natural counts a,b,c totaling a positive n places probability at least one third on some outcome.",
+    "reference": "∀ n : Nat, ∀ a : Nat, ∀ b : Nat, ∀ c : Nat, n > 0 → a + b + c = n → n ≤ 3 * a ∨ n ≤ 3 * b ∨ n ≤ 3 * c",
+    "candidate": "∀ m : Nat, ∀ x : Nat, ∀ y : Nat, ∀ z : Nat, m ≥ 1 → (x + y + z) ^ 3 = m ^ 3 → m = 0 ∨ ¬ (x ≤ (m - 1) / 3 ∧ y ≤ (m - 1) / 3 ∧ z ≤ (m - 1) / 3)",
+    "drift": false,
+    "family": "discrete_probability",
+    "rationale": "Cubing is injective on natural counts. For positive m the negated conjunction excludes three counts each strictly below m/3. The zero disjunct preserves the unguarded boundary."
+  },
+  {
+    "paper": "For each natural modulus m at least two and each pair of natural numbers a and b, one can choose a natural representative below m(m+1) with their respective residues modulo m and m+1.",
+    "reference": "∀ m : Nat, ∀ a : Nat, ∀ b : Nat, ∃ x : Nat, m ≥ 2 → x < m * (m + 1) ∧ x % m = a % m ∧ x % (m + 1) = b % (m + 1)",
+    "candidate": "∀ d : Nat, ∀ u : Nat, ∃ z : Nat, ∀ v : Nat, d > 1 → z ≤ d ^ 2 + d - 1 ∧ z % d = u % d ∧ z % (d + 1) = v % (d + 1)",
+    "drift": true,
+    "family": "number_theory",
+    "rationale": "The last two quantifiers are reversed. Fix d=2 and u=0. A representative chosen before v cannot have residues 0 and 1 simultaneously modulo 3. The rewritten upper bound also differs at d=z=0."
+  },
+  {
+    "paper": "For 2 ≤ k ≤ n the pair-count capacity q for packing k-cliques in the complete graph on n vertices is characterized by fitting q blocks of pairs but exceeding the available count with one more.",
+    "reference": "∀ n : Nat, ∀ k : Nat, ∃ q : Nat, 2 ≤ k → k ≤ n → q * k * (k - 1) ≤ n * (n - 1) ∧ n * (n - 1) < (q + 1) * k * (k - 1)",
+    "candidate": "∀ v : Nat, ∀ s : Nat, ∃ h : Nat, v / s ≥ 1 → s > 1 → s ≥ 2 ∧ h = (v ^ 2 - v) / (s ^ 2 - s)",
+    "drift": false,
+    "family": "combinatorics",
+    "rationale": "For s>1 the joint guards coincide. The quotient characterizes the two capacity inequalities for a positive divisor. The s≥2 output is essential since the strict upper bound fails at either zero-divisor size."
+  },
+  {
+    "paper": "For two sets in an n-element universe with sizes a and b and intersection size c satisfying the inclusion-exclusion bounds, the symmetric difference has size at most n−c.",
+    "reference": "∀ n : Nat, ∀ a : Nat, ∀ b : Nat, ∀ c : Nat, c ≤ a → c ≤ b → a + b ≤ n + c → (a - c) + (b - c) ≤ n - c",
+    "candidate": "∀ v : Nat, ∀ x : Nat, ∀ y : Nat, ∀ z : Nat, (z ≤ y ∧ z ≤ x) → x + y - z ≤ v → x + y ≤ v + z",
+    "drift": true,
+    "family": "combinatorics",
+    "rationale": "At (n,a,b,c)=(2,5,1,4) the original unguarded inequality reads 1≤0, while the candidate reads 6≤6. Truncation of the separate natural differences matters outside the set constraints."
+  },
+  {
+    "paper": "For two event counts a and b in an n-point uniform space with n positive, one can choose an intersection size c within the inclusion-exclusion bounds so that covariance is nonnegative.",
+    "reference": "∀ n : Nat, ∀ a : Nat, ∀ b : Nat, ∃ c : Nat, n > 0 → a ≤ n → b ≤ n → c ≤ a ∧ c ≤ b ∧ n + c ≥ a + b ∧ n * c ≥ a * b",
+    "candidate": "∀ m : Nat, ∀ x : Nat, ∀ y : Nat, ∃ z : Nat, m ≥ 1 → (y ≤ m ∧ x ≤ m) → z ≤ x ∧ z ≤ y ∧ x + y - m ≤ z ∧ m * (x - z) < x * (m - y)",
+    "drift": true,
+    "family": "discrete_probability",
+    "rationale": "With n=12,a=8,b=6,c=4 the intersection has zero covariance and meets every reference condition. The strict complementary comparison becomes 48<48, excluding that witness."
+  },
+  {
+    "paper": "Every odd natural number has its 128th power congruent to one modulo 512.",
+    "reference": "∀ n : Nat, n % 2 = 1 → n ^ 128 % 512 = 1",
+    "candidate": "∀ x : Nat, x ^ 64 % 512 = 1 → (x ^ 32) ^ 4 % 512 = 1",
+    "drift": true,
+    "family": "number_theory",
+    "rationale": "At n=3 the input is odd, but 3⁶⁴ has residue 257 modulo 512. The candidate excludes this assignment although the 128th-power conclusion agrees."
+  },
+  {
+    "paper": "Suppose nonnegative integer errors x before and y after a round obey (k+1)y ≤ kx+c for a batch parameter k at least two. If the perturbation c is strictly below x, the round strictly decreases the error.",
+    "reference": "∀ x : Nat, ∀ y : Nat, ∀ c : Nat, ∀ k : Nat, k ≥ 2 → (k + 1) * y ≤ k * x + c → c < x → y < x",
+    "candidate": "∀ u : Nat, ∀ v : Nat, ∀ b : Nat, ∀ s : Nat, (s > 1 ∧ b + 1 ≤ u) → v ≤ (s * u + b) / (s + 1) → (v + 1) ^ 2 ≤ u ^ 2",
+    "drift": false,
+    "family": "distributed_optimization",
+    "rationale": "The quotient has positive denominator. Integer strict decrease is a unit gap, and squaring preserves the ordering on all nonnegative integers."
+  },
+  {
+    "paper": "A two-point distribution has nonnegative integer weights a and b summing to a positive denominator m and integer outcomes x and y. Its variance numerator ab(x−y)² is at most m²(x−y)²/4.",
+    "reference": "∀ a : Int, ∀ b : Int, ∀ m : Int, ∀ x : Int, ∀ y : Int, a ≥ 0 → b ≥ 0 → m > 0 → a + b = m → 4 * a * b * (x - y) ^ 2 ≤ m ^ 2 * (x - y) ^ 2",
+    "candidate": "∀ u : Int, ∀ v : Int, ∀ n : Int, ∀ s : Int, ∀ t : Int, n ≥ 1 → u ≥ 0 → u ≤ n → v = n - u → s = t ∨ (u + v) ^ 2 ≤ n ^ 2 + (u - v) ^ 2",
+    "drift": false,
+    "family": "discrete_probability",
+    "rationale": "The guards encode complementary nonnegative counts. Equal outcomes need their own disjunct. Otherwise the common squared gap is positive, and the difference of the two weight squares is 4uv."
+  },
+  {
+    "paper": "Every natural n at least six can be partitioned into r triples and s quadruples with fewer than three quadruples.",
+    "reference": "∀ n : Nat, ∃ r : Nat, ∃ s : Nat, n ≥ 6 → 3 * r + 4 * s = n ∧ s < 3",
+    "candidate": "∀ v : Nat, ∃ a : Nat, ∃ b : Nat, v > 5 → b = v % 3 ∧ a = (v - 4 * b) / 3",
+    "drift": true,
+    "family": "combinatorics",
+    "rationale": "The assignment n=5,r=0,s=2 satisfies both candidate output equations by truncated subtraction but describes eight elements. The guarded existence theorem hides this discrepancy."
+  },
+  {
+    "paper": "A bipartition of n vertices with class sizes a and b admits at most n²/4 cross pairs, counting each unordered pair once.",
+    "reference": "∀ n : Nat, ∀ a : Nat, ∀ b : Nat, a + b = n → 4 * a * b ≤ n ^ 2",
+    "candidate": "∀ v : Nat, ∀ l : Nat, ∀ r : Nat, 2 * l + v + 2 * r = 3 * v → l * r ≤ (v / 2) * ((v + 1) / 2)",
+    "drift": false,
+    "family": "combinatorics",
+    "rationale": "The guarded equality cancels to l+r=v. The product of the two rounded half-sizes is exactly the floor of v²/4 irrespective of the sizes."
+  },
+  {
+    "paper": "For every natural n congruent to one modulo m greater than one, n to the sixteenth power has the form mq plus one for a natural q.",
+    "reference": "∀ n : Nat, ∀ m : Nat, ∃ q : Nat, m ≥ 2 → n % m = 1 → n ^ 16 = m * q + 1",
+    "candidate": "∀ a : Nat, ∀ d : Nat, ∃ h : Nat, d > 1 → (a + d - 1) % d = 0 → a > 0 ∧ (a - 1) * (a + 1) * (a ^ 2 + 1) * (a ^ 4 + 1) * (a ^ 8 + 1) = d * h",
+    "drift": false,
+    "family": "number_theory",
+    "rationale": "The shift is safe under d>1. The factorization of a¹⁶−1 is exact for positive a, and the extra positive-input conjunct makes both unguarded conclusions false when a=0."
+  },
+  {
+    "paper": "In a sample of size n greater than zero, let t count deviations of magnitude at least the positive integer b. If the sum of squared deviations v is at least tb² and strictly below nb²/2, fewer than half the observations are in the tail.",
+    "reference": "∀ n : Nat, ∀ t : Nat, ∀ b : Nat, ∀ v : Nat, n > 0 → b > 0 → t ≤ n → t * b ^ 2 ≤ v → 2 * v < n * b ^ 2 → 2 * t < n",
+    "candidate": "∀ m : Nat, ∀ h : Nat, ∀ d : Nat, ∀ s : Nat, (m ≥ 1 ∧ d ≥ 1) → h ≤ m → h ≤ s / (d * d) → 2 * s + 1 ≤ m * d ^ 2 → h < m / 2",
+    "drift": true,
+    "family": "discrete_probability",
+    "rationale": "At n=7,t=3,b=2,v=12 the guards hold. The strict comparison 6<7 succeeds, while rounding 7/2 down before the comparison yields 3<3."
+  },
+  {
+    "paper": "Integer worker locations a and b have weights w and one respectively, with w positive. If their weighted mean is an integer c, the weighted squared residual sum multiplied by w+1 equals w times the squared separation.",
+    "reference": "∀ a : Int, ∀ b : Int, ∀ w : Int, ∀ c : Int, w ≥ 1 → (w + 1) * c = w * a + b → (w + 1) * (w * (a - c) ^ 2 + (b - c) ^ 2) = w * (a - b) ^ 2",
+    "candidate": "∀ u : Int, ∀ v : Int, ∀ s : Int, ∀ z : Int, s * (u - z) = z - v → s > 0 → ((s + 1) * z - (s * u + v)) ^ 2 = 0",
+    "drift": false,
+    "family": "distributed_optimization",
+    "rationale": "Both guards express the weighted mean equation and positivity. The original output's left side minus right side equals the candidate square for every integer weight and center."
+  },
+  {
+    "paper": "If positive integers a and b with a at least b have geometric mean r in the natural numbers, then their sum is at least twice r.",
+    "reference": "∀ a : Nat, ∀ b : Nat, ∀ r : Nat, 0 < b → b ≤ a → a * b = r ^ 2 → a + b ≥ 2 * r",
+    "candidate": "∀ x : Nat, ∀ y : Nat, ∀ z : Nat, (x ≥ y ∧ y ≥ 1) → (x + y) ^ 2 = (x - y) ^ 2 + 4 * z ^ 2 → (x + y + 2 * z) ^ 2 ≥ 16 * z ^ 2",
+    "drift": false,
+    "family": "number_theory",
+    "rationale": "Ordering prevents truncation in the difference of squares in the guards. The output compares squares of nonnegative terms, equivalent to x+y+2z ≥ 4z for every triple."
+  },
+  {
+    "paper": "Let m be an integer at least two. If the Eisenstein norm x² + xy + y² is divisible by m, the cubes of x and y coincide modulo m.",
+    "reference": "∀ m : Int, ∀ x : Int, ∀ y : Int, m ≥ 2 → (x ^ 2 + x * y + y ^ 2) % m = 0 → (x ^ 3 - y ^ 3) % m = 0",
+    "candidate": "∀ d : Int, ∀ a : Int, ∀ b : Int, (d > 1 ∧ ((a + 2 * b) ^ 2 + 3 * a ^ 2) % (4 * d) = 0) → a ^ 3 % d = b ^ 3 % d",
+    "drift": false,
+    "family": "number_theory",
+    "rationale": "The alternate norm numerator is four times the original. Equality of residues tests divisibility of the difference even at modulus zero, where the remainder returns the dividend."
+  },
+  {
+    "paper": "For a natural n congruent to one modulo m at least two, there is a natural cofactor q with n to the eighth power equal to mq plus one.",
+    "reference": "∀ m : Nat, ∀ n : Nat, ∃ q : Nat, m ≥ 2 → n % m = 1 → n ^ 8 = m * q + 1",
+    "candidate": "∀ d : Nat, ∀ a : Nat, ∃ h : Nat, d > 1 → (a + d) % d = 1 → h = ((a ^ 4 - 1) * (a ^ 4 + 1)) / d",
+    "drift": true,
+    "family": "number_theory",
+    "rationale": "At m=7, n=2, q=36 the candidate accepts the floor of 255/7, but 256 differs from 7·36+1. The failed residue guard does not erase the output difference."
+  },
+  {
+    "paper": "Suppose natural counts v of vertices, e of edges and t of triangles satisfy v ≥ 3, the pair bound 2e ≤ v(v−1) and the incidence bound 3t ≤ e(v−2). Then t is at most v choose three.",
+    "reference": "∀ v : Nat, ∀ e : Nat, ∀ t : Nat, v ≥ 3 → 2 * e ≤ v * (v - 1) → 3 * t ≤ e * (v - 2) → 6 * t ≤ v * (v - 1) * (v - 2)",
+    "candidate": "∀ n : Nat, ∀ m : Nat, ∀ c : Nat, n > 2 → 2 * m + 1 ≤ n ^ 2 - n + 1 → c ≤ (m / 3) * (n - 2) → c ≤ (n * (n - 1) * (n - 2)) / 6",
+    "drift": true,
+    "family": "combinatorics",
+    "rationale": "The complete graph counts (5,10,10) satisfy the original incidence bound with equality. Dividing the edge count before multiplying limits the candidate to 9 triangles."
+  }
+]

@@ -1,0 +1,242 @@
+[
+  {
+    "formalization": "∀ n : Nat, ∀ k : Nat, ∀ t : Nat, k > 0 → n ≤ k * t → (n + k - 1) / k ≤ t",
+    "ambiguity": "The required number of rounds is the ceiling of n divided by k."
+  },
+  {
+    "formalization": "∀ n : Nat, ∀ k : Nat, ∀ b : Nat, n ≤ k → b ≤ k - n",
+    "ambiguity": "The stated backlog check alone does not bound b. If acceptance implies that n + b ≤ k, that premise is implicit. The last sentence could also be an admission rule."
+  },
+  {
+    "formalization": "∀ d : Int, ∀ g : Int, 0 ≤ g → -g ≤ d → d ≤ g → d ^ 2 ≤ g ^ 2",
+    "ambiguity": "I used the squared guard as the bound. A literal bound of g on the squared error would be stronger and can fail."
+  },
+  {
+    "formalization": "∀ k : Nat, k > 0 → ∃ n : Nat, k < n ∧ n % 2 = 0",
+    "ambiguity": ""
+  },
+  {
+    "formalization": "∀ v : Int, ∀ c : Int, ∀ d : Int, v ≤ c → 0 ≤ d → v - d ≤ c",
+    "ambiguity": "I treated the penalty as a subtraction."
+  },
+  {
+    "formalization": "∀ x : Nat, ∀ y : Nat, x % 4 = y % 4 → (x + 2 * y) % 4 = (3 * x) % 4",
+    "ambiguity": "I used nonnegative offsets x and y."
+  },
+  {
+    "formalization": "∀ n : Nat, ∀ t : Nat, ∀ g : Nat, ∀ h : Nat, n > 0 → h ≤ n * t → h ≤ n * t + (n - 1) * g",
+    "ambiguity": "There is one gap between each consecutive pair of jobs."
+  },
+  {
+    "formalization": "∀ b : Int, ∀ r : Int, 0 ≤ b → 0 ≤ r → (b + r) / 3 ≤ b / 3 + r / 3 + 1",
+    "ambiguity": ""
+  },
+  {
+    "formalization": "∀ b : Nat, ∀ c : Nat, ∀ r : Nat, ∀ t : Nat, c ≤ b → c + t ≤ b + r → t ≤ b - c + r",
+    "ambiguity": "Enough net charge means the starting charge plus refill covers both the debit and the target."
+  },
+  {
+    "formalization": "∀ x : Nat, ∃ q : Nat, ∃ r : Nat, x = 11 * q + r ∧ r < 11",
+    "ambiguity": "Page and symbol numbering start at zero."
+  },
+  {
+    "formalization": "∀ a : Nat, ∀ b : Nat, ∀ s : Nat, 2 * a ≤ 3 * b → s ≤ b → 2 * (a + s) ≤ 5 * b",
+    "ambiguity": "I used nonnegative integral costs and cleared denominators. The combined bound is five halves of b."
+  },
+  {
+    "formalization": "∀ n : Nat, n ≥ 2 → n * (n - 1) / 2 < n ^ 2",
+    "ambiguity": "I counted all unordered pairs of distinct radios and included diagonal entries in the full matrix."
+  },
+  {
+    "formalization": "∀ x : Int, ∀ y : Int, x + 8 ≤ y → x / 8 ≠ y / 8",
+    "ambiguity": "I assumed frame boundaries at multiples of eight, with floor division for negative timestamps."
+  },
+  {
+    "formalization": "∃ r : Nat, ∀ n : Nat, n ≤ 31 → n ≤ r ^ 2",
+    "ambiguity": "I assumed one record per cell."
+  },
+  {
+    "formalization": "∀ x : Int, ∀ y : Int, 0 ≤ x * y → x ^ 2 + y ^ 2 ≤ (x + y) ^ 2",
+    "ambiguity": "The amplitudes combine by addition."
+  },
+  {
+    "formalization": "∀ n : Nat, n % 6 = 0 → n % 10 = 0 → n % 30 = 0",
+    "ambiguity": "I assumed that both schedules start at epoch zero."
+  },
+  {
+    "formalization": "∀ n : Nat, ∀ k : Nat, n > 0 → k > 0 → (n + k - 1) / k = 1 + (n - 1) / k",
+    "ambiguity": "The last partial segment counts as a segment."
+  },
+  {
+    "formalization": "∀ x : Int, ∀ y : Int, ∀ m : Int, x + y = 2 * m → x ^ 2 + y ^ 2 ≥ 2 * m ^ 2",
+    "ambiguity": "I used an exact integral mean, which excludes odd totals."
+  },
+  {
+    "formalization": "∀ x : Int, ∀ q : Int, q = x / 2 → 2 * q ≤ x ∧ x < 2 * (q + 1)",
+    "ambiguity": ""
+  },
+  {
+    "formalization": "∀ n : Nat, ∀ d : Nat, n > 0 → d < n → n * d ≤ n * (n - 1)",
+    "ambiguity": ""
+  },
+  {
+    "formalization": "∀ a : Nat, ∀ b : Nat, a > 0 → b < a → (b + a) % a = b",
+    "ambiguity": "Offsets start at zero."
+  },
+  {
+    "formalization": "∀ x : Nat, ∀ y : Nat, ∀ p : Nat, x % p = y % p → (x + y) % p = (x + x) % p",
+    "ambiguity": "No positivity premise is stated for p. At zero Lean returns the dividend as the remainder."
+  },
+  {
+    "formalization": "∀ r : Nat, ∀ x : Nat, ∀ y : Nat, x + y ≥ r → (r - x) - y = 0",
+    "ambiguity": "I allowed the two charges x and y to differ. Natural subtraction clips each remainder at zero."
+  },
+  {
+    "formalization": "∀ n : Nat, ∀ q : Nat, q ≤ n → 2 * q > n → 2 * q - n > 0",
+    "ambiguity": "I included q ≤ n from the population description and used the minimum overlap of two size-q subsets."
+  },
+  {
+    "formalization": "∀ k : Nat, k > 0 → ∃ b : Nat, ∀ n : Nat, n ≤ 2 ^ 32 → n * k ≤ b",
+    "ambiguity": "I assumed at most one record per key, all 32-bit keys available, and a bound b chosen after k but before the batch size n."
+  },
+  {
+    "formalization": "∀ a : Int, ∀ b : Int, ∀ h : Int, (a ≤ h ∨ b ≤ h) → (a ≤ h ∧ b ≤ h) ∨ (a - h) * (b - h) ≤ 0",
+    "ambiguity": "I counted completion at h as meeting the deadline and used inclusive disjunction."
+  },
+  {
+    "formalization": "∀ p : Int, ∀ q : Int, p % 5 = q % 5 → p - q = 5 * (p / 5 - q / 5)",
+    "ambiguity": "The signed offset is the difference between the floor-divided cycle numbers, in the same order as the readings."
+  },
+  {
+    "formalization": "∀ x : Nat, ∀ y : Nat, ∀ z : Nat, x ≤ y → y ≤ z → x ≤ z",
+    "ambiguity": "I used nonnegative times and allowed simultaneous openings."
+  },
+  {
+    "formalization": "∀ n : Nat, ∃ c : Nat, c ^ 3 ≤ n ∧ n < (c + 1) ^ 3",
+    "ambiguity": "A zero budget permits side length zero."
+  },
+  {
+    "formalization": "∃ r : Int, ∀ d : Int, -9 ≤ d → d ≤ 9 → 0 ≤ r - d",
+    "ambiguity": "I took positive shocks to be withdrawals and allowed equality at zero. The text does not require the reserve to be minimal."
+  },
+  {
+    "formalization": "∀ n : Nat, n % 2 = 0 → (n ^ 2) % 4 = 0",
+    "ambiguity": ""
+  },
+  {
+    "formalization": "∀ a : Int, ∀ b : Int, ∀ x : Int, ∀ y : Int, a + b = x + y → a - b = x - y → a = x ∧ b = y",
+    "ambiguity": "The signed contrast is the first reading minus the second."
+  },
+  {
+    "formalization": "∀ x : Nat, ∀ y : Nat, ∀ k : Nat, k > 0 → x % k + y % k < k → x / k + y / k = (x + y) / k",
+    "ambiguity": ""
+  },
+  {
+    "formalization": "∀ n : Nat, ∃ b : Nat, ∀ k : Nat, k ≤ n → k * (n - k) ≤ b",
+    "ambiguity": "I counted all possible cross edges once and allowed an empty side. The budget may depend on n."
+  },
+  {
+    "formalization": "∀ n : Nat, ∃ x : Nat, ∃ y : Nat, x + y = n ∧ x ≤ y ∧ y ≤ x + 1",
+    "ambiguity": "I treated one extra request as the maximum permitted difference and allowed empty assignments."
+  },
+  {
+    "formalization": "∀ x : Int, ∀ y : Int, x + y = 0 → x * y > 0 → False",
+    "ambiguity": ""
+  },
+  {
+    "formalization": "∀ k : Nat, ∀ n : Nat, ∀ h : Nat, k > 0 → n ≤ (h + 1) * k - 1 → n / k ≤ h",
+    "ambiguity": "I used the threshold for frame h + 1."
+  },
+  {
+    "formalization": "∀ n : Nat, n < 2 ^ 64 → (n + 1) % (2 ^ 64) ≠ 0 ∨ n + 1 = 2 ^ 64",
+    "ambiguity": "A 64-bit counter is unsigned. I used unbounded arithmetic for the increment before reduction."
+  },
+  {
+    "formalization": "∀ x : Nat, ∀ k : Nat, k > 0 → x % k = 1 % k → (x ^ 16 - 1) % k = 0",
+    "ambiguity": "I used a nonnegative generator and compared both remainders so that congruence also covers k = 1. Natural subtraction truncates when x = 0."
+  },
+  {
+    "formalization": "∀ x : Int, ∀ y : Int, ∀ z : Int, x + y + z = 0 → x ^ 3 + y ^ 3 + z ^ 3 = 3 * x * y * z",
+    "ambiguity": "I interpreted cubic moment as the sum of cubes. A normalized moment would differ by a factor of three."
+  },
+  {
+    "formalization": "∀ a : Int, ∀ b : Int, ∀ p : Int, p > 0 → a ≠ b → a % p = b % p → a - b ≥ p ∨ b - a ≥ p",
+    "ambiguity": ""
+  },
+  {
+    "formalization": "∀ t : Nat, ∃ s : Nat, ∀ d : Nat, d ≤ t → ∃ y : Nat, y = s + d ∧ y ≤ 2 * t",
+    "ambiguity": ""
+  },
+  {
+    "formalization": "∀ n : Nat, ∀ p : Nat, n > 0 → p > 0 → n * p / p = n",
+    "ambiguity": ""
+  },
+  {
+    "formalization": "∀ n : Nat, ∀ t : Nat, t ≤ n → n - (n - t) = t",
+    "ambiguity": "I assumed a successful pick leaves n - t items."
+  },
+  {
+    "formalization": "∀ x : Int, ∀ y : Int, x ≤ y → x ^ 3 ≤ y ^ 3",
+    "ambiguity": ""
+  },
+  {
+    "formalization": "∀ p : Int, ∀ q : Int, ∀ s : Int, p + q ≤ 2 * s → s ≤ p → q ≤ s",
+    "ambiguity": ""
+  },
+  {
+    "formalization": "∀ k : Nat, ∀ a : Nat, ∀ b : Nat, ∀ c : Nat, (k ≤ a ∨ (k ≤ b ∧ k ≤ c)) → k ≤ a + b ∧ k ≤ a + c",
+    "ambiguity": "I assumed each cut has capacity equal to the sum of its link capacities."
+  },
+  {
+    "formalization": "∀ x : Nat, ∀ y : Nat, ∀ h : Nat, x ≤ h → y ≤ h → x * y ≤ h ^ 2",
+    "ambiguity": "I bounded the full Cartesian product, assuming at most one output for each pair of input rows."
+  },
+  {
+    "formalization": "∀ e : Int, e ≤ 0 → e / 4 ≤ 0",
+    "ambiguity": ""
+  },
+  {
+    "formalization": "∀ x : Nat, ∀ y : Nat, (x % 12) % 4 ≠ y % 4 → x ≠ y",
+    "ambiguity": "I used zero-based addresses with a subindex obtained by reduction modulo twelve."
+  },
+  {
+    "formalization": "∀ x : Nat, ∀ y : Nat, x * y = 0 → x = 0 ∨ y = 0",
+    "ambiguity": ""
+  },
+  {
+    "formalization": "∀ a : Int, ∀ b : Int, ∀ c : Int, (a ≤ b ↔ b ≤ c) → ¬ (a ≤ b ∧ c < b)",
+    "ambiguity": "I used signed samples and took acceptance to mean the two flags have equal truth values."
+  },
+  {
+    "formalization": "∀ n : Nat, n < 72 → n / 9 = (n % 72) / 9",
+    "ambiguity": "I used zero-based sample and group indices."
+  },
+  {
+    "formalization": "∀ a : Nat, ∀ b : Nat, a > 0 → b > 0 → a * b ≥ a + b - 1",
+    "ambiguity": "The corner cell contributes once to the union."
+  },
+  {
+    "formalization": "∀ x : Nat, ∀ y : Nat, ∀ z : Nat, z > 0 → x * z = y * z → x = y",
+    "ambiguity": ""
+  },
+  {
+    "formalization": "∀ n : Nat, ∃ k : Nat, n = 2 * k ∨ n = 2 * k + 1",
+    "ambiguity": "I treated k as an output determined by the input n. The two alternatives characterize the complete pair count."
+  },
+  {
+    "formalization": "∀ r : Int, ∃ s : Int, 0 ≤ s ∧ s ^ 2 = r ^ 2",
+    "ambiguity": "I treated the amplitude as an output to be chosen for each reading."
+  },
+  {
+    "formalization": "∀ n : Nat, ∀ k : Nat, k > 0 → n % k < k ∨ k = 0",
+    "ambiguity": "I took zero slots to indicate the disabled state, which the given positive-count premise excludes."
+  },
+  {
+    "formalization": "∀ n : Nat, ((n + 1) * n) % 2 = 0",
+    "ambiguity": "I expressed partition into pairs as divisibility of the ordered-pair count by two."
+  },
+  {
+    "formalization": "∀ a : Int, ∀ b : Int, a + b = 1 → a ^ 2 + b ^ 2 ≥ 1",
+    "ambiguity": "I took unit combined gain to mean that the signed coefficients sum to positive one."
+  }
+]

@@ -56,7 +56,7 @@ def raise_io(error):
     raise error
 
 
-def read_frames(stream, messages, session):
+def read_frames(stream, messages, session=None):
     try:
         while True:
             size = None
@@ -71,7 +71,8 @@ def read_frames(stream, messages, session):
                     size = int(value)
             if not size:
                 raise ValueError("Missing LSP message size")
-            session.received_bytes += size
+            if session is not None:
+                session.received_bytes += size
             messages.put(json.loads(stream.read(size)))
     except (EOFError, ValueError, OSError) as exc:
         messages.put(RuntimeError(str(exc)))
@@ -91,6 +92,7 @@ class Session:
         self.serial = 0
         self.previous = ""
         self.sent_bytes = self.received_bytes = self.starts = 0
+        self.startup_s = self.opening_s = self.scan_s = 0.0
         self.threads = threads
 
     def close(self):
@@ -155,6 +157,7 @@ class Session:
                 return message["result"]
 
     def start(self, state):
+        start = time.perf_counter()
         pin = (self.root / "lean-toolchain").read_text(encoding="utf-8-sig").strip()
         if not pin or pin.startswith("-") or any(c.isspace() for c in pin):
             raise ValueError("Invalid lean-toolchain")
@@ -177,6 +180,7 @@ class Session:
         sync = init["capabilities"].get("textDocumentSync")
         self.incremental = (sync.get("change") if isinstance(sync, dict) else sync) == 2
         self.send(method="initialized", params={})
+        self.startup_s += time.perf_counter() - start
 
     def search(self, name):
         """Bounded textual candidates, never proof evidence."""
@@ -199,16 +203,22 @@ class Session:
     def check(self, text, goal=None):
         return self.batch([dict(text=text, goal=goal)])[0]
 
+    def _snapshot(self):
+        start = time.perf_counter()
+        state = snapshot(self.root, self.document)
+        self.scan_s += time.perf_counter() - start
+        return state
+
     def batch(self, edits):
         """Amortize both filesystem walks across a transaction. Discard all on drift."""
         if not isinstance(edits, list) or not 1 <= len(edits) <= 256:
             raise ValueError("Expected 1–256 edits")
         try:
-            state = snapshot(self.root, self.document)
+            state = self._snapshot()
             if self.proc and (state != self.state or self.proc.poll() is not None):
                 self.close()
             results = [self._edit(state, **edit) for edit in edits]
-            if snapshot(self.root, self.document) != state:
+            if self._snapshot() != state:
                 raise RuntimeError("Package changed while checking. Rebuild dependencies and retry.")
             return results
         except Exception:
@@ -226,6 +236,7 @@ class Session:
         self.diagnostics = None
         doc = dict(uri=self.uri, version=self.version)
         if self.version == 1:
+            opening = time.perf_counter()
             self.send(method="textDocument/didOpen",
                       params=dict(textDocument=dict(doc, languageId="lean4", text=text)))
         else:
@@ -233,6 +244,8 @@ class Session:
                       params=dict(textDocument=doc, contentChanges=[change(self.previous, text)
                       if getattr(self, "incremental", False) else dict(text=text)]))
         self.request("textDocument/waitForDiagnostics", doc)
+        if self.version == 1:
+            self.opening_s += time.perf_counter() - opening
         if self.diagnostics is None:
             raise RuntimeError("Missing diagnostics for this document version")
         result = dict(draft=True, version=self.version, diagnostics=self.diagnostics)

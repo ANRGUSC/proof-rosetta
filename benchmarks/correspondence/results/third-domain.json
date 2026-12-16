@@ -1,0 +1,350 @@
+{
+  "supplemental": [
+    {
+      "ids": [
+        1,
+        5,
+        10
+      ],
+      "sha256": "dbf33abe049c4e4e2897959a1a40d0639c1e7fc6abdeed4afbd4b9baa4c2ff63",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "domain_failures": {},
+  "input_sha256": "90b2f8f9d21a73fff1b829da1d1c101a2fd50e65751f7893b827e19fe69f3dcd",
+  "pairs": [
+    {
+      "id": 0,
+      "topic": "distributed_optimization",
+      "interpretation": "One center works against every competitor. Ties are allowed.",
+      "transport": null,
+      "status": "normalized",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 1,
+      "topic": "distributed_optimization",
+      "interpretation": "I read “together” as pooling the counts before forming complete groups. Separate grouping would give a / k + b / k.",
+      "transport": null,
+      "status": "different",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "paper": true,
+          "lean": false,
+          "admitted": [
+            false,
+            false
+          ],
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "reordered": false,
+      "result": "separated",
+      "agrees_on_domain": true
+    },
+    {
+      "id": 2,
+      "topic": "discrete_probability",
+      "interpretation": "The total excess is a nonnegative count. The sample may be empty.",
+      "transport": "⟨fun h _v0 _v1 _v2 _v3 _v4 => h _v0 _v2 _v1 _v3 _v4, fun h _v0 _v1 _v2 _v3 _v4 => h _v0 _v2 _v1 _v3 _v4⟩",
+      "status": "normalized",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 3,
+      "topic": "distributed_optimization",
+      "interpretation": "I take d to be an integer in the stated integer setting.",
+      "transport": null,
+      "status": "normalized",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 4,
+      "topic": "distributed_optimization",
+      "interpretation": "I take r to be an integer and clear the fraction exactly.",
+      "transport": null,
+      "status": "normalized",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 5,
+      "topic": "combinatorics",
+      "interpretation": "The lower bound uses the exact fraction. Zero total is allowed.",
+      "transport": null,
+      "status": "different",
+      "examples": [],
+      "reordered": false,
+      "natural_extension": "candidate",
+      "result": "separated",
+      "agrees_on_domain": true
+    },
+    {
+      "id": 6,
+      "topic": "discrete_probability",
+      "interpretation": "The independent joint and complementary counts use the product space of size d².",
+      "transport": null,
+      "status": "normalized",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 7,
+      "topic": "discrete_probability",
+      "interpretation": "The three alternatives allow ties.",
+      "transport": "⟨fun h _v0 _v1 _v2 _v3 => h _v3 _v0 _v1 _v2, fun h _v0 _v1 _v2 _v3 => h _v1 _v2 _v3 _v0⟩",
+      "status": "normalized",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 8,
+      "topic": "number_theory",
+      "interpretation": "The same representative must realize both residues. Neither input needs to be reduced.",
+      "transport": null,
+      "status": "normalized",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 9,
+      "topic": "combinatorics",
+      "interpretation": "I read q as the capacity determined by the two inequalities. Pair counts are doubled on both sides. Actual clique packing need not attain that capacity.",
+      "transport": null,
+      "status": "normalized",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 10,
+      "topic": "combinatorics",
+      "interpretation": "The lower bound on c is written additively to avoid truncated subtraction.",
+      "transport": null,
+      "status": "different",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            0,
+            0,
+            2,
+            1
+          ],
+          "paper": false,
+          "lean": true,
+          "admitted": [
+            false,
+            false
+          ],
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "reordered": false,
+      "result": "separated",
+      "agrees_on_domain": true
+    },
+    {
+      "id": 11,
+      "topic": "discrete_probability",
+      "interpretation": "Nonnegative covariance refers to the event indicators under the uniform law.",
+      "transport": "⟨fun h _v0 _v1 _v2 => h _v2 _v0 _v1, fun h _v0 _v1 _v2 => h _v1 _v2 _v0⟩",
+      "status": "normalized",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 12,
+      "topic": "number_theory",
+      "interpretation": "Oddness and the claimed congruence use remainders.",
+      "transport": null,
+      "status": "identical",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 13,
+      "topic": "distributed_optimization",
+      "interpretation": "Only the errors are explicitly nonnegative. I allow the perturbation to be signed.",
+      "transport": "⟨fun h _v0 _v1 _v2 _v3 => h _v0 _v1 _v3 _v2, fun h _v0 _v1 _v2 _v3 => h _v0 _v1 _v3 _v2⟩",
+      "status": "different",
+      "examples": [],
+      "reordered": false,
+      "natural_extension": "paper",
+      "negative_input": [
+        1,
+        0,
+        -1,
+        2
+      ],
+      "result": "separated"
+    },
+    {
+      "id": 14,
+      "topic": "discrete_probability",
+      "interpretation": "Signed subtraction preserves the squared separation for either ordering of the outcomes.",
+      "transport": null,
+      "status": "normalized",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 15,
+      "topic": "combinatorics",
+      "interpretation": "Either kind of group may have count zero.",
+      "transport": null,
+      "status": "normalized",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 16,
+      "topic": "combinatorics",
+      "interpretation": "Cross pairs have one endpoint in each class, giving a times b. Empty classes are allowed.",
+      "transport": null,
+      "status": "identical",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 17,
+      "topic": "number_theory",
+      "interpretation": "The same modulus occurs in both the premise and conclusion.",
+      "transport": null,
+      "status": "unresolved",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 18,
+      "topic": "discrete_probability",
+      "interpretation": "I take v to be integral. Clearing both halves preserves strict inequalities for odd totals.",
+      "transport": null,
+      "status": "normalized",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 19,
+      "topic": "distributed_optimization",
+      "interpretation": "The integer mean is exact. I take the weight to be integral.",
+      "transport": null,
+      "status": "normalized",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 20,
+      "topic": "number_theory",
+      "interpretation": "The geometric mean is represented by its squared identity with r nonnegative.",
+      "transport": null,
+      "status": "unresolved",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 21,
+      "topic": "number_theory",
+      "interpretation": "I allow both coordinates of the norm to be signed integers.",
+      "transport": null,
+      "status": "unresolved",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 22,
+      "topic": "number_theory",
+      "interpretation": "The cofactor may be zero.",
+      "transport": "⟨fun h _v0 _v1 => h _v1 _v0, fun h _v0 _v1 => h _v1 _v0⟩",
+      "status": "normalized",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 23,
+      "topic": "combinatorics",
+      "interpretation": "The two numerical bounds are the premises. The binomial coefficient is expanded and its denominator cleared.",
+      "transport": null,
+      "status": "identical",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    }
+  ],
+  "counts": {
+    "aligned": 20,
+    "separated": 4
+  },
+  "failures": {},
+  "batches": [
+    {
+      "ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "sha256": "06bbce1071089a61ac752d12d32337980ef119e2e15ea8b7516b0dceb1d35505",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "seconds": 16.572766689001583,
+  "reader_usage": null,
+  "comparison_llm_calls": 0
+}

@@ -1,0 +1,1 @@
+{"data":{"job":"f7672212546ff289106c52925feb9415f407ecb224d55c6f7159c3e970665aae","result":{"generation_s":79.71272072699867,"proposals":{"positive":{"proof":["grind"]},"weight":{"proof":["grind"]}},"usage":{"human_interventions":0,"input_tokens":0,"llm_calls":0,"model_cost_usd":0,"output_tokens":0}}},"sha256":"64c0e65e39ed5bf57b6b27f359d96293097ad840db2d3a3a59774b73f99f159b"}

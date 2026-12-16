@@ -1,0 +1,219 @@
+{
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "python": "3.12.16",
+  "baseline": "cb65bc73406d912baced0e2b7a6737fe84a9679c",
+  "blocks": 1,
+  "tasks": 23,
+  "statement_sha256": "cae0604fc9ebc9db5634744e709c8f0a38349021cb58e43453f690344b0f98ee",
+  "llm_calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "model_cost_usd": 0,
+  "arms": [
+    {
+      "arm": "shared:4",
+      "workers": 4,
+      "cpu_s": 24.644191999999997,
+      "elapsed_s": 31.714366099000472,
+      "mean_cores": 0.7770671475214098,
+      "runs": [
+        {
+          "elapsed_s": 19.736729968000873,
+          "solved": 23,
+          "metrics": {
+            "workers_requested": 4,
+            "workers": 4,
+            "backend": "shared",
+            "cpus": 9,
+            "budget_mb": 2198,
+            "available_mb": 2931,
+            "threads": 4,
+            "batches": 7,
+            "retries": 0,
+            "peak_busy": 4,
+            "pressure_events": 0,
+            "starts": 1,
+            "sent_bytes": 24847,
+            "received_bytes": 17019,
+            "context_hits": 1,
+            "import_s": 4.876257889,
+            "startup_s": 11.878913193999324,
+            "context_bytes_reused": 164,
+            "body_s": 3.129639924,
+            "context_s": 0.23895015399999997,
+            "search_s": 13.10556779000035,
+            "independent_s": 6.6300424140026735
+          },
+          "sampled": {
+            "cpu_s": 15.24,
+            "major_faults": 8128,
+            "minor_faults": 236673,
+            "read_bytes": 1918488576,
+            "syscr": 34136,
+            "syscw": 39
+          },
+          "peaks": {
+            "search": {
+              "samples": 109,
+              "rss_kib": 1135728,
+              "pss_kib": 829890,
+              "processes": 3
+            },
+            "independent": {
+              "samples": 56,
+              "rss_kib": 1505240,
+              "pss_kib": 1028289,
+              "processes": 5
+            }
+          },
+          "proof_sha256": "afe67e38d625f77c95b79ae2a64489f2645d3a3368a136aa3e27a18b3ce66640",
+          "proof_bytes": 1172
+        },
+        {
+          "elapsed_s": 11.679592085001786,
+          "solved": 23,
+          "metrics": {
+            "workers_requested": 4,
+            "workers": 4,
+            "backend": "shared",
+            "cpus": 9,
+            "budget_mb": 1710,
+            "available_mb": 2280,
+            "threads": 4,
+            "batches": 7,
+            "retries": 0,
+            "peak_busy": 4,
+            "pressure_events": 0,
+            "starts": 0,
+            "sent_bytes": 24833,
+            "received_bytes": 16970,
+            "context_hits": 3,
+            "context_bytes_reused": 964,
+            "body_s": 3.3264360150000005,
+            "context_s": 0.006439997000000031,
+            "search_s": 1.0764713039970957,
+            "independent_s": 10.601132122999843
+          },
+          "sampled": {
+            "cpu_s": 8.8,
+            "major_faults": 7395,
+            "minor_faults": 45515,
+            "read_bytes": 2064384000,
+            "syscr": 14989,
+            "syscw": 29
+          },
+          "peaks": {
+            "search": {
+              "samples": 10,
+              "rss_kib": 854552,
+              "pss_kib": 806834,
+              "processes": 3
+            },
+            "independent": {
+              "samples": 85,
+              "rss_kib": 1596300,
+              "pss_kib": 1119390,
+              "processes": 5
+            }
+          },
+          "proof_sha256": "afe67e38d625f77c95b79ae2a64489f2645d3a3368a136aa3e27a18b3ce66640",
+          "proof_bytes": 1172
+        }
+      ],
+      "last_assembly": "import Targets\ntheorem proof_markov_shift : markov_shift := by\n  unfold markov_shift; intros\n  omega\n\ntheorem proof_markov_weight : markov_weight := by\n  unfold markov_weight; intros\n  omega\n\ntheorem proof_markov_class : markov_class := by\n  unfold markov_class; intros\n  omega\n\ntheorem proof_markov_positive : markov_positive := by\n  unfold markov_positive; intros\n  apply Nat.mul_pos <;> omega\n\ntheorem proof_tina_time : tina_time := by\n  unfold tina_time; intros\n  omega\n\ntheorem proof_tina_pair : tina_pair := by\n  unfold tina_pair; intros\n  omega\n\ntheorem proof_tina_step : tina_step := by\n  unfold tina_step; intros\n  omega\n\ntheorem proof_tina_neg : tina_neg := by\n  unfold tina_neg; intros\n  omega\n\ntheorem proof_sampling_0 : sampling_0 := by\n  unfold sampling_0; intros\n  omega\n\ntheorem proof_buffer_0 : buffer_0 := by\n  unfold buffer_0; intros\n  omega\n\ntheorem proof_prob_mass_0 : prob_mass_0 := by\n  unfold prob_mass_0; intros\n  omega\n\ntheorem proof_prob_cond_0 : prob_cond_0 := by\n  unfold prob_cond_0; intros\n  omega\n\ntheorem proof_codebooks_0 : codebooks_0 := by\n  unfold codebooks_0; intros\n  apply Nat.pow_le_pow_right <;> omega\n\ntheorem proof_kraft_0 : kraft_0 := by\n  unfold kraft_0; intros\n  omega\n\ntheorem proof_even_cost_0 : even_cost_0 := by\n  unfold even_cost_0; intros\n  apply Int.pow_nonneg_of_even <;> omega\n\ntheorem proof_quad_cost_0 : quad_cost_0 := by\n  unfold quad_cost_0; intros\n  apply (fun y : Int => show 0 ≤ y*y from by simpa only [Int.pow_succ, Int.pow_one, Int.pow_zero, Int.one_mul] using Int.sq_nonneg y)\n\ntheorem proof_queue_0 : queue_0 := by\n  unfold queue_0; intros\n  simp_all\n\ntheorem proof_reverse_map_0 : reverse_map_0 := by\n  unfold reverse_map_0; intros\n  simp_all\n\ntheorem proof_replicas_0 : replicas_0 := by\n  unfold replicas_0; intros\n  omega\n\ntheorem proof_delivery_0 : delivery_0 := by\n  unfold delivery_0; intros\n  omega\n\ntheorem proof_paperPair : paperPair := by\n  have pr0 := proof_markov_shift; have pr1 := proof_tina_time; unfold paperPair; intros\n  constructor <;> assumption\n\ntheorem proof_engPair : engPair := by\n  have pr0 := proof_replicas_0; have pr1 := proof_delivery_0; unfold engPair; intros\n  constructor <;> assumption\n\ntheorem proof_parent : parent := by\n  have pr0 := proof_paperPair; have pr1 := proof_engPair; unfold parent; intros\n  constructor <;> assumption\n",
+      "last_axioms": {
+        "proof_markov_shift": [
+          "propext",
+          "Quot.sound"
+        ],
+        "proof_markov_weight": [
+          "propext",
+          "Quot.sound"
+        ],
+        "proof_markov_class": [
+          "propext",
+          "Quot.sound"
+        ],
+        "proof_markov_positive": [
+          "propext",
+          "Quot.sound"
+        ],
+        "proof_tina_time": [
+          "propext",
+          "Quot.sound"
+        ],
+        "proof_tina_pair": [
+          "propext",
+          "Quot.sound"
+        ],
+        "proof_tina_step": [
+          "propext",
+          "Quot.sound"
+        ],
+        "proof_tina_neg": [
+          "propext",
+          "Quot.sound"
+        ],
+        "proof_sampling_0": [
+          "propext",
+          "Quot.sound"
+        ],
+        "proof_buffer_0": [
+          "propext",
+          "Quot.sound"
+        ],
+        "proof_prob_mass_0": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "proof_prob_cond_0": [
+          "propext",
+          "Quot.sound"
+        ],
+        "proof_codebooks_0": [
+          "propext",
+          "Quot.sound"
+        ],
+        "proof_kraft_0": [
+          "propext",
+          "Quot.sound"
+        ],
+        "proof_even_cost_0": [
+          "propext",
+          "Quot.sound"
+        ],
+        "proof_quad_cost_0": [
+          "propext"
+        ],
+        "proof_queue_0": [
+          "propext"
+        ],
+        "proof_reverse_map_0": [
+          "propext"
+        ],
+        "proof_replicas_0": [
+          "propext",
+          "Quot.sound"
+        ],
+        "proof_delivery_0": [
+          "propext",
+          "Quot.sound"
+        ],
+        "proof_paperPair": [
+          "propext",
+          "Quot.sound"
+        ],
+        "proof_engPair": [
+          "propext",
+          "Quot.sound"
+        ],
+        "proof_parent": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    }
+  ],
+  "identical_scripts": true
+}

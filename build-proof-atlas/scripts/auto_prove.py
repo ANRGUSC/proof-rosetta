@@ -14,6 +14,7 @@ import threading
 import time
 
 import atlas
+from correspondence import workflow
 from alignment import risks, parse_reading, verbalize
 from audit_lean import axiom_report
 from check_lean import select_lake
@@ -65,12 +66,17 @@ def plan(root, claims=()):
         raise ValueError("Unknown claim ID")
     work = project.get("work", {})
     tasks, blocked, groups = {}, {}, defaultdict(list)
+    assessments = {}
     for wave in layers:
         for cid in wave:
             w = work.get(cid, {})
             status = w.get("status", "open")
             if status == "closed":
-                atlas.current_audit(root, cid, w)
+                closed = atlas.current_audit(root, cid, w)
+                evidence = workflow.assess(root, project, inventory[cid], w, closed)
+                assessments[cid] = evidence
+                if (workflow.disputed(evidence) or graph[cid] & blocked.keys()):
+                    blocked[cid] = "disputed correspondence or prerequisite"
                 continue
             if cid not in wanted or status in ("refuted", "conditional", "blocked") or w.get("refutation"):
                 blocked[cid] = "outside selection or unavailable"
@@ -83,6 +89,11 @@ def plan(root, claims=()):
                 blocked[cid] = "requires unconditional Gate 1 or separate review"
                 continue
             receipt, _ = atlas.current_statement_audit(root, cid, w)
+            evidence = workflow.assess(root, project, inventory[cid], w, receipt)
+            assessments[cid] = evidence
+            if workflow.disputed(evidence):
+                blocked[cid] = "correspondence discrepancy"
+                continue
             expected = receipt["expected"]
             if not re.fullmatch(r"[\w'.]+", expected):
                 raise ValueError(f"Unsupported target {expected}")
@@ -104,9 +115,42 @@ def plan(root, claims=()):
                               review=risks(inventory[cid]["excerpt"], hint, receipt.get("defaults")),
                               reading=verbalize(hint), path=lengths[cid],
                               deps=sorted(graph[cid] & tasks.keys()))
+    needed = set(tasks)
+    for wave in reversed(layers):
+        for cid in wave:
+            if cid in needed:
+                needed.update(graph[cid])
     layers = [[cid for cid in wave if cid in tasks] for wave in layers]
-    return dict(tasks=tasks, waves=[wave for wave in layers if wave], blocked=blocked,
+    return dict(tasks=tasks, root=str(root), selected=sorted(wanted), recheck=sorted(needed),
+                correspondence=assessments, waves=[wave for wave in layers if wave], blocked=blocked,
                 generalize=[ids for ids in groups.values() if len(ids) > 1])
+
+
+def recover_controlled(root, claims, initial):
+    """Replan after each repair. Never silently modify an old proof or a different scope."""
+    from correspondence.project import repair
+    seen, events = set(), []
+    while True:
+        for cid, reason in initial["blocked"].items():
+            if reason != "correspondence discrepancy":
+                continue
+            finding = initial["correspondence"][cid]
+            key = (cid, finding["binding"]["statement"], finding.get("proposal"))
+            if not key[2] or key in seen:
+                continue
+            seen.add(key)
+            try:
+                affected = repair(root, cid, automatic_scope=set(initial["selected"]))
+            except ValueError as exc:
+                events.append(dict(claim=cid, deferred=str(exc)))
+                # A deferred replay may still have added a bound assessment.
+                initial = plan(root, claims)
+                break
+            events.append(dict(claim=cid, previous=key[1], rechecked=affected))
+            initial = plan(root, claims)
+            break
+        else:
+            return initial, events
 
 
 def independent(package, source, declarations):
@@ -150,13 +194,27 @@ class LocalIndex:
 
 
 def execute(plan_data, workers=1, history=None, index=None, readings=None, quick=False,
-            *, backend="auto", pool=None, memory_mb=None):
+            *, backend="auto", pool=None, memory_mb=None, lean_threads=None):
     """Run one locked plan. A supplied DraftPool can be kept warm across calls."""
     tasks = plan_data["tasks"]
     packages = {t["package"] for t in tasks.values()}
     if len(packages) != 1:
         raise ValueError("Select locked work in exactly one Gate 1 package")
     package = Path(packages.pop()).resolve()
+
+    def check_correspondence(phase):
+        if "root" not in plan_data:
+            return {}
+        current = workflow.audit_project(Path(plan_data["root"]), ids=plan_data.get("recheck", list(tasks)),
+                                         check=True, phase=phase)
+        for cid, finding in current.items():
+            old = plan_data["correspondence"][cid]
+            if finding["binding"] != old["binding"] or finding["audit_sha256"] != old["audit_sha256"]:
+                raise RuntimeError(f"{cid}: statement or context changed during proof search")
+            workflow.enforce(finding)
+        return current
+
+    check_correspondence("before search")
     before = snapshot(package, None)
     imports = "\n".join("import "+m for m in sorted({t["module"] for t in tasks.values()}))
     order = [cid for wave in plan_data["waves"] for cid in wave]
@@ -168,7 +226,7 @@ def execute(plan_data, workers=1, history=None, index=None, readings=None, quick
         closures[cid] = frozenset(deps).union(*(closures[d] for d in deps))
     if set(closures) != tasks.keys():
         raise ValueError("Incomplete plan")
-    cfg = resources(workers, backend, memory_mb, plan_data["waves"], quick)
+    cfg = resources(workers, backend, memory_mb, plan_data["waves"], quick, lean_threads)
     if readings:
         alignment = "\n".join(f'example : {tasks[cid]["expected"]} = ({parse_reading(text)}) := rfl'
                               for cid, text in readings.items())
@@ -228,6 +286,11 @@ def execute(plan_data, workers=1, history=None, index=None, readings=None, quick
             delta = draft_pool.metrics() - base
             cfg.update({k: delta[k] for k in ("starts", "sent_bytes", "received_bytes", "context_hits")})
             cfg.update(delta)
+            # Always leave room for a separate, fresh verifier under pressure.
+            reserve = 1024 if quick else 1536
+            if pool is not None and backend == "auto" and solved and capacity()[1] < reserve:
+                draft_pool.close()
+                cfg["released_before_check"] = True
         finally:
             if pool is None:
                 draft_pool.close()
@@ -237,10 +300,11 @@ def execute(plan_data, workers=1, history=None, index=None, readings=None, quick
     declarations = [(tasks[c]["name"], tasks[c]["expected"]) for c in order if c in solved]
     axioms = independent(package, source, declarations) if solved else {}
     cfg["independent_s"] = time.perf_counter() - check_started
+    correspondence = check_correspondence("after draft assembly")
     if snapshot(package, None) != before:
         draft_pool.close()
         raise RuntimeError("Package changed during proof search. Discarding all drafts.")
-    return dict(draft=True, results={k: results[k] for k in tasks}, assembly=source, axioms=axioms,
+    return dict(draft=True, correspondence=correspondence, results={k: results[k] for k in tasks}, assembly=source, axioms=axioms,
                 locks={k: v["lock"] for k, v in tasks.items()}, requires_audit=True, pool=cfg)
 
 
@@ -328,6 +392,9 @@ def dispatch(tasks, order, closures, sessions, worker, cfg):
 def request(args, claims, pool=None):
     root = args.project.resolve()
     initial = plan(root, claims)
+    repairs = []
+    if args.repair_controlled:
+        initial, repairs = recover_controlled(root, claims, initial)
     result = initial
     if args.run and initial["tasks"]:
         package = Path(next(iter(initial["tasks"].values()))["package"])
@@ -343,11 +410,15 @@ def request(args, claims, pool=None):
             database = semantic if semantic.is_file() else LocalIndex(package, cache/"index.db")
         result = execute(initial, args.workers, args.history or cache/"history.db", database,
                          json.loads(args.readings.read_bytes()) if args.readings else None, args.quick,
-                         backend=args.backend, memory_mb=args.memory_mb, pool=pool)
+                         backend=args.backend, memory_mb=args.memory_mb, pool=pool, lean_threads=args.lean_threads)
         if plan(root, claims) != initial:
             raise RuntimeError("Statement lock or plan changed during search")
+        for cid, finding in result["correspondence"].items():
+            workflow.persist(root, cid, {k: v for k,v in finding.items() if k != "history"})
         result["blocked"] = initial["blocked"]
         result["review"] = {k: t["review"] for k,t in initial["tasks"].items()}
+    if repairs:
+        result["repairs"] = repairs
     return result
 
 
@@ -381,6 +452,7 @@ def main():
     cli.add_argument("claims", nargs="*")
     cli.add_argument("--workers", type=int, default=0, help="0 for automatic sizing or a maximum of 1–64")
     cli.add_argument("--backend", choices=("auto", "shared", "lsp"), default="auto")
+    cli.add_argument("--lean-threads", type=int, help="set the shared Lean runtime thread ceiling separately")
     cli.add_argument("--memory-mb", type=int, help="advisory draft admission budget in MiB")
     cli.add_argument("--semantic", type=Path, help="built semantic index")
     cli.add_argument("--history", type=Path)
@@ -388,8 +460,12 @@ def main():
     cli.add_argument("--readings", type=Path)
     cli.add_argument("--quick", action="store_true")
     cli.add_argument("--run", action="store_true", help="Search the selected trusted Gate 1 statements")
+    cli.add_argument("--repair-controlled", action="store_true",
+                     help="Before search, repair eligible canonical-English drafts and relock dependents")
     cli.add_argument("--serve", action="store_true", help="read locked requests as JSON lines, reusing one pool")
     args = cli.parse_args()
+    if args.repair_controlled and not args.run:
+        cli.error("--repair-controlled requires --run")
     if args.serve and not args.run:
         cli.error("--serve requires --run")
     if args.serve:

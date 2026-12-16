@@ -1,0 +1,102 @@
+{
+  "prop:phase": {
+    "domains": "Stationary binary Markov pairs. The initial law is (p,q), with transition probabilities a from 0 to 1 and b from 1 to 0. Source probabilities on (00,01,10,11) are (A,C,C,B) = (p(1−a),pa,qb,q(1−b)).",
+    "quantifiers": "For every BinaryModel, the sign of ρ = 1−a−b selects a claim for every real per-symbol distortion D in the indicated range.",
+    "assumptions": "p,q > 0, p+q = 1, 0 < a,b < 1 and pa = qb.",
+    "conclusion": "For ρ > 0 set d = (1−√(1−4C))/2. For ρ < 0 set u = (C−√(C²−AB))/max(A,B) and d = u/(1+u). In either case all four outputs have positive mass for 0 ≤ D < d. At d the positive support is {00,11} for ρ > 0. For ρ < 0 it consists of 01 and 10, plus 00 if p > q or 11 if q > p. For ρ = 0 the support is full on [0,min(p,q)). In each asserted case the optimal output law in SupportAt exists and is unique.",
+    "definitions": "IsOptimalAt requires a nonnegative joint law with the given marginals that achieves expected Hamming distance exactly 2D and minimizes mutual information among all joints with that source and cost at most 2D. SupportAt prescribes exactly the positive entries of its output law.",
+    "boundaries": "D = 0 is included. At negative persistence and p = q, only 01 and 10 survive at d. No claim extends past d or to the independent endpoint min(p,q).",
+    "dependencies": "FirstChangeStatement uses BinaryModel.source, SupportAt, PairChannel.IsOptimalAt, jointCost and Channel.info.",
+    "ambiguity": "Uniqueness compares output laws witnessed by exact-cost optima. The statement does not assert uniqueness of the joint law."
+  },
+  "thm:two": {
+    "domains": "Stationary binary Markov pairs with initial law (p,q), flip probabilities a from 0 and b from 1, and pair law P = (A,C,C,B) on (00,01,10,11), where A = p(1−a), B = q(1−b), C = pa.",
+    "quantifiers": "For every such model and every real D ≥ 0, the minimum rate in bits per pair, an attaining joint law and its tilted variance are specified.",
+    "assumptions": "p,q > 0, p+q = 1, 0 < a,b < 1, pa = qb and 1−a−b > 0.",
+    "conclusion": "Write S = A+B, d₀ = min(p,q), r = (1−√(1−4C))/2. Then 0 < r < d₀. On [0,r], u = D/(1−D), Z = (1+u)²P, R = H₂(P)−2h₂(D) and V = Var_P(−log₂ P). On [r,d₀), δ = (D−C)/S, u = √(δ/(1−δ)), R = S[h₂(B/S)−h₂(δ)] and V is the variance of −log₂ Z with class weights (A,2C,B) and Z = (A(1+u²)/S,u,B(1+u²)/S). Every minimizer here has the same output law, supported exactly on 00 and 11. For D ≥ d₀ the majority point mass attains R = V = 0 with u = 1 and Z ≡ 1.",
+    "definitions": "H₂ and h₂ are entropies in bits. With Hamming distance d, Z(x) = ∑ᵧ Q(y)u^d(x,y), J(x,y) = P(x)Q(y)u^d(x,y)/Z(x) minimizes mutual information at cost ≤ 2D, and V = Var_P(2D log₂ u−log₂ Z). On [0,r] the masses on 00, each mixed word and 11 are (A−2Cu+Bu², C(1+u²)−Su, B−2Cu+Au²)/(1−u)². On [r,d₀) they are (A−Bu²,0,B−Au²)/(S(1−u²)).",
+    "boundaries": "Both formulas apply at r. At d₀, if p ≠ q, any zero-information joint with cost ≤ 2d₀ has the majority output law. The chosen majority word is 00 when p ≥ q and 11 otherwise. The zero-rate branch has no upper cutoff.",
+    "dependencies": "PersistentPairStatement uses RateAt, MinimizesAt, GibbsPoint, PairChannel.prior, ReducedPair.prior, ReducedPair.Z, classVariance and tiltedVariance.",
+    "ambiguity": "The explicit uniqueness clauses cover output laws in the middle branch and at the unequal-marginal zero-rate threshold. They give no joint uniqueness or general uniqueness above d₀. At u = 0 Lean takes log₂ 0 = 0."
+  },
+  "thm:three": {
+    "domains": "Length-three words from a binary chain with fair initial bit and common flip probability p. Classes by number of flips have sizes (2,4,2) and source masses s = ((1−p)²,2p(1−p),p²). Write P for the word law.",
+    "quantifiers": "ThreeFullStatement combines an optimization result for each p and D with a separate variance identity for every real p,D,u and every positive triple Z.",
+    "assumptions": "Optimization assumes 0 < p < 1/2 and 0 ≤ D < 1/2. The variance identity requires only Zᵢ > 0.",
+    "conclusion": "Both cost functions increase strictly on u ≥ 0. For any real D and u ≥ 0, multiplying M(u) = 3D by (1+u)(1+u+u²) and C(u) = 3D by 1+u³ gives equivalent polynomial equations. Let d₁ = (1−√(1−4p²))/2, u₁ = d₁/(1−d₁), u₂ = 2p/(1+√(1−4p²)), d₂ = C(u₂)/3. Then 0 < d₁ < d₂ < 1/2 and 0 < u₁ < u₂ < 1. On [0,d₁], u = D/(1−D), Z(x) = (1+u)³P(x), R = 1+2h₂(p)−3h₂(D) and V = 2p(1−p)[log₂((1−p)/p)]². On (d₁,d₂) the unique u in (u₁,u₂) solves M(u) = 3D and Z = ((1−p)H/(1+p),pH/(1+p),β). On [d₂,1/2) the unique u in [u₂,1) solves C(u) = 3D and Z = (α,β,β). In both latter branches R = 3D log₂ u−∑ᵢsᵢ log₂ Zᵢ and V = Var_s(−log₂ Z), reducing in the last to s₀(1−s₀)[log₂(α/β)]². The separate identity gives V = ∑_{i<j}sᵢsⱼ[log₂(Zᵢ/Zⱼ)]² for the tilted score.",
+    "definitions": "Here d is Hamming distance, h₂ is binary entropy in bits, α = (1+u³)/2, β = (u+u²)/2, H = (1+u)(1+u+u²)/2. M(u) = p²+u/(1+u)+(1−p²)u(1+2u)/(1+u+u²) and C(u) = 3s₀u³/(1+u³)+(1−s₀)(1+u/(1+u)). With f(t) = (t−D(1−D))/(1−2D)² and b = (pH/(1+p)−β)/(α−β), the successive output class masses are (f(s₀),2f(s₁/2),f(s₂)), (1−2b,2b,0) and (1,0,0), uniform within classes. The joint P(x)Q(y)u^d(x,y)/Z(x), normalized by Z(x) = ∑ᵧQ(y)u^d(x,y), minimizes information subject to mean Hamming cost ≤ 3D and attains equality. R is bits per block and V = Var_P(3D log₂ u−log₂ Z).",
+    "boundaries": "All eight words occur below d₁, exactly the six with fewer than two flips on [d₁,d₂), and only the two equally weighted constants from d₂ onward within the domain. D = 0 uses Lean’s log₂ 0 = 0 convention.",
+    "dependencies": "PairVariance.ThreeFullStatement joins Three.ThreeSymbolStatement and ThreeDisplayStatement via Three.PaperPoint, fullPrior, sixPrior, middleCost, constantCost, FiniteRD.Optimal and pairSum.",
+    "ambiguity": "Every minimizing joint has the specified output law. Joint uniqueness is not asserted. The separate identity uses finite weighted sums even for p outside the probabilistic range."
+  },
+  "thm:four": {
+    "domains": "Length-four binary words with fair start and flip probability p. Complement and reversal classes have representatives (0000,0011,0110,0101,0001,0010), sizes (2,2,2,2,4,4) and masses s = (a³,pa²,p²a,p³,2pa²,2p²a), a = 1−p. The first four are even and the last two odd by Hamming weight.",
+    "quantifiers": "For each 0 < p < 1/2 there are weight and level functions for every 0 < u < 1 and 0 ≤ θ ≤ 1. For each 0 < D < 1/2 some such pair (u,θ) realizes an optimal operating point. A second identity holds for all real p,D, all u > 0 and every probability vector w on the six classes.",
+    "assumptions": "The optimization uses the symmetric source P, Hamming distance d and a budget of 4D. The output class weights are nonnegative and sum to one.",
+    "conclusion": "At fixed u,θ, the allocation below maximizes F = ∑ᵢsᵢ ln Zᵢ among class weights of even mass θ. The optimized value has derivative G relative to [0,1] and satisfies F(t) ≤ F(θ)+G(θ)(t−θ) throughout. A qualifying θ exists, and every such θ yields the unique maximizer over the class simplex. For each D in range, a qualifying choice gives 4D = u∑ᵢsᵢ(∂ᵤZᵢ)/Zᵢ with w fixed in the derivative. The baseline and coefficient derivatives are 2um+(1+3u²)(1−m)/2 and 2u³−2u, with the latter halved for odd classes. The joint P(x)Q(y)u^d(x,y)/Z_{class(x)} has exact cost 4D and minimizes mutual information among all feasible joints. Its bits per block are 4D log₂ u−∑ᵢsᵢ log₂ Zᵢ. The variance of 4D log₂ u−log₂ Z under P equals Var_s(−log₂ Z), with the separate identity giving ∑_{i<j}sᵢsⱼ[log₂(Zᵢ/Zⱼ)]².",
+    "definitions": "Q divides each wᵢ evenly among its words. For group mass m = θ or 1−θ, put b = (u+u³)/2, B = u²m+b(1−m), K = (1+u⁴)/2−u² for even or half that value for odd. Then Zᵢ = ∑ᵧQ(y)u^d(x,y) = B+Kwᵢ for x in class i. Within each group s is nonincreasing. Put c = B/K. Take η = maxₖ [(s₁+⋯+sₖ)/(m+kc)] in local group order over nonempty prefixes, and set wᵢ = max(0,sᵢ/η−c). The positive entries form a prefix and the weights sum to m. Writing rᵢ = sᵢ/Zᵢ, G = η_even−η_odd+(u²−b)(∑even rᵢ−∑odd rᵢ).",
+    "boundaries": "For θ to qualify require G = 0 in the interior, G ≤ 0 at θ = 0 or G ≥ 0 at θ = 1. A zero-mass group has all weights zero and level s_first/c. At any maximizing pair (u,w) with 0 < u < 1 lying in both closures of the maximizing pairs with wᵢ = 0 and with wᵢ > 0, one has wᵢ = 0 and Z(u,r)ᵢ = 1, where Z(u,r)ᵢ = u²∑_{same group}rⱼ+b∑_{other group}rⱼ+Krᵢ.",
+    "dependencies": "PairVariance.FourFullStatement joins Four.FourSymbolStatement and FourDisplayStatement. Key definitions are PaperAllocation, PaperGroup, PaperParity, ParityChoice, PaperPoint, PaperThresholds, Four.Z and pairSum.",
+    "ambiguity": "Uniqueness is stated for the fixed-u class maximizer. The assertion for prescribed D is existential in u and does not claim uniqueness of arbitrary optimal joints or provide a list of support changes."
+  },
+  "prop:rec": {
+    "domains": "A fair-start binary Markov chain with common flip probability p, finite binary lists, block lengths K = n+1 for n ≥ 0, and inverse moments on lists of length n including zero.",
+    "quantifiers": "For every 0 < p < 1/2 and 0 < D < 1/2 there is one sequence H valid at all n. For each p there is a single nonincreasing threshold sequence d valid simultaneously for every n and every D in this open interval.",
+    "assumptions": "Put ρ = 1−2p and z = 1−2D. The recurrence at step n assumes Hⱼ < z for every 0 ≤ j ≤ n.",
+    "conclusion": "H₀ = 0 and, under the step condition, Hₙ₊₁ = ρ(1−zHₙ)/(z−Hₙ). Backward feasibility at length n+1 is equivalent both to nonnegative inverse masses for every word of that length and to Hⱼ < z for all j < n together with Hₙ ≤ z. It is also equivalent to D ≤ dₙ. Each dₙ belongs to [0,1/2] and dₙ tends to grayD(p) = (1−2√ρ/(1+ρ))/2 = (1−√(1−(p/(1−p))²))/2.",
+    "definitions": "Backward feasibility means the source law equals the result of passing some probability law on length-K outputs through independent bit flips of probability D. With spins σ(0) = −1, σ(1) = 1, set Wᵧ = ∏_{i=1}^n [(1+σ(Xᵢ)σ(yᵢ)/z)/2]. The inverse mass is E[Wᵧ]. Hₙ is the attained maximum of |E[σ(Xₙ₊₁)Wᵧ]/E[Wᵧ]| over length-n words of strictly positive inverse mass.",
+    "boundaries": "Equality at the final test Hₙ = z is allowed. Equality at an earlier test precludes feasibility and removes the recurrence guarantee for subsequent steps. Neither D endpoint is tested. The sequence d need only be nonincreasing.",
+    "dependencies": "Recurrence.RecurrenceStatement uses MaximumAt, moment, mass, firstMoment, peak, BackwardFeasible, InverseNonnegative and grayD.",
+    "ambiguity": "H is defined by maxima even after the first failed strict test. Extending the rational recursion there would add a claim. The index n of d counts one less than the tested block length."
+  },
+  "thm:varentropy": {
+    "domains": "Stationary binary Markov chains with initial probabilities (p,q), probabilities a of 0→1 and b of 1→0, persistence ρ = 1−a−b, and path law P on N = n+1 bits.",
+    "quantifiers": "For every BinaryModel, every n ≥ 0 and every path, with a separate equality for every D and output law Q satisfying BackwardPoint. The asymptotics are for fixed model as n tends to infinity.",
+    "assumptions": "p,q > 0, p+q = 1, 0 < a,b < 1 and pa = qb. The error estimate additionally assumes 0 < |ρ| < 1. The tilted equality requires 0 ≤ D < min(p,q), Q a probability law and P(x) = Z(x)/(1+u)^N for u = D/(1−D), Z(x) = ∑ᵧQ(y)u^d(x,y) with Hamming d.",
+    "conclusion": "Path information −log₂ P is B+∑_{i=1}^n Aᵢ. Its variance V_N equals v_B+n v_A+2γ∑_{i=0}^{n−2}(n−i−1)ρⁱ+2κ∑_{i=0}^{n−1}ρⁱ. At each backward point Var_P(ND log₂ u−log₂ Z) = V_N. In general V_N/N tends to L = v_A+2γ/(1−ρ). For 0 < |ρ| < 1 one has V_N/N = L+c/N+O(|ρ|ⁿ/N).",
+    "definitions": "B is the negative base-two log probability of the initial symbol and Aᵢ the negative base-two log transition probability on edge i. Set v_B = Var(B), v_A = Var(A₁), γ = Cov(A₁,A₂), κ = Cov(B,A₁), and c = v_B−v_A+2κ/(1−ρ)−2γ[1/(1−ρ)+1/(1−ρ)²].",
+    "boundaries": "Empty sums vanish, including both sums for n = 0. The finite identity and limit include ρ = 0 and negative persistence. D = 0 is allowed in BackwardPoint, with log₂ 0 = 0 in Lean.",
+    "dependencies": "Varentropy.FiniteBlockVarentropyStatement uses pathLaw, edgeSum, finiteFormula, BackwardPoint, tiltedVariance, limitingVariance and correction.",
+    "ambiguity": "The tilted equality is conditional on the specified factorization. It does not establish that a backward point exists for every D. V_N is in squared bits per block before division by N."
+  },
+  "lem:cut": {
+    "domains": "Two adjacent binary blocks of lengths i+1 and j+1 from the same fair-start symmetric Markov chain with flip probability p. Their joint law includes the transition from the last left bit to the first right bit.",
+    "quantifiers": "For every p,τ in range, every i,j ≥ 0 and every triple of optimal priors for the left, right and combined blocks, respectively.",
+    "assumptions": "0 < p < 1/2 and τ ≥ 0. Each prior is a probability law minimizing the expected score at this same τ for its own source and Hamming distance. The combined distance adds the two block distances.",
+    "conclusion": "Under the adjacent-block law the individual scores L and R are independent. For all real functions f,g, E[f(L)g(R)] = E_left[f(L)] E_right[g(R)]. For the combined score J, E[(J−L−R)²] ≤ 1−2p under the same adjacent law.",
+    "definitions": "The score of a word x for prior Q and distance d is −ln ∑ᵧ Q(y) exp(−τd(x,y)). Distances are total Hamming counts and scores are in nats.",
+    "boundaries": "The assertion includes τ = 0 and either or both blocks of length one. Both endpoints of the p interval are excluded.",
+    "dependencies": "Cut.OneCutStatement uses mass, adjacent, distance, jointDistance, score, Optimal, IndependentScores and mean.",
+    "ambiguity": "Independence concerns the two scores only. The bound controls the uncentered second moment of the discrepancy, without length normalization. Optimal priors are quantified conditionally."
+  },
+  "thm:common": {
+    "domains": "Fair-start symmetric binary Markov sources with flip probability p. For N = n+1 ≥ 1 use word law P_N, total Hamming distance d, nonnegative real slope τ and per-symbol distortion D.",
+    "quantifiers": "For each 0 < p < 1/2 a common function ω works at every slope, length and optimal prior. For every 0 < D < 1/2 the rate converges. At every such D with a derivative, the variance conclusion holds for all sequences of maximizing slopes and corresponding optimal priors.",
+    "assumptions": "At slope τ a prior Q minimizes E_{P_N} S_{τ,Q} over all output probability laws. For the varying-slope result assume R has the ordinary derivative R′(D) and set τ_D = −(ln 2)R′(D).",
+    "conclusion": "ω is continuous on [0,∞), ω(0) = 0 and ω(τ) > 0 for τ > 0. At any optimal Q, |Ω_N(τ,Q)−ω(τ)| ≤ (1+√2)√((1−2p)/N). The constrained rates R_N(D) converge to R(D) = rateBits(p,D). At the specified differentiability points there exists a maximizing slope for every N, and every qualifying choice T_N,Q_N satisfies Ω_N(T_N,Q_N)²/(ln 2)² → ω(τ_D)²/(ln 2)² > 0.",
+    "definitions": "S_{τ,Q}(x) = −ln ∑ᵧQ(y) exp(−τd(x,y)) and Ω_N = √(Var_{P_N}(S_{τ,Q})/N). A maximizing slope maximizes (inf_Q E[S_{τ,Q}]/N)−τD over τ ≥ 0. R_N(D) is the infimum of mutual information in bits divided by N over stochastic channels with mean distance ≤ ND. rateBits is defined by the limit operator on R_N.",
+    "boundaries": "The finite error bound is uniform down to τ = 0 and N = 1. Neither distortion endpoint is included. Only the slope existence and varying-slope assertions require differentiability.",
+    "dependencies": "VarianceLimit.VarianceLimitStatement uses Cut.Optimal, omegaAt, canonicalCost, MaximizingSlope, constrainedRate, rateBits and HasDerivAt.",
+    "ambiguity": "The uniform estimate is for normalized standard deviation in nats. The last limit concerns normalized variance in squared bits. It does not assert convergence of the slopes themselves or differentiability at every distortion."
+  },
+  "prop:converse": {
+    "domains": "A symmetric binary Markov chain with fair first bit, flip probability p and blocks of N = n+1 bits. Deterministic fixed-size encoders and decoders use M positive integer labels and reproduce N-bit words.",
+    "quantifiers": "For each admissible p,D,ε and each real a strictly below the stated Gaussian coefficient, the inequality holds at all sufficiently large lengths. The starting length can depend on a and the parameters.",
+    "assumptions": "0 < p < 1/2, 0 < D ≤ grayD(p) = (1−2√ρ/(1+ρ))/2 with ρ = 1−2p, and 0 < ε < 1.",
+    "conclusion": "For every fixed a < √V(p) Q⁻¹(ε), eventually √N (R_op(N,D,ε)−R(D)) > a. Equivalently the lower limit of the scaled gap is at least √V(p) Q⁻¹(ε), where V(p) = p(1−p)[log₂((1−p)/p)]².",
+    "definitions": "R_op = log₂ M_min/N, with M_min the least size allowing probability at most ε of total Hamming distance strictly greater than ND. R(D) is rateBits, the limit operator applied to the finite-block infimum of mutual information in bits per symbol under mean distance ≤ ND. Q⁻¹(ε) = inf{t ∈ ℝ | Pr(Z > t) ≤ ε} for standard normal Z.",
+    "boundaries": "D = grayD(p) is included and D = 0 excluded. Cost equal to ND counts as success. The threshold a must lie strictly below the coefficient, which may be negative when ε > 1/2.",
+    "dependencies": "Converse.LowDistortionConverseStatement uses feasibleSizes, operationalRate, gaussianTail, upperQuantile, sourceDispersion, Recurrence.grayD and VarianceLimit.rateBits.",
+    "ambiguity": "The assertion is one-sided. It supplies no matching upper bound, exact second-order limit or eventual inequality at the coefficient itself."
+  },
+  "cor:positive": {
+    "domains": "Fair-start symmetric binary Markov sources with flip probability p, a fixed real slope τ, and binary words of length N = n+1 for n ≥ 0.",
+    "quantifiers": "For every admissible p,τ there exists a single real W such that every sequence of priors optimal at all lengths at this slope has the same limit W.",
+    "assumptions": "0 < p < 1/2 and τ > 0. At each length Q_N is a probability law minimizing the source expectation of S_N over all output priors.",
+    "conclusion": "W > 0 and W ≥ ((1−2p)√(p(1−p))/2)[2 ln cosh(τ/2)/τ]⁴. For every such sequence √(Var_{P_N}(S_N)/N) tends to W as N tends to infinity.",
+    "definitions": "P_N is the source word law and S_N(x) = −ln ∑ᵧQ_N(y) exp(−τd(x,y)) with total Hamming distance d. The bracketed factor is endpointLower(τ).",
+    "boundaries": "Both p endpoints and τ = 0 are excluded. The lower bound concerns the limiting normalized standard deviation in nats, without squaring or conversion to bits.",
+    "dependencies": "VarianceLimit.QuantitativePositivityStatement uses endpointLower, omegaAt, Cut.mass, Cut.distance and Cut.Optimal.",
+    "ambiguity": "The common value may depend on p and τ. The convergence clause is conditional on optimal choices and gives neither a finite-length lower bound nor a convergence rate."
+  }
+}

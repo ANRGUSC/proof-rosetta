@@ -1,0 +1,98 @@
+[
+  {
+    "formalization": "∀ a : Int, ∀ b : Int, ∀ d : Int, ∃ c : Int, ∀ x : Int, 0 < d → d * (a - c)^2 + (b - c)^2 ≤ d * (a - x)^2 + (b - x)^2",
+    "ambiguity": "One center works against every competitor. Ties are allowed."
+  },
+  {
+    "formalization": "∀ n : Nat, ∀ k : Nat, ∀ a : Nat, ∀ b : Nat, 2 ≤ k → n % k = 0 → a < n → b < n → (a + b) / k < 2 * (n / k)",
+    "ambiguity": "I read “together” as pooling the counts before forming complete groups. Separate grouping would give a / k + b / k."
+  },
+  {
+    "formalization": "∀ a : Nat, ∀ k : Nat, ∀ b : Nat, ∀ m : Nat, ∀ t : Nat, 0 < k → m = k * a + b → t ≤ a → k * t ≤ m",
+    "ambiguity": "The total excess is a nonnegative count. The sample may be empty."
+  },
+  {
+    "formalization": "∀ a : Int, ∀ b : Int, ∀ d : Int, 0 < d → a^2 + b^2 ≤ d^2 → (5 * a + 6 * b)^2 ≤ 61 * d^2",
+    "ambiguity": "I take d to be an integer in the stated integer setting."
+  },
+  {
+    "formalization": "∀ x : Int, ∀ y : Int, ∀ z : Int, ∀ r : Int, 0 < r → x + y + z = 0 → x^2 + y^2 + z^2 ≤ r^2 → 3 * x^2 ≤ 2 * r^2",
+    "ambiguity": "I take r to be an integer and clear the fraction exactly."
+  },
+  {
+    "formalization": "∀ a : Nat, ∀ b : Nat, ∀ c : Nat, ∀ m : Nat, a + b + c = m → 3 * (a^2 + b^2 + c^2) ≥ m^2",
+    "ambiguity": "The lower bound uses the exact fraction. Zero total is allowed."
+  },
+  {
+    "formalization": "∀ p : Nat, ∀ q : Nat, ∀ d : Nat, 0 < d → p ≤ d → q ≤ d → (d - p) * (d - q) + d * (p + q) = d^2 + p * q",
+    "ambiguity": "The independent joint and complementary counts use the product space of size d²."
+  },
+  {
+    "formalization": "∀ a : Nat, ∀ b : Nat, ∀ c : Nat, ∀ n : Nat, 0 < n → a + b + c = n → 3 * a ≥ n ∨ 3 * b ≥ n ∨ 3 * c ≥ n",
+    "ambiguity": "The three alternatives allow ties."
+  },
+  {
+    "formalization": "∀ m : Nat, ∀ a : Nat, ∀ b : Nat, ∃ r : Nat, 2 ≤ m → r < m * (m + 1) ∧ r % m = a % m ∧ r % (m + 1) = b % (m + 1)",
+    "ambiguity": "The same representative must realize both residues. Neither input needs to be reduced."
+  },
+  {
+    "formalization": "∀ n : Nat, ∀ k : Nat, ∃ q : Nat, 2 ≤ k → k ≤ n → q * (k * (k - 1)) ≤ n * (n - 1) ∧ n * (n - 1) < (q + 1) * (k * (k - 1))",
+    "ambiguity": "I read q as the capacity determined by the two inequalities. Pair counts are doubled on both sides. Actual clique packing need not attain that capacity."
+  },
+  {
+    "formalization": "∀ n : Nat, ∀ a : Nat, ∀ b : Nat, ∀ c : Nat, a ≤ n → b ≤ n → c ≤ a → c ≤ b → a + b ≤ n + c → a + b - 2 * c ≤ n - c",
+    "ambiguity": "The lower bound on c is written additively to avoid truncated subtraction."
+  },
+  {
+    "formalization": "∀ a : Nat, ∀ b : Nat, ∀ n : Nat, ∃ c : Nat, 0 < n → a ≤ n → b ≤ n → c ≤ a ∧ c ≤ b ∧ a + b ≤ n + c ∧ n * c ≥ a * b",
+    "ambiguity": "Nonnegative covariance refers to the event indicators under the uniform law."
+  },
+  {
+    "formalization": "∀ n : Nat, n % 2 = 1 → n^128 % 512 = 1",
+    "ambiguity": "Oddness and the claimed congruence use remainders."
+  },
+  {
+    "formalization": "∀ x : Int, ∀ y : Int, ∀ k : Int, ∀ c : Int, 0 ≤ x → 0 ≤ y → 2 ≤ k → (k + 1) * y ≤ k * x + c → c < x → y < x",
+    "ambiguity": "Only the errors are explicitly nonnegative. I allow the perturbation to be signed."
+  },
+  {
+    "formalization": "∀ a : Int, ∀ b : Int, ∀ m : Int, ∀ x : Int, ∀ y : Int, 0 ≤ a → 0 ≤ b → 0 < m → a + b = m → 4 * a * b * (x - y)^2 ≤ m^2 * (x - y)^2",
+    "ambiguity": "Signed subtraction preserves the squared separation for either ordering of the outcomes."
+  },
+  {
+    "formalization": "∀ n : Nat, ∃ r : Nat, ∃ s : Nat, 6 ≤ n → n = 3 * r + 4 * s ∧ s < 3",
+    "ambiguity": "Either kind of group may have count zero."
+  },
+  {
+    "formalization": "∀ n : Nat, ∀ a : Nat, ∀ b : Nat, a + b = n → 4 * a * b ≤ n^2",
+    "ambiguity": "Cross pairs have one endpoint in each class, giving a times b. Empty classes are allowed."
+  },
+  {
+    "formalization": "∀ n : Nat, ∀ m : Nat, ∃ q : Nat, m > 1 → n % m = 1 → n^16 = m * q + 1",
+    "ambiguity": "The same modulus occurs in both the premise and conclusion."
+  },
+  {
+    "formalization": "∀ n : Nat, ∀ t : Nat, ∀ b : Nat, ∀ v : Nat, 0 < n → t ≤ n → 0 < b → t * b^2 ≤ v → 2 * v < n * b^2 → 2 * t < n",
+    "ambiguity": "I take v to be integral. Clearing both halves preserves strict inequalities for odd totals."
+  },
+  {
+    "formalization": "∀ a : Int, ∀ b : Int, ∀ w : Int, ∀ c : Int, 0 < w → w * a + b = (w + 1) * c → (w + 1) * (w * (a - c)^2 + (b - c)^2) = w * (a - b)^2",
+    "ambiguity": "The integer mean is exact. I take the weight to be integral."
+  },
+  {
+    "formalization": "∀ a : Nat, ∀ b : Nat, ∀ r : Nat, 0 < a → 0 < b → a ≥ b → r^2 = a * b → a + b ≥ 2 * r",
+    "ambiguity": "The geometric mean is represented by its squared identity with r nonnegative."
+  },
+  {
+    "formalization": "∀ m : Int, ∀ x : Int, ∀ y : Int, 2 ≤ m → (x^2 + x * y + y^2) % m = 0 → x^3 % m = y^3 % m",
+    "ambiguity": "I allow both coordinates of the norm to be signed integers."
+  },
+  {
+    "formalization": "∀ n : Nat, ∀ m : Nat, ∃ q : Nat, 2 ≤ m → n % m = 1 → n^8 = m * q + 1",
+    "ambiguity": "The cofactor may be zero."
+  },
+  {
+    "formalization": "∀ v : Nat, ∀ e : Nat, ∀ t : Nat, v ≥ 3 → 2 * e ≤ v * (v - 1) → 3 * t ≤ e * (v - 2) → 6 * t ≤ v * (v - 1) * (v - 2)",
+    "ambiguity": "The two numerical bounds are the premises. The binomial coefficient is expanded and its denominator cleared."
+  }
+]

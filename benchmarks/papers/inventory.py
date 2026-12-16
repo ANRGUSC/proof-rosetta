@@ -1,13 +1,16 @@
 """Inventory public paper sources without committing manuscripts, proof scripts or answers."""
 import argparse
+from functools import partial
 from graphlib import TopologicalSorter, CycleError
 from hashlib import sha256
+import io
 import json
 from pathlib import Path
 import re
 import sys
+import tarfile
 import time
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 
 from . import load, FREEZE_SHA256, ROOT
 from .build import CATEGORIES
@@ -45,10 +48,15 @@ def expanded(rows):
     return first + [b[i] for i in range(9) for b in baskets if i < len(b)]
 
 
-def inventory(data):
+def inventory(data, *, observe=None, main=None, auxiliary=None):
     """Draft claim anchors. All auto-assigned IDs require independent review."""
     files = arxiv.source_files(data)
-    order, texts, _ = arxiv.ordered_sources(files, None)
+    if auxiliary:
+        alias, content = auxiliary
+        if alias.casefold() in {name.casefold() for name in files}:
+            raise ValueError("Ambiguous TeX alias")
+        files[alias] = content
+    order, texts, _ = arxiv.ordered_sources(files, main)
     names = {k: k.title() for k in arxiv.KINDS}
     kinds = {k: k for k in arxiv.KINDS}
     for name in order:
@@ -65,6 +73,8 @@ def inventory(data):
                 assigned[f"{path}:{line}"] = f"draft-{index}-{line}"
         claims.extend(arxiv.inventory(text, path, sorted(names), source_mappings=assigned,
                                        matched_mappings=matched))
+    if observe is not None:
+        observe(texts, claims)
     if len(set(c["id"] for c in claims)) != len(claims):
         raise ValueError("Duplicate candidate claim anchors")
     if not claims:
@@ -96,7 +106,62 @@ def inventory(data):
                 source_mappings={k: assigned[k] for k in sorted(matched)})
 
 
-def process(cache, rows, keys, fetch):
+def inspect_source(data, observe=None):
+    """Preserve strict failures, then try the importer's explicit-main option.
+
+    A class declaration can live in preamble.tex rather than the root document.
+    Never silently invent a source order or ignore missing inputs.
+    """
+    if data.startswith(b"%PDF-"):
+        return dict(error="PDF-only submission")
+    try:
+        return inventory(data, observe=observe)
+    except ValueError as error:
+        failure = str(error)
+    report = dict(error=failure)
+    try:
+        texts = {k: arxiv.active(v.decode("utf-8-sig"))
+                 for k, v in arxiv.source_files(data).items()}
+    except ValueError:
+        return report
+    # The importer appends ".tex" even when \\input names a bibliography or
+    # diagram style file. Resolve exactly one regular, bounded root member.
+    # Never extract files or skip an unresolved input.
+    match = re.fullmatch(r"Repeated or unavailable TeX input: ([\w-]+\.(?:bbl|tikzstyles))\.tex", failure)
+    if match:
+        name = match[1]
+        try:
+            with tarfile.open(fileobj=io.BytesIO(data), mode="r:*") as archive:
+                members = [m for m in archive if m.name.removeprefix("./") == name]
+                if len(members) != 1 or not members[0].isfile() or members[0].size > 1024**2:
+                    return report
+                aux = archive.extractfile(members[0]).read()
+            # The auxiliary is never itself a source of claims.
+            found = inventory(data, observe=observe, auxiliary=(name + ".tex", aux))
+            if any(c["file"].endswith("/" + name + ".tex") for c in found["claims"]):
+                return report
+            return dict(found, recovery=dict(auxiliary=name, sha256=sha256(aux).hexdigest(),
+                                             first_error=failure))
+        except (ValueError, tarfile.TarError) as error:
+            report["alternate_error"] = str(error)
+    roots = [name for name, text in texts.items() if r"\begin{document}" in text]
+    classes = [name for name, text in texts.items() if re.search(r"\\documentclass\b", text)]
+    if len(roots) == 1 and classes != roots:
+        try:
+            return dict(inventory(data, observe=observe, main=roots[0]),
+                        recovery=dict(main=roots[0], first_error=failure))
+        except ValueError as error:
+            report["alternate_error"] = str(error)
+    # Diagnostic only. Unvisited files can contain older drafts.
+    markers = re.compile(r"\\begin\{(?:theorem|thm|lemma|lem|proposition|prop|corollary|cor)\*?\}", re.I)
+    report["raw_openings"] = sum(len(markers.findall(text)) for text in texts.values())
+    headings = re.compile(r"(?:\{\s*\\bf\s+|\\textbf\s*\{\s*)"
+                          r"(?:theorem|lemma|proposition|corollary)\s+\d+(?:\.\d+)*\.?\s*\}", re.I)
+    report["bold_headings"] = sum(len(headings.findall(text)) for text in texts.values())
+    return report
+
+
+def process(cache, rows, keys, fetch, *, observe=None, recover=False):
     result = []
     for ident in keys:
         row = rows[ident]
@@ -116,8 +181,16 @@ def process(cache, rows, keys, fetch):
             with file.open("rb") as f:
                 data = arxiv.read_bounded(f)
             entry["archive_sha256"] = sha256(data).hexdigest()
-            entry.update(inventory(data))
-        except (ValueError, UnicodeError, OSError, URLError) as error:
+            callback = partial(observe, ident) if observe is not None else None
+            scan = inspect_source if recover else inventory
+            entry.update(scan(data, observe=callback))
+        except HTTPError as error:
+            if error.code in (403, 429):
+                raise
+            entry["error"] = "Missing source archive" if error.code == 404 else str(error)
+        except FileNotFoundError:
+            entry["error"] = "Missing source archive"
+        except (ValueError, OSError, URLError) as error:
             entry["error"] = str(error)
         result.append(entry)
     return dict(freeze=FREEZE_SHA256, records=result)

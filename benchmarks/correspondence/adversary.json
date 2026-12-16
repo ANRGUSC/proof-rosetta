@@ -1,0 +1,59 @@
+{
+  "prop:phase": {
+    "assumptions": "Check that p+q=1 and pa=qb are the only stationarity constraints. They force (p,q)=(b,a)/(a+b) and C=(a+b)pq, so extra initial-law parameters impose no bias restriction.",
+    "definitions": "Check SupportAt's exact-cost restriction. Below D₀ every optimum must saturate the budget. Mixing a slack optimum with a small amount of independent majority reproduction would strictly reduce its positive information by convexity.",
+    "conclusion": "Verify the claimed uniqueness ranges only over output laws. Check d<D₀ even if implicit. For ρ<0 let m=min(p,q), M=max(p,q). At u=m/M the rarer constant's numerator multiplied by M² is pq−C<0, so its first root precedes m/M. For ρ>0 use C<pq.",
+    "boundaries": "Check the tie p=q removes both constants for ρ<0. At ρ=0 the endpoint must stay excluded. For fair independent bits at D=1/2 every independent output law attains zero rate."
+  },
+  "thm:two": {
+    "conclusion": "Check the reduced formula's additional inclusion of F. Since C=F(1−F), δ=F²/S and 1−δ=(1−F)²/S there, both multipliers and normalizers coincide. The explicit attaining law and middle-branch marginal uniqueness are stronger outputs.",
+    "definitions": "Check the lossless convention. At D=u=0, the zero-distance kernel is 1, Z=P and Lean's totalized log₂ 0 contributes only through 0·log₂ 0. This recovers the intended lossless score by continuity.",
+    "boundaries": "Check D>D₀ permits slack since the majority word costs exactly 2D₀. At D=D₀ the assigned variance uses u=1 even if the left limit differs. At p=q the chosen 00 is only a witness, since 11 is equally good."
+  },
+  "thm:three": {
+    "quantifiers": "Check separation of the general weighted-sum identity from the probabilistic optimization. For p=2 the weights (1,−4,4) sum to one but include a negative entry. The extra unrestricted identity has only algebraic meaning there.",
+    "conclusion": "Verify that strict growth on all u≥0 is under 0<p<1/2. Clearing denominators preserves roots there. The leading coefficients 3−p²−3D and 2+s₀−3D are positive on the operating range, though degree can fall for unrestricted D. The explicit output law for every minimizer adds a uniqueness claim.",
+    "definitions": "Check H=(1+u)(1+u+u²)/2=α+2β and S=1−p² before comparing the middle normalizers. The pair-sum identity must be instantiated with positive Z, including input classes absent from the output support.",
+    "boundaries": "Check D=0 by Z=P and 0·log₂ 0=0. At F the full formula has f(p²)=0 and D₂ belongs to the constant branch. The readings place D≥1/2 and the p>1/2 masking extension outside the Lean optimization."
+  },
+  "thm:four": {
+    "quantifiers": "Check the distinction between some qualifying (u,θ) attaining each D and correctness for any solution returned by the equations. Fixed-u uniqueness of the class maximizer alone does not assert a unique multiplier at fixed D. Look for the separate duality or uniqueness argument.",
+    "conclusion": "Check fixed-u optimization over six classes versus all word priors. A general prior can be averaged over complement and reversal by concavity, and strict concavity yields uniqueness. The reported tangent inequality strengthens the derivative assertion. The separate variance identity allows signed source weights for unrestricted p.",
+    "definitions": "Check the derivative holds w and θ fixed and uses half the even coefficient derivative for odd classes. In the threshold formula Z(u,r) must be linear in the arbitrary vector r=s/Z, whose group masses need not sum to one. Verify its class averages equal the individual word columns.",
+    "boundaries": "Check the closure condition describes an actual change along optimal allocations as u varies and transfers to D if needed. It supplies a necessary zero-mass, unit-column test, without determining the direction or proving its converse. A tied maximizing prefix need not count positive weights. The p=0.1 sequence and distortion endpoints are separate."
+  },
+  "prop:rec": {
+    "assumptions": "Verify that ‘as long as’ means every test so far is strict. A local restart is false. With p=7/15, D=2/5, ρ=1/15, z=1/5, paper-indexed H₂=1/3>z. Up to sign reversal the only positive four-spin prefixes are ++++, ++--, +--+, with absolute ratios 244/1425, 56/825, 49/300. Hence H₅=244/1425<z. The recursion predicts 6881/3075, but +-++- has mass 22/2025 and first moment 5198/151875, so H₆≥2599/825>6881/3075. This does not challenge the cumulative guard.",
+    "quantifiers": "Check Hₙ in Lean corresponds to paper Hₙ₊₁. Maxima over positive inverse masses exist even after failure, since signed masses sum to one. Only the guarded updates can be iterated.",
+    "conclusion": "Check whether ‘decrease’ means strictly. Nonincreasing feasibility cutoffs alone do not state strict decrease or identify full support. For D below a feasible D′, factoring the extra binary noise with probability (D′−D)/(1−2D) makes every inverse mass positive. At an interior cutoff continuity forces a zero, and the next length fails.",
+    "boundaries": "Check equality is allowed only at the final feasibility test. The open-D equivalence leaves D=0 to the identity channel and z=0 outside the inversion. In particular the length-one cutoff 1/2 does not authorize division by z there."
+  },
+  "thm:varentropy": {
+    "assumptions": "Verify the manuscript's tight-entropy condition yields Lean's factorization with 0≤D<min(p,q) and the specified tilt. On the interior, equality in the entropy bound forces independent Bernoulli(D) errors independent of reproduction. A scalar equality of rates alone at an endpoint can leave the slope ambiguous.",
+    "quantifiers": "Check that each admissible D_K has a corresponding Q_K. Then the pointwise variance equality transfers the path-varentropy limit and remainder to every such sequence, without a common distortion. The statement as read gives the asymptotics directly for path information.",
+    "conclusion": "Check the overloaded length symbol. Lean N=K and n=K−1, while paper N=K−1. Substituting i=h−1 in the transition covariance sum yields the same correction and |ρ|^{K−1}/K remainder, including empty sums at K=1.",
+    "boundaries": "Test iid Bernoulli(1/4), a=1/4, b=3/4, D_K=1/4, Q=δ_{0^K}. The entropy rate formula gives zero, yet assigned zero-slope variance is zero and varentropy per symbol is (3/16)log₂²3. This refutes an unqualified endpoint identification only. Check the manuscript's slope exception. Lean also excludes fair iid D=1/2 where both variances vanish. At D=0 the totalized log term vanishes."
+  },
+  "lem:cut": {
+    "quantifiers": "Check nonvacuity of the implication for arbitrary triples of optimizing priors. Finite τ gives Z≥exp(−τk)>0, so continuous minima on compact simplices exist. At τ=0 every prior works. Replacing i,j by i+1,j+1 preserves all positive lengths.",
+    "definitions": "Verify the combined prior ranges over the whole product alphabet and the adjacent law has the stated marginals. Factorization against arbitrary real test functions then characterizes score independence on finite supports. The words themselves remain dependent since adjacent boundary bits agree with probability 1−p>1/2.",
+    "boundaries": "Check the uncentered second moment under the true joint law, in nats at one common τ. The p>1/2 transfer with |ρ| appears separate from the stated Lean range."
+  },
+  "thm:common": {
+    "quantifiers": "Check existence of optimal priors in addition to the reported existence of maximizing slopes. With optimal priors available at every length, the uniform error tending to zero forces uniqueness of the limiting function on τ≥0. The varying-slope statement then covers every qualifying choice.",
+    "definitions": "Check finite-block duality links the chosen maximizer of inf_Q E[S]/N−τD and optimal Q to the manuscript's constrained tilt. Subtracting the constant NτD and converting to bits gives Ω_N²/(ln 2)² for normalized variance. A limit operator for rateBits needs actual convergence, reportedly asserted on the interior.",
+    "conclusion": "Check whether τ_D>0 is explicit or separately proved. Positivity of ω(τ_D)² and ω(0)=0 alone exclude only zero if ω has unrestricted values at negative arguments. Nonincrease of R gives τ_D≥0. Convergence of optimal slopes in the paper proof is a separate result from convergence of their variances.",
+    "boundaries": "Check the uniform error concerns standard deviations at a common multiplier, with no fixed-D error rate implied. There is no reported Lean assertion for nondifferentiable corners, distortion endpoints or the masking extension."
+  },
+  "prop:converse": {
+    "quantifiers": "Check the eventual inequality for each fixed a strictly below the coefficient. It is equivalent to the extended-real liminf bound, including a negative coefficient. Requiring eventual attainment at the coefficient would be stronger, as c−1/N shows.",
+    "definitions": "Check totalized infima and limits. The identity code with 2^N labels makes feasible sizes nonempty. Continuity, strict decrease and endpoint limits of the Gaussian tail justify its infimum inverse. Verify rateBits convergence at D≤D_c<1/2 and separately identify h₂(p)−h₂(D) if that equality is in scope.",
+    "domains": "Check deterministic encoders and decoders suffice under the intended code model. Shared randomness independent of the source can be fixed to a realization no worse than the average. Repeated decoder labels can be removed without increasing error.",
+    "boundaries": "Check N=n+1 shifts the whole path length including the budget and rate denominator. The two D_c expressions agree because p/(1−p)=(1−ρ)/(1+ρ). D_c is included and distortion exactly ND succeeds."
+  },
+  "cor:positive": {
+    "quantifiers": "Check a sequence of optimal priors exists for each p,τ. Compactness and Z≥exp(−τN) give attainment at each length. Without a sequence the conditional convergence assertion could leave the existential W unrelated to the actual scores.",
+    "definitions": "Check W equals the preceding theorem's ω∞(τ). Use the same priors in both assertions and uniqueness of the real limit. This links the independent existential witness to the named limiting function.",
+    "boundaries": "Check the fourth-power bound applies to limiting standard deviation in nats at τ>0. It cannot hold at every finite length since a fair single bit has constant optimal score. At τ=0 the expression has a removable singularity. The p>1/2 extension would require |ρ| and is outside the reported Lean range."
+  }
+}

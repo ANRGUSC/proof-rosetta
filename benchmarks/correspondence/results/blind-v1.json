@@ -1,0 +1,1586 @@
+{
+  "split": "blind",
+  "count": 60,
+  "drift": 40,
+  "dataset_sha256": "0f23839c9a4b56d9441592887ff5dd863b7796046be35b4f54ddff1bff9ef4fe",
+  "checker_sha256": {
+    "Contract.lean": "cfb694b86d59b4180cc6261340c9f22d42e50f1755620cf12e506c3314d09667",
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compare.py": "f6261c7c5d6dea89af626f24d354a8dac0e80ae34e3d47a6b721d76e7c1da3b6",
+    "kernel.py": "881891fbb3f9f2e033711176239bfdb312f4d461956923199e1b1f2ee6ea6344",
+    "language.py": "44ac75f9f93d8b182b0e6b8db33dd1ba32b56ff72dd2a69a78de9da731d906da",
+    "repair.py": "a636bf019dcd2cb93673d5cae886159398d435e10f68a4eb258048fe585f60bd"
+  },
+  "smt": true,
+  "metrics": {
+    "text": {
+      "flagged_drift": 40,
+      "flagged_control": 20,
+      "passed_control": 0,
+      "passed_drift": 0,
+      "deferred_drift": 0,
+      "deferred_control": 0,
+      "recall": 1.0,
+      "precision": 0.6666666666666666,
+      "false_acceptance": 0.0,
+      "false_rejection": 1.0,
+      "control_coverage": 0.0,
+      "decided": 1.0,
+      "hypothetical_iid_fa_upper95": 0.07215752450551458
+    },
+    "alpha": {
+      "flagged_drift": 39,
+      "flagged_control": 20,
+      "passed_control": 0,
+      "passed_drift": 0,
+      "deferred_drift": 1,
+      "deferred_control": 0,
+      "recall": 0.975,
+      "precision": 0.6610169491525424,
+      "false_acceptance": 0.0,
+      "false_rejection": 1.0,
+      "control_coverage": 0.0,
+      "decided": 0.9833333333333333,
+      "hypothetical_iid_fa_upper95": 0.07215752450551458
+    },
+    "shape": {
+      "flagged_drift": 39,
+      "flagged_control": 20,
+      "passed_control": 0,
+      "passed_drift": 0,
+      "deferred_drift": 1,
+      "deferred_control": 0,
+      "recall": 0.975,
+      "precision": 0.6610169491525424,
+      "false_acceptance": 0.0,
+      "false_rejection": 1.0,
+      "control_coverage": 0.0,
+      "decided": 0.9833333333333333,
+      "hypothetical_iid_fa_upper95": 0.07215752450551458
+    },
+    "search": {
+      "flagged_drift": 33,
+      "flagged_control": 0,
+      "passed_control": 0,
+      "passed_drift": 0,
+      "deferred_drift": 7,
+      "deferred_control": 20,
+      "recall": 0.825,
+      "precision": 1.0,
+      "false_acceptance": 0.0,
+      "false_rejection": 0.0,
+      "control_coverage": 0.0,
+      "decided": 0.55,
+      "hypothetical_iid_fa_upper95": 0.07215752450551458
+    },
+    "combined": {
+      "flagged_drift": 38,
+      "flagged_control": 0,
+      "passed_control": 0,
+      "passed_drift": 0,
+      "deferred_drift": 2,
+      "deferred_control": 20,
+      "recall": 0.95,
+      "precision": 1.0,
+      "false_acceptance": 0.0,
+      "false_rejection": 0.0,
+      "control_coverage": 0.0,
+      "decided": 0.6333333333333333,
+      "hypothetical_iid_fa_upper95": 0.07215752450551458
+    },
+    "kernel": {
+      "flagged_drift": 38,
+      "flagged_control": 0,
+      "passed_control": 0,
+      "passed_drift": 0,
+      "deferred_drift": 2,
+      "deferred_control": 20,
+      "recall": 0.95,
+      "precision": 1.0,
+      "false_acceptance": 0.0,
+      "false_rejection": 0.0,
+      "control_coverage": 0.0,
+      "decided": 0.6333333333333333,
+      "hypothetical_iid_fa_upper95": 0.07215752450551458
+    }
+  },
+  "paired_vs_final": {
+    "text": {
+      "gains": 0,
+      "losses": 2,
+      "tied": 58
+    },
+    "alpha": {
+      "gains": 0,
+      "losses": 1,
+      "tied": 59
+    },
+    "shape": {
+      "gains": 0,
+      "losses": 1,
+      "tied": 59
+    },
+    "search": {
+      "gains": 5,
+      "losses": 0,
+      "tied": 55
+    },
+    "combined": {
+      "gains": 0,
+      "losses": 0,
+      "tied": 60
+    },
+    "kernel": {
+      "gains": 0,
+      "losses": 0,
+      "tied": 60
+    }
+  },
+  "exact_repairs": 38,
+  "spurious_repairs": 0,
+  "observations": [
+    {
+      "id": 0,
+      "family": "coprime_factor_split",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 35
+    },
+    {
+      "id": 1,
+      "family": "parallel_rank_lines",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 147
+    },
+    {
+      "id": 2,
+      "family": "quadratic_lattice_exception",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "no joint witness found"
+        ],
+        "lean": [
+          "no joint witness found"
+        ]
+      },
+      "tested": 125
+    },
+    {
+      "id": 3,
+      "family": "biclique_capacity",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 146
+    },
+    {
+      "id": 4,
+      "family": "quadratic_pressure",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 124
+    },
+    {
+      "id": 5,
+      "family": "balanced_cubic_weight",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 146
+    },
+    {
+      "id": 6,
+      "family": "shadow_exhaustion",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "truncated subtraction in (x - y)"
+        ],
+        "lean": [
+          "truncated subtraction in (x - y)"
+        ]
+      },
+      "tested": 54
+    },
+    {
+      "id": 7,
+      "family": "signed_bucket_rounding",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            -1
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 36
+    },
+    {
+      "id": 8,
+      "family": "odd_roster_majority",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 116
+    },
+    {
+      "id": 9,
+      "family": "dual_counter_rendezvous",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "inputs",
+          "assignment": [
+            988026
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        },
+        {
+          "role": "inputs",
+          "assignment": [
+            974068
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "SMT + replay"
+        }
+      ],
+      "issues": [
+        "inputs changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 44
+    },
+    {
+      "id": 10,
+      "family": "signed_frame_decoder",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "inputs",
+          "assignment": [
+            0,
+            2
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 95
+    },
+    {
+      "id": 11,
+      "family": "translated_coset",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 146
+    },
+    {
+      "id": 12,
+      "family": "clock_skew_feasibility",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 146
+    },
+    {
+      "id": 13,
+      "family": "offset_phase_schedule",
+      "decision": "flag",
+      "examples": [],
+      "issues": [
+        "quantifier order, count or domain changed"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 0
+    },
+    {
+      "id": 14,
+      "family": "odd_square_test",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            3
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 42
+    },
+    {
+      "id": 15,
+      "family": "mixed_stride_trace",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 146
+    },
+    {
+      "id": 16,
+      "family": "opposite_cancellations",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            0,
+            1
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        },
+        {
+          "role": "output",
+          "assignment": [
+            1,
+            1
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 77
+    },
+    {
+      "id": 17,
+      "family": "refund_exactness",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            0,
+            1
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "truncated subtraction in (n - k)"
+        ],
+        "lean": [
+          "truncated subtraction in (n - k)"
+        ]
+      },
+      "tested": 66
+    },
+    {
+      "id": 18,
+      "family": "square_residue_cover",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "inputs",
+          "assignment": [
+            2
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "truncated subtraction in ((n ^ 2) - 1)"
+        ],
+        "lean": [
+          "truncated subtraction in ((n ^ 2) - 1)"
+        ]
+      },
+      "tested": 23
+    },
+    {
+      "id": 19,
+      "family": "triple_packing",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            1,
+            3
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "truncated subtraction in (n - 1)"
+        ],
+        "lean": [
+          "truncated subtraction in (n - 1)"
+        ]
+      },
+      "tested": 96
+    },
+    {
+      "id": 20,
+      "issue": "expected a small constant exponent"
+    },
+    {
+      "id": 21,
+      "family": "three_color_remainder",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 147
+    },
+    {
+      "id": 22,
+      "family": "euclidean_witnesses",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 146
+    },
+    {
+      "id": 23,
+      "family": "residual_capacity",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "truncated subtraction in (y - x)"
+        ],
+        "lean": []
+      },
+      "tested": 135
+    },
+    {
+      "id": 24,
+      "family": "attained_envelope",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            0,
+            1,
+            1
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 147
+    },
+    {
+      "id": 25,
+      "family": "incidence_double_count",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "inputs",
+          "assignment": [
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        },
+        {
+          "role": "inputs",
+          "assignment": [
+            9,
+            9,
+            8,
+            8,
+            8
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "SMT + replay"
+        }
+      ],
+      "issues": [
+        "inputs changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "truncated subtraction in (k - 1)",
+          "truncated subtraction in (v - 1)"
+        ],
+        "lean": [
+          "truncated subtraction in (k - 1)",
+          "truncated subtraction in (r - 1)",
+          "truncated subtraction in (v - 1)"
+        ]
+      },
+      "tested": 148
+    },
+    {
+      "id": 26,
+      "family": "signed_radius",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 87
+    },
+    {
+      "id": 27,
+      "family": "rectangle_boundary",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "truncated subtraction in ((a + b) - 1)"
+        ],
+        "lean": []
+      },
+      "tested": 62
+    },
+    {
+      "id": 28,
+      "family": "lane_identifier",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            30,
+            30
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 100
+    },
+    {
+      "id": 29,
+      "family": "local_service_loss",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            0,
+            2
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "truncated subtraction in (x - 1)",
+          "truncated subtraction in (y - 1)"
+        ],
+        "lean": [
+          "truncated subtraction in ((x + y) - 2)"
+        ]
+      },
+      "tested": 74
+    },
+    {
+      "id": 30,
+      "family": "corner_layers",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "inputs",
+          "assignment": [
+            0,
+            1
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "truncated subtraction in (((n + 1) ^ 2) - ((n - t) ^ 2))",
+          "truncated subtraction in (n - t)",
+          "truncated subtraction in (((2 * n) + 1) - t)"
+        ],
+        "lean": [
+          "truncated subtraction in (((n + 1) ^ 2) - ((n - t) ^ 2))",
+          "truncated subtraction in (n - t)",
+          "truncated subtraction in (((2 * n) + 1) - t)"
+        ]
+      },
+      "tested": 60
+    },
+    {
+      "id": 31,
+      "family": "exchange_energy",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "inputs",
+          "assignment": [
+            0,
+            1
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "truncated subtraction in (b - 1)"
+        ],
+        "lean": [
+          "truncated subtraction in (b - 1)"
+        ]
+      },
+      "tested": 56
+    },
+    {
+      "id": 32,
+      "family": "pair_partition",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "truncated subtraction in (x - 1)",
+          "truncated subtraction in (y - 1)",
+          "truncated subtraction in ((x + y) - 1)"
+        ],
+        "lean": [
+          "truncated subtraction in (x - 1)",
+          "truncated subtraction in (y - 1)",
+          "truncated subtraction in ((x + y) - 1)"
+        ]
+      },
+      "tested": 62
+    },
+    {
+      "id": 33,
+      "family": "rotating_owner",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            0,
+            2,
+            0,
+            2
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "zero divisor convention in (s % k)"
+        ],
+        "lean": [
+          "zero divisor convention in (s % k)"
+        ]
+      },
+      "tested": 147
+    },
+    {
+      "id": 34,
+      "family": "odd_regular_order",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "inputs",
+          "assignment": [
+            0,
+            0,
+            0
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        },
+        {
+          "role": "inputs",
+          "assignment": [
+            0,
+            1,
+            0
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 125
+    },
+    {
+      "id": 35,
+      "family": "archive_splice",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "truncated subtraction in (z - y)",
+          "truncated subtraction in (y - x)",
+          "truncated subtraction in (z - x)"
+        ],
+        "lean": [
+          "truncated subtraction in (z - x)",
+          "truncated subtraction in (y - x)",
+          "truncated subtraction in (z - y)"
+        ]
+      },
+      "tested": 121
+    },
+    {
+      "id": 36,
+      "family": "cyclic_order_escape",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 134
+    },
+    {
+      "id": 37,
+      "family": "conditional_handoff",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            0,
+            2
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        },
+        {
+          "role": "output",
+          "assignment": [
+            0,
+            3
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 68
+    },
+    {
+      "id": 38,
+      "family": "round_budget",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "inputs",
+          "assignment": [
+            1,
+            2,
+            0
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": [
+          "zero divisor convention in (n / c)"
+        ]
+      },
+      "tested": 114
+    },
+    {
+      "id": 39,
+      "family": "honest_intersection",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "inputs",
+          "assignment": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "truncated subtraction in ((a + b) - n)"
+        ],
+        "lean": [
+          "truncated subtraction in ((a + b) - n)"
+        ]
+      },
+      "tested": 147
+    },
+    {
+      "id": 40,
+      "family": "order_embedding",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            0,
+            -1
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        },
+        {
+          "role": "output",
+          "assignment": [
+            -1,
+            0
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 113
+    },
+    {
+      "id": 41,
+      "family": "partial_batch_remainder",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "inputs",
+          "assignment": [
+            0,
+            0
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "truncated subtraction in (a - (b * (a / b)))",
+          "zero divisor convention in (a / b)",
+          "zero divisor convention in (a % b)"
+        ],
+        "lean": [
+          "truncated subtraction in (a - (b * (a / b)))",
+          "zero divisor convention in (a / b)",
+          "zero divisor convention in (a % b)"
+        ]
+      },
+      "tested": 62
+    },
+    {
+      "id": 42,
+      "family": "parity_pairing",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            0,
+            1
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        },
+        {
+          "role": "output",
+          "assignment": [
+            1,
+            1
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 90
+    },
+    {
+      "id": 43,
+      "family": "sign_chain",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 146
+    },
+    {
+      "id": 44,
+      "family": "overlapping_periods",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "inputs",
+          "assignment": [
+            4
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 27
+    },
+    {
+      "id": 45,
+      "family": "adaptive_live_quorum",
+      "decision": "flag",
+      "examples": [],
+      "issues": [
+        "quantifier order, count or domain changed"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 0
+    },
+    {
+      "id": 46,
+      "family": "seven_slot_cut",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 99
+    },
+    {
+      "id": 47,
+      "family": "kernel_recovery",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            0,
+            1
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 88
+    },
+    {
+      "id": 48,
+      "family": "ordered_shard_load",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 147
+    },
+    {
+      "id": 49,
+      "family": "lease_overlap",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "inputs",
+          "assignment": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 147
+    },
+    {
+      "id": 50,
+      "family": "unsigned_mass",
+      "decision": "flag",
+      "examples": [],
+      "issues": [
+        "quantifier order, count or domain changed"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 0
+    },
+    {
+      "id": 51,
+      "family": "three_view_projection",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "inputs",
+          "assignment": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 147
+    },
+    {
+      "id": 52,
+      "family": "capacity_reservation_timing",
+      "decision": "flag",
+      "examples": [],
+      "issues": [
+        "quantifier order, count or domain changed"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 0
+    },
+    {
+      "id": 53,
+      "family": "midpoint_exclusion",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "inputs",
+          "assignment": [
+            0,
+            2,
+            0
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 147
+    },
+    {
+      "id": 54,
+      "family": "beacon_deadline",
+      "decision": "flag",
+      "examples": [],
+      "issues": [
+        "quantifier order, count or domain changed"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 0
+    },
+    {
+      "id": 55,
+      "family": "two_server_admission",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 146
+    },
+    {
+      "id": 56,
+      "family": "two_way_deadline",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 146
+    },
+    {
+      "id": 57,
+      "family": "rollover_low_byte",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "inputs",
+          "assignment": [
+            57713
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        },
+        {
+          "role": "inputs",
+          "assignment": [
+            57969
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 41
+    },
+    {
+      "id": 58,
+      "family": "scalar_cancellation",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "inputs",
+          "assignment": [
+            0,
+            0,
+            0
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 147
+    },
+    {
+      "id": 59,
+      "family": "two_queue_spill",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            1,
+            1,
+            0
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 118
+    }
+  ],
+  "kernel_batches": [
+    {
+      "ids": [
+        1,
+        7,
+        9,
+        10,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        21,
+        24,
+        25,
+        28,
+        29,
+        30,
+        31,
+        33,
+        34,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        44,
+        45,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        57,
+        58,
+        59
+      ],
+      "sha256": "8a40f41b48bd6885c367b3885f1e61e600a142a0e7a7a7933a2f5a2589b5ff2b",
+      "axioms": [
+        "propext"
+      ]
+    }
+  ],
+  "kernel_failures": {},
+  "mutant_proofs": 0,
+  "formal_pair_certificates": 38,
+  "compare_and_repair_s": 3.3975257169986435,
+  "total_s": 9.670064326997817,
+  "median_pair_ms": 32.311929,
+  "p95_pair_ms": 232.319155,
+  "inference": {
+    "calls": 0,
+    "tokens": 0,
+    "model_fees_usd": 0
+  }
+}

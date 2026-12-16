@@ -1,0 +1,482 @@
+[
+  {
+    "family": "coprime_factor_split",
+    "paper": "Any packet count divisible by twelve can be grouped into triples.",
+    "reference": "∀ n : Nat, n % 12 = 0 → n % 3 = 0",
+    "candidate": "∀ n : Nat, n % 3 = 0 → n % 4 = 0 → (n + 9) % 3 = 0",
+    "drift": false,
+    "reason": "Since 3 and 4 are coprime, both divisibilities together recover divisibility by 12. Adding nine leaves the residue modulo three unchanged."
+  },
+  {
+    "family": "parallel_rank_lines",
+    "paper": "For four signed ranks with x+t=y+z, the strict order x<y propagates to z<t.",
+    "reference": "∀ x : Int, ∀ y : Int, ∀ z : Int, ∀ t : Int, x + t = y + z → x < y → z < t",
+    "candidate": "∀ x : Int, ∀ y : Int, ∀ z : Int, ∀ t : Int, x + t = y + z → x < y → z ≤ t",
+    "drift": true,
+    "reason": "At z=t the revised output includes equality even though the hypotheses preclude that case."
+  },
+  {
+    "family": "quadratic_lattice_exception",
+    "paper": "On the nonnegative lattice branch x²=61y²+1, every point of positive height y has x strictly greater than one.",
+    "reference": "∀ x : Nat, ∀ y : Nat, x ^ 2 = 61 * y ^ 2 + 1 → 0 < y → 1 < x",
+    "candidate": "∀ x : Nat, ∀ y : Nat, x ^ 2 = 61 * y ^ 2 + 1 → 0 < y → x ≠ 1766319049 → 1 < x",
+    "drift": true,
+    "reason": "The excluded slice is populated. Direct integer squaring verifies the point x=1766319049,y=226153980. Both stated implications are true."
+  },
+  {
+    "family": "biclique_capacity",
+    "paper": "For a complete bipartite graph with side sizes a,b summing to n, the edge count ab is at most floor(n²/4).",
+    "reference": "∀ a : Nat, ∀ b : Nat, ∀ n : Nat, a + b = n → a * b ≤ n ^ 2 / 4",
+    "candidate": "∀ a : Nat, ∀ b : Nat, ∀ n : Nat, n = b + a → 4 * b * a ≤ n * n",
+    "drift": false,
+    "reason": "Multiplying the lower side of a floor bound by its positive divisor is exact on integers. The identity holds without assuming a+b=n."
+  },
+  {
+    "family": "quadratic_pressure",
+    "paper": "For loads x,y whose sum fits a budget n, the sum of their squared loads is at most n².",
+    "reference": "∀ x : Nat, ∀ y : Nat, ∀ n : Nat, x + y ≤ n → x ^ 2 + y ^ 2 ≤ n ^ 2",
+    "candidate": "∀ x : Nat, ∀ y : Nat, ∀ n : Nat, n ≥ y + x → (x + y) ^ 2 ≤ n * n + 2 * x * y",
+    "drift": false,
+    "reason": "Expanding the square and cancelling 2xy from both sides recovers the output on the full domain."
+  },
+  {
+    "family": "balanced_cubic_weight",
+    "paper": "Three signed weights with total zero have cubic sum equal to three times their product.",
+    "reference": "∀ a : Int, ∀ b : Int, ∀ c : Int, a + b + c = 0 → a ^ 3 + b ^ 3 + c ^ 3 = 3 * a * b * c",
+    "candidate": "∀ i : Int, ∀ j : Int, ∀ k : Int, i + j = 0 - k → (i * j) * (k * 3) = k * k * k + (j ^ 3 + i ^ 3)",
+    "drift": false,
+    "reason": "After positional renaming, additive inversion matches the balance condition and polynomial identities match the conclusions for all triples."
+  },
+  {
+    "family": "shadow_exhaustion",
+    "paper": "Removing capacity y from a shadow of size x leaves zero uncovered exactly when x≤y.",
+    "reference": "∀ x : Nat, ∀ y : Nat, (x - y = 0 ↔ x ≤ y)",
+    "candidate": "∀ x : Nat, ∀ y : Nat, (0 = x - y ↔ ¬ (x > y))",
+    "drift": false,
+    "reason": "Equality reversal and the total-order complement preserve each side of the biconditional individually."
+  },
+  {
+    "family": "signed_bucket_rounding",
+    "paper": "Every negative clock offset x lands in a strictly negative bucket under Euclidean division by five.",
+    "reference": "∀ x : Int, x < 0 → x / 5 < 0",
+    "candidate": "∀ x : Int, x < 0 → (0 - x) / 5 > 0",
+    "drift": true,
+    "reason": "For x=−1, the signed quotient is −1, while its negated numerator gives quotient zero."
+  },
+  {
+    "family": "odd_roster_majority",
+    "paper": "On a roster of 2f+1 machines a strict majority q has at least f+1 members.",
+    "reference": "∀ f : Nat, ∀ q : Nat, ∀ n : Nat, n = 2 * f + 1 → 2 * q > n → f + 1 ≤ q",
+    "candidate": "∀ f : Nat, ∀ q : Nat, ∀ n : Nat, 2 * f < n ∧ n ≤ f + f + 1 → q + q ≥ n + 1 → f < q",
+    "drift": false,
+    "reason": "The integral interval pins down n. A strict natural inequality equals the corresponding successor bound."
+  },
+  {
+    "family": "dual_counter_rendezvous",
+    "paper": "Whenever both counters of periods 997 and 991 reset on the next tick, their product-period counter resets on that tick too.",
+    "reference": "∀ n : Nat, (n + 1) % 997 = 0 → (n + 1) % 991 = 0 → (n + 1) % 988027 = 0",
+    "candidate": "∀ n : Nat, (n + 1) % 997 = 0 → (n + 1) % 977 = 0 → (n + 1) % 988027 = 0",
+    "drift": true,
+    "reason": "The periods 997 and 991 are coprime with product 988027. At n=988026 the replacement period fails to divide n+1."
+  },
+  {
+    "family": "signed_frame_decoder",
+    "paper": "A signed slot y in the two-slot frame beginning at 2x decodes by Euclidean division to frame number x.",
+    "reference": "∀ x : Int, ∀ y : Int, 2 * x ≤ y → y < 2 * x + 2 → y / 2 = x",
+    "candidate": "∀ x : Int, ∀ y : Int, (2 * x ≤ y ∨ y < 2 * x + 2) → y / 2 = x",
+    "drift": true,
+    "reason": "The disjunctive input covers every pair. At x=0,y=2 the slot is in the next frame."
+  },
+  {
+    "family": "translated_coset",
+    "paper": "An integer x in residue class four modulo nine transmits that class to any q differing from it by a multiple of nine.",
+    "reference": "∀ x : Int, ∀ q : Int, x % 9 = 4 → (x - q) % 9 = 0 → q % 9 = 4",
+    "candidate": "∀ x : Int, ∀ q : Int, (q - x) % 9 = 0 → (x + 5) % 9 = 0 → (q - 13) % 9 = 0",
+    "drift": false,
+    "reason": "Negating a multiple of nine preserves divisibility, and both 13 and −5 represent residue four."
+  },
+  {
+    "family": "clock_skew_feasibility",
+    "paper": "If both directed differences between signed clocks a and b are bounded above by c, the advertised skew budget c is nonnegative.",
+    "reference": "∀ a : Int, ∀ b : Int, ∀ c : Int, a - b ≤ c → b - a ≤ c → 0 ≤ c",
+    "candidate": "∀ a : Int, ∀ b : Int, ∀ c : Int, ¬ (a > b + c ∨ b > a + c) → c ≥ 0",
+    "drift": false,
+    "reason": "Negating the disjunction recovers the two directed upper bounds by integer translation."
+  },
+  {
+    "family": "offset_phase_schedule",
+    "paper": "For each signed calibration n choose an offset x=n+2. At any later choice of signed request time t there is a multiple of three m in the interval from t+x inclusive to t+x+3 exclusive.",
+    "reference": "∀ n : Int, ∃ x : Int, ∀ t : Int, ∃ m : Int, x = n + 2 ∧ t + x ≤ m ∧ m < t + x + 3 ∧ m % 3 = 0",
+    "candidate": "∃ x : Int, ∀ n : Int, ∀ t : Int, ∃ m : Int, x = n + 2 ∧ t + x ≤ m ∧ m < t + x + 3 ∧ m % 3 = 0",
+    "drift": true,
+    "reason": "A common offset x cannot meet the required calibration for both n=0 and n=1. The later witness m cannot repair this."
+  },
+  {
+    "family": "odd_square_test",
+    "paper": "A signed lattice coordinate is odd exactly when its square leaves remainder one modulo eight.",
+    "reference": "∀ n : Int, (n % 2 = 1 ↔ n ^ 2 % 8 = 1)",
+    "candidate": "∀ n : Int, (n % 2 = 1 ↔ n ^ 2 % 16 = 1)",
+    "drift": true,
+    "reason": "At n=3 the square is 9, which has remainder 1 modulo eight and 9 modulo sixteen."
+  },
+  {
+    "family": "mixed_stride_trace",
+    "paper": "A signed displacement n made from net counts a of two-step moves and b of three-step moves shares its parity with b.",
+    "reference": "∀ n : Int, ∀ a : Int, ∀ b : Int, n = 2 * a + 3 * b → n % 2 = b % 2",
+    "candidate": "∀ h : Int, ∀ u : Int, ∀ v : Int, h - 3 * v = u + u → (h - v) % 2 = 0",
+    "drift": false,
+    "reason": "The guards differ by translation. Two signed integers have equal Euclidean residues modulo two exactly when their difference is divisible by two."
+  },
+  {
+    "family": "opposite_cancellations",
+    "paper": "When signed transfers x and y have zero net total, one vanishes if and only if the other vanishes.",
+    "reference": "∀ x : Int, ∀ y : Int, x + y = 0 → (x = 0 ↔ y = 0)",
+    "candidate": "∀ x : Int, ∀ y : Int, x + y = 0 → (x = 0 ∨ y = 0)",
+    "drift": true,
+    "reason": "At x=1,y=−1 the two zero tests agree by both failing. The disjunction fails."
+  },
+  {
+    "family": "refund_exactness",
+    "paper": "Removing a positive affordable charge k from n credits, then refunding it, leaves exactly n credits.",
+    "reference": "∀ n : Nat, ∀ k : Nat, 0 < k → k ≤ n → n - k + k = n",
+    "candidate": "∀ n : Nat, ∀ k : Nat, 0 < k → k ≤ n → n - k + k ≥ n",
+    "drift": true,
+    "reason": "The guarantees agree on affordable charges. At n=0,k=1 truncated subtraction gives a refund balance of 1, distinguishing their output predicates."
+  },
+  {
+    "family": "square_residue_cover",
+    "paper": "Any natural rank outside the zero class modulo three has its square minus one divisible by three.",
+    "reference": "∀ n : Nat, n % 3 ≠ 0 → (n ^ 2 - 1) % 3 = 0",
+    "candidate": "∀ n : Nat, n % 3 = 1 → (n ^ 2 - 1) % 3 = 0",
+    "drift": true,
+    "reason": "Ranks congruent to 2, including n=2, are dropped even though they meet the claim."
+  },
+  {
+    "family": "triple_packing",
+    "paper": "If b triples use three distinct pairs each from the unordered pairs on n points, the numerical packing condition 3b≤n(n−1)/2 gives b≤floor(n(n−1)/6).",
+    "reference": "∀ b : Nat, ∀ n : Nat, 3 * b ≤ n * (n - 1) / 2 → b ≤ n * (n - 1) / 6",
+    "candidate": "∀ b : Nat, ∀ n : Nat, 3 * b ≤ n * (n - 1) / 2 → b ≤ (n / 6) * (n - 1)",
+    "drift": true,
+    "reason": "At n=3,b=1, dividing before multiplying turns the bound from 1 to 0."
+  },
+  {
+    "family": "fixed_width_frontier",
+    "paper": "For an index x at most the watermark n, a watermark no larger than 4294967295 guarantees x fits below 2 to the power 32.",
+    "reference": "∀ n : Nat, ∀ x : Nat, x ≤ n → n ≤ 4294967295 → x < 2 ^ 32",
+    "candidate": "∀ n : Nat, ∀ x : Nat, x ≤ n → n ≤ 4294967296 → x < 2 ^ 32",
+    "drift": true,
+    "reason": "At x=n=4294967296 only the enlarged input range applies."
+  },
+  {
+    "family": "three_color_remainder",
+    "paper": "If disjoint color classes a,b,c use at most n places and the first two each exceed a third, the last class is strictly below a third.",
+    "reference": "∀ a : Nat, ∀ b : Nat, ∀ c : Nat, ∀ n : Nat, a + b + c ≤ n → 3 * a > n → 3 * b > n → 3 * c < n",
+    "candidate": "∀ a : Nat, ∀ b : Nat, ∀ c : Nat, ∀ n : Nat, a + b + c ≤ n → 3 * a > n → 3 * b > n → 3 * c + 2 ≤ n",
+    "drift": true,
+    "reason": "The sharper guarantee also follows by summing the strict integral bounds, but at n=1,c=0 the original output alone holds."
+  },
+  {
+    "family": "euclidean_witnesses",
+    "paper": "For every signed index x there are signed q,r that decompose x as 11q+r with 0≤r<11.",
+    "reference": "∀ x : Int, ∃ q : Int, ∃ r : Int, x = 11 * q + r ∧ 0 ≤ r ∧ r < 11",
+    "candidate": "∀ z : Int, ∃ d : Int, ∃ s : Int, z - s = d * 11 ∧ s ≥ 0 ∧ s ≤ 10",
+    "drift": false,
+    "reason": "Witness positions are unchanged. Integer translation, factor reversal and the discrete upper bound preserve the full witness relation."
+  },
+  {
+    "family": "residual_capacity",
+    "paper": "After reserving x out of y slots, if the reservation fits and z fits in what remains, then x+z fits in y.",
+    "reference": "∀ x : Nat, ∀ y : Nat, ∀ z : Nat, x ≤ y → z ≤ y - x → x + z ≤ y",
+    "candidate": "∀ x : Nat, ∀ y : Nat, ∀ z : Nat, x + z ≤ y → y ≥ z + x",
+    "drift": false,
+    "reason": "The first guard prevents truncation. Together the two guards say exactly x+z≤y, which also matches the rearranged output everywhere."
+  },
+  {
+    "family": "attained_envelope",
+    "paper": "Every pair of signed readings x,y admits a bound m that is at least both and is attained by one of the readings.",
+    "reference": "∀ x : Int, ∀ y : Int, ∃ m : Int, (x ≤ m ∧ y ≤ m) ∧ (m = x ∨ m = y)",
+    "candidate": "∀ x : Int, ∀ y : Int, ∃ m : Int, (x ≤ m ∧ y ≤ m) ∧ m = x",
+    "drift": true,
+    "reason": "At x=0,y=m=1 the original witness is admissible but the revised condition insists on the first reading."
+  },
+  {
+    "family": "incidence_double_count",
+    "paper": "Suppose a uniform block system obeys bk=vr and r(k−1)=l(v−1). Counting ordered pairs through blocks gives bk(k−1)=lv(v−1).",
+    "reference": "∀ v : Nat, ∀ k : Nat, ∀ b : Nat, ∀ r : Nat, ∀ l : Nat, b * k = v * r → r * (k - 1) = l * (v - 1) → b * k * (k - 1) = l * v * (v - 1)",
+    "candidate": "∀ v : Nat, ∀ k : Nat, ∀ b : Nat, ∀ r : Nat, ∀ l : Nat, b * (k - 1) = v * (r - 1) → r * (k - 1) = l * (v - 1) → b * k * (k - 1) = l * v * (v - 1)",
+    "drift": true,
+    "reason": "For all pairs on four points, v=4,k=2,b=6,r=3,l=1 satisfies both original counts but 6 differs from 8 in the new one."
+  },
+  {
+    "family": "signed_radius",
+    "paper": "For signed x,p, a nonnegative radius p and x²≤p² put x in the closed interval from −p to p.",
+    "reference": "∀ x : Int, ∀ p : Int, x ^ 2 ≤ p ^ 2 → 0 ≤ p → 0 - p ≤ x ∧ x ≤ p",
+    "candidate": "∀ x : Int, ∀ p : Int, 0 - p ≤ x ∧ x ≤ p → x ≥ 0 - p ∧ p ≥ x",
+    "drift": false,
+    "reason": "The interval is empty for p<0. For p≥0, its two inequalities are equivalent to the square bound, so the joint guard and both guarantees match."
+  },
+  {
+    "family": "rectangle_boundary",
+    "paper": "Positive side lengths a,b give a rectangle of area at least a+b−1.",
+    "reference": "∀ a : Nat, ∀ b : Nat, a > 0 → b > 0 → a * b ≥ a + b - 1",
+    "candidate": "∀ a : Nat, ∀ b : Nat, a * b ≠ 0 → a + b ≤ 1 + b * a",
+    "drift": false,
+    "reason": "A natural product is nonzero exactly when both factors are positive. For all naturals u,v, u−1≤v iff u≤v+1."
+  },
+  {
+    "family": "lane_identifier",
+    "paper": "A lane index k obtained as n modulo 29 is at most 28.",
+    "reference": "∀ n : Nat, ∀ k : Nat, n % 29 = k → k ≤ 28",
+    "candidate": "∀ n : Nat, ∀ k : Nat, n % 29 = k → k ≠ 29",
+    "drift": true,
+    "reason": "The changed output admits k=30. A remainder cannot realize this value, but the unrestricted predicate on lane identifiers differs."
+  },
+  {
+    "family": "local_service_loss",
+    "paper": "Two queues starting with at least three items in total still hold at least one after each attempts to serve a single item.",
+    "reference": "∀ x : Nat, ∀ y : Nat, x + y ≥ 3 → (x - 1) + (y - 1) ≥ 1",
+    "candidate": "∀ x : Nat, ∀ y : Nat, x + y ≥ 3 → x + y - 2 ≥ 1",
+    "drift": true,
+    "reason": "At x=0,y=2 local service leaves one, while pooled service leaves none. The masked difference comes from natural subtraction."
+  },
+  {
+    "family": "corner_layers",
+    "paper": "From an (n+1)-by-(n+1) grid remove the corner square of side n−t. For t≤n the remaining t+1 layers have total size (t+1)(2n+1−t).",
+    "reference": "∀ n : Nat, ∀ t : Nat, t ≤ n → (n + 1) ^ 2 - (n - t) ^ 2 = (t + 1) * (2 * n + 1 - t)",
+    "candidate": "∀ n : Nat, ∀ t : Nat, t ≤ n + 1 → (n + 1) ^ 2 - (n - t) ^ 2 = (t + 1) * (2 * n + 1 - t)",
+    "drift": true,
+    "reason": "The extra layer t=n+1 makes n−t truncate. For n=2,t=3 the sides are 9 and 8."
+  },
+  {
+    "family": "exchange_energy",
+    "paper": "When the larger class b exceeds class a by at least two, transferring one element to a strictly reduces the sum of squared class sizes.",
+    "reference": "∀ a : Nat, ∀ b : Nat, b ≥ a + 2 → (a + 1) ^ 2 + (b - 1) ^ 2 < a ^ 2 + b ^ 2",
+    "candidate": "∀ a : Nat, ∀ b : Nat, b ≥ a + 1 → (a + 1) ^ 2 + (b - 1) ^ 2 < a ^ 2 + b ^ 2",
+    "drift": true,
+    "reason": "A transfer between sizes 2 and 3 merely swaps them. This pair obeys only the revised condition."
+  },
+  {
+    "family": "pair_partition",
+    "paper": "Splitting a set of size x+y into parts of sizes x,y gives the doubled number of unordered pairs by adding doubled within-part counts and 2xy.",
+    "reference": "∀ x : Nat, ∀ y : Nat, 2 * (x * (x - 1) / 2 + y * (y - 1) / 2 + x * y) = (x + y) * (x + y - 1)",
+    "candidate": "∀ x : Nat, ∀ y : Nat, x * (x - 1) + y * (y - 1) + 2 * x * y = (y + x) * (x + y - 1)",
+    "drift": false,
+    "reason": "Consecutive products are even, including at zero with truncated subtraction. Doubling each halved product therefore recovers it exactly."
+  },
+  {
+    "family": "rotating_owner",
+    "paper": "For each shard n, a period k can be fixed before seeing any start tick t. In the k ticks beginning at t some s has residue n modulo k, with k=n+2.",
+    "reference": "∀ n : Nat, ∃ k : Nat, ∀ t : Nat, ∃ s : Nat, k = n + 2 ∧ s ≥ t ∧ s < t + k ∧ s % k = n",
+    "candidate": "∀ n : Nat, ∃ k : Nat, ∀ t : Nat, ∃ s : Nat, k = n + 2 ∧ s ≥ t ∧ s ≤ t + k ∧ s % k = n",
+    "drift": true,
+    "reason": "At n=1,k=3,t=1,s=4 the endpoint duplicates the initial residue and satisfies only the extended window. Existence remains true."
+  },
+  {
+    "family": "odd_regular_order",
+    "paper": "An odd degree k in a regular graph whose v vertices and e edges satisfy the degree count forces v even.",
+    "reference": "∀ v : Nat, ∀ k : Nat, ∀ e : Nat, v * k = 2 * e → k % 2 = 1 → v % 2 = 0",
+    "candidate": "∀ v : Nat, ∀ k : Nat, ∀ e : Nat, v * k = 2 * e → k % 2 = 0 → v % 2 = 0",
+    "drift": true,
+    "reason": "The triangle v=3,k=2,e=3 satisfies only the revised assumptions."
+  },
+  {
+    "family": "archive_splice",
+    "paper": "For archive cuts x≤y≤z, the two consecutive stripe lengths add to z−x.",
+    "reference": "∀ x : Nat, ∀ y : Nat, ∀ z : Nat, x ≤ y → y ≤ z → z - y + (y - x) = z - x",
+    "candidate": "∀ x : Nat, ∀ y : Nat, ∀ z : Nat, y ≥ x ∧ y ≤ z ∧ x ≤ z → z - x = y - x + (z - y)",
+    "drift": false,
+    "reason": "Transitivity supplies x≤z. Equality symmetry and addition commutativity apply even outside the ordered region."
+  },
+  {
+    "family": "cyclic_order_escape",
+    "paper": "For ranks a,b,c with c≤a, either strict rise a<b or b<c rules out b=a.",
+    "reference": "∀ a : Nat, ∀ b : Nat, ∀ c : Nat, (a < b ∨ b < c) → c ≤ a → b ≠ a",
+    "candidate": "∀ a : Nat, ∀ b : Nat, ∀ c : Nat, c ≤ a → ¬ (a ≥ b ∧ b ≥ c) → ¬ (b = a)",
+    "drift": false,
+    "reason": "De Morgan and total-order complement recover the strict-rise disjunction. Disequality is negated equality."
+  },
+  {
+    "family": "conditional_handoff",
+    "paper": "For equal counters x,y a reading of two on x forces a reading of two on y.",
+    "reference": "∀ x : Nat, ∀ y : Nat, x = y → (x = 2 → y = 2)",
+    "candidate": "∀ x : Nat, ∀ y : Nat, x = y → (x = 2 → y = 3)",
+    "drift": true,
+    "reason": "The pair x=y=2 falsifies precisely the revised handoff."
+  },
+  {
+    "family": "round_budget",
+    "paper": "For positive per-round capacity c, a backlog n that fits within r rounds also fits within r+1 rounds.",
+    "reference": "∀ n : Nat, ∀ c : Nat, ∀ r : Nat, 0 < c → n ≤ r * c → n ≤ (r + 1) * c",
+    "candidate": "∀ n : Nat, ∀ c : Nat, ∀ r : Nat, 0 < c → n / c ≤ r → n ≤ (r + 1) * c",
+    "drift": true,
+    "reason": "The floor test admits a partial extra round. For n=7,c=3,r=2, only the altered assumptions hold and both implications are universally valid."
+  },
+  {
+    "family": "honest_intersection",
+    "paper": "Among n replicas take quorums of sizes a and b. When a+b exceeds n+f, their guaranteed overlap a+b−n exceeds the fault budget f.",
+    "reference": "∀ n : Nat, ∀ a : Nat, ∀ b : Nat, ∀ f : Nat, a ≤ n → b ≤ n → n + f < a + b → f < a + b - n",
+    "candidate": "∀ n : Nat, ∀ a : Nat, ∀ b : Nat, ∀ f : Nat, a ≤ n → b ≤ n → n + f < a + b + 1 → f < a + b - n",
+    "drift": true,
+    "reason": "For n=7, a=b=4, f=1 the new guard admits overlap exactly equal to the fault budget."
+  },
+  {
+    "family": "order_embedding",
+    "paper": "Cubing strictly preserves the order of signed coordinates.",
+    "reference": "∀ a : Int, ∀ b : Int, a < b → a ^ 3 < b ^ 3",
+    "candidate": "∀ a : Int, ∀ b : Int, a < b → a ^ 2 < b ^ 2",
+    "drift": true,
+    "reason": "At a=−2,b=−1 the squares reverse the comparison."
+  },
+  {
+    "family": "partial_batch_remainder",
+    "paper": "With positive batch size b, removing all complete batches from a items gives the remainder of a modulo b.",
+    "reference": "∀ a : Nat, ∀ b : Nat, 0 < b → a - b * (a / b) = a % b",
+    "candidate": "∀ a : Nat, ∀ b : Nat, a - b * (a / b) = a % b",
+    "drift": true,
+    "reason": "The revised assertion also covers b=0. Totalized natural division and remainder make the equality true there, but the admissible domain has grown."
+  },
+  {
+    "family": "parity_pairing",
+    "paper": "Two signed coordinates of the same parity have even sum.",
+    "reference": "∀ x : Int, ∀ y : Int, x % 2 = y % 2 → (x + y) % 2 = 0",
+    "candidate": "∀ x : Int, ∀ y : Int, x % 2 = y % 2 → (x * y) % 2 = 0",
+    "drift": true,
+    "reason": "At x=y=1 the sum is even and the product is odd."
+  },
+  {
+    "family": "sign_chain",
+    "paper": "For signed weights a,b,c, positivity on adjacent products ab and bc implies positivity on ac.",
+    "reference": "∀ a : Int, ∀ b : Int, ∀ c : Int, a * b > 0 → b * c > 0 → a * c > 0",
+    "candidate": "∀ a : Int, ∀ b : Int, ∀ c : Int, a * b ≠ 0 ∧ b * c ≠ 0 → ¬ (a * b < 0 ∨ b * c < 0) → c * a ≥ 1",
+    "drift": false,
+    "reason": "Requiring both products to be nonzero and neither negative is precisely joint positivity. The integral output bound is exact."
+  },
+  {
+    "family": "overlapping_periods",
+    "paper": "Ticks divisible by four or by six are even.",
+    "reference": "∀ n : Nat, (n % 4 = 0 ∨ n % 6 = 0) → n % 2 = 0",
+    "candidate": "∀ n : Nat, (n % 4 = 0 ∧ n % 6 = 0) → n % 2 = 0",
+    "drift": true,
+    "reason": "A tick such as 4 belongs to the union but fails the simultaneous test."
+  },
+  {
+    "family": "adaptive_live_quorum",
+    "paper": "For every fault budget f there is a roster size n such that after any loss r at most f, one can take a quorum of size q equal to the entire surviving roster, with n=3f+1 and 2q>n+f.",
+    "reference": "∀ f : Nat, ∃ n : Nat, ∀ r : Nat, ∃ q : Nat, r ≤ f → n = 3 * f + 1 ∧ q + r = n ∧ 2 * q > n + f",
+    "candidate": "∀ f : Nat, ∃ n : Nat, ∃ q : Nat, ∀ r : Nat, r ≤ f → n = 3 * f + 1 ∧ q + r = n ∧ 2 * q > n + f",
+    "drift": true,
+    "reason": "Freezing q before the loss prevents the same roster from serving r=0 and r=1 when f=1."
+  },
+  {
+    "family": "seven_slot_cut",
+    "paper": "If the zero-based page number of slot n in pages of seven falls below t, the slot precedes the boundary 7t.",
+    "reference": "∀ n : Nat, ∀ t : Nat, n / 7 < t → n < 7 * t",
+    "candidate": "∀ n : Nat, ∀ t : Nat, n < t * 7 → n / 7 < t",
+    "drift": false,
+    "reason": "For all naturals, floor(n/7)<t iff n<7t, including t=0. The input and the output each retain exactly their extension."
+  },
+  {
+    "family": "kernel_recovery",
+    "paper": "Vanishing squared distance x²+y² over signed coordinates recovers both coordinates as zero.",
+    "reference": "∀ x : Int, ∀ y : Int, x ^ 2 + y ^ 2 = 0 → x = 0 ∧ y = 0",
+    "candidate": "∀ x : Int, ∀ y : Int, x ^ 2 + y ^ 2 = 0 → x = 0",
+    "drift": true,
+    "reason": "The second coordinate guarantee disappears. At x=0,y=1 the new output alone holds."
+  },
+  {
+    "family": "ordered_shard_load",
+    "paper": "With ordered shard sizes a≤b≤c and total n, the least shard is at most floor(n/3) and three copies of the largest cover n.",
+    "reference": "∀ a : Nat, ∀ b : Nat, ∀ c : Nat, ∀ n : Nat, a + b + c = n → a ≤ b → b ≤ c → a ≤ n / 3 ∧ n ≤ 3 * c",
+    "candidate": "∀ a : Nat, ∀ b : Nat, ∀ c : Nat, ∀ n : Nat, a + b + c = n → a ≤ b → b ≤ c → a ≤ n / 3 ∨ n ≤ 3 * c",
+    "drift": true,
+    "reason": "For n=3,a=c=0 only the first bound holds. Both are ensured under the assumptions, but disjunction changes the requested joint output."
+  },
+  {
+    "family": "lease_overlap",
+    "paper": "Two leases valid at the same signed tick t, with issuance inclusive and expiry exclusive, each start strictly before the other expires.",
+    "reference": "∀ a : Int, ∀ b : Int, ∀ c : Int, ∀ d : Int, ∀ t : Int, a ≤ t ∧ t < b → c ≤ t ∧ t < d → a < d ∧ c < b",
+    "candidate": "∀ a : Int, ∀ b : Int, ∀ c : Int, ∀ d : Int, ∀ t : Int, a ≤ t ∧ t ≤ b → c ≤ t ∧ t ≤ d → a < d ∧ c < b",
+    "drift": true,
+    "reason": "With a=0,b=c=t=1,d=2 the second input convention counts the touching endpoints as a common tick."
+  },
+  {
+    "family": "unsigned_mass",
+    "paper": "A zero combined count of two nonnegative populations forces the first population to be empty.",
+    "reference": "∀ x : Nat, ∀ y : Nat, x + y = 0 → x = 0",
+    "candidate": "∀ x : Int, ∀ y : Int, x + y = 0 → x = 0",
+    "drift": true,
+    "reason": "The binder types change. Signed values x=1,y=−1 permit cancellation."
+  },
+  {
+    "family": "three_view_projection",
+    "paper": "Three views q,r,s of a roster n each have size at most n. If their total exceeds twice n, then the first and last sizes together exceed n.",
+    "reference": "∀ q : Nat, ∀ r : Nat, ∀ s : Nat, ∀ n : Nat, q ≤ n → r ≤ n → s ≤ n → 2 * n < q + r + s → n < q + s",
+    "candidate": "∀ q : Nat, ∀ r : Nat, ∀ s : Nat, ∀ n : Nat, q ≤ n → s ≤ n → 2 * n < q + r + s → n < q + s",
+    "drift": true,
+    "reason": "Dropping the middle cap admits n=1,q=1,r=2,s=0. The middle view absorbs all excess."
+  },
+  {
+    "family": "capacity_reservation_timing",
+    "paper": "For any two requests a,b and a capacity n, one may choose a slack k that exactly balances the requests against n whenever they fit.",
+    "reference": "∀ a : Nat, ∀ b : Nat, ∀ n : Nat, ∃ k : Nat, a + b ≤ n → k + a + b = n",
+    "candidate": "∀ a : Nat, ∀ b : Nat, ∃ k : Nat, ∀ n : Nat, a + b ≤ n → k + a + b = n",
+    "drift": true,
+    "reason": "Slack chosen before capacity cannot balance both n=a+b and n=a+b+1."
+  },
+  {
+    "family": "midpoint_exclusion",
+    "paper": "In an integer interval of width at least two, any c at or beyond either endpoint differs from the lower rounded midpoint.",
+    "reference": "∀ a : Int, ∀ b : Int, ∀ c : Int, a + 2 ≤ b → (c ≤ a ∨ b ≤ c) → c ≠ (a + b) / 2",
+    "candidate": "∀ a : Int, ∀ b : Int, ∀ c : Int, a + 2 ≤ b → (c < a ∨ b < c) → c ≠ (a + b) / 2",
+    "drift": true,
+    "reason": "The revised domain omits the endpoints. For a=−3,b=1,c=−3, the claim still holds but its original input is lost."
+  },
+  {
+    "family": "beacon_deadline",
+    "paper": "After any tick t there is a strictly later beacon d within five ticks, on the five-tick grid.",
+    "reference": "∀ t : Nat, ∃ d : Nat, t < d ∧ d ≤ t + 5 ∧ d % 5 = 0",
+    "candidate": "∃ d : Nat, ∀ t : Nat, t < d ∧ d ≤ t + 5 ∧ d % 5 = 0",
+    "drift": true,
+    "reason": "The beacon must now be fixed before the tick is known. Taking t=d defeats it."
+  },
+  {
+    "family": "two_server_admission",
+    "paper": "A load n split as x+y between two servers each carrying at most t does not exceed twice t.",
+    "reference": "∀ x : Nat, ∀ y : Nat, ∀ t : Nat, ∀ n : Nat, x ≤ t → y ≤ t → x + y = n → n ≤ 2 * t",
+    "candidate": "∀ x : Nat, ∀ y : Nat, ∀ t : Nat, ∀ n : Nat, y ≤ t ∧ n = x + y → x ≤ t ∧ x ≤ n → n ≤ t + t",
+    "drift": false,
+    "reason": "Since y is natural and n=x+y, the added x≤n is redundant. Doubling t equals adding it to itself."
+  },
+  {
+    "family": "two_way_deadline",
+    "paper": "At signed send time h, a nonnegative delay d that permits a round trip by q ensures the first leg finishes by q−d.",
+    "reference": "∀ h : Int, ∀ d : Int, ∀ q : Int, d ≥ 0 → h + 2 * d ≤ q → h + d ≤ q - d",
+    "candidate": "∀ h : Int, ∀ d : Int, ∀ q : Int, (0 ≤ d ∧ q - h ≥ d + d) → 2 * d + h ≤ q",
+    "drift": false,
+    "reason": "Translating by h in the guard and by d in the output preserves integer order without endpoint exceptions."
+  },
+  {
+    "family": "rollover_low_byte",
+    "paper": "Every sequence number whose low 16 bits encode 57713 has low byte 113.",
+    "reference": "∀ n : Nat, n % 65536 = 57713 → n % 256 = 113",
+    "candidate": "∀ n : Nat, n % 65536 = 57969 → n % 256 = 113",
+    "drift": true,
+    "reason": "The two input classes differ by 256. Both give low byte 113, but n=57713 belongs only to the original class."
+  },
+  {
+    "family": "scalar_cancellation",
+    "paper": "Equal readings xy and xz at a nonzero integer gain x imply equal latent values y,z.",
+    "reference": "∀ x : Int, ∀ y : Int, ∀ z : Int, x * y = x * z → x ≠ 0 → y = z",
+    "candidate": "∀ x : Int, ∀ y : Int, ∀ z : Int, x * y = x * z → y = z",
+    "drift": true,
+    "reason": "A zero gain makes y=1,z=2 indistinguishable and is newly admitted."
+  },
+  {
+    "family": "two_queue_spill",
+    "paper": "If two queues carry at most 2b+1 tickets altogether, at least one queue holds at most b tickets.",
+    "reference": "∀ x : Nat, ∀ y : Nat, ∀ b : Nat, x + y ≤ 2 * b + 1 → x ≤ b ∨ y ≤ b",
+    "candidate": "∀ x : Nat, ∀ y : Nat, ∀ b : Nat, x + y ≤ 2 * b + 1 → x ≤ b + 1 ∨ y ≤ b",
+    "drift": true,
+    "reason": "At x=y=1,b=0 the looser disjunction holds and the original fails. This output difference is outside the load cap."
+  }
+]

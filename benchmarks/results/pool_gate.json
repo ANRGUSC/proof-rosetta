@@ -1,0 +1,63 @@
+{
+  "workers": 2,
+  "gate_s": 240.0483473580025,
+  "generation_and_check_s": 8.540205969999079,
+  "audit_s": 34.892076780000934,
+  "total_s": 283.4806301080025,
+  "assembly": "import Statements.Main\ntheorem rosetta_d06cc9afdf7a5bed : Bound := by\n  unfold Bound; intros\n  omega\n\ntheorem rosetta_38b163f9be7c4f3b : Overlap := by\n  unfold Overlap; intros\n  omega\n\ntheorem rosetta_5f7953f7c9b6ba16 : Parent := by\n  have pr0 := rosetta_d06cc9afdf7a5bed; have pr1 := rosetta_38b163f9be7c4f3b; unfold Parent; intros\n  constructor <;> assumption\n",
+  "locks": {
+    "Bound": "c17cdd5e8ce8c6a46039d2dfea3e381475d34046874bc64a7d54061e5f2d75a4",
+    "Overlap": "95fe9123d4c537882dbd2337b87035630dad862a4d49842f14ac956ec675a5df",
+    "FalseClaim": "6edad415e49d36d4fe89dafa2e3505be2682628f31f6580b3b060938d86c004e",
+    "Parent": "92162d9f08a5f5d79e45bcfdebdbd833a54c4453de97b2e25725e03c446d2157"
+  },
+  "verified": {
+    "Bound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Overlap": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Parent": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "used_by_parent": [
+    "rosetta_38b163f9be7c4f3b",
+    "rosetta_d06cc9afdf7a5bed"
+  ],
+  "negation": "theorem rejectFalse : ¬ FalseClaim := by\n  unfold FalseClaim\n  simp\n",
+  "negation_axioms": [
+    "propext"
+  ],
+  "negation_lead": [
+    "unfold FalseClaim",
+    "simp"
+  ],
+  "llm_calls": 0,
+  "pool": {
+    "workers_requested": 2,
+    "workers": 2,
+    "backend": "shared",
+    "cpus": 9,
+    "budget_mb": 2489,
+    "available_mb": 3319,
+    "threads": 2,
+    "batches": 3,
+    "retries": 0,
+    "peak_busy": 2,
+    "starts": 1,
+    "sent_bytes": 4284,
+    "received_bytes": 2312,
+    "context_hits": 0,
+    "import_s": 3.85892092,
+    "startup_s": 5.205498585000896,
+    "body_s": 0.47115986099999996,
+    "context_s": 0.051647034,
+    "search_s": 5.855440121998981,
+    "independent_s": 1.7194215519994032
+  }
+}

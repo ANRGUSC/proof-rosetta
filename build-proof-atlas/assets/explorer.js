@@ -215,6 +215,7 @@ function proofView(c,view) {
     if(v.remote && !v.evidence) checks.append(link(v.remote,v.url));
     pane.append(checks);
     evidenceView(c);
+    if(c.correspondence_evidence) pane.append(correspondencePanel(c.correspondence_evidence));
     if(c.hypotheses){
       // The audit derived this proposition from the statement and checked the example proves it.
       const note=el("p","The hypotheses can hold. ","muted");
@@ -283,3 +284,63 @@ document.querySelector("#search").addEventListener("input",()=>fillList(location
 const summary=document.querySelector(".feature-summary");
 if(summary) summary.replaceChildren(...rich(summary.textContent).childNodes);
 window.addEventListener("hashchange",render);render();
+
+function correspondencePanel(d) {
+  const box=el("section",null,"contract-evidence");
+  box.append(el("h3","Statement correspondence"));
+  const labels={aligned:"Kernel-checked contract alignment",separated:"Kernel-checked contract discrepancy",
+    different:"Discrepancy lead",identical:"Same structure, awaiting replay",
+    normalized:"Normalized match, awaiting replay",unresolved:"Open interpretation"};
+  box.append(el("strong",labels[d.status]),el("p",d.origin,"muted"));
+  if(d.agrees_on_domain) box.append(el("strong","Lean verified equal input conditions and equal outcomes on every admissible assignment."));
+  if(d.domain_policy) box.append(el("p","This claim uses the admissible domain for proof scheduling. The strict comparison remains visible."));
+  if(d.negative_input) box.append(el("p","Admissible signed assignment outside the naturals "+JSON.stringify(d.negative_input)));
+  if(d.text_witness) box.append(el("p", d.text_witness==="exact"
+    ? "Lean checked a grammar derivation for the exact extracted theorem body."
+    : "Lean checked the canonical English rendering. The step from manuscript wording to that rendering remains external."));
+  if(d.controlled_match) box.append(el("p","Controlled text matched. Confirm that it includes all intended conventions."));
+  const section=(name,body,open=false)=>{
+    if(!body || !body.length) return;
+    const fold=el("details");
+    fold.open=open;
+    fold.append(el("summary",name));
+    for(const item of body) fold.append(item);
+    box.append(fold);
+  };
+  const block=(label,text)=>{
+    const item=el("div",null,"proof-step");
+    item.append(el("strong",label),el("pre",typeof text==="string"?text:JSON.stringify(text,null,2)));
+    return item;
+  };
+  for(const row of d.uncertainty) box.append(el("p",row,"muted"));
+  for(const key of ["clauses","matrix"]){
+    const rows=(d[key]||[]).map(({role,...items})=>{
+      const row=el("div",null,"contract-row");
+      row.append(el("h4",role));
+      for(const [side,item] of Object.entries(items)) row.append(block(side,item));
+      return row;
+    });
+    section(key==="matrix"?"Independent readings and challenges":"Clause comparison",rows);
+  }
+  if(d.scope_reading) section("Kernel-checked logical structure",[
+    el("p","Displayed terms refer to the original expressions. Their mathematical interpretation remains open."),
+    block("Scope and connectives",d.scope_reading)]);
+  section("Readings",["source_reading","reading","outline"].filter(k=>d[k])
+    .map(k=>block(k==="source_reading"?"Manuscript contract":k==="reading"?"Lean contract":"Unverified outline",d[k])));
+  section("Separating assignments",(d.counterexamples||[]).map(w=>block(w.role,
+    "In binder order "+JSON.stringify(w.assignment)+"\nPaper "+w.paper+" · Lean "+w.lean+
+    (w.admitted && w.role==="output" ? "\nAdmitted by paper "+w.admitted[0]+" · Admitted by Lean "+w.admitted[1] : "")+
+    "\n"+w.method)),true);
+  section("Risks and assumptions",[...d.warnings,...(d.diagnostics||[]),
+    ...Object.entries(d.concerns||{}).flatMap(([k,v])=>v.map(s=>k+" · "+s))].map(t=>el("p",t)));
+  section("Manuscript context",(d.context?.anchors||[]).map(a=>
+    block(a.kind+" · "+a.file+" · lines "+a.start+"–"+a.end,a.text)));
+  section("Definitions and prerequisites",[...d.reachable,...d.dependencies].map(t=>el("code",t)));
+  section("Alternative formalizations",Object.entries(d.alternative_checks||{}).map(([k,v])=>block(k,v)));
+  if(d.kernel) section("Replayable Lean evidence",[block(d.kernel.toolchain,d.kernel.sha256),
+    block("Axioms by declaration",d.kernel.axioms),block("Lean source",d.kernel.program)]);
+  if(d.kernel_error) box.append(block("Replay unresolved",d.kernel_error));
+  if(d.proposal) box.append(block("Proposed replacement, pending a new statement audit",d.proposal));
+  section("Revision history",[...(d.history||[]),...(d.revisions||[])].map(row=>block(row.phase||"Repair",row)));
+  return box;
+}

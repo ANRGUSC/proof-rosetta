@@ -1,0 +1,2829 @@
+{
+  "freeze": "8d7172a9799e09c86f23c765e3603ddf047a6318c5c6624a5b90ae60307b9a1e",
+  "overlap": {
+    "repository": {},
+    "statement": {}
+  },
+  "records": [
+    {
+      "adjacent": 10,
+      "anchors": 25,
+      "archive_sha256": "386af08a0cbe9c4f47a49805140722cb00f745cbc8dce2f984e8567b5f044c97",
+      "category": "math.PR",
+      "chain": 3,
+      "cited": 2,
+      "edges": 7,
+      "edition": "2609.01007v1",
+      "id": "2609.01007",
+      "inventory_sha256": "a251cc308408cbeac89390564dd8dbb6b944c75f5caa5b8b4f6640828e4f3107",
+      "kinds": {
+        "corollary": 3,
+        "lemma": 14,
+        "proposition": 4,
+        "theorem": 4
+      },
+      "mentions_formal": false,
+      "provisional": 3,
+      "signals": [
+        "asymptotic",
+        "inequality",
+        "probability"
+      ],
+      "split": "dev"
+    },
+    {
+      "adjacent": 13,
+      "anchors": 23,
+      "archive_sha256": "0ef40d2a742e4b28488caf74c9534c9a349999c04ecd873eed328c2d1089d734",
+      "category": "math.CO",
+      "chain": 7,
+      "cited": 7,
+      "edges": 20,
+      "edition": "2609.00889v1",
+      "id": "2609.00889",
+      "inventory_sha256": "340f540bd7736d3402f6dd47fa8ea71d90698433e2e4b96f43733309ec9244b3",
+      "kinds": {
+        "corollary": 1,
+        "lemma": 16,
+        "theorem": 6
+      },
+      "mentions_formal": false,
+      "provisional": 3,
+      "signals": [
+        "asymptotic",
+        "inequality"
+      ],
+      "split": "dev"
+    },
+    {
+      "adjacent": 8,
+      "anchors": 14,
+      "archive_sha256": "1926f656a65f997c3dffbbcb60a65afae35fbe7cb490dff56b970c084db44748",
+      "category": "math.CA",
+      "chain": 3,
+      "cited": 0,
+      "edges": 6,
+      "edition": "2609.01296v1",
+      "id": "2609.01296",
+      "inventory_sha256": "4026d6a33f7cd7860085d3f68b6102ef79c1873a3802518937369ee46648ea79",
+      "kinds": {
+        "claim": 3,
+        "corollary": 1,
+        "lemma": 2,
+        "proposition": 5,
+        "theorem": 3
+      },
+      "mentions_formal": false,
+      "provisional": 1,
+      "signals": [
+        "asymptotic",
+        "inequality"
+      ],
+      "split": "dev"
+    },
+    {
+      "adjacent": 26,
+      "anchors": 28,
+      "archive_sha256": "4efae42fcf79c6bbb448416510c7449cce6fbc8e30e79ffdd0be83453a8fb500",
+      "category": "math.AP",
+      "chain": 8,
+      "cited": 1,
+      "edges": 23,
+      "edition": "2609.00735v1",
+      "id": "2609.00735",
+      "inventory_sha256": "3436cded122f2762470e4be0e6eda8b86bcbe95a235ff061aa17d61691d87e64",
+      "kinds": {
+        "lemma": 10,
+        "proposition": 10,
+        "theorem": 8
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "asymptotic",
+        "inequality"
+      ],
+      "split": "dev"
+    },
+    {
+      "adjacent": 35,
+      "anchors": 43,
+      "archive_sha256": "5a2ee28740c697cb9f1dbb2792ad7e2b78af239abd073e9fca0381f130883b37",
+      "category": "cs.DS",
+      "chain": 4,
+      "cited": 0,
+      "edges": 29,
+      "edition": "2609.02124v1",
+      "id": "2609.02124",
+      "inventory_sha256": "5e4d52ef76833599747748a39498a7fa37f579dc5c89f9308fc38c612dd5505f",
+      "kinds": {
+        "corollary": 1,
+        "lemma": 25,
+        "proposition": 12,
+        "theorem": 5
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "asymptotic",
+        "induction",
+        "inequality",
+        "probability"
+      ],
+      "split": "dev"
+    },
+    {
+      "adjacent": 6,
+      "anchors": 8,
+      "archive_sha256": "5b6e8c4e5f48e050b122e7978b3a5e212e69c8bb34b02e6f73bcd2acd46e8c73",
+      "category": "cs.IT",
+      "chain": 4,
+      "cited": 1,
+      "edges": 8,
+      "edition": "2609.01666v1",
+      "id": "2609.01666",
+      "inventory_sha256": "7064afa58bc5fb6119c3555354f49b79182d2b776a7df16fca87da8eb4b1925d",
+      "kinds": {
+        "corollary": 1,
+        "lemma": 3,
+        "theorem": 4
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "asymptotic",
+        "induction",
+        "inequality",
+        "probability"
+      ],
+      "split": "dev"
+    },
+    {
+      "adjacent": 20,
+      "anchors": 25,
+      "archive_sha256": "88a905eb3ed1e9681d4b10076cea1da28af9b90c6ca2290c845672e21a1ed49e",
+      "category": "math.OC",
+      "chain": 5,
+      "cited": 2,
+      "edges": 20,
+      "edition": "2609.02038v1",
+      "id": "2609.02038",
+      "inventory_sha256": "059612326a4f999a167d40ecba70b5efbbcb1a31b3004640016a4da932e8fe9b",
+      "kinds": {
+        "corollary": 7,
+        "lemma": 16,
+        "theorem": 2
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "induction",
+        "inequality"
+      ],
+      "split": "dev"
+    },
+    {
+      "adjacent": 0,
+      "anchors": 0,
+      "archive_sha256": "dae2d42f1536b7b17f888628b5b94dd4b4fe8ca9fe7515b4794afe33b030753f",
+      "bold_headings": 0,
+      "category": "eess.SY",
+      "chain": null,
+      "cited": 0,
+      "edges": 0,
+      "edition": "2609.05029v1",
+      "error": "No theorem environments recognized",
+      "id": "2609.05029",
+      "inventory_sha256": "c8b87151902e80f948b0be8a3c8e4fcc34abea939443ca2eb786c14dff57d0b6",
+      "kinds": {},
+      "mentions_formal": false,
+      "provisional": 0,
+      "raw_openings": 0,
+      "signals": [],
+      "split": "dev"
+    },
+    {
+      "adjacent": 0,
+      "anchors": 13,
+      "archive_sha256": "69155e60aa113bf5d7a5f09f65ab025bd5b81dced4f7e18a81eb11474dee4c4b",
+      "category": "cs.NI",
+      "chain": 1,
+      "cited": 0,
+      "edges": 0,
+      "edition": "2609.02536v1",
+      "id": "2609.02536",
+      "inventory_sha256": "3a5eee8b00935d9f97c18e5476aa65a49ec632e7328083ff8dd281ddadcbca1c",
+      "kinds": {
+        "corollary": 1,
+        "lemma": 6,
+        "theorem": 6
+      },
+      "mentions_formal": false,
+      "provisional": 13,
+      "signals": [
+        "asymptotic",
+        "inequality",
+        "probability"
+      ],
+      "split": "dev"
+    },
+    {
+      "adjacent": 12,
+      "anchors": 15,
+      "archive_sha256": "fbb783c73806e735cbab0c0265ee70dffc88c3f31e590e54b05011b1ddc4738f",
+      "category": "eess.SP",
+      "chain": 2,
+      "cited": 0,
+      "edges": 6,
+      "edition": "2609.03325v1",
+      "id": "2609.03325",
+      "inventory_sha256": "3bbb6b8a2eeb2ee85a3505536f2d0bba1907dc910dca5cc456fcb7a69c2dc0ed",
+      "kinds": {
+        "corollary": 1,
+        "lemma": 9,
+        "proposition": 1,
+        "theorem": 4
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "asymptotic",
+        "inequality"
+      ],
+      "split": "dev"
+    },
+    {
+      "adjacent": 6,
+      "anchors": 23,
+      "archive_sha256": "7cd8819ee69fbb70c8c5648e9343aa2673b9cf43637f91a1dfc81ab323ff0a69",
+      "category": "math.ST",
+      "chain": 1,
+      "cited": 0,
+      "edges": 0,
+      "edition": "2609.00717v1",
+      "id": "2609.00717",
+      "inventory_sha256": "bbfb72d97e7671f1f020b9d4ee5aa4ca808406f2ec25177fbfdefede9c6dc940",
+      "kinds": {
+        "lemma": 6,
+        "proposition": 1,
+        "theorem": 16
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "asymptotic",
+        "inequality",
+        "probability"
+      ],
+      "split": "dev"
+    },
+    {
+      "adjacent": 0,
+      "anchors": 6,
+      "archive_sha256": "074cf45c50ee4aadbf1ba3ad75e294c5e390a8736756b64fe92c4cd7496655be",
+      "category": "math.PR",
+      "chain": 1,
+      "cited": 0,
+      "edges": 0,
+      "edition": "2609.13573v2",
+      "id": "2609.13573",
+      "inventory_sha256": "e1e15ebe2e31ed1b691ff2fb4fa6ca22b37a3061fe6f95050f2d8f3ab9602844",
+      "kinds": {
+        "lemma": 4,
+        "theorem": 2
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "asymptotic",
+        "inequality"
+      ],
+      "split": "dev"
+    },
+    {
+      "adjacent": 0,
+      "anchors": 17,
+      "archive_sha256": "453aec254d66eec806bef0db668635047cea2260e0f49dd903f3000d36e2cd24",
+      "category": "math.CO",
+      "chain": 1,
+      "cited": 1,
+      "edges": 0,
+      "edition": "2609.08056v1",
+      "id": "2609.08056",
+      "inventory_sha256": "1c7568271b91a541b28a73e25e04c14d8051d33c2bc304005968fc3a91a0385e",
+      "kinds": {
+        "claim": 10,
+        "proposition": 2,
+        "theorem": 5
+      },
+      "mentions_formal": false,
+      "provisional": 2,
+      "signals": [
+        "asymptotic",
+        "inequality"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 12,
+      "anchors": 40,
+      "archive_sha256": "691ef909713ad3e0145ed96e18f42db2cfcbd954c9cbd1321e11f8ad1b3bbf55",
+      "category": "math.CA",
+      "chain": 3,
+      "cited": 0,
+      "edges": 8,
+      "edition": "2609.23662v1",
+      "id": "2609.23662",
+      "inventory_sha256": "23f505d75e6bee5d5c63a533bd384ce9188788d3edda6d8d7ab10d6c8f1db445",
+      "kinds": {
+        "corollary": 4,
+        "lemma": 10,
+        "proposition": 8,
+        "theorem": 18
+      },
+      "mentions_formal": false,
+      "provisional": 7,
+      "signals": [
+        "asymptotic",
+        "inequality"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 20,
+      "anchors": 26,
+      "archive_sha256": "0938d328d9fa4c1f2a19750cf173f8631fcd1c8209f1b3537aa4856204d7901b",
+      "category": "math.AP",
+      "chain": 5,
+      "cited": 4,
+      "edges": 26,
+      "edition": "2609.07411v1",
+      "id": "2609.07411",
+      "inventory_sha256": "cb23a6469827525e4d5a6c4e021df4add2883159ad5d94fa3314b918f9e93315",
+      "kinds": {
+        "corollary": 3,
+        "lemma": 22,
+        "theorem": 1
+      },
+      "mentions_formal": false,
+      "provisional": 6,
+      "signals": [
+        "asymptotic",
+        "inequality"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 20,
+      "anchors": 31,
+      "archive_sha256": "a53ce7996b6cf4be3975e3cc77706a37e19e40e2b9a9ab2912f9858cabdf7c2d",
+      "category": "cs.DS",
+      "chain": 5,
+      "cited": 4,
+      "edges": 23,
+      "edition": "2609.35798v1",
+      "id": "2609.35798",
+      "inventory_sha256": "4bc4309a4b6f64f385e9ef126180668918b3503deaa2be677c67ce9eb79297c4",
+      "kinds": {
+        "claim": 1,
+        "lemma": 18,
+        "theorem": 12
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "asymptotic",
+        "inequality",
+        "probability"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 15,
+      "anchors": 17,
+      "archive_sha256": "9fe731a474b02b24f128d956b9eae76d964f55ee9fde7fea56d71379b5e5a908",
+      "category": "cs.IT",
+      "chain": 6,
+      "cited": 0,
+      "edges": 13,
+      "edition": "2609.09239v1",
+      "id": "2609.09239",
+      "inventory_sha256": "8748ce0d861cb82381c13eb0bcdb8f394b34ac8c3f264b3065904136141897be",
+      "kinds": {
+        "corollary": 1,
+        "lemma": 13,
+        "proposition": 2,
+        "theorem": 1
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "inequality"
+      ],
+      "split": "dev"
+    },
+    {
+      "adjacent": 21,
+      "anchors": 21,
+      "archive_sha256": "8eb285042e0813278d57d603bf3a516346078b286737ca53d1f2e14e3abd726b",
+      "category": "math.OC",
+      "chain": 1,
+      "cited": 0,
+      "edges": 0,
+      "edition": "2609.00880v1",
+      "id": "2609.00880",
+      "inventory_sha256": "09b195c621392784c4e995389b516c2ad91a65090a309bc0212fe0464b827334",
+      "kinds": {
+        "lemma": 11,
+        "proposition": 1,
+        "theorem": 9
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "asymptotic",
+        "inequality",
+        "probability"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 3,
+      "anchors": 3,
+      "archive_sha256": "fef121f42caf67669794ff60380a4d51b9af55cdcae6f26fbb36c570856f3953",
+      "category": "eess.SY",
+      "chain": 1,
+      "cited": 0,
+      "edges": 0,
+      "edition": "2609.05158v1",
+      "id": "2609.05158",
+      "inventory_sha256": "eaae5989bd105165cf867e1e66cdadf6e38c9327558e2ed83868c8e59926c761",
+      "kinds": {
+        "lemma": 1,
+        "theorem": 2
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "asymptotic",
+        "inequality"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 0,
+      "anchors": 0,
+      "archive_sha256": "c7011e56e2cfa1e6f3913c4919c93830c0096bf339cee0cce51404453d8a06c9",
+      "bold_headings": 0,
+      "category": "cs.DC",
+      "chain": null,
+      "cited": 0,
+      "edges": 0,
+      "edition": "2609.01975v2",
+      "error": "No theorem environments recognized",
+      "id": "2609.01975",
+      "inventory_sha256": "b97600196975c833cd74a199ae850e4f6b258e9c06a6b8a42bc48d8e17e9fd9d",
+      "kinds": {},
+      "mentions_formal": false,
+      "provisional": 0,
+      "raw_openings": 0,
+      "signals": [],
+      "split": "train"
+    },
+    {
+      "adjacent": 4,
+      "anchors": 5,
+      "archive_sha256": "ed640d2829b8e3d96ac11268cfa78eb9361631dc1191e17be94edd32e68e73bc",
+      "category": "cs.NI",
+      "chain": 1,
+      "cited": 0,
+      "edges": 0,
+      "edition": "2612.17363v1",
+      "id": "2612.17363",
+      "inventory_sha256": "22ec698afabc0280bb28d374af76f9b6c4e4ef6c4a2585e1225d15332d5693ca",
+      "kinds": {
+        "corollary": 1,
+        "theorem": 4
+      },
+      "mentions_formal": false,
+      "provisional": 5,
+      "signals": [
+        "inequality"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 0,
+      "anchors": 7,
+      "archive_sha256": "e738658dc0bdd3ccd75591c79f2e6c48544702998991999bf456757f2af70796",
+      "category": "eess.SP",
+      "chain": 1,
+      "cited": 0,
+      "edges": 0,
+      "edition": "2609.12481v1",
+      "id": "2609.12481",
+      "inventory_sha256": "b36765f2491d95df88567c71cd967be4b238de99733060a90ead5eecd619eef0",
+      "kinds": {
+        "lemma": 4,
+        "theorem": 3
+      },
+      "mentions_formal": false,
+      "provisional": 1,
+      "signals": [
+        "inequality"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 13,
+      "anchors": 22,
+      "archive_sha256": "021e9940dac1e845c44b6b1bf397e1d15a92b09d084e3f7687c93f9450107b56",
+      "category": "math.ST",
+      "chain": 4,
+      "cited": 4,
+      "edges": 10,
+      "edition": "2609.18586v1",
+      "id": "2609.18586",
+      "inventory_sha256": "d7f8eab94c2984d01b3b5eb18b1d8d5c7d24cac56b4e1ebea8350507cbe43a87",
+      "kinds": {
+        "lemma": 3,
+        "proposition": 11,
+        "theorem": 8
+      },
+      "mentions_formal": false,
+      "provisional": 3,
+      "signals": [
+        "asymptotic",
+        "inequality",
+        "probability"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 5,
+      "anchors": 6,
+      "archive_sha256": "6c134645432e0736a40b1ca8e220de49dcada692cb9f1a3066494e449c68acac",
+      "category": "math.PR",
+      "chain": 1,
+      "cited": 0,
+      "edges": 0,
+      "edition": "2609.03669v1",
+      "id": "2609.03669",
+      "inventory_sha256": "808b937553f4a44085297e12fbb4291a6c0acc72029966c40298fbfa0e8e8f81",
+      "kinds": {
+        "corollary": 1,
+        "lemma": 2,
+        "theorem": 3
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "asymptotic",
+        "inequality",
+        "probability"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 19,
+      "anchors": 21,
+      "archive_sha256": "8eddff92ca8c143c39bb4ecc25200770b89127ffb6f7a80135321e9096025948",
+      "category": "math.CO",
+      "chain": 5,
+      "cited": 0,
+      "edges": 20,
+      "edition": "2609.02234v2",
+      "id": "2609.02234",
+      "inventory_sha256": "08ea2ab32c3590e4be4b7c8e5a16452ad6fe1f4b11c8a6ce606085cede0b350a",
+      "kinds": {
+        "corollary": 1,
+        "lemma": 19,
+        "theorem": 1
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "induction",
+        "inequality",
+        "probability"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 5,
+      "anchors": 10,
+      "archive_sha256": "c1d8586f01dede1e2966635501000897b43cdabd1d1872cd1f0ecef32f70a669",
+      "category": "math.CA",
+      "chain": 1,
+      "cited": 0,
+      "edges": 0,
+      "edition": "2610.06872v1",
+      "id": "2610.06872",
+      "inventory_sha256": "d2b5d74c511a7873ee624a3ef47c7b3c8a6a3410475a3aacbeb13d302a6a5b79",
+      "kinds": {
+        "lemma": 3,
+        "proposition": 2,
+        "theorem": 5
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "asymptotic",
+        "inequality"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 10,
+      "anchors": 11,
+      "archive_sha256": "5eef287e6b71b042413994b773da8377bc74d944f1c9c1fe249b6289ddcbaf67",
+      "category": "math.AP",
+      "chain": 3,
+      "cited": 0,
+      "edges": 8,
+      "edition": "2609.06290v1",
+      "id": "2609.06290",
+      "inventory_sha256": "8dc66921f9d36821b4481b9c7a9c7a050596123c6ca182efe8019e981c2e2f3e",
+      "kinds": {
+        "corollary": 1,
+        "lemma": 8,
+        "proposition": 1,
+        "theorem": 1
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "asymptotic",
+        "induction",
+        "inequality",
+        "probability"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 14,
+      "anchors": 22,
+      "archive_sha256": "7d9205a7da1b168625fd34bc11b2dc277851c45cd93214c38368020d7f388d9d",
+      "category": "cs.DS",
+      "chain": 2,
+      "cited": 3,
+      "edges": 5,
+      "edition": "2609.13138v1",
+      "id": "2609.13138",
+      "inventory_sha256": "74a825020cf2cf5599c64bd569b3a1e581f3201388678ce2c58701bd779ac46a",
+      "kinds": {
+        "claim": 2,
+        "corollary": 1,
+        "lemma": 12,
+        "proposition": 2,
+        "theorem": 5
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "asymptotic",
+        "inequality",
+        "probability"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 0,
+      "anchors": 4,
+      "archive_sha256": "0e7e0338a605ad47f82f9bcb03bc9c3d89a994d4ace460eb203d0dfdbcb875b1",
+      "category": "cs.IT",
+      "chain": 1,
+      "cited": 0,
+      "edges": 0,
+      "edition": "2609.00937v1",
+      "id": "2609.00937",
+      "inventory_sha256": "21dd00992a199e47438813c1c0c0132d73e36f1c073ff81c589239a316646527",
+      "kinds": {
+        "proposition": 4
+      },
+      "mentions_formal": false,
+      "provisional": 2,
+      "signals": [],
+      "split": "train"
+    },
+    {
+      "adjacent": 0,
+      "anchors": 20,
+      "archive_sha256": "fc94c77b721dee3ca5e82b6c26b56911087079c1290ffb0093e8ce16b5aeda3b",
+      "category": "math.OC",
+      "chain": 1,
+      "cited": 0,
+      "edges": 0,
+      "edition": "2609.08274v1",
+      "id": "2609.08274",
+      "inventory_sha256": "096e62fc9437b41ece58dcb8611229fa866d9128f96f4dcb20f8e3fe800bea7e",
+      "kinds": {
+        "corollary": 3,
+        "lemma": 9,
+        "proposition": 1,
+        "theorem": 7
+      },
+      "mentions_formal": false,
+      "provisional": 1,
+      "signals": [
+        "asymptotic",
+        "inequality",
+        "probability"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 2,
+      "anchors": 3,
+      "archive_sha256": "24cdbb7ed5aacfa313bff63fdc97032299489475c75a08262351e3fd820c0bd9",
+      "category": "eess.SY",
+      "chain": 1,
+      "cited": 0,
+      "edges": 0,
+      "edition": "2609.03345v1",
+      "id": "2609.03345",
+      "inventory_sha256": "0e93945ac42911db04ded32728a0321cdf4bd8da2e329d8743c4c5bff7168f9e",
+      "kinds": {
+        "theorem": 3
+      },
+      "mentions_formal": false,
+      "provisional": 2,
+      "signals": [
+        "asymptotic",
+        "inequality"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 13,
+      "anchors": 18,
+      "archive_sha256": "ae2048d84ab569545f46ba69e3c2a1e950590c0a49c30cf563ab1c1a5ded60b4",
+      "category": "cs.DC",
+      "chain": 4,
+      "cited": 1,
+      "edges": 14,
+      "edition": "2609.07599v1",
+      "id": "2609.07599",
+      "inventory_sha256": "251195f07dcbf988bfd2fcacaf7777296b3ad8959413abee1b27b4de6d49e642",
+      "kinds": {
+        "corollary": 5,
+        "lemma": 8,
+        "theorem": 5
+      },
+      "mentions_formal": false,
+      "provisional": 1,
+      "signals": [
+        "asymptotic",
+        "induction",
+        "inequality"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 2,
+      "anchors": 5,
+      "archive_sha256": "6556dcd4091b80d00df63451ec4bc53781daa80ef93100c57529cae51b6482bd",
+      "category": "cs.NI",
+      "chain": 2,
+      "cited": 0,
+      "edges": 1,
+      "edition": "2609.15847v1",
+      "id": "2609.15847",
+      "inventory_sha256": "2fac3e0ec1595b151205fbfdc46ff97e91047c3ca93a44a5929e4a4612240e4b",
+      "kinds": {
+        "corollary": 1,
+        "lemma": 2,
+        "proposition": 1,
+        "theorem": 1
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "inequality"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 0,
+      "anchors": 6,
+      "archive_sha256": "0a44b7ba74e5f57ce6eebea9cc8fa8d71063e9a0cc3a3318022fbdc56ad0f2df",
+      "category": "eess.SP",
+      "chain": 1,
+      "cited": 0,
+      "edges": 0,
+      "edition": "2609.09784v1",
+      "id": "2609.09784",
+      "inventory_sha256": "a90bdae176db0cedb088bcf898be156140c9c826a9c4d8e44af4869f4db943d1",
+      "kinds": {
+        "lemma": 2,
+        "proposition": 3,
+        "theorem": 1
+      },
+      "mentions_formal": false,
+      "provisional": 6,
+      "signals": [],
+      "split": "train"
+    },
+    {
+      "adjacent": 0,
+      "anchors": 0,
+      "archive_sha256": "3f87aa56db5f81f12e98612954c3cb79a56c534759d0280e93ec3418159916cb",
+      "bold_headings": 0,
+      "category": "math.ST",
+      "chain": null,
+      "cited": 1,
+      "discarded": 12,
+      "duplicate_labels": 1,
+      "edges": 0,
+      "edition": "2609.18322v1",
+      "error": "Duplicate candidate claim anchors",
+      "id": "2609.18322",
+      "inventory_sha256": "1757d8c7c0ed2215e89c987d11dd2efa8d9c339fb2e1f91aa6bb533030e0c5af",
+      "kinds": {},
+      "mentions_formal": false,
+      "provisional": 0,
+      "raw_openings": 12,
+      "signals": [
+        "asymptotic",
+        "inequality",
+        "probability"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 14,
+      "anchors": 18,
+      "archive_sha256": "cb57306ff5b79c9abe49886cd6df80fcce91c07d0726266e68077124a5fdb084",
+      "category": "math.PR",
+      "chain": 5,
+      "cited": 1,
+      "edges": 11,
+      "edition": "2609.06892v1",
+      "id": "2609.06892",
+      "inventory_sha256": "f4099f844d239a71623dccb9e6269e4cb35b78c72c979f7bbaca9eaa3dd432bd",
+      "kinds": {
+        "corollary": 2,
+        "lemma": 13,
+        "proposition": 1,
+        "theorem": 2
+      },
+      "mentions_formal": false,
+      "provisional": 1,
+      "signals": [
+        "asymptotic",
+        "inequality",
+        "probability"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 18,
+      "anchors": 27,
+      "archive_sha256": "81f6c568d78739139241d8c89cdd09e7171eab746f5227301e65f328ab5ec4a1",
+      "category": "math.CO",
+      "chain": 5,
+      "cited": 2,
+      "edges": 17,
+      "edition": "2609.05268v1",
+      "id": "2609.05268",
+      "inventory_sha256": "3a3e097915073d126e2561799cb4797cb57212ed6e4016387123f7865b0dfb17",
+      "kinds": {
+        "corollary": 2,
+        "lemma": 11,
+        "proposition": 5,
+        "theorem": 9
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "recovery": {
+        "auxiliary": "styles.tikzstyles",
+        "first_error": "Repeated or unavailable TeX input: styles.tikzstyles.tex",
+        "sha256": "9c128e2b688095da0035f8473ab3a1b09b42706fb773a89d7e68ee2450b48012"
+      },
+      "signals": [
+        "induction",
+        "inequality"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 0,
+      "anchors": 0,
+      "archive_sha256": null,
+      "category": "math.CA",
+      "chain": null,
+      "edges": 0,
+      "edition": "2609.20108v2",
+      "error": "Missing source archive",
+      "id": "2609.20108",
+      "inventory_sha256": "bb9af52d7dc60587d0d38ce933ef8645222c92a6e06d62b07bac39c5afcbea9b",
+      "kinds": {},
+      "provisional": 0,
+      "split": "train"
+    },
+    {
+      "adjacent": 6,
+      "anchors": 10,
+      "archive_sha256": "19f885c178e1cc716b1b39187be35567ce3c84a7c0dff87a6724bb4feadda851",
+      "category": "math.AP",
+      "chain": 3,
+      "cited": 1,
+      "edges": 5,
+      "edition": "2609.00703v1",
+      "id": "2609.00703",
+      "inventory_sha256": "ab663541cc4421b5125e512e5888c9f304d01a4dedd4805b9dcc4d2841219715",
+      "kinds": {
+        "corollary": 1,
+        "lemma": 4,
+        "proposition": 3,
+        "theorem": 2
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "asymptotic",
+        "inequality"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 23,
+      "anchors": 33,
+      "archive_sha256": "927979c51c1ebf8ec369e5fb8559c57d9caaacd5c53bdaf67ee0712c00b0b9be",
+      "category": "cs.DS",
+      "chain": 4,
+      "cited": 2,
+      "edges": 8,
+      "edition": "2609.18635v2",
+      "id": "2609.18635",
+      "inventory_sha256": "e4a35bdf99f5733e3574a1e39b4ca684ac90b305c08178c7fa7a22b7c8b98243",
+      "kinds": {
+        "claim": 9,
+        "corollary": 3,
+        "lemma": 17,
+        "proposition": 3,
+        "theorem": 1
+      },
+      "mentions_formal": false,
+      "provisional": 5,
+      "signals": [
+        "inequality",
+        "probability"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 24,
+      "anchors": 30,
+      "archive_sha256": "f4130c5915e3191175d6ed318923a358f8d7cce6d8f327e982feea3f7e0bf13b",
+      "category": "cs.IT",
+      "chain": 6,
+      "cited": 0,
+      "edges": 22,
+      "edition": "2609.06372v1",
+      "id": "2609.06372",
+      "inventory_sha256": "445f3e1b9fc120a9fe52259572e18c870922a3684852f571ba7b0b1480aa8c13",
+      "kinds": {
+        "corollary": 6,
+        "lemma": 14,
+        "theorem": 10
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "induction",
+        "inequality"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 4,
+      "anchors": 8,
+      "archive_sha256": "b0b4ab1ea7811d2c4f48c87cb9ae7187681f859bab674a8436316100226ea916",
+      "category": "math.OC",
+      "chain": 2,
+      "cited": 0,
+      "edges": 1,
+      "edition": "2609.07806v1",
+      "id": "2609.07806",
+      "inventory_sha256": "2a021626f0345eeb1b36a71f74546c35b363d43842f17633d9ab44bc199da44a",
+      "kinds": {
+        "lemma": 3,
+        "proposition": 3,
+        "theorem": 2
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "asymptotic",
+        "induction",
+        "inequality"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 12,
+      "anchors": 12,
+      "archive_sha256": "7a228546de00b1c401281a26acceb3474821d84cccc03538c25a49721eb2e58f",
+      "category": "eess.SY",
+      "chain": 1,
+      "cited": 0,
+      "edges": 0,
+      "edition": "2609.06585v1",
+      "id": "2609.06585",
+      "inventory_sha256": "0a058b7dbd9f0a4f450ec3ea893396ecf8076524b691f7d62d7e3ffe06a846f7",
+      "kinds": {
+        "corollary": 3,
+        "lemma": 1,
+        "proposition": 8
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "asymptotic",
+        "inequality"
+      ],
+      "split": "dev"
+    },
+    {
+      "adjacent": 12,
+      "anchors": 14,
+      "archive_sha256": "738892a807ee301897a100a21c0ded944af8107d4f8d427ed6f6ecbae34847e5",
+      "category": "cs.DC",
+      "chain": 2,
+      "cited": 0,
+      "edges": 3,
+      "edition": "2609.11013v1",
+      "id": "2609.11013",
+      "inventory_sha256": "82936d1f6eb933eb68ac1df6e0e72009c3f67e2f5a3cf8cf7f29e769bf51c955",
+      "kinds": {
+        "corollary": 2,
+        "lemma": 2,
+        "proposition": 1,
+        "theorem": 9
+      },
+      "mentions_formal": false,
+      "provisional": 5,
+      "signals": [
+        "asymptotic",
+        "inequality",
+        "probability"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 0,
+      "anchors": 2,
+      "archive_sha256": "21ae032e3e708d170a795b86a02cc5c14816468ab150659861cc1633cf034ee2",
+      "category": "cs.NI",
+      "chain": 1,
+      "cited": 0,
+      "edges": 0,
+      "edition": "2609.18857v1",
+      "id": "2609.18857",
+      "inventory_sha256": "38e4c460a590bbc4b8be744905f9ba01e95a5ca4c65ddb91033e2ca46cf682d2",
+      "kinds": {
+        "proposition": 2
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "inequality"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 0,
+      "anchors": 3,
+      "archive_sha256": "ab96fca9eb9e8ced988f39a677cf90cede2801a175a003dcdc5640fc347304aa",
+      "category": "eess.SP",
+      "chain": 1,
+      "cited": 0,
+      "edges": 0,
+      "edition": "2609.10300v1",
+      "id": "2609.10300",
+      "inventory_sha256": "db0ef81deabb6804abc2c5e7d14db58bd8ab1f32a869e1bc7b2bc784d795bb96",
+      "kinds": {
+        "lemma": 3
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "inequality"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 4,
+      "anchors": 4,
+      "archive_sha256": "13ec3cca92b90f633793965dafce323299f93f574ad140da0d1fb7b2fa187cef",
+      "category": "math.ST",
+      "chain": 2,
+      "cited": 1,
+      "edges": 2,
+      "edition": "2609.14610v1",
+      "id": "2609.14610",
+      "inventory_sha256": "556090500a70e8cad22cc945f20bd2790b1b77e4f943d06e85361e00f6964f61",
+      "kinds": {
+        "lemma": 2,
+        "theorem": 2
+      },
+      "mentions_formal": false,
+      "provisional": 1,
+      "signals": [
+        "inequality",
+        "probability"
+      ],
+      "split": "dev"
+    },
+    {
+      "adjacent": 15,
+      "anchors": 26,
+      "archive_sha256": "fac5b2dc7f63049034e6158688eb0fb184f3477293db5626c8717a5f7a8c42d0",
+      "category": "math.PR",
+      "chain": 4,
+      "cited": 11,
+      "edges": 15,
+      "edition": "2609.02197v1",
+      "id": "2609.02197",
+      "inventory_sha256": "e4125682b799327d9919a2b5710ff3b1a6f545765922364abdf580f53438ecb4",
+      "kinds": {
+        "corollary": 1,
+        "lemma": 5,
+        "proposition": 6,
+        "theorem": 14
+      },
+      "mentions_formal": false,
+      "provisional": 1,
+      "signals": [
+        "asymptotic",
+        "inequality",
+        "probability"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 36,
+      "anchors": 44,
+      "archive_sha256": "e3b02af6dbb9bca4fb70538426655b155982002f8d9339c3b5f042d86d1dfc67",
+      "category": "math.CO",
+      "chain": 7,
+      "cited": 5,
+      "edges": 63,
+      "edition": "2609.04000v1",
+      "id": "2609.04000",
+      "inventory_sha256": "6fe1bf3ba73ba0231a1e05bf6873492f776be38050db8e0842c7323317bb20fd",
+      "kinds": {
+        "conjecture": 1,
+        "corollary": 1,
+        "lemma": 30,
+        "proposition": 3,
+        "theorem": 9
+      },
+      "mentions_formal": false,
+      "provisional": 1,
+      "signals": [
+        "inequality"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 3,
+      "anchors": 11,
+      "archive_sha256": "19e4d94d406ecfbb248ff35045804468d17603dba23a3819113b0fc7b8cc08e3",
+      "category": "math.CA",
+      "chain": 1,
+      "cited": 0,
+      "edges": 0,
+      "edition": "2609.24135v1",
+      "id": "2609.24135",
+      "inventory_sha256": "a617465e998555ba038da4c6c4adba0f1078ab10ada2a1e43ef8fe5daf039669",
+      "kinds": {
+        "claim": 1,
+        "conjecture": 1,
+        "corollary": 4,
+        "proposition": 2,
+        "theorem": 3
+      },
+      "mentions_formal": false,
+      "provisional": 3,
+      "signals": [
+        "inequality"
+      ],
+      "split": "dev"
+    },
+    {
+      "adjacent": 25,
+      "anchors": 33,
+      "archive_sha256": "8e86a3f11c888c83ae736171b631ae83c030479d88bed6b3a284796a5a7a1151",
+      "category": "math.AP",
+      "chain": 1,
+      "cited": 2,
+      "edges": 0,
+      "edition": "2609.06344v2",
+      "id": "2609.06344",
+      "inventory_sha256": "f35eb218555d949fdc099ec030775d338ddb80d8d3c689aea196a5fd4860099a",
+      "kinds": {
+        "corollary": 1,
+        "lemma": 15,
+        "proposition": 15,
+        "theorem": 2
+      },
+      "mentions_formal": false,
+      "provisional": 33,
+      "signals": [
+        "asymptotic",
+        "inequality",
+        "probability"
+      ],
+      "split": "dev"
+    },
+    {
+      "adjacent": 12,
+      "anchors": 15,
+      "archive_sha256": "685b96c674b495b8f8cec00351944d81adc53c1a0729e8f395cf0a5ec0eea38f",
+      "category": "cs.DS",
+      "chain": 3,
+      "cited": 1,
+      "edges": 6,
+      "edition": "2609.14682v1",
+      "id": "2609.14682",
+      "inventory_sha256": "5c0ed6698b5a696cab0791efb20ab9afb323347d26def1fa719184661782c70a",
+      "kinds": {
+        "lemma": 9,
+        "proposition": 2,
+        "theorem": 4
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "recovery": {
+        "first_error": "No theorem environments recognized",
+        "main": "main.tex"
+      },
+      "signals": [
+        "induction",
+        "inequality",
+        "probability"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 0,
+      "anchors": 33,
+      "archive_sha256": "50b8bf3f5fdee5d4c1f27e4d8db370ab0291c8d6898bd727456879fd73167d39",
+      "category": "cs.IT",
+      "chain": 1,
+      "cited": 0,
+      "edges": 0,
+      "edition": "2609.13832v1",
+      "id": "2609.13832",
+      "inventory_sha256": "535c62fcf3e9aeda44f1b1e9de5c0426a3acf28aa0e9d48988148799e59c25a1",
+      "kinds": {
+        "corollary": 5,
+        "lemma": 9,
+        "proposition": 13,
+        "theorem": 6
+      },
+      "mentions_formal": false,
+      "provisional": 2,
+      "signals": [
+        "asymptotic",
+        "inequality",
+        "probability"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 3,
+      "anchors": 8,
+      "archive_sha256": "4b6be5126d6e88366d6528fad53fd07d8793d18ae6d420263e67a2e35eaca682",
+      "category": "math.OC",
+      "chain": 1,
+      "cited": 1,
+      "edges": 0,
+      "edition": "2609.29597v3",
+      "id": "2609.29597",
+      "inventory_sha256": "e0d8b69dd3bab5ff052b0608cdcdb06ac0d6442a894584595ffe0dc50bf8aa57",
+      "kinds": {
+        "lemma": 2,
+        "proposition": 3,
+        "theorem": 3
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "asymptotic",
+        "inequality"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 3,
+      "anchors": 3,
+      "archive_sha256": "5dba4b540dccaa55af51e7db5f3ce458df08b62df5107e295d654abccdf17a3c",
+      "category": "eess.SY",
+      "chain": 1,
+      "cited": 0,
+      "edges": 0,
+      "edition": "2609.16569v1",
+      "id": "2609.16569",
+      "inventory_sha256": "09aaa420f7445fa6de87589390950e6222ee942a8a463300edf54887d641f6e6",
+      "kinds": {
+        "theorem": 3
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "inequality",
+        "probability"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 23,
+      "anchors": 26,
+      "archive_sha256": "9f1839915e8c4f68ac4c247fd4a4c5504679fdbe8720c52bc081d31bc7d947a7",
+      "category": "cs.DC",
+      "chain": 7,
+      "cited": 2,
+      "edges": 39,
+      "edition": "2609.07253v1",
+      "id": "2609.07253",
+      "inventory_sha256": "fff2853165bbaa60c3939d549459555074baa463dcb9ccd98b3da0db9f15f452",
+      "kinds": {
+        "corollary": 3,
+        "lemma": 15,
+        "proposition": 6,
+        "theorem": 2
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "asymptotic",
+        "induction",
+        "inequality"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 12,
+      "anchors": 28,
+      "archive_sha256": "c70a641ad04e1a125e4eb89f2be398a77eff83c985217f3809b4722f6ee96a7c",
+      "category": "cs.NI",
+      "chain": 2,
+      "cited": 0,
+      "edges": 1,
+      "edition": "2609.05068v1",
+      "id": "2609.05068",
+      "inventory_sha256": "51c681eab748d6f323eae16a55f21a5215a2465958cb555fba0a3c8a763a59f8",
+      "kinds": {
+        "lemma": 14,
+        "proposition": 10,
+        "theorem": 4
+      },
+      "mentions_formal": false,
+      "provisional": 26,
+      "signals": [
+        "asymptotic",
+        "inequality"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 0,
+      "anchors": 0,
+      "archive_sha256": "d11010ef0c16b0d8b99a312b4e30b47b8b56c3d6ffc91edeb5a682c0931b1738",
+      "bold_headings": 0,
+      "category": "eess.SP",
+      "chain": null,
+      "cited": 0,
+      "edges": 0,
+      "edition": "2609.10136v1",
+      "error": "No theorem environments recognized",
+      "id": "2609.10136",
+      "inventory_sha256": "0945d4244b75016061b4fe30834d421aa731d5bf7999d9a3f3f98fe39c4563bf",
+      "kinds": {},
+      "mentions_formal": false,
+      "provisional": 0,
+      "raw_openings": 0,
+      "signals": [],
+      "split": "train"
+    },
+    {
+      "adjacent": 10,
+      "anchors": 11,
+      "archive_sha256": "b4e771c99976598b78b5158e22509200a8fb2b69bfb7979f87b35c2624653642",
+      "category": "math.ST",
+      "chain": 3,
+      "cited": 1,
+      "edges": 4,
+      "edition": "2609.06397v1",
+      "id": "2609.06397",
+      "inventory_sha256": "31d2ef255d0c86a38542bdda48d49e3a730854b363d10970b8376ece094d00ad",
+      "kinds": {
+        "corollary": 2,
+        "lemma": 2,
+        "proposition": 3,
+        "theorem": 4
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "induction",
+        "inequality",
+        "probability"
+      ],
+      "split": "dev"
+    },
+    {
+      "adjacent": 21,
+      "anchors": 27,
+      "archive_sha256": "481bc7bdf9f68f304c8e9be3252487d971c7489f1d183926b46823223d31c7b5",
+      "category": "math.PR",
+      "chain": 6,
+      "cited": 0,
+      "edges": 22,
+      "edition": "2609.08284v1",
+      "id": "2609.08284",
+      "inventory_sha256": "24ee62360073e7c64bcfa3dfce82a9a01f90cbf52d10b67aeeda5fde11794820",
+      "kinds": {
+        "corollary": 3,
+        "lemma": 8,
+        "proposition": 11,
+        "theorem": 5
+      },
+      "mentions_formal": false,
+      "provisional": 2,
+      "signals": [
+        "asymptotic",
+        "inequality",
+        "probability"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 9,
+      "anchors": 12,
+      "archive_sha256": "bfbe07c68f181e192f7170c456cd4e4924ec41a6719d11681163818497fa18c5",
+      "category": "math.CO",
+      "chain": 3,
+      "cited": 0,
+      "edges": 4,
+      "edition": "2609.06724v1",
+      "id": "2609.06724",
+      "inventory_sha256": "41a419b820bd1aafd0447e3369c0e271c71be8044c5e2352571a932d73d73eba",
+      "kinds": {
+        "conjecture": 1,
+        "corollary": 1,
+        "lemma": 4,
+        "proposition": 4,
+        "theorem": 2
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "inequality"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 1,
+      "anchors": 5,
+      "archive_sha256": "6d943e4962468397402e9501a31432fce58cedd32179e07c3c570645feb89bdd",
+      "category": "math.CA",
+      "chain": 1,
+      "cited": 2,
+      "edges": 0,
+      "edition": "2609.28088v2",
+      "id": "2609.28088",
+      "inventory_sha256": "8d11efa5db3d79c076e82f8be250d9f715e44fbf4434d86e1ecd4e6e18e3e251",
+      "kinds": {
+        "lemma": 1,
+        "proposition": 2,
+        "theorem": 2
+      },
+      "mentions_formal": false,
+      "provisional": 2,
+      "signals": [
+        "asymptotic",
+        "inequality"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 13,
+      "anchors": 17,
+      "archive_sha256": "dc72638bf4615bd81938096cccdf445834c2bdbceb780aa007705136c3e99f3d",
+      "category": "math.AP",
+      "chain": 3,
+      "cited": 0,
+      "edges": 11,
+      "edition": "2609.07585v1",
+      "id": "2609.07585",
+      "inventory_sha256": "c06ea8227b750b8cead44de3b8d98f22c23ee5a3c779d0793aa5c1877deb0fbe",
+      "kinds": {
+        "lemma": 14,
+        "proposition": 1,
+        "theorem": 2
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "asymptotic",
+        "inequality"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 25,
+      "anchors": 36,
+      "archive_sha256": "05eca5a4db31ac0bc5baed9d5dbfb80f765d60eea6e3b6b2bcabe1f584038595",
+      "category": "cs.DS",
+      "chain": 6,
+      "cited": 0,
+      "edges": 21,
+      "edition": "2609.04414v1",
+      "id": "2609.04414",
+      "inventory_sha256": "819457d34fce584859f2c46b352f190a988e58081b6204f8627bc2054809a076",
+      "kinds": {
+        "claim": 1,
+        "corollary": 5,
+        "lemma": 21,
+        "proposition": 4,
+        "theorem": 5
+      },
+      "mentions_formal": false,
+      "provisional": 1,
+      "signals": [
+        "inequality"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 0,
+      "anchors": 0,
+      "archive_sha256": "9ec86bca552ff104e6e320184028c1b933f13b3a06ba82ec0468fe080055b37c",
+      "bold_headings": 0,
+      "category": "cs.IT",
+      "chain": null,
+      "cited": 0,
+      "edges": 0,
+      "edition": "2609.14801v1",
+      "error": "No theorem environments recognized",
+      "id": "2609.14801",
+      "inventory_sha256": "7b0c6df8950e31e0a75d51c6b461ec64d5518302acc096ebd9b7bf536a12ef0c",
+      "kinds": {},
+      "mentions_formal": false,
+      "provisional": 0,
+      "raw_openings": 0,
+      "signals": [],
+      "split": "train"
+    },
+    {
+      "adjacent": 0,
+      "anchors": 0,
+      "archive_sha256": "d034896b77cf2d9a27d84e50087a4ce7227e0e1f4852bde5c2e37e72fb528598",
+      "bold_headings": 60,
+      "category": "math.OC",
+      "chain": null,
+      "cited": 0,
+      "edges": 0,
+      "edition": "2609.03279v1",
+      "error": "No theorem environments recognized",
+      "id": "2609.03279",
+      "inventory_sha256": "bcfdb6610131e167e15d5329fadee966e8843e4b4819a8e2e5d97495399d076c",
+      "kinds": {},
+      "mentions_formal": false,
+      "provisional": 0,
+      "raw_openings": 0,
+      "signals": [],
+      "split": "train"
+    },
+    {
+      "adjacent": 0,
+      "anchors": 0,
+      "archive_sha256": "e343e46a05025b519763dc558470c2f49f50f15d3c991108f7fb3fa4d0069f07",
+      "category": "eess.SY",
+      "chain": null,
+      "edges": 0,
+      "edition": "2609.03319v2",
+      "error": "Unsupported TeX archive path or size",
+      "id": "2609.03319",
+      "inventory_sha256": "e898dfcb81afbe5326344af598faa16ede18021b5e41f9009db6b17d08de36ba",
+      "kinds": {},
+      "provisional": 0,
+      "split": "train"
+    },
+    {
+      "adjacent": 0,
+      "anchors": 0,
+      "archive_sha256": "0d167ea4522b77dba21eafa829d03afce869e5e6d98aed4a9e34aeb4df3abedc",
+      "bold_headings": 0,
+      "category": "cs.DC",
+      "chain": null,
+      "cited": 0,
+      "edges": 0,
+      "edition": "2609.07521v1",
+      "error": "No theorem environments recognized",
+      "id": "2609.07521",
+      "inventory_sha256": "575afd628227e2cf3c2cd992679c8f5eb5725193ce4e6a55b5d2ed4401395814",
+      "kinds": {},
+      "mentions_formal": false,
+      "provisional": 0,
+      "raw_openings": 0,
+      "signals": [],
+      "split": "train"
+    },
+    {
+      "adjacent": 0,
+      "anchors": 0,
+      "archive_sha256": "2ba9054ab25a1b09a9225b6c5aad735acf54cfd37fd85b3124a0e168583c3593",
+      "bold_headings": 0,
+      "category": "cs.NI",
+      "chain": null,
+      "cited": 0,
+      "edges": 0,
+      "edition": "2609.22292v1",
+      "error": "No theorem environments recognized",
+      "id": "2609.22292",
+      "inventory_sha256": "3941444d55d468889618ba94cb627b7d75eb31152596e61c36f2769ae66ab80d",
+      "kinds": {},
+      "mentions_formal": false,
+      "provisional": 0,
+      "raw_openings": 0,
+      "signals": [],
+      "split": "train"
+    },
+    {
+      "adjacent": 0,
+      "anchors": 8,
+      "archive_sha256": "7f00ab0bb6ce27b8d63ba9c9f42b7db49a1341506242315289645863a6390701",
+      "category": "eess.SP",
+      "chain": 1,
+      "cited": 0,
+      "edges": 0,
+      "edition": "2609.06560v1",
+      "id": "2609.06560",
+      "inventory_sha256": "16f18311b79c443c1de9ffafb22e5ad4c8784339354916ba44fa16975415236d",
+      "kinds": {
+        "corollary": 1,
+        "lemma": 2,
+        "proposition": 2,
+        "theorem": 3
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "asymptotic",
+        "inequality",
+        "probability"
+      ],
+      "split": "dev"
+    },
+    {
+      "adjacent": 22,
+      "anchors": 22,
+      "archive_sha256": "20a24e300e4dc8bb5e73b4fc2cd1c1a505f6f8722a456eaec3a0597549275f6c",
+      "category": "math.ST",
+      "chain": 3,
+      "cited": 0,
+      "edges": 14,
+      "edition": "2609.04124v1",
+      "id": "2609.04124",
+      "inventory_sha256": "891dbb3bb1b2645a220ee74b9b3a010b3aebb87d1b4719e2c83b06fd51b9844f",
+      "kinds": {
+        "lemma": 14,
+        "proposition": 2,
+        "theorem": 6
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "asymptotic",
+        "inequality",
+        "probability"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 23,
+      "anchors": 30,
+      "archive_sha256": "33929aadfd3ae44d0d4e8e2e7a75c20773226142b01e66379d5308fb0743a47f",
+      "category": "math.PR",
+      "chain": 6,
+      "cited": 0,
+      "edges": 26,
+      "edition": "2609.02064v1",
+      "id": "2609.02064",
+      "inventory_sha256": "d4ee2892c570c8278f879ee9b17e0dd626a35ac1da219c5af080675528533d67",
+      "kinds": {
+        "corollary": 5,
+        "lemma": 16,
+        "proposition": 8,
+        "theorem": 1
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "asymptotic",
+        "inequality",
+        "probability"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 4,
+      "anchors": 9,
+      "archive_sha256": "9d8062e5475d96d3ef6ce70650595775e4aa49f015f7b26f0a0500c16016f8b2",
+      "category": "math.CO",
+      "chain": 1,
+      "cited": 0,
+      "edges": 0,
+      "edition": "2609.19299v1",
+      "id": "2609.19299",
+      "inventory_sha256": "b1044092b388122616805d64c262d5ea5386c03f802277aad88b9b4bff2bf57f",
+      "kinds": {
+        "lemma": 5,
+        "proposition": 2,
+        "theorem": 2
+      },
+      "mentions_formal": false,
+      "provisional": 9,
+      "signals": [
+        "inequality",
+        "probability"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 8,
+      "anchors": 11,
+      "archive_sha256": "4cc0b30b2bc111afa9703332a3dc3e8ee1ab7564c5a1a828b814f3cdc944471c",
+      "category": "math.CA",
+      "chain": 2,
+      "cited": 1,
+      "edges": 6,
+      "edition": "2609.08922v1",
+      "id": "2609.08922",
+      "inventory_sha256": "6d49fe60ffa697c4e37294887a640cd0e392567da5e5ff72681e9236edacd794",
+      "kinds": {
+        "corollary": 1,
+        "lemma": 6,
+        "proposition": 2,
+        "theorem": 2
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "asymptotic",
+        "inequality"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 9,
+      "anchors": 14,
+      "archive_sha256": "f277e602a7b72806772c81c8df940ffb2075d570b1876f2b252c550ed0ea4a32",
+      "category": "math.AP",
+      "chain": 3,
+      "cited": 0,
+      "edges": 7,
+      "edition": "2609.02779v1",
+      "id": "2609.02779",
+      "inventory_sha256": "76010d4a6329fdd0c86e36404344d86c1754f0258436dfdbd7dfa8fe4846c457",
+      "kinds": {
+        "corollary": 1,
+        "lemma": 9,
+        "proposition": 3,
+        "theorem": 1
+      },
+      "mentions_formal": false,
+      "provisional": 1,
+      "signals": [
+        "asymptotic",
+        "inequality",
+        "probability"
+      ],
+      "split": "dev"
+    },
+    {
+      "adjacent": 7,
+      "anchors": 10,
+      "archive_sha256": "17b1e9f9aaad5d6511121a0b7d5af01cac63949d4030eab470a56097519e469f",
+      "category": "cs.DS",
+      "chain": 4,
+      "cited": 0,
+      "edges": 5,
+      "edition": "2609.15848v1",
+      "id": "2609.15848",
+      "inventory_sha256": "2c8441a2a98a246a1b0530dec55e2d5683e241947a576fab924f1e5787757549",
+      "kinds": {
+        "corollary": 2,
+        "lemma": 4,
+        "theorem": 4
+      },
+      "mentions_formal": false,
+      "provisional": 1,
+      "signals": [
+        "inequality",
+        "probability"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 13,
+      "anchors": 16,
+      "archive_sha256": "cb2aaf587842ed01dae2af3d5ab63279d4acff14882f8eb9f8a973cfec5e47a4",
+      "category": "cs.IT",
+      "chain": 5,
+      "cited": 0,
+      "edges": 11,
+      "edition": "2609.15048v1",
+      "id": "2609.15048",
+      "inventory_sha256": "a60e7e410ea69c83405b736ab25b26777a488c72571da04f7ddfb8f986b16068",
+      "kinds": {
+        "corollary": 4,
+        "lemma": 5,
+        "proposition": 6,
+        "theorem": 1
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "asymptotic",
+        "induction",
+        "inequality",
+        "probability"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 5,
+      "anchors": 5,
+      "archive_sha256": "296eca47e640af9ff87b36dae1f02f9207206092b9eb682fbb2d959490fdfc90",
+      "category": "math.OC",
+      "chain": 2,
+      "cited": 0,
+      "edges": 1,
+      "edition": "2609.08751v1",
+      "id": "2609.08751",
+      "inventory_sha256": "01450eb2d59f0a3557b230e3eb1206f6b5fc1e0c93d15d1fc75d401836b3cb9e",
+      "kinds": {
+        "lemma": 4,
+        "theorem": 1
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "asymptotic",
+        "induction",
+        "inequality",
+        "probability"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 0,
+      "anchors": 0,
+      "archive_sha256": "248c4df42f0544a2b11ec67d96ed04f1e89e846ceb3886611a3e5558d3370034",
+      "category": "eess.SY",
+      "chain": null,
+      "edges": 0,
+      "edition": "2609.10388v1",
+      "error": "PDF-only submission",
+      "id": "2609.10388",
+      "inventory_sha256": "0d205b32755c5a029500b0a9857571b56510fb35832d5202124857f1fa1f3f0a",
+      "kinds": {},
+      "provisional": 0,
+      "split": "train"
+    },
+    {
+      "adjacent": 6,
+      "anchors": 6,
+      "archive_sha256": "4a524ecb5fd9a96a9af7b9036d3a0bb98879d2df4e2783025310b0859abc092c",
+      "category": "cs.DC",
+      "chain": 2,
+      "cited": 0,
+      "edges": 1,
+      "edition": "2609.14246v1",
+      "id": "2609.14246",
+      "inventory_sha256": "14d9541454b2f40f0bd75a316db90bab2b370c854952585e3f2682d70b85dd3b",
+      "kinds": {
+        "lemma": 1,
+        "proposition": 4,
+        "theorem": 1
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "inequality",
+        "probability"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 0,
+      "anchors": 1,
+      "archive_sha256": "82b449ca8c4c5b51e86452428d38c1325de3fb0368033423341117771b3c2615",
+      "category": "cs.NI",
+      "chain": 1,
+      "cited": 0,
+      "edges": 0,
+      "edition": "2609.15955v1",
+      "id": "2609.15955",
+      "inventory_sha256": "5685a19cf913b154de6ec8e519876c3a38a0e3613047900581a560411e0b5858",
+      "kinds": {
+        "theorem": 1
+      },
+      "mentions_formal": false,
+      "provisional": 1,
+      "signals": [],
+      "split": "train"
+    },
+    {
+      "adjacent": 2,
+      "anchors": 5,
+      "archive_sha256": "490d80bff9bf21a9314f69490b988afb9a33253cf792456f5d45dadad7e1ed4d",
+      "category": "eess.SP",
+      "chain": 2,
+      "cited": 3,
+      "edges": 1,
+      "edition": "2609.06429v2",
+      "id": "2609.06429",
+      "inventory_sha256": "26754b8b800a1463f069d7897ea17f35e14b078d56bc40dbbf001aff7107ba1c",
+      "kinds": {
+        "lemma": 2,
+        "proposition": 3
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "asymptotic",
+        "inequality",
+        "probability"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 14,
+      "anchors": 25,
+      "archive_sha256": "6ff133d355c9debb2bbd4b13341fd3b6f22aa6c06148b4993b318041ec82822f",
+      "category": "math.ST",
+      "chain": 3,
+      "cited": 1,
+      "edges": 6,
+      "edition": "2609.03326v2",
+      "id": "2609.03326",
+      "inventory_sha256": "8b18b5901d89c80166210b5064c95bd2ebc410921a5d46879e8268ca07778ee4",
+      "kinds": {
+        "corollary": 1,
+        "lemma": 12,
+        "proposition": 7,
+        "theorem": 5
+      },
+      "mentions_formal": false,
+      "provisional": 9,
+      "signals": [
+        "asymptotic",
+        "inequality",
+        "probability"
+      ],
+      "split": "dev"
+    },
+    {
+      "adjacent": 29,
+      "anchors": 31,
+      "archive_sha256": "ce805abad5b3d5fd9a578e745a1e0254f6e95991ff631869333749d0d042b708",
+      "category": "math.PR",
+      "chain": 5,
+      "cited": 0,
+      "edges": 28,
+      "edition": "2609.00603v1",
+      "id": "2609.00603",
+      "inventory_sha256": "42e18d72bb4caa28b7730b21246ccb827e0a863c510b1f16e4b8a52124805e4c",
+      "kinds": {
+        "corollary": 11,
+        "lemma": 5,
+        "proposition": 1,
+        "theorem": 14
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "asymptotic",
+        "inequality",
+        "probability"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 14,
+      "anchors": 18,
+      "archive_sha256": "84a0c6f478f2dcfd0384d8dc321d3efce7bbb5f491345189f316e8d0169e3510",
+      "category": "math.CO",
+      "chain": 4,
+      "cited": 1,
+      "edges": 10,
+      "edition": "2609.02017v1",
+      "id": "2609.02017",
+      "inventory_sha256": "fd5b26308bca02bafee1f5119963350725ed90ebfaf9e3091a447da7cd5058f7",
+      "kinds": {
+        "conjecture": 1,
+        "lemma": 9,
+        "proposition": 6,
+        "theorem": 2
+      },
+      "mentions_formal": false,
+      "provisional": 1,
+      "signals": [
+        "induction",
+        "inequality",
+        "probability"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 12,
+      "anchors": 15,
+      "archive_sha256": "d521ccbff01d4f5cc593a5a234bd26a1506e5f1b5cf847a16127e273d0f894f0",
+      "category": "math.CA",
+      "chain": null,
+      "cited": 1,
+      "edges": 9,
+      "edition": "2609.10598v2",
+      "id": "2609.10598",
+      "inventory_sha256": "11d43783395dcb1ca750bfdd6a595d0d80835802cdbe0f38386f4dcf27242743",
+      "kinds": {
+        "corollary": 1,
+        "lemma": 7,
+        "proposition": 4,
+        "theorem": 3
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "asymptotic",
+        "induction",
+        "inequality"
+      ],
+      "split": "dev"
+    },
+    {
+      "adjacent": 19,
+      "anchors": 34,
+      "archive_sha256": "424a73c7ded746fd09b79b506cd4e8a5a57e8319487381e9786b1fc322c2dee7",
+      "category": "math.AP",
+      "chain": 4,
+      "cited": 7,
+      "edges": 19,
+      "edition": "2609.03397v1",
+      "id": "2609.03397",
+      "inventory_sha256": "b7bd41d338ba5717874f5f6dcd70a9510973d053a97f9c4a1c6fb8b8d974acc5",
+      "kinds": {
+        "corollary": 2,
+        "lemma": 22,
+        "proposition": 3,
+        "theorem": 7
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "asymptotic",
+        "inequality"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 16,
+      "anchors": 23,
+      "archive_sha256": "1bc0dbf35d722908b6cb9e2d9aebf52ae62cd678c247ccb4d3c8bf7e4ec565d5",
+      "category": "cs.DS",
+      "chain": 3,
+      "cited": 0,
+      "edges": 6,
+      "edition": "2609.04059v1",
+      "id": "2609.04059",
+      "inventory_sha256": "56cdcb36fa6e311e8e7d4eec3f4ceb5575219b0d55d684fb136ab8182e017362",
+      "kinds": {
+        "lemma": 15,
+        "proposition": 2,
+        "theorem": 6
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "asymptotic",
+        "induction",
+        "inequality",
+        "probability"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 14,
+      "anchors": 14,
+      "archive_sha256": "36b3568db09833aa1aaad997f6b94085faee8db7e8c771dc3b1e28ccfe999ec2",
+      "category": "cs.IT",
+      "chain": 5,
+      "cited": 0,
+      "edges": 11,
+      "edition": "2609.05017v1",
+      "id": "2609.05017",
+      "inventory_sha256": "d4a8f4e22aa1daabbf6de4df80db397880baea96a7f291e6f070433f45671fcc",
+      "kinds": {
+        "corollary": 4,
+        "lemma": 6,
+        "proposition": 2,
+        "theorem": 2
+      },
+      "mentions_formal": false,
+      "provisional": 4,
+      "signals": [
+        "asymptotic",
+        "inequality",
+        "probability"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 13,
+      "anchors": 13,
+      "archive_sha256": "5a269aee8ad03974d43d520df8a0644bfc5863196f6edad7eba1b34319d83680",
+      "category": "math.OC",
+      "chain": 3,
+      "cited": 0,
+      "edges": 8,
+      "edition": "2609.08021v1",
+      "id": "2609.08021",
+      "inventory_sha256": "fc8406e8dade828d7812a8c42b0d4244ac619844d1e8858e2d62e435050c8d7e",
+      "kinds": {
+        "corollary": 2,
+        "lemma": 4,
+        "proposition": 6,
+        "theorem": 1
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "inequality",
+        "probability"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 3,
+      "anchors": 3,
+      "archive_sha256": "eccf47236ba6320ed303b001d24b19d6134f4c229cdabbc0d8c84d881755d6d2",
+      "category": "eess.SY",
+      "chain": 1,
+      "cited": 1,
+      "edges": 0,
+      "edition": "2609.09829v1",
+      "id": "2609.09829",
+      "inventory_sha256": "780b4b469a20016e11315869eb1a21f17cac2f7034e165c264de1517d421e887",
+      "kinds": {
+        "proposition": 2,
+        "theorem": 1
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "inequality"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 0,
+      "anchors": 10,
+      "archive_sha256": "7aca1cb72f0dff5044d739511e24f40a53154e4944dac91c6db156146844bff8",
+      "category": "cs.DC",
+      "chain": 1,
+      "cited": 0,
+      "edges": 0,
+      "edition": "2609.06850v1",
+      "id": "2609.06850",
+      "inventory_sha256": "93e5c8e1b1809150a16941a0977ac500ff82d28588a245b5ef7bee57e30ed588",
+      "kinds": {
+        "lemma": 9,
+        "theorem": 1
+      },
+      "mentions_formal": false,
+      "provisional": 2,
+      "signals": [],
+      "split": "train"
+    },
+    {
+      "adjacent": 0,
+      "anchors": 0,
+      "archive_sha256": "119995ba13770adee7d99f615a9b2a534d7c0b5238b73dcca3a95b80aa5b8e11",
+      "bold_headings": 0,
+      "category": "cs.NI",
+      "chain": null,
+      "cited": 0,
+      "edges": 0,
+      "edition": "2609.16370v1",
+      "error": "No theorem environments recognized",
+      "id": "2609.16370",
+      "inventory_sha256": "6354f15164fe27d7753ca08e5e3d85c821682e39f28bf464831fcc84f493eb02",
+      "kinds": {},
+      "mentions_formal": false,
+      "provisional": 0,
+      "raw_openings": 0,
+      "signals": [],
+      "split": "train"
+    },
+    {
+      "adjacent": 2,
+      "anchors": 2,
+      "archive_sha256": "794cf4c40b8f5760e3ed85db2ca1e67a177d61c3ac42f8d0ef565e98ed258227",
+      "category": "eess.SP",
+      "chain": 1,
+      "cited": 0,
+      "edges": 0,
+      "edition": "2609.01523v1",
+      "id": "2609.01523",
+      "inventory_sha256": "b8fc7687c85a80757b3f61127e8f282d178c55be16ed4180ff8438dc01249cef",
+      "kinds": {
+        "proposition": 2
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "inequality"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 0,
+      "anchors": 5,
+      "archive_sha256": "2ad7f7b107520295edbb7ec1f99ffbecd80720810a0629477b4067ce60fe3297",
+      "category": "math.ST",
+      "chain": 1,
+      "cited": 0,
+      "edges": 0,
+      "edition": "2609.19599v2",
+      "id": "2609.19599",
+      "inventory_sha256": "feb02a7763801d718952e52cb3149e3f05e1b5ce7a671d8ae2d85e56db0cbfd0",
+      "kinds": {
+        "corollary": 1,
+        "theorem": 4
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "asymptotic",
+        "inequality",
+        "probability"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 16,
+      "anchors": 21,
+      "archive_sha256": "462789c444628aa05862aead7a0f9f9de29ae5dbcfbab588ef746716535698c1",
+      "category": "math.PR",
+      "chain": 3,
+      "cited": 0,
+      "edges": 6,
+      "edition": "2609.07121v2",
+      "id": "2609.07121",
+      "inventory_sha256": "a87f1ec4f4479c3143c6db35b8a96f23222056a617f8ad334211a77088ec351a",
+      "kinds": {
+        "corollary": 3,
+        "lemma": 5,
+        "proposition": 6,
+        "theorem": 7
+      },
+      "mentions_formal": false,
+      "provisional": 1,
+      "signals": [
+        "asymptotic",
+        "induction",
+        "inequality",
+        "probability"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 11,
+      "anchors": 21,
+      "archive_sha256": "10a27a5ebd63dcf069bcb20d1becdcdee30be4a02f99dc0232f8d554da818d5b",
+      "category": "math.CO",
+      "chain": 4,
+      "cited": 0,
+      "edges": 5,
+      "edition": "2609.04654v1",
+      "id": "2609.04654",
+      "inventory_sha256": "4191caaa5574b4ef0f747970f81e2aa18d375cad84b4c494de85c63b52639783",
+      "kinds": {
+        "lemma": 8,
+        "proposition": 4,
+        "theorem": 9
+      },
+      "mentions_formal": true,
+      "provisional": 0,
+      "signals": [
+        "asymptotic",
+        "induction",
+        "inequality",
+        "probability"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 26,
+      "anchors": 30,
+      "archive_sha256": "4b0533ce4f8c0d7ba2be33d76ff40426f2b2667c70506951ed494296fd4dba91",
+      "category": "math.CA",
+      "chain": 3,
+      "cited": 0,
+      "edges": 10,
+      "edition": "2609.10328v1",
+      "id": "2609.10328",
+      "inventory_sha256": "7806fc5e083e119f85c4bd7ffa229573b7108a110d54ef8e50518b4360904cf7",
+      "kinds": {
+        "conjecture": 1,
+        "corollary": 1,
+        "lemma": 5,
+        "proposition": 10,
+        "theorem": 13
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "asymptotic",
+        "induction",
+        "inequality",
+        "probability"
+      ],
+      "split": "dev"
+    },
+    {
+      "adjacent": 7,
+      "anchors": 11,
+      "archive_sha256": "733ef23d27e6bd71d48620ae98bab4ec041e281094583b616b2ce32bc7894d90",
+      "category": "math.AP",
+      "chain": 3,
+      "cited": 1,
+      "edges": 4,
+      "edition": "2609.05720v4",
+      "id": "2609.05720",
+      "inventory_sha256": "78c90cc38f85226291a96dd35feb9d4fefdfb2801e277c43a00d4e6148fde7ee",
+      "kinds": {
+        "corollary": 1,
+        "lemma": 2,
+        "proposition": 5,
+        "theorem": 3
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "asymptotic",
+        "inequality"
+      ],
+      "split": "dev"
+    },
+    {
+      "adjacent": 3,
+      "anchors": 4,
+      "archive_sha256": "9ccc2d058ccb3898beb8f62baa2547c98aa18cbdd09527876dc317b21abdda44",
+      "category": "cs.DS",
+      "chain": 1,
+      "cited": 0,
+      "edges": 0,
+      "edition": "2609.12183v1",
+      "id": "2609.12183",
+      "inventory_sha256": "c38e154829aa85b624d24469bdae1809f07b48d9cd5f27b401654d6983082cef",
+      "kinds": {
+        "claim": 2,
+        "lemma": 2
+      },
+      "mentions_formal": false,
+      "provisional": 1,
+      "signals": [
+        "inequality",
+        "probability"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 0,
+      "anchors": 11,
+      "archive_sha256": "93f905a03a8ce736857827a1c4dff604ab16e43aa3b95743c721cfd8fc4bf9e6",
+      "category": "cs.IT",
+      "chain": 1,
+      "cited": 0,
+      "edges": 0,
+      "edition": "2609.11368v1",
+      "id": "2609.11368",
+      "inventory_sha256": "9c1f2e067b250398937f29120f0c2857d0bd289362592740cdbf7cf7d62afed9",
+      "kinds": {
+        "corollary": 1,
+        "lemma": 7,
+        "theorem": 3
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "asymptotic",
+        "inequality",
+        "probability"
+      ],
+      "split": "dev"
+    },
+    {
+      "adjacent": 0,
+      "anchors": 0,
+      "archive_sha256": "486489865ae6aec587c136794f8e88bd3b33f866cd8ef9d36df461454c70a0d1",
+      "bold_headings": 0,
+      "category": "math.OC",
+      "chain": null,
+      "edges": 0,
+      "edition": "2609.04928v2",
+      "error": "Choose --main from document roots ['GOLSE_Ver20.tex', 'lcsys.tex']",
+      "id": "2609.04928",
+      "inventory_sha256": "f3afb63530e8966f249272d74b7acbc3925192a7ed828b10063d4ed66d7d6c1e",
+      "kinds": {},
+      "provisional": 0,
+      "raw_openings": 3,
+      "split": "dev"
+    },
+    {
+      "adjacent": 7,
+      "anchors": 16,
+      "archive_sha256": "072773d0868d1476e6e5334a147497f61d2bd62399d65a204d0f6608a82ba9de",
+      "category": "eess.SY",
+      "chain": 3,
+      "cited": 0,
+      "edges": 6,
+      "edition": "2609.07690v1",
+      "id": "2609.07690",
+      "inventory_sha256": "0a974c0dd3cae7447a89c2aa7b72ca4a9f0f1ac0bb6c600f2abe9e9eed378cce",
+      "kinds": {
+        "corollary": 3,
+        "lemma": 11,
+        "theorem": 2
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "asymptotic",
+        "induction",
+        "inequality"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 0,
+      "anchors": 0,
+      "archive_sha256": "fc34642daa264dd8f35e6ca538b4469621e29150f19516a3389563ca591433b4",
+      "bold_headings": 0,
+      "category": "cs.DC",
+      "chain": null,
+      "cited": 0,
+      "edges": 0,
+      "edition": "2609.06982v1",
+      "error": "No theorem environments recognized",
+      "id": "2609.06982",
+      "inventory_sha256": "f969b30a5a6f573bf16a716105ac717bdf2cc93c262468e7e3718656e5a01bca",
+      "kinds": {},
+      "mentions_formal": false,
+      "provisional": 0,
+      "raw_openings": 0,
+      "signals": [],
+      "split": "train"
+    },
+    {
+      "adjacent": 0,
+      "anchors": 0,
+      "archive_sha256": "83532a165979d1af45e4a9d51d19e9dac3126f80daf7cad01b2c6de657e5f8b8",
+      "category": "eess.SP",
+      "chain": null,
+      "edges": 0,
+      "edition": "2609.12670v1",
+      "error": "'utf-8' codec can't decode byte 0xd7 in position 800: invalid continuation byte",
+      "id": "2609.12670",
+      "inventory_sha256": "a495b97fdfeedc4ce663b9783b908d069b3e954168b2350800680bec126ce90b",
+      "kinds": {},
+      "provisional": 0,
+      "split": "train"
+    },
+    {
+      "adjacent": 17,
+      "anchors": 25,
+      "archive_sha256": "85da296610d5a40e0a1042426dbcf2f226563fee1f800f1761242f298bb35e78",
+      "category": "math.ST",
+      "chain": 3,
+      "cited": 0,
+      "edges": 12,
+      "edition": "2609.05847v4",
+      "id": "2609.05847",
+      "inventory_sha256": "d2018eaec5305ae2ffe898d4949bcd00f3ccaa60af62bbb63f5e2f9b1c3eb900",
+      "kinds": {
+        "corollary": 5,
+        "lemma": 11,
+        "proposition": 7,
+        "theorem": 2
+      },
+      "mentions_formal": true,
+      "provisional": 1,
+      "signals": [
+        "asymptotic",
+        "inequality",
+        "probability"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 15,
+      "anchors": 27,
+      "archive_sha256": "fbd5069daecc4567bf55273a481f5cffb3e34bf4bac630ada2ce79510eb4176a",
+      "category": "math.PR",
+      "chain": 4,
+      "cited": 1,
+      "edges": 22,
+      "edition": "2609.08718v1",
+      "id": "2609.08718",
+      "inventory_sha256": "a70286317a5190665dabc97702cf31c0fc8b55308d17f4d57ed732d56c6488e7",
+      "kinds": {
+        "corollary": 1,
+        "lemma": 13,
+        "proposition": 6,
+        "theorem": 7
+      },
+      "mentions_formal": false,
+      "provisional": 2,
+      "signals": [
+        "asymptotic",
+        "inequality",
+        "probability"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 66,
+      "anchors": 74,
+      "archive_sha256": "06b527e34ef82a0b108244a28ddf60a6a16ab5cb21f0e3a3f6ea34bc086c8e56",
+      "category": "math.CO",
+      "chain": 6,
+      "cited": 4,
+      "edges": 78,
+      "edition": "2609.01690v1",
+      "id": "2609.01690",
+      "inventory_sha256": "6cbb3351b56659232b5bc0a24307a54933d1493dacc5559f1c358dceaa353feb",
+      "kinds": {
+        "corollary": 31,
+        "lemma": 16,
+        "proposition": 7,
+        "theorem": 20
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "asymptotic",
+        "induction",
+        "inequality",
+        "probability"
+      ],
+      "split": "dev"
+    },
+    {
+      "adjacent": 13,
+      "anchors": 15,
+      "archive_sha256": "e33ce0cd5c4e48d2cd8eb0842b9916216c323a29ae67ab0535acb53994f396c5",
+      "category": "math.CA",
+      "chain": 3,
+      "cited": 1,
+      "edges": 8,
+      "edition": "2609.13891v1",
+      "id": "2609.13891",
+      "inventory_sha256": "1550b69b6e92f029ea35ca9f13cb40d2bacb36e8b5dc920c68437c1caecc7170",
+      "kinds": {
+        "lemma": 10,
+        "proposition": 2,
+        "theorem": 3
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "inequality"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 33,
+      "anchors": 43,
+      "archive_sha256": "a40882fa1d9f43d387bb3374fdf2d7a69ea179f917e69e7090339279ee929cf4",
+      "category": "math.AP",
+      "chain": 6,
+      "cited": 0,
+      "edges": 53,
+      "edition": "2609.01250v1",
+      "id": "2609.01250",
+      "inventory_sha256": "9657d63c3906641524d02cab40297f45f9e8d56496e886f6de9692efbd0510f1",
+      "kinds": {
+        "corollary": 4,
+        "lemma": 37,
+        "proposition": 2
+      },
+      "mentions_formal": false,
+      "provisional": 3,
+      "signals": [
+        "asymptotic",
+        "inequality"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 74,
+      "anchors": 83,
+      "archive_sha256": "fcba606103d2b49daa5f3a10df10be34c405295509e21a9da6fb548cc36b9496",
+      "category": "cs.DS",
+      "chain": 10,
+      "cited": 0,
+      "edges": 75,
+      "edition": "2609.06022v1",
+      "id": "2609.06022",
+      "inventory_sha256": "59288ed27c6d95bfd19e564a8ed4bf605705ad4126b6799e971d0399dd5394d6",
+      "kinds": {
+        "corollary": 4,
+        "lemma": 65,
+        "proposition": 4,
+        "theorem": 10
+      },
+      "mentions_formal": false,
+      "provisional": 4,
+      "recovery": {
+        "first_error": "No theorem environments recognized",
+        "main": "main.tex"
+      },
+      "signals": [
+        "asymptotic",
+        "induction",
+        "inequality",
+        "probability"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 7,
+      "anchors": 10,
+      "archive_sha256": "16323c565a6eef953cf84c55488af8449e7a90ac7bdf5c084ad09b98f6d1ec07",
+      "category": "cs.IT",
+      "chain": 3,
+      "cited": 0,
+      "edges": 6,
+      "edition": "2609.12069v1",
+      "id": "2609.12069",
+      "inventory_sha256": "8bfc1e6f954aa50cb6ce474f75a417c932b9160deaa384ac7b9104d758bb3a00",
+      "kinds": {
+        "lemma": 8,
+        "proposition": 1,
+        "theorem": 1
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "asymptotic",
+        "induction",
+        "inequality"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 0,
+      "anchors": 15,
+      "archive_sha256": "ac278c5884a1393b790dd3c9fbe5aedfdef78a789f13cccc71f825bef7df23b5",
+      "category": "math.OC",
+      "chain": 1,
+      "cited": 1,
+      "edges": 0,
+      "edition": "2609.06196v2",
+      "id": "2609.06196",
+      "inventory_sha256": "de5c354417f3e2c0376fa9e240c223a7b930e34d8cf32ee6b54d498f079d9eb5",
+      "kinds": {
+        "lemma": 1,
+        "proposition": 10,
+        "theorem": 4
+      },
+      "mentions_formal": false,
+      "provisional": 15,
+      "signals": [
+        "asymptotic",
+        "inequality",
+        "probability"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 0,
+      "anchors": 10,
+      "archive_sha256": "437fe8c0f4d59cd95fd545e380128209083b8ac881348e5a730a43d2376efc8d",
+      "category": "eess.SY",
+      "chain": 1,
+      "cited": 0,
+      "edges": 0,
+      "edition": "2609.02071v1",
+      "id": "2609.02071",
+      "inventory_sha256": "70c83526a775a55915da126d83140624fc66086f6a3cf525cd429c6167520f07",
+      "kinds": {
+        "claim": 2,
+        "lemma": 3,
+        "proposition": 3,
+        "theorem": 2
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "recovery": {
+        "auxiliary": "references.bbl",
+        "first_error": "Repeated or unavailable TeX input: references.bbl.tex",
+        "sha256": "9c7bba1a04d023a3cbee19e6aa617cb48e3d2184fe4295808d0c97d8a27615f8"
+      },
+      "signals": [
+        "inequality"
+      ],
+      "split": "train"
+    },
+    {
+      "adjacent": 0,
+      "anchors": 0,
+      "archive_sha256": "86ec27782574c41dc55c42c311ab80a3d93df3f2f97220f67f5637a314fb4570",
+      "bold_headings": 0,
+      "category": "cs.DC",
+      "chain": null,
+      "cited": 0,
+      "edges": 0,
+      "edition": "2609.04573v1",
+      "error": "No theorem environments recognized",
+      "id": "2609.04573",
+      "inventory_sha256": "46df3055c1cd174762336ab8ca91f30e13e625a8b681a71222d9066f39a553e3",
+      "kinds": {},
+      "mentions_formal": false,
+      "provisional": 0,
+      "raw_openings": 0,
+      "signals": [],
+      "split": "train"
+    },
+    {
+      "adjacent": 0,
+      "anchors": 0,
+      "archive_sha256": "997bdb1e37a88f4e603b5ec7fe6cd1d578a4ce4afbcd0e09937218b5fdf3f8c0",
+      "bold_headings": 0,
+      "category": "eess.SP",
+      "chain": null,
+      "cited": 0,
+      "edges": 0,
+      "edition": "2609.09390v1",
+      "error": "No theorem environments recognized",
+      "id": "2609.09390",
+      "inventory_sha256": "82dca792038c447f07e360f52104221d43a8f89f3538c4545a95a5f668c50f4b",
+      "kinds": {},
+      "mentions_formal": false,
+      "provisional": 0,
+      "raw_openings": 0,
+      "signals": [],
+      "split": "train"
+    },
+    {
+      "adjacent": 12,
+      "anchors": 22,
+      "archive_sha256": "797481570b020ef59e5b64b24822b584ba80369cc5dd134bfdeef3eb0f1fc367",
+      "category": "math.ST",
+      "chain": 4,
+      "cited": 0,
+      "edges": 8,
+      "edition": "2609.01387v1",
+      "id": "2609.01387",
+      "inventory_sha256": "798518878e1d831fedf61868de37fb123abc57cc1307a18b0dda2dcbd6a759bc",
+      "kinds": {
+        "corollary": 2,
+        "lemma": 11,
+        "proposition": 5,
+        "theorem": 4
+      },
+      "mentions_formal": false,
+      "provisional": 0,
+      "signals": [
+        "asymptotic",
+        "inequality",
+        "probability"
+      ],
+      "split": "train"
+    }
+  ],
+  "totals": {
+    "adjacent": 1184,
+    "anchors": 1802,
+    "claim": 31,
+    "conjecture": 5,
+    "corollary": 175,
+    "edges": 964,
+    "fetched": 116,
+    "lemma": 849,
+    "papers": 117,
+    "proposition": 321,
+    "provisional": 194,
+    "theorem": 421,
+    "with_anchors": 100
+  }
+}

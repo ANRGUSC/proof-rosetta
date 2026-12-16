@@ -1,0 +1,102 @@
+{
+  "prop:phase": {
+    "domains": "Stationary binary Markov pairs. Inputs and reproductions range over 00, 01, 10, 11. Distortion is an average of the two Hamming errors (lines 121–134, 195–201).",
+    "quantifiers": "For every pair of transition probabilities a,b in (0,1), follow the optimal reproduction support as D rises from zero toward D₀. The cases cover both signs of persistence and independence.",
+    "assumptions": "P(1|0)=a, P(0|1)=b, π=(b,a)/(a+b), ρ=1−a−b. Pair probabilities are constrained by stationarity. No symmetry assumption.",
+    "conclusion": "For ρ>0, exactly 01 and 10 first vanish at (1−√(1−4C))/2. For ρ<0, the less probable constant first vanishes, or both constants if tied, at u*/(1+u*) with u*=(C−√(C²−AB))/max(A,B). For ρ=0 all four masses stay positive below D₀ (lines 209–215).",
+    "definitions": "D₀=min(π₀,π₁). A=π₀−C and B=π₁−C are the 00 and 11 probabilities, and C=(1−ρ)π₀π₁ is the probability of each transition. D_FS is the first loss of strict positivity in the optimal marginal q.",
+    "boundaries": "At D=0 the source itself is reproduced. At the first interior loss the named masses are already zero, with every remaining word positive. The independence claim excludes D=D₀.",
+    "dependencies": "The unique interior optimum at fixed u, inversion of independent backward bit errors at u=D/(1−D), and signs of the three pair polynomials (lines 161–179, 217–222).",
+    "ambiguity": "The result identifies the first change only. It gives no general subsequent support order for negative persistence. The unbiased independent endpoint need not have a unique reproduction law."
+  },
+  "thm:two": {
+    "domains": "Stationary binary Markov pairs with arbitrary bias and positive correlation. R₂(2D) is the minimum mutual information in bits per pair and V₂(2D) the variance of pair tilted information in squared bits.",
+    "quantifiers": "Every 0<a,b<1 with a+b<1 and every nonnegative per-symbol Hamming budget D (lines 232–249).",
+    "assumptions": "π=(b,a)/(a+b), C=π₀a=π₁b, A=π₀−C, B=π₁−C. The reproduction may be any binary pair with expected distance at most 2D.",
+    "conclusion": "Through F inclusive, R₂=H(A,C,C,B)−2h₂(D) and V₂=Var[−log₂ P₂(X)]. For F<D<D₀, R₂=S[h₂(B/S)−h₂(δ)], and V₂ is the variance of −log₂ Z with probabilities (A,2C,B) and Z=(A(1+u²)/S,u,B(1+u²)/S). Exactly 00 and 11 have positive reproduction mass for F≤D<D₀. From D₀ onward R₂=V₂=0.",
+    "definitions": "P₂=(A,C,C,B), S=A+B, F=D_FS=(1−√(1−4C))/2, D₀=min(π₀,π₁), δ=(D−C)/S, u=√(δ/(1−δ)). H and h₂ use bits. The tilt is 2D log₂u−log₂ Z in the interior.",
+    "boundaries": "D=0 is lossless. At F both entropy-branch formulas still apply despite support loss. At D₀ a biased source has exactly one zero-rate output, the more frequent constant. The zero-slope choice assigns zero variance even if the left limit differs (lines 149, 179, 248).",
+    "dependencies": "First support change, tight entropy bound, conditional Bernoulli coding on constant inputs, and both unused-column checks. The interior optimum has q₀₀=(A−Bu²)/(S(1−u²)), q₁₁=(B−Au²)/(S(1−u²)) on the reduced branch (lines 251–257).",
+    "ambiguity": "Uniqueness at zero rate is asserted only at the biased threshold. Per-symbol rate and variance each divide the displayed quantities by two."
+  },
+  "thm:three": {
+    "domains": "Stationary symmetric binary Markov triples under Hamming distance, with a=b=p in (0,1/2). The outputs of the formulas are block rate R₃(3D) and block tilted variance V₃(3D) in bits and squared bits.",
+    "quantifiers": "For each such p and 0≤D<1/2 the theorem specifies the complete support and both moments. Each of the two reduced branches specifies one unique multiplier in its own interval (lines 286–310).",
+    "assumptions": "The first bit is fair. The two changes of bit are independent Bernoulli(p). The optimal interior marginal is invariant under complement and reversal.",
+    "conclusion": "Support sizes are 8 on [0,F), 6 on [F,D₂), and 2 on [D₂,1/2). Alternating outputs disappear first, then all one-flip outputs. Through F, R₃=1+2h₂(p)−3h₂(D), V₃=2ν(p). For F<D<D₂ solve 3D=s₂+u/(1+u)+S u(1+2u)/(1+u+u²) in (u₁,u₂), with Z=(s₀H/S,s₁H/(2S),β). For D₂≤D<1/2 solve 3D=T(u) in [u₂,1), with Z=(α,β,β) and equiprobable constant outputs. Both equations reduce to cubics, with distortion strictly increasing in u and one admissible root. On both branches R₃=3D log₂u−Σsᵢlog₂Zᵢ, V₃=Σᵢ<ⱼ sᵢsⱼ log₂²(Zᵢ/Zⱼ), reducing last to s₀(1−s₀)log₂²(α/β).",
+    "definitions": "u=exp(−τ) for a penalty τ in nats per error. s=((1−p)²,2p(1−p),p²) indexes 0,1,2 flips, S=s₀+s₁. F=(1−√(1−4p²))/2, u₁=F/(1−F), u₂=2p/(1+√(1−4p²)), D₂=T(u₂)/3. T(u)=3s₀u³/(1+u³)+(1−s₀)(1+u/(1+u)). α=(1+u³)/2, β=(u+u²)/2, H=α+2β, ν(p)=p(1−p)log₂²((1−p)/p).",
+    "boundaries": "The entropy formulas include lossless reproduction and F even though the alternating masses vanish at F. D₂ uses u₂. At and above 1/2 the setup gives zero rate and zero assigned variance, with no support assertion.",
+    "dependencies": "The entropy branch and class moment identities (lines 263–276), then constrained allocation among complementary pairs, threshold ordering, and evaluation of the two distortion equations (lines 709–718).",
+    "ambiguity": "Uniqueness concerns the indicated u intervals. Source classes still enter the moments when their reproduction mass is zero. For p>1/2 the manuscript transfers the result by an alternating XOR mask, which relabels the words (line 283)."
+  },
+  "thm:four": {
+    "domains": "Stationary symmetric binary Markov words of length four with fair initial bit, 0<p<1/2 and Hamming distortion. Complement and reversal give four even-weight and two odd-weight classes (lines 313–326).",
+    "quantifiers": "For every 0<D<1/2, optimize at each trial u∈(0,1) over all total even masses θ∈[0,1], then choose u to attain 4D. The allocation formula applies also at trial values of θ.",
+    "assumptions": "Each class shares its reproduction probability equally among its words. With t=1−p the even representatives (0000,0011,0110,0101) have total source masses (t³,pt²,p²t,p³), and odd (0001,0010) have (2pt²,2p²t), ordered within each group.",
+    "conclusion": "For g=E,O take η_g=maxⱼ (Σᵢ₌₁ʲ s_gᵢ)/(m_g+jL_g/k_g) over all nonempty prefixes. The optimal class masses w_gᵢ=max(0,s_gᵢ/η_g−L_g/k_g) have positive entries in an initial segment. The optimized objective Σsᵢ ln Zᵢ has derivative G=η_E−η_O+(χ−β)(Σ_E sᵢ/Zᵢ−Σ_O sᵢ/Zᵢ). Choose θ=0 if G(0)≤0, θ=1 if G(1)≥0, otherwise solve G=0. Solve 4D=uΣsᵢ(L′_g+k′_g wᵢ)/Zᵢ. Then R₄(4D)=4D log₂u−Σsᵢlog₂Zᵢ and V₄(4D)=Σᵢ<ⱼ sᵢsⱼ log₂²(Zᵢ/Zⱼ) (lines 345–366).",
+    "definitions": "u=exp(−τ) for a penalty τ in nats per error. m_E=θ, m_O=1−θ, α=(1+u⁴)/2, β=(u+u³)/2, χ=u², L_g=χm_g+β(1−m_g), k_E=α−χ, k_O=k_E/2, Zᵢ=L_g+k_gwᵢ. Primes hold θ and w fixed. The column value is Σₓ P₄(x)u^{d(x,y)}/Z(x).",
+    "boundaries": "For m_g=0, j=1 gives η_g=s_g₁k_g/L_g and all masses vanish, giving the one-sided derivative. At a support threshold the changing mass is zero with column value one. Neighboring allocations decide the direction. D=0 and D≥1/2 follow the general endpoint conventions.",
+    "dependencies": "Kernel symmetry, strict concavity and column conditions (lines 161–166, 270–276), class averaging and group optimization (lines 336–343, 720–723). Uniqueness of q at fixed u determines θ. The appendix gives a unique finite interior multiplier at fixed D (line 839).",
+    "ambiguity": "The maximizing prefix index can tie at a threshold. The count of strictly positive masses defines the support. The example sequence at p=0.1 is not claimed for all p (line 368)."
+  },
+  "prop:rec": {
+    "domains": "Symmetric stationary binary Markov blocks of positive integer length K with 0<p<1/2. Bits are written as spins ±1. Distortions in the recursion satisfy 0<D<1/2.",
+    "quantifiers": "For each p,D, track maxima over all positive-mass prefixes at successive lengths up to K. For fixed p compare feasibility thresholds over all K and take K→∞ (lines 412–433).",
+    "assumptions": "ρ=1−2p and z=1−2D. The candidate backward channel flips every reproduction bit independently with probability D, independently of the reproduction word, to recover the given Markov law.",
+    "conclusion": "H₁=0 and, as long as Hᵢ<z, Hᵢ₊₁=ρ(1−zHᵢ)/(z−Hᵢ). The channel is feasible iff Hᵢ<z for all 1≤i<K and H_K≤z. The finite-length upper thresholds decrease to D_c=(1−2√ρ/(1+ρ))/2=(1−√(1−(p/(1−p))²))/2.",
+    "definitions": "For a length i−1 prefix y, W=∏_{j<i}(1+Xⱼyⱼ/z)/2 and m=E W under the source. Hᵢ=max |E[XᵢW]/m| over m>0. Feasibility means all inverse-channel word masses are nonnegative. Full support requires strict positivity.",
+    "boundaries": "Equality at K allows zero masses. Equality earlier leads to a negative descendant, so the test stops there. K=1 has no earlier tests. D_c works at every finite length. D>D_c fails eventually. D=0 follows by identity, and z=0 lies outside the recursion.",
+    "dependencies": "Inverse-channel representation (lines 168–179), signed mass update and extremizing alternating prefixes, quadratic fixed-point test, marginalization, and composition of binary symmetric channels (lines 431–433).",
+    "ambiguity": "The threshold is the boundary of full support, included for feasibility. The statement says thresholds decrease to D_c without specifying a convergence rate. The recurrence is used only until the first failed strict test."
+  },
+  "thm:varentropy": {
+    "domains": "One stationary binary Markov chain with 0<a,b<1, π=(b,a)/(a+b) and ρ=1−a−b. Any bias and either sign of correlation, including independence. Information is measured in bits.",
+    "quantifiers": "For each positive integer K choose any D_K where the tight entropy identity applies at the stated slope. The limit holds for every such sequence with the source fixed. The correction is stated for 0<|ρ|<1 (lines 442–461).",
+    "assumptions": "At each chosen point the tilted information is −log₂ P_K(X)−Kh₂(D_K). Its variance V_K=V_K(KD_K) therefore equals block varentropy. No common positive distortion is required.",
+    "conclusion": "V_K=Var B₀+Ns²+2γΣ_{h=1}^{N−1}(N−h)ρ^{h−1}+2κΣ_{h=0}^{N−1}ρ^h. Thus V_K/K→σ_X²=s²+2γ/(1−ρ). For nonzero ρ the expansion is σ_X²+c*/K+O(|ρ|^{K−1}/K), with c*=Var B₀−s²+2κ/(1−ρ)−2γ[1/(1−ρ)+1/(1−ρ)²].",
+    "definitions": "B₀=−log₂π_{X₁}, A_t=−log₂P_{X_t,X_{t+1}}, N=K−1. Their sum B₀+Σ_{t=1}^N A_t is self-information. s²=Var A₁, γ=Cov(A₁,A₂), κ=Cov(B₀,A₁).",
+    "boundaries": "Empty sums vanish, so K=1 gives Var B₀. Independent bits have constant normalized varentropy. The lossless point qualifies. At a first zero the formula extends with the backward-channel slope, subject to the biased zero-rate exception in lines 149 and 179.",
+    "dependencies": "Tight entropy identities (lines 168–179) and the stationary two-state covariance laws Cov(A₁,A₁₊ₕ)=γρ^{h−1} for h≥1 and Cov(B₀,A₁₊ₕ)=κρ^h for h≥0. Summing geometric series gives the correction.",
+    "ambiguity": "The context restricts the formula to distortions where the identity holds. At a biased D₀ the assigned zero-slope variance can differ. A distortion outside the required branch for later K is not covered by the sequence claim (line 470)."
+  },
+  "lem:cut": {
+    "domains": "Adjacent positive-length pieces of one stationary symmetric binary Markov path with 0<p<1/2 and ρ=1−2p. Scores are in nats.",
+    "quantifiers": "All i,j≥1 and each common finite τ≥0, with separate optimizations at lengths i,j and i+j (lines 506–524).",
+    "assumptions": "The initial bit is fair and internal flips are independent Bernoulli(p). Evaluate all three optimal scores on the same realization under the actual joint path law.",
+    "conclusion": "The two short scores ℓᵢ(L) and ℓⱼ(R) are independent. Also E[(ℓᵢ₊ⱼ(LR)−ℓᵢ(L)−ℓⱼ(R))²]≤ρ. This bounds the uncentered second moment of the difference uniformly in lengths and multiplier.",
+    "definitions": "L=X₁…Xᵢ and R=Xᵢ₊₁…Xᵢ₊ⱼ. For length k, Z_{q,τ}(x)=Σ_y q(y) exp(−τ d(x,y)), d is Hamming distance, and ℓ_k(x)=−ln Z_{q*,τ}(x) for q* minimizing the mean score over reproduction laws for that k.",
+    "boundaries": "At τ=0 every prior gives zero score. For τ>0 the optimal prior is unique. A one-bit piece is allowed. Lines 559–560 transfer the claim to 1/2<p<1 by masking and replacing ρ by |ρ|.",
+    "dependencies": "Complement invariance makes each score depend only on its internal flips. For the product of the two marginals the optimal normalizer factors. The column inequalities, a joint-to-product density ratio at most 2(1−p), and x²≤exp(x)+exp(−x)−2 give the bound (lines 755–762).",
+    "ambiguity": "Independence concerns the scores alone. The words retain dependence across the cut. Equal multipliers need not produce equal per-symbol distortions. Biased chains are outside the assertion."
+  },
+  "thm:common": {
+    "domains": "Stationary symmetric binary Markov paths with fair starting bit and 0<p<1/2. Hamming distance. The common multiplier τ measures nats per error, while the rate and tilted information at fixed D use bits.",
+    "quantifiers": "For each fixed p there is one continuous limiting function on [0,∞) satisfying the estimate for every positive integer k and every τ≥0. Separately, fix any D∈(0,1/2) where the limiting R is differentiable (lines 525–534).",
+    "assumptions": "Use the optimal score at each length and multiplier. The fixed-distortion hypothesis concerns the derivative of the limiting rate. Both parts allow arbitrary reproduction support.",
+    "conclusion": "ω∞(0)=0, ω∞(τ)>0 for all τ>0, and |ω_k(τ)−ω∞(τ)|≤(1+√2)√(ρ/k). This uniform limit is unique. At eligible D, τ(D)=−(ln 2)R′(D)>0 and v_K(D)→ω∞(τ(D))²/(ln 2)²>0. The proof also obtains convergence of the optimal multipliers to τ(D).",
+    "definitions": "ρ=1−2p. For each k let ℓ=−ln Σ_y q*(y)exp(−τ d(X^k,y)) with q* minimizing Eℓ. Then f_k=Eℓ/k and ω_k=sd(ℓ)/√k. R(D)=lim R_K(KD)/K and v_K(D)=Var[j_K(X,D)]/K=ω_K(τ_K)²/(ln 2)² at an optimal τ_K.",
+    "boundaries": "Continuity includes τ=0. The fixed-D claim excludes D=0, D=1/2 and interior corners. At a corner only subsequential limits indexed by attained supporting slopes are supplied (line 547). The alternating mask extends the theorem to 1/2<p<1 using |ρ| (line 560).",
+    "dependencies": "The cut lemma, summable errors over doublings, comparison of common multiples and continuity give uniform convergence (lines 755–774). The gain estimates and rate lower bound ensure positivity (lines 778–814). The bound 0≤f_k−f≤(1−h₂(p))ln(2)/k, duality and compactness identify the unique limiting multiplier (lines 538–543).",
+    "ambiguity": "The explicit error bound compares standard deviations at a common multiplier. It gives no such fixed-D convergence rate by itself. Identifying the variance limit with the second-order coding coefficient for one path remains conjectural (lines 489–499)."
+  },
+  "prop:converse": {
+    "domains": "Fixed-length coding for one uninterrupted stationary symmetric binary Markov path of length n under Hamming distortion. Rates use bits per source symbol.",
+    "quantifiers": "For each fixed 0<p<1/2, 0<D≤D_c and 0<ε<1, take the lower limit as n→∞ over positive integer lengths (lines 590–598).",
+    "assumptions": "The chain starts fair and flips independently with probability p. An admissible code with M reproduction words must satisfy Pr{d(Xⁿ,Yⁿ)>nD}≤ε. No differentiability assumption on R is stated.",
+    "conclusion": "liminf_{n→∞} √n [R*(n,D,ε)−R(D)] ≥ √ν(p) Q⁻¹(ε). This is a one-sided second-order bound for the optimal operational rate.",
+    "definitions": "R* is the least log₂(M)/n among admissible codes. R(D)=lim R_n(nD)/n=h₂(p)−h₂(D) here. Q is the standard normal upper tail, ν(p)=p(1−p)log₂²((1−p)/p), D_c=(1−√(1−(p/(1−p))²))/2.",
+    "boundaries": "The upper distortion endpoint D_c is included. Lossless D=0 and ε=0,1 are excluded. Q⁻¹(ε) is zero at 1/2 and negative for larger ε. Equality to the distortion budget is allowed.",
+    "dependencies": "The common entropy branch from the threshold recursion, the affine binomial formula for path tilted information (lines 263–267, 440), the O(1) centering discrepancy, the central limit theorem and the cited one-shot tilted-information converse with γ=log₂n (lines 579–598).",
+    "ambiguity": "The proposition supplies neither achievability nor a full asymptotic equality. The argument uses a distributional limit of the path score. Convergence of its normalized variance alone would not give the claim (lines 666–675)."
+  },
+  "cor:positive": {
+    "domains": "Stationary symmetric binary Markov source under Hamming distortion with 0<p<1/2 and ρ=1−2p. The normalized standard deviation is in natural logarithm units.",
+    "quantifiers": "For every such source and every finite real τ>0 (lines 550–557).",
+    "assumptions": "Use the limiting function of the common-multiplier theorem, with the same τ at all lengths and optimal reproduction laws at each length. No distortion or differentiability condition is imposed.",
+    "conclusion": "ω∞(τ) ≥ (ρ√(p(1−p))/2)[2 ln cosh(τ/2)/τ]⁴. The right side is strictly positive for every eligible p and τ.",
+    "definitions": "ω∞(τ)=lim_{k→∞} sd(ℓ_{k,τ}(X^k))/√k, where ℓ_{k,τ}(x)=−ln Σ_y q*(y)exp(−τ d(x,y)) and q* minimizes the mean score over length-k reproduction laws.",
+    "boundaries": "The expression excludes τ=0, where the theorem assigns ω∞(0)=0 and the bound tends to zero. The proof assumes positive persistence. Applying the symmetric masking extension uses 1−p and |ρ| for 1/2<p<1.",
+    "dependencies": "The convergence part of the common-multiplier theorem and two estimates for F_i+F_j−F_{i+j}, with F_k the optimal mean score. Boundary reproduction correlations give a lower bound, and covariance with the flip count gives an upper bound. Averaging the correlations and summing cuts yields the constant (lines 778–801).",
+    "ambiguity": "The displayed bound is for a limiting standard deviation. The appendix separately argues finite-length positivity at interior distortions for K≥2 and gives a fixed-D lower estimate with a subtractive finite-length term (lines 801–814)."
+  }
+}

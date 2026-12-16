@@ -308,6 +308,17 @@ def search(session, header, imports="import Std", context="", candidates=None, *
     return result
 
 
+def local_chains(prefix, goal):
+    """A bounded join of scheduled facts. Try rewriting before proof search."""
+    facts = list(dict.fromkeys(re.findall(r"\bhave (pr[0-9]+) :=", prefix)))[:4]
+    if len(facts) < 2:
+        return []
+    closes = ["apply Int.lt_of_sub_pos; "] if ("Int" in goal or "ℤ" in goal) and "<" in goal else []
+    closes.append("")
+    return [f"{begin}rw [{a}]; apply {b} <;> assumption"
+            for begin in closes for a in facts for b in facts if a != b][:12]
+
+
 def routes(goal):
     """Small, local lemma compositions for common calculations outside linear arithmetic."""
     ts = []
@@ -341,7 +352,7 @@ def routes(goal):
     return ts
 
 
-def sweep(session, headers, imports="import Std", context="", *, starts=None, hints=None, ranked=True, enhanced=True, history=None, scope="", menus=None):
+def sweep(session, headers, imports="import Std", context="", *, starts=None, hints=None, ranked=True, enhanced=True, history=None, scope="", menus=None, heartbeats=None):
     """Try inexpensive bundled Lean tactics across independent obligations in one edit.
 
     No helper imports. Strictly separate examples so a failed earlier example cannot
@@ -349,6 +360,8 @@ def sweep(session, headers, imports="import Std", context="", *, starts=None, hi
     """
     if not 1 <= len(headers) <= 128:
         raise ValueError("Supply 1–128 headers")
+    if heartbeats is not None and (type(heartbeats) is not int or not 1000 <= heartbeats <= 200000):
+        raise ValueError("Expected a draft budget of 1000–200000 heartbeats")
     starts = starts or [""] * len(headers)
     hints = hints or headers
     if len(starts) != len(headers) or len(hints) != len(headers):
@@ -376,13 +389,15 @@ def sweep(session, headers, imports="import Std", context="", *, starts=None, hi
         if enhanced:
             # Keep cheap closers ahead of synthesized nonlinear decompositions.
             fast = [t for t in ts if t in ("omega", "rfl", "assumption")]
-            ts = list(dict.fromkeys(fast + routes(hints[i]) + ts))
+            ts = list(dict.fromkeys(fast + local_chains(starts[i], hints[i]) + routes(hints[i]) + ts))
         if menus is not None:
             ts = list(dict.fromkeys(menus[i]))
         if memory:
             ts = memory.rank(scope, hints[i], ts)
         choices.append(ts)
         begin.append(text.count("\n"))
+        if heartbeats is not None:
+            text += f"set_option maxHeartbeats {heartbeats} in\n"
         text += example + " := by\n"
         if starts[i]:
             text += "  " + starts[i] + "\n"

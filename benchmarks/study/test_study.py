@@ -126,6 +126,14 @@ class Protocol(unittest.TestCase):
         with self.assertRaises(ValueError):
             paired(a, {})
 
+    def test_pilot_integrity(self):
+        from pilot_report import pilot
+        data = pilot()
+        self.assertEqual(len(data["protocols"]), 3)
+        self.assertEqual(data["tracks"]["paper"]["arms"]["controlled-adaptive"]["status"]["timeout"], 1)
+        self.assertEqual(data["tracks"]["proof"]["arms"]["adaptive"]["verified"], 4)
+        self.assertIsNone(data["tracks"]["correspondence"]["paired"]["controlled-defeq"]["ci95"])
+
     def test_shared_audit_boundaries(self):
         import batch
         import sys
@@ -160,7 +168,7 @@ class Protocol(unittest.TestCase):
     @unittest.skipUnless(os.environ.get("STUDY_AUDIT"), "runs both Lean audit gates")
     def test_shared_real(self):
         fixture = pilot()
-        fixture.update(shared_audit=True, tracks={"proof": fixture["tracks"]["proof"]})
+        fixture.update(shared_audit=True, timeout_s=960, tracks={"proof": fixture["tracks"]["proof"]})
         with tempfile.TemporaryDirectory() as d:
             directory = Path(d)
             spec, lock, out = (directory/n for n in ("suite", "lock", "out"))

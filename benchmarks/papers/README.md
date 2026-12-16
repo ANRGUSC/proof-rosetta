@@ -23,6 +23,10 @@ python -m unittest benchmarks.papers.test_papers
 
 The default loader checks bytes against the trusted digest on each call, including the opaque reserve commitments. It exposes only train and development rows. `tina` refers to [repository v3](https://github.com/ANRGUSC/TINA/tree/fb39d6f615e823e8fa8d620932bdaad3f6a18ab7/submissions/arxiv-v3). The [public arXiv record](https://arxiv.org/abs/2609.06351v2) stopped at v2 when sampled. No arXiv v3 was assumed. `markov` uses the [v4 manuscript](https://arxiv.org/abs/2603.07435v4) and the earlier pinned [project](https://github.com/ANRGUSC/markov-block-hierarchy-proof-atlas/tree/43e9c0b1556e4fee4560b6154cd3cd470ec18f9f). Both are in the same family.
 
+### Expanded source scan
+
+The [117-paper acquisition experiment](SOURCE_SCAN.md) covers twelve fields and retains source hashes, draft inventory digests, citation and dependency diagnostics, importer failures and the effect of selecting an explicit TeX root. It includes the eleven development examples below. Use the [pinned selection](manuscripts.json) and [receipts](source-scan.json) to verify a private cache without shipping manuscripts or solution text.
+
 ### Actual source pilot
 
 The sample rule takes the earliest numeric ID with `evidence=abstract` in development for each of the twelve primary categories below. Eleven categories have such a row. The `cs.DC` development rows all have prior Lean exposure and were skipped by design. We fetched eleven versioned arXiv source archives, ran Proof Rosetta's TeX reader, recorded archive and environment SHA-256 values, handled unlabeled environments with provisional per-file line IDs and extracted links from manuscript proof references. The [archive](development-inventory.json) retains **no paper text or solutions**.
@@ -82,7 +86,7 @@ Run `python -m benchmarks.papers.temporal 2026-08-31 2026-10-31 2026-11-15 2026-
 | 15 November | 0 | 9 | 0–195 |
 | 30 November | 0 | 0 | 0 |
 
-A post-freeze metadata audit detected **16 public records** where the arXiv identifier month trails the Atom submission month. Among 12 training records in this group, seven have October, two November and three December identifiers despite September submission timestamps. The four development anomalies have October identifiers. Preserve all 16 in the inventory and set `date_mismatch`. As a conservative exclusion, `validate_sources` rejects all 12 as learning inputs. That leaves **893 date-consistent training candidates** before further review. This is a metadata discrepancy, not evidence that any particular paper leaked.
+A post-freeze metadata audit detected **16 public records** where the arXiv identifier month trails the Atom submission month. Among 12 training records in this group, seven have October, two November and three December identifiers despite September submission timestamps. The four development anomalies have October identifiers. Preserve all 16 in the inventory and set `date_mismatch`. As a conservative exclusion, `validate_sources` rejects all 12 as learning inputs. This leaves 893 date-consistent training candidates. Two further [source-level disclosures](SOURCE_SCAN.md#selection-and-replication) are excluded by family, leaving **891 candidates** pending independent review. This is a metadata discrepancy, not evidence that any particular paper leaked.
 
 Even with an October cutoff, 62 exposed development records pass the same date test. Later publication cannot establish clean evaluation. The optional `temporal.classify` helper accepts the custodian's model revision, documented cutoff, independently reviewed first-circulation evidence and known overlap judgment. Known contamination excludes a record and missing evidence yields an uncertain status. Prospective private examples additionally require an earlier commitment and no-disclosure attestation. The custodian must authenticate all supporting evidence independently.
 

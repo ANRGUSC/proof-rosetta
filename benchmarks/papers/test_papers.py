@@ -180,6 +180,97 @@ class Papers(unittest.TestCase):
         self.assertEqual(classify(dict(row, known_overlap=True)), "exclude")
         self.assertEqual(classify(dict(row, private=True)), "uncertain")
 
+    def test_expanded_selection_and_statement_collision(self):
+        from .scan import cohort, Evidence
+        rows = load()
+        ids = cohort(rows)
+        self.assertEqual(len(ids), 117)
+        self.assertEqual(len({rows[k]["family"] for k in ids}), 117)
+        self.assertEqual(Counter(rows[k]["split"] for k in ids), {"train": 90, "dev": 27})
+        evidence = Evidence()
+        tex = rb"""\documentclass{article}
+\begin{theorem}\label{a}By induction, $x \leq 5$.\end{theorem}
+\begin{proof}See \cite{source}.\end{proof}
+"""
+        inventory(tex, observe=lambda t, c: evidence.observe("a", t, c))
+        inventory(tex.replace(b"{a}", b"{b}"), observe=lambda t, c: evidence.observe("b", t, c))
+        overlap = evidence.overlaps({"a": {"split": "train"}, "b": {"split": "dev"}})
+        self.assertEqual(list(overlap["statement"].values()), [["a", "b"]])
+        self.assertEqual(evidence.features["a"]["signals"], ["induction", "inequality"])
+        self.assertEqual(evidence.features["a"]["cited"], 0)
+
+    def test_incomplete_sources_stay_in_denominator(self):
+        from .scan import Evidence, summarize
+        from .inventory import process
+        rows = {"dup": dict(edition="2609.00001v1", split="train", category="math.PR"),
+                "missing": dict(edition="2609.00002v1", split="dev", category="math.PR")}
+        tex = rb"""\documentclass{article}
+\begin{lemma}\label{a}A\end{lemma}
+\begin{lemma}\label{a}B\end{lemma}
+"""
+        with TemporaryDirectory() as d:
+            cache = Path(d)
+            (cache / rows["dup"]["edition"]).write_bytes(tex)
+            obs = Evidence()
+            result = process(cache, rows, list(rows), False, observe=obs.observe)
+            report = summarize(result, rows, obs)
+            self.assertEqual(report["totals"]["fetched"], 1)
+            self.assertEqual(report["totals"]["papers"], 2)
+            self.assertEqual(report["totals"]["anchors"], 0)
+            self.assertEqual(report["records"][0]["discarded"], 2)
+            self.assertEqual(report["records"][1]["error"], "Missing source archive")
+
+    def test_preamble_is_not_always_root(self):
+        from .inventory import inspect_source
+        from unittest.mock import patch
+        files = {"preamble.tex": rb"\documentclass{article}",
+                 "main.tex": rb"\input{preamble}\begin{document}\begin{lemma}A\end{lemma}"}
+        with patch(__package__ + ".inventory.arxiv.source_files", return_value=files):
+            report = inspect_source(b"")
+            self.assertEqual(report["recovery"]["main"], "main.tex")
+            self.assertEqual(len(report["claims"]), 1)
+            files["main.tex"] += rb"\input{missing}"
+            report = inspect_source(b"")
+            self.assertIn("error", report)
+            self.assertEqual(report["raw_openings"], 1)
+            self.assertNotIn("claims", report)
+
+    def test_heading_diagnostics_never_count_as_anchors(self):
+        from .inventory import inspect_source
+        report = inspect_source(rb"\documentclass{article}{\bf Lemma 3.1.}A\textbf{Theorem 4}B")
+        self.assertEqual(report["bold_headings"], 2)
+        self.assertNotIn("claims", report)
+        self.assertEqual(inspect_source(b"%PDF-1.4")["error"], "PDF-only submission")
+
+    def test_aggregate_source_receipts(self):
+        from .scan import cohort
+        rows = load()
+        data = json.loads((ROOT / "source-scan.json").read_bytes())
+        self.assertEqual(data["freeze"], FREEZE_SHA256)
+        self.assertEqual([x["id"] for x in data["records"]], cohort(rows))
+        totals = data["totals"]
+        self.assertEqual(totals["fetched"], 116)
+        self.assertEqual(totals["with_anchors"], 100)
+        self.assertEqual(sum(1 for x in rows.values() if x["split"] == "train"
+                             and not x["date_mismatch"] and not x.get("exposed_solution")), 891)
+        flags = {x["id"] for x in data["records"] if x.get("mentions_formal")}
+        self.assertEqual(flags, {"2609.04654", "2609.05847"})
+        for k in flags:
+            with self.assertRaises(ValueError):
+                validate_sources("tina", [k])
+        for k in ("anchors", "edges", "provisional", "adjacent"):
+            self.assertEqual(totals[k], sum(x[k] for x in data["records"]))
+        for x in data["records"]:
+            row = rows[x["id"]]
+            self.assertEqual(x["split"], row["split"])
+            self.assertEqual(x["edition"], row["edition"])
+            self.assertEqual(sum(x["kinds"].values()), x["anchors"])
+            self.assertRegex(x["inventory_sha256"], "^[a-f0-9]{64}$")
+            if x["archive_sha256"] is None:
+                self.assertIn("error", x)
+            else:
+                self.assertRegex(x["archive_sha256"], "^[a-f0-9]{64}$")
+
     def test_dev_sample_only(self):
         rows = load()
         records = json.loads((ROOT / "development-inventory.json").read_bytes())["records"]

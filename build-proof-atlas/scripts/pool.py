@@ -36,12 +36,16 @@ def capacity():
     return cpus, mb
 
 
-def resources(requested, backend, budget, waves, quick=False):
+def resources(requested, backend, budget, waves, quick=False, threads=None):
     """Select lanes. Prefer native Lean command parallelism on small frontiers."""
     if type(requested) is not int or not 0 <= requested <= 64:
         raise ValueError("Expected 0–64 workers")
     if backend not in ("auto", "lsp", "shared"):
         raise ValueError("Expected auto, lsp or shared backend")
+    if threads is not None:
+        if backend == "lsp" or type(threads) is not int or not 1 <= threads <= 64:
+            raise ValueError("Choose 1–64 Lean threads for a shared process")
+        backend = "shared"
     cpus, available = capacity()
     if budget is not None and budget <= 0:
         raise ValueError("Expected a positive memory budget")
@@ -49,12 +53,16 @@ def resources(requested, backend, budget, waves, quick=False):
     width = max(map(len, waves), default=1)
     lanes = min(width, cpus, requested or (1 + (width-1)//(16 if quick else 6)))
     if backend == "auto":
-        backend = "shared" if lanes > 1 or len(waves) > 2 or not quick else "lsp"
+        # A one-shot sweep can finish without ever importing the Lean tactic driver.
+        # When RAM is tight prefer one lazy incremental document over loading it eagerly.
+        backend = "lsp" if mb < 1152 or (lanes == 1 and len(waves) <= 2) else "shared"
     # Initial admission estimates, not process RSS limits. A hard limit requires OS isolation.
     memory_slots = (mb - 640) // 96 if backend == "shared" else mb // 768
     lanes = max(1, min(lanes, memory_slots, 64))
+    runtime = threads or (lanes if requested else max(2, lanes))
     return dict(workers_requested=requested, workers=lanes, backend=backend, cpus=cpus,
-                budget_mb=mb, available_mb=available, threads=lanes if requested else min(cpus, max(2, lanes)))
+                budget_mb=mb, available_mb=available,
+                threads=min(cpus, runtime, max(1, memory_slots)) if backend == "shared" else min(cpus, runtime))
 
 
 def kill(proc):
@@ -84,9 +92,12 @@ class Shared:
                     tail = (tail + [line.decode(errors="replace")[:250]])[-4:]
                     continue
                 msg = json.loads(line[8:])
+                payload = msg["result"]
+                if not isinstance(payload, dict):
+                    raise ValueError("Invalid Lean worker response")
                 with self.pending_lock:
                     fut = pending.pop(msg["id"])
-                fut.set_result(msg["result"])
+                fut.set_result(payload)
         except (OSError, ValueError, KeyError, TypeError) as exc:
             tail.append(str(exc))
         finally:
@@ -145,8 +156,10 @@ class Shared:
             self.stats["import_s"] += data["import_ns"] / 1e9
             self.stats["starts"] += 1
             self.stats["startup_s"] += time.perf_counter()-start
-        except BaseException:
+        except BaseException as exc:
             self._stop(True)
+            if isinstance(exc, FutureTimeout):
+                raise TimeoutError("Lean worker exceeded the startup deadline") from exc
             raise
 
     def start(self):
@@ -165,6 +178,7 @@ class Shared:
             p = self.proc
             self.serial += 1
             i = self.serial
+            sent = time.perf_counter()
             try:
                 reply = self._send(i, dict(id=i, body=body, context=context))
             except (OSError, RuntimeError):
@@ -179,9 +193,13 @@ class Shared:
             if isinstance(exc, FutureTimeout):
                 raise TimeoutError("Lean worker exceeded the draft deadline") from exc
             raise
+        elapsed = time.perf_counter() - sent
         if "error" in result:
             raise RuntimeError(result["error"][:800])
         with self.guard:
+            self.stats["rpc_s"] += elapsed
+            core = (result["body_ns"] + result["context_ns"]) / 1e9
+            self.stats["rpc_other_s"] += max(0, elapsed - core)
             self.stats["context_hits"] += int(result["reused"] > 0)
             self.stats["context_bytes_reused"] += result["reused"]
             self.stats["body_s"] += result["body_ns"] / 1e9
@@ -239,14 +257,21 @@ class DraftPool:
         if self.server:
             return self.server.stats.copy()
         return Counter(starts=sum(s.starts for s in self.sessions),
+                       startup_s=sum(s.startup_s for s in self.sessions),
+                       opening_s=sum(s.opening_s for s in self.sessions),
+                       scan_s=sum(s.scan_s for s in self.sessions),
                        sent_bytes=sum(s.sent_bytes for s in self.sessions),
                        received_bytes=sum(s.received_bytes for s in self.sessions))
 
     def prepare(self, root, imports, quick, cfg, fallback, locks=None):
         locks = locks or {}
-        key = (root, imports, quick, cfg["backend"], cfg["workers"], cfg["threads"], snapshot(root, None))
+        # Changing the number of active RPCs need not restart a fixed-size Lean runtime.
+        processes = 1 if cfg["backend"] == "shared" else cfg["workers"]
+        key = (root, imports, quick, cfg["backend"], processes, cfg["threads"], snapshot(root, None))
         if self.key == key and all(self.locks.get(k, v) == v for k,v in locks.items()):
             self.locks.update(locks)
+            if self.server and len(self.sessions) != cfg["workers"]:
+                self.sessions = [Lane(self.server) for _ in range(cfg["workers"])]
             cfg["backend"] = "shared" if self.server else "lsp"
             cfg["workers"] = len(self.sessions)
             return self.metrics()

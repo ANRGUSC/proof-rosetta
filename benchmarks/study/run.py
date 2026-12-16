@@ -77,8 +77,9 @@ def files(ref):
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
         for item in archive.namelist():
             p = Path(item)
-            if p.parent == Path("build-proof-atlas/scripts") and p.suffix in (".py", ".lean"):
-                code[p.name] = archive.read(item)
+            base = Path("build-proof-atlas/scripts")
+            if p.parent in (base, base/"correspondence") and p.suffix in (".py", ".lean"):
+                code[str(p.relative_to(base))] = archive.read(item)
     if not code:
         raise ValueError("No vendorable skill sources at " + ref)
     return code
@@ -218,6 +219,7 @@ def jobs(locked):
 def stage(path, ref):
     path.mkdir(parents=True)
     for name, content in files(ref).items():
+        (path/name).parent.mkdir(exist_ok=True)
         (path/name).write_bytes(content)
 
 

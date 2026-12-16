@@ -1,0 +1,74 @@
+{
+  "claims_lock": "3d67f09b733614c1cca0e8da563afc139b8865a28139ca2117cc367e2e46ec01",
+  "readings_lock": "50a1a78c8c97c0b6a4a627bddf02be09cea3b79b9fdd93905c4cd8168789a0f8",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "python": "3.12.16",
+  "generator": "837004c638b932b93c7208661c6b4245bd90a521ea1fcb893d24afe7cfe3e29d",
+  "rows": [
+    {
+      "decl": "tina_factor",
+      "header": "theorem tina_factor (q a b n : Int) : b ^ 2 * (q + a * n) - a ^ 2 * (q + b * n) = (b - a) * (q * (a + b) + n * a * b)",
+      "proof": [
+        "grind"
+      ],
+      "verified": true,
+      "attempts": 10,
+      "type": "∀ (q lo hi size : Int), hi ^ 2 * (q + lo * size) - lo ^ 2 * (q + hi * size) = (hi - lo) * (q * (lo + hi) + size * lo * hi)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "decl": "tina_product",
+      "header": "theorem tina_product (q a b n : Int) (hq : 0 < q) (ha : 0 ≤ a) (hab : a < b) (hn : 0 ≤ n) : 0 < (b - a) * (q * (a + b) + n * a * b)",
+      "proof": [
+        "apply Int.mul_pos <;> (repeat' first | omega | apply Int.mul_pos | apply Int.mul_nonneg | apply Int.add_pos_of_pos_of_nonneg | apply Int.add_nonneg)"
+      ],
+      "verified": true,
+      "attempts": 4,
+      "type": "∀ (q lo hi size : Int), q > 0 → lo ≥ 0 → hi > lo → size ≥ 0 → (hi - lo) * (q * (lo + hi) + size * lo * hi) > 0",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "decl": "tina_monotone",
+      "header": "theorem tina_monotone (q a b n : Int) (hq : 0 < q) (ha : 0 ≤ a) (hab : a < b) (hn : 0 ≤ n) : a ^ 2 * (q + b * n) < b ^ 2 * (q + a * n)",
+      "proof": [
+        "have pr0 := tina_factor; have pr1 := tina_product; ",
+        "apply Int.lt_of_sub_pos; rw [pr0]; apply pr1 <;> assumption"
+      ],
+      "verified": true,
+      "attempts": 4,
+      "type": "∀ (q lo hi size : Int), q > 0 → lo ≥ 0 → hi > lo → size ≥ 0 → hi ^ 2 * (q + lo * size) > lo ^ 2 * (q + hi * size)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "verified": 3,
+  "assembly_hashes": [
+    "3ff6e817aa1ceac3d76aa8a81047544c064eb14e34edfa244cc8593f5131b438"
+  ],
+  "parent_dependencies": [
+    "tina_factor",
+    "tina_product"
+  ],
+  "setup_s": 16.003265275998274,
+  "search_s": 0.9258719730023586,
+  "through_fresh_check_s": 30.66371951600013,
+  "through_dependency_check_s": 62.669328067000606,
+  "wire_sent_bytes": 5702,
+  "cpu_s": 24.255962999999998,
+  "max_process_rss_kib": 794712,
+  "llm_calls": 0,
+  "interventions": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "model_cost_usd": 0
+}

@@ -80,10 +80,12 @@ def verify(root, rows):
     # Fresh process. If a batch fails, bisect and retry to isolate every rejected proposal.
     sys.path.insert(0, str(ROOT/"build-proof-atlas"/"scripts"))
     from audit_lean import axiom_report
-    lines = ["import Std"]
-    for row in rows:
+    lines, owner = ["import Std"], {}
+    for i, row in enumerate(rows):
+        begin = len(lines)+1
         lines += [row["header"]+" := by", *["  "+t for t in row["proof"]],
                   'example : '+row['type']+' := '+row['decl'], '#print axioms '+row['decl']]
+        owner.update((j, i) for j in range(begin, len(lines)+1))
     source = "\n".join(lines)+"\n"
     proc = subprocess.run(["lake", "env", "lean", "--stdin"], cwd=root, input=source,
                           text=True, capture_output=True, timeout=300)
@@ -92,6 +94,17 @@ def verify(root, rows):
             raise ValueError((proc.stdout+proc.stderr)[:650])
         reports = [axiom_report(proc.stdout, row["decl"]) for row in rows]
     except ValueError as ex:
+        # Remove diagnostics with a clear location in one pass, then resubmit
+        # the entire remainder for an independent clean check. Otherwise bisect.
+        bad = {}
+        for m in re.finditer(r"(?m)^<stdin>:(\d+):\d+: (warning|error): .*$", proc.stdout):
+            if int(m[1]) in owner:
+                bad[owner[int(m[1])]] = m[0][:500]
+        if bad:
+            for i, reason in bad.items():
+                rows[i]["rejected"] = reason
+            clean = [r for i,r in enumerate(rows) if i not in bad]
+            return verify(root, clean) if clean else []
         if len(rows) > 1:
             k = len(rows)//2
             return verify(root, rows[:k]) + verify(root, rows[k:])
@@ -129,7 +142,7 @@ def run(tmp, arm, dataset, index):
         row = {k: result[k] for k in ("proof", "attempts", "strategy", "retrieval",
                                      "premise_count") if k in result}
         row.update(id=name, decl=f"prTrial{i}", header=header, verified=False,
-                   type=("∀ "+re.sub(r"\((h|k) : (?=[a-z]+ ∣|x ∈|0 <|m <|x >)", "(_ : ", b)+", " if b else "")+p)
+                   type=("∀ "+re.sub(r"\((h|hn|k) : (?=[a-z]+ ∣|x ∈|0 <|m <|x >)", "(_ : ", b)+", " if b else "")+p)
         rows.append(row)
         print(arm, name, row["proof"], flush=True)
     assert len(rows) == len(items)
