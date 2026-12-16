@@ -1,0 +1,297 @@
+{
+  "arm": "batch",
+  "rows": [
+    {
+      "name": "markov_shift",
+      "header": "theorem markov_shift (i j : Nat) : i + (j + 1) = (i + 1) + j",
+      "type": "∀ (i j : Nat), i + (j + 1) = (i + 1) + j",
+      "proof": [
+        "omega"
+      ],
+      "attempts": 5,
+      "sent_bytes": 569,
+      "reply_bytes": 84,
+      "seconds": 0.058694,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "markov_weight",
+      "header": "theorem markov_weight (n : Nat) (hn : n < 5) : n=0 ∨ n=1 ∨ n=2 ∨ n=3 ∨ n=4",
+      "type": "∀ (n : Nat) (hn : n < 5), n=0 ∨ n=1 ∨ n=2 ∨ n=3 ∨ n=4",
+      "proof": [
+        "omega"
+      ],
+      "attempts": 5,
+      "sent_bytes": 589,
+      "reply_bytes": 84,
+      "seconds": 0.073873,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "markov_class",
+      "header": "theorem markov_class (i : Nat) (h : i < 4) : i=0 ∨ i=1 ∨ i=2 ∨ i=3",
+      "type": "∀ (i : Nat) (h : i < 4), i=0 ∨ i=1 ∨ i=2 ∨ i=3",
+      "proof": [
+        "omega"
+      ],
+      "attempts": 5,
+      "sent_bytes": 576,
+      "reply_bytes": 84,
+      "seconds": 0.09358,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "markov_positive",
+      "header": "theorem markov_positive (t n : Nat) (hn : 0 < n) : 0 < (t+1)*n",
+      "type": "∀ (t n : Nat) (hn : 0 < n), 0 < (t+1)*n",
+      "proof": [
+        "grind"
+      ],
+      "attempts": 6,
+      "sent_bytes": 557,
+      "reply_bytes": 85,
+      "seconds": 0.450415,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "tina_time",
+      "header": "theorem tina_time (u s : Int) (hu : u ≤ s) (k : Nat) : u - (k : Int) ≤ s",
+      "type": "∀ (u s : Int) (hu : u ≤ s) (k : Nat), u - (k : Int) ≤ s",
+      "proof": [
+        "omega"
+      ],
+      "attempts": 5,
+      "sent_bytes": 583,
+      "reply_bytes": 85,
+      "seconds": 0.178887,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "tina_pair",
+      "header": "theorem tina_pair  : (0 : Fin 2) ≠ 1",
+      "type": "(0 : Fin 2) ≠ 1",
+      "proof": [
+        "simp"
+      ],
+      "attempts": 3,
+      "sent_bytes": 538,
+      "reply_bytes": 83,
+      "seconds": 0.066443,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "tina_step",
+      "header": "theorem tina_step (m d : Nat) : m + (d + 1) = m + d + 1",
+      "type": "∀ (m d : Nat), m + (d + 1) = m + d + 1",
+      "proof": [
+        "rfl"
+      ],
+      "attempts": 1,
+      "sent_bytes": 552,
+      "reply_bytes": 82,
+      "seconds": 0.107142,
+      "axioms": []
+    },
+    {
+      "name": "tina_neg",
+      "header": "theorem tina_neg  : (0 : Int) ≠ -1",
+      "type": "(0 : Int) ≠ -1",
+      "proof": [
+        "simp"
+      ],
+      "attempts": 3,
+      "sent_bytes": 537,
+      "reply_bytes": 83,
+      "seconds": 0.050864,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "mini_33",
+      "header": "theorem mini_33 (n : Nat) (h₀ : n < 398) (h₁ : (n * 7) % 398 = 1) : n = 57",
+      "type": "∀ (n : Nat) (h₀ : n < 398) (h₁ : (n * 7) % 398 = 1), n = 57",
+      "proof": [
+        "omega"
+      ],
+      "attempts": 5,
+      "sent_bytes": 588,
+      "reply_bytes": 85,
+      "seconds": 0.265249,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "mini_132",
+      "header": "theorem mini_132  : 2004 % 12 = 0",
+      "type": "2004 % 12 = 0",
+      "proof": [
+        "rfl"
+      ],
+      "attempts": 1,
+      "sent_bytes": 533,
+      "reply_bytes": 82,
+      "seconds": 0.049943,
+      "axioms": []
+    },
+    {
+      "name": "mini_188",
+      "header": "theorem mini_188  : Nat.gcd 180 168 = 12",
+      "type": "Nat.gcd 180 168 = 12",
+      "proof": [
+        "rfl"
+      ],
+      "attempts": 1,
+      "sent_bytes": 539,
+      "reply_bytes": 82,
+      "seconds": 0.029619,
+      "axioms": []
+    },
+    {
+      "name": "mini_335",
+      "header": "theorem mini_335 (n : Nat) (h₀ : n % 7 = 5) : (5 * n) % 7 = 4",
+      "type": "∀ (n : Nat) (h₀ : n % 7 = 5), (5 * n) % 7 = 4",
+      "proof": [
+        "omega"
+      ],
+      "attempts": 5,
+      "sent_bytes": 566,
+      "reply_bytes": 84,
+      "seconds": 0.096036,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "mini_780",
+      "header": "theorem mini_780 (m x : Nat) (a : 10 ≤ m) (b : m ≤ 99) (c : 6*x % m = 1) (d : (x - 6^2) % m = 0) : m = 43",
+      "type": "∀ (m x : Nat) (a : 10 ≤ m) (b : m ≤ 99) (c : 6*x % m = 1) (d : (x - 6^2) % m = 0), m = 43",
+      "proof": null,
+      "attempts": 6,
+      "sent_bytes": 615,
+      "reply_bytes": 340,
+      "seconds": 0.218718
+    },
+    {
+      "name": "branch",
+      "header": "theorem branch (p q : Prop) (h : p) (g : q) : q ∧ p",
+      "type": "∀ (p q : Prop) (h : p) (g : q), q ∧ p",
+      "proof": [
+        "grind"
+      ],
+      "attempts": 6,
+      "sent_bytes": 560,
+      "reply_bytes": 84,
+      "seconds": 0.036248,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "choice",
+      "header": "theorem choice (p q : Prop) (h : p ∨ q) : q ∨ p",
+      "type": "∀ (p q : Prop) (h : p ∨ q), q ∨ p",
+      "proof": [
+        "grind"
+      ],
+      "attempts": 6,
+      "sent_bytes": 561,
+      "reply_bytes": 84,
+      "seconds": 0.032314,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "reverse",
+      "header": "theorem reverse (xs ys : List Nat) : (xs ++ ys).reverse = ys.reverse ++ xs.reverse",
+      "type": "∀ (xs ys : List Nat), (xs ++ ys).reverse = ys.reverse ++ xs.reverse",
+      "proof": [
+        "simp"
+      ],
+      "attempts": 3,
+      "sent_bytes": 586,
+      "reply_bytes": 83,
+      "seconds": 0.067172,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "interleave",
+      "header": "theorem interleave (x y : Nat) : (x+y)*(x+y) = x*x + 2*x*y + y*y",
+      "type": "∀ (x y : Nat), (x+y)*(x+y) = x*x + 2*x*y + y*y",
+      "proof": [
+        "grind"
+      ],
+      "attempts": 6,
+      "sent_bytes": 568,
+      "reply_bytes": 85,
+      "seconds": 0.131665,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "complement",
+      "header": "theorem complement (n m : Nat) (h : n ≤ m) : n + (m - n) = m",
+      "type": "∀ (n m : Nat) (h : n ≤ m), n + (m - n) = m",
+      "proof": [
+        "omega"
+      ],
+      "attempts": 5,
+      "sent_bytes": 569,
+      "reply_bytes": 84,
+      "seconds": 0.095502,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "sha256": "ffbc49544f128f9edcaa23a203c58de432dabd8a3934830de3feba35fd94a5e9",
+  "verified": 17,
+  "setup_s": 34.27582798099684,
+  "search_s": 2.1034354720031843,
+  "check_s": 11.866516650999984,
+  "end_to_end_s": 48.30550024499826,
+  "median_s": 0.0837265,
+  "cpu_s": 24.025446,
+  "max_process_rss_kib": 563768,
+  "proof_bytes": 76,
+  "reply_bytes": 1763,
+  "llm_calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "model_cost_usd": 0,
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "python": "3.12.16",
+  "seed": null
+}

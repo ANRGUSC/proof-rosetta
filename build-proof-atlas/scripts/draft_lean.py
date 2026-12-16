@@ -6,6 +6,7 @@ from pathlib import Path
 import queue
 import re
 import subprocess
+import sqlite3
 import sys
 import threading
 import time
@@ -22,11 +23,30 @@ def snapshot(root, document):
             path = Path(directory) / name
             if path != document and (name.endswith(".lean") or name in (
                     "lean-toolchain", "lake-manifest.json", "lakefile.toml")):
-                files[path] = path.read_bytes()
+                stat = path.stat()
+                files[path] = (stat.st_mtime_ns, stat.st_ctime_ns, stat.st_size, stat.st_ino)
     for path in (root / ".lake/build/lib/lean").rglob("*.olean"):
         stat = path.stat()
-        files[path] = (stat.st_mtime_ns, stat.st_size, stat.st_ino)
+        files[path] = (stat.st_mtime_ns, stat.st_ctime_ns, stat.st_size, stat.st_ino)
     return files
+
+
+def change(previous, text):
+    """One range edit. Keep the unchanged prefix on the server (UTF-16 positions)."""
+    start = 0
+    for a, b in zip(previous, text):
+        if a != b:
+            break
+        start += 1
+    if not start or "\r" in previous:
+        return dict(text=text)
+
+    def position(offset):
+        line = previous.count("\n", 0, offset)
+        tail = previous[previous.rfind("\n", 0, offset) + 1:offset]
+        return dict(line=line, character=len(tail.encode("utf-16-le")) // 2)
+
+    return dict(range=dict(start=position(start), end=position(len(previous))), text=text[start:])
 
 
 def raise_io(error):
@@ -65,6 +85,8 @@ class Session:
         self.timeout = timeout
         self.proc = None
         self.serial = 0
+        self.previous = ""
+        self.sent_bytes = 0
 
     def close(self):
         proc = self.proc
@@ -91,6 +113,7 @@ class Session:
 
     def send(self, **fields):
         body = json.dumps(dict(jsonrpc="2.0", **fields)).encode()
+        self.sent_bytes += len(body)
         self.proc.stdin.write(f"Content-Length: {len(body)}\r\n\r\n".encode() + body)
         self.proc.stdin.flush()
 
@@ -135,7 +158,9 @@ class Session:
                                      cwd=self.root, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE)
         self.reader = threading.Thread(target=read_frames, args=(self.proc.stdout, self.messages), daemon=True)
         self.reader.start()
-        self.request("initialize", dict(processId=None, rootUri=self.root.as_uri(), capabilities={}))
+        init = self.request("initialize", dict(processId=None, rootUri=self.root.as_uri(), capabilities={}))
+        sync = init["capabilities"].get("textDocumentSync")
+        self.incremental = (sync.get("change") if isinstance(sync, dict) else sync) == 2
         self.send(method="initialized", params={})
 
     def search(self, name):
@@ -157,38 +182,50 @@ class Session:
         return hits
 
     def check(self, text, goal=None):
-        if not isinstance(text, str) or (goal is not None and (
-                not isinstance(goal, list) or len(goal) != 2 or
-                any(type(n) is not int or n < 0 for n in goal))):
-            raise ValueError("Supply text and optionally goal [line, UTF-16 column], zero-based")
+        return self.batch([dict(text=text, goal=goal)])[0]
+
+    def batch(self, edits):
+        """Amortize both filesystem walks across a transaction. Discard all on drift."""
+        if not isinstance(edits, list) or not 1 <= len(edits) <= 256:
+            raise ValueError("Expected 1–256 edits")
         try:
             state = snapshot(self.root, self.document)
             if self.proc and (state != self.state or self.proc.poll() is not None):
                 self.close()
-            if not self.proc:
-                self.start(state)
-            self.version += 1
-            self.diagnostics = None
-            doc = dict(uri=self.uri, version=self.version)
-            if self.version == 1:
-                self.send(method="textDocument/didOpen",
-                          params=dict(textDocument=dict(doc, languageId="lean4", text=text)))
-            else:
-                self.send(method="textDocument/didChange",
-                          params=dict(textDocument=doc, contentChanges=[dict(text=text)]))
-            self.request("textDocument/waitForDiagnostics", doc)
-            if self.diagnostics is None:
-                raise RuntimeError("Missing diagnostics for this document version")
-            result = dict(draft=True, version=self.version, diagnostics=self.diagnostics)
-            if goal is not None:
-                result["goal"] = self.request("$/lean/plainGoal", dict(
-                    textDocument=dict(uri=self.uri), position=dict(line=goal[0], character=goal[1])))
+            results = [self._edit(state, **edit) for edit in edits]
             if snapshot(self.root, self.document) != state:
                 raise RuntimeError("Package changed while checking. Rebuild dependencies and retry.")
-            return result
+            return results
         except Exception:
             self.close()
             raise
+
+    def _edit(self, state, text, goal=None):
+        if not isinstance(text, str) or (goal is not None and (
+                not isinstance(goal, list) or len(goal) != 2 or
+                any(type(n) is not int or n < 0 for n in goal))):
+            raise ValueError("Supply text and optionally goal [line, UTF-16 column], zero-based")
+        if not self.proc:
+            self.start(state)
+        self.version += 1
+        self.diagnostics = None
+        doc = dict(uri=self.uri, version=self.version)
+        if self.version == 1:
+            self.send(method="textDocument/didOpen",
+                      params=dict(textDocument=dict(doc, languageId="lean4", text=text)))
+        else:
+            self.send(method="textDocument/didChange",
+                      params=dict(textDocument=doc, contentChanges=[change(self.previous, text)
+                      if getattr(self, "incremental", False) else dict(text=text)]))
+        self.request("textDocument/waitForDiagnostics", doc)
+        if self.diagnostics is None:
+            raise RuntimeError("Missing diagnostics for this document version")
+        result = dict(draft=True, version=self.version, diagnostics=self.diagnostics)
+        if goal is not None:
+            result["goal"] = self.request("$/lean/plainGoal", dict(
+                textDocument=dict(uri=self.uri), position=dict(line=goal[0], character=goal[1])))
+        self.previous = text
+        return result
 
 
 def main():
@@ -221,12 +258,20 @@ def main():
                 data = json.loads(line)
                 if isinstance(data, dict) and set(data) == {"search"}:
                     result = dict(draft=True, candidates=session.search(data["search"]))
+                elif isinstance(data, dict) and set(data) == {"batch"}:
+                    result = dict(draft=True, edits=session.batch(data["batch"]))
+                elif isinstance(data, dict) and set(data) == {"sweep"}:
+                    from proof_search import sweep
+                    result = dict(draft=True, results=sweep(session, **data["sweep"]))
+                elif isinstance(data, dict) and "portfolio" in data:
+                    from proof_search import search
+                    result = search(session, **data["portfolio"])
                 elif data == {"reset": True}:
                     session.close()
                     result = dict(reset=True)
                 else:
                     result = session.check(**data)
-            except (ValueError, KeyError, TypeError, OSError, RuntimeError) as exc:
+            except (ValueError, KeyError, TypeError, OSError, RuntimeError, sqlite3.Error) as exc:
                 result = dict(draft=True, error=str(exc),
                               fallback=["check_lean.py", str(args.package), "--offline", "--target", args.module])
             print(json.dumps(result), flush=True)

@@ -1,5 +1,7 @@
 """Build and check a declaration against a separately authored Lean proposition."""
 import argparse
+from contextvars import ContextVar
+from copy import deepcopy
 import hashlib
 import json
 import os
@@ -24,14 +26,33 @@ def hash_paths(root, paths):
     return {p: hashlib.sha256((root/p).read_bytes()).hexdigest() for p in sorted(paths)}
 
 
+# Per-phase, content-addressed compiler responses only. Never cache across a build.
+_header_rows = ContextVar("audit_header_rows", default=None)
+
+
+def _headers(lake, paths, root, env):
+    paths = list(paths)
+    cache = _header_rows.get()
+    if cache is None:
+        cache = {}
+    keys = [(p, hashlib.sha256((root/p).read_bytes()).digest()) for p in paths]
+    missing = [key for key in keys if key not in cache]
+    if missing:
+        rows = lake_json(lake, ["env", "lean", "--deps-json", "--stdin"], root, env,
+                         ("\n".join(p for p, _ in missing) + "\n").encode())
+        if len(rows) != 1 or len(rows[0]["imports"]) != len(missing):
+            raise ValueError("Incomplete Lean import headers")
+        for (p, expected), item in zip(missing, rows[0]["imports"]):
+            if hashlib.sha256((root/p).read_bytes()).digest() != expected:
+                raise ValueError("Package inputs changed while parsing import headers")
+            cache[p, expected] = item
+    return [cache[k] for k in keys]
+
+
 def import_headers(lake, paths, root, env):
     # The compiler parses module, public/meta imports, quoted names and comments.
-    rows = lake_json(lake, ["env", "lean", "--deps-json", "--stdin"], root, env,
-                     ("\n".join(paths) + "\n").encode())
-    if len(rows) != 1 or len(rows[0]["imports"]) != len(paths):
-        raise ValueError("Incomplete Lean import headers")
     imports = set()
-    for item in rows[0]["imports"]:
+    for item in _headers(lake, paths, root, env):
         if item["errors"]:
             raise ValueError("Lean could not read an import header")
         imports.update(imp["module"] for imp in item["result"]["imports"])
@@ -272,10 +293,7 @@ def check_routine(lake, root, env, routine_paths=(), checked_files=()):
         return []
     modules = {f[:-5].replace("/", "."): f for f in files}
     ordered = sorted(files)
-    rows = lake_json(lake, ["env", "lean", "--deps-json", "--stdin"], root, env, ("\n".join(ordered) + "\n").encode())
-    if len(rows) != 1 or len(rows[0]["imports"]) != len(ordered):
-        raise ValueError("Incomplete Lean import headers for the routine modules")
-    for path, item in zip(ordered, rows[0]["imports"]):
+    for path, item in zip(ordered, _headers(lake, ordered, root, env)):
         if item["errors"]:
             raise ValueError(f"Lean could not read the imports of {path}")
         for imp in item["result"]["imports"]:
@@ -302,11 +320,8 @@ def _validate_statement_imports(lake, root, env, statements):
         raise ValueError("No Lean files in the statement paths: " + ", ".join(statements))
     modules = {f[:-5].replace("/", "."): f for f in files}
     ordered = sorted(files)
-    rows = lake_json(lake, ["env", "lean", "--deps-json", "--stdin"], root, env, ("\n".join(ordered) + "\n").encode())
-    if len(rows) != 1 or len(rows[0]["imports"]) != len(ordered):
-        raise ValueError("Incomplete Lean import headers for the statement modules")
     prelude_ok = None
-    for path, item in zip(ordered, rows[0]["imports"]):
+    for path, item in zip(ordered, _headers(lake, ordered, root, env)):
         if item["errors"]:
             raise ValueError(f"Lean could not read the imports of {path}")
         for imp in item["result"]["imports"]:
@@ -1686,6 +1701,7 @@ def _run_contract_reflection_batch(lake, root, run_env, contract_path, group_ent
 
     # Build one combined Lean script importing `Lean` + this contract once.
     parts = ["import Lean\n", contract_file.read_text(encoding="utf-8-sig"), "\n"]
+    statement_idx = {}
     for local_idx, (global_idx, item) in enumerate(group_entries):
         expected = item["expected"]
         declaration = item["declaration"]
@@ -1732,7 +1748,8 @@ def _run_contract_reflection_batch(lake, root, run_env, contract_path, group_ent
             parts.append(f'#eval IO.println "PROOF-ATLAS-BATCH-END {local_idx} stmts"\n')
 
         # 4. Statement fingerprint & default-value scan.
-        if scoped or statements:
+        if (scoped or statements) and expected not in statement_idx:
+            statement_idx[expected] = local_idx
             parts.append(f'#eval IO.println "PROOF-ATLAS-BATCH-BEGIN {local_idx} statement"\n')
             parts.append(f"namespace _ProofAtlasBatch_{local_idx}_statement\n")
             parts.append(
@@ -1852,7 +1869,7 @@ def _run_contract_reflection_batch(lake, root, run_env, contract_path, group_ent
                   "see 'Separate statements from proofs' in SKILL.md to migrate.", file=sys.stderr)
 
         if scoped or statements:
-            stmt_out = sections.get((local_idx, "statement"), "")
+            stmt_out = sections.get((statement_idx[expected], "statement"), "")
             statement, defaults = _parse_statement_record_output(
                 stmt_out, contract_path, expected, local_modules,
                 failed=bool(re.search(r"\berror:", stmt_out, re.I)),
@@ -1915,6 +1932,14 @@ def audit_batch(package, specs, *, lake=None, env=None):
     re-verifies post-check input closures and hashes; and returns per-claim receipts identical
     to sequential `audit()` calls.
     """
+    token = _header_rows.set({})
+    try:
+        return _audit_batch(package, specs, lake=lake, env=env)
+    finally:
+        _header_rows.reset(token)
+
+
+def _audit_batch(package, specs, *, lake, env):
     root = Path(package).resolve(strict=True)
     spec_list = list(specs)
     if not spec_list:
@@ -2014,6 +2039,7 @@ def audit_batch(package, specs, *, lake=None, env=None):
     else:
         run([*lake, "--no-cache", "build", *union_targets], root, run_env, sys.stderr)
 
+    _header_rows.set({})
     # 3. Per-claim Lean verification against the freshly built `.olean`s.
     local_modules = _local_lean_modules(root)
     checked_items = []
@@ -2139,11 +2165,16 @@ def audit_batch(package, specs, *, lake=None, env=None):
             )))
 
     # 4. Re-verify post-check input closures and SHA-256 hashes for all claims (fresh from disk).
+    _header_rows.set({})
+    metrics_cache = {}
     post_module_cache = {}
     post_full_inputs = None
     for item in prepared:
         if not item["statement_only"]:
-            item["minimality"] = definition_metrics(root, item["initial"])
+            key = tuple(sorted(item["initial"].items()))
+            if key not in metrics_cache:
+                metrics_cache[key] = definition_metrics(root, item["initial"])
+            item["minimality"] = deepcopy(metrics_cache[key])
         if item["scoped"] is None:
             if post_full_inputs is None:
                 post_full_inputs = inputs(root)
@@ -2162,8 +2193,9 @@ def audit_batch(package, specs, *, lake=None, env=None):
 
     # 5. Assemble per-claim receipts identical to sequential `audit()`.
     receipts = []
+    packages = external_packages(root)
     for item, chk in checked_items:
-        ext_pkgs = external_packages(root)
+        ext_pkgs = deepcopy(packages)
         axioms = chk["axioms"]
         ledger = axiom_ledger(axioms, item["policy"])
         profile = axiom_profile(axioms)

@@ -82,6 +82,10 @@ def _default_file_mode():
 
 
 def atomic(path, data):
+    # Keep identical regular files (and Lake traces or live preview timestamps) intact.
+    if (not path.is_symlink() and path.is_file() and path.stat().st_size == len(data)
+            and path.read_bytes() == data):
+        return
     mode = _default_file_mode()
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as temp:
         temp.write(data)
@@ -4129,7 +4133,7 @@ def build(root, *, ci_receipt=None, commit=None, artifact_id=None):
         pending += f" · {count} checked negations (including conjectures)"
     atomic(output/"review.html",review_web.queue(review_entries))
     atomic(output/"edits.html",manuscript_edits.render(root))
-    shutil.copyfile(assets/"review.css",output/"review.css")
+    atomic(output/"review.css", (assets/"review.css").read_bytes())
     guide = (assets.parent/"references"/"author-guide.md").read_text(encoding="utf-8")
     sections = []
     for paragraph in guide.strip().split("\n\n"):
@@ -4163,8 +4167,9 @@ def build(root, *, ci_receipt=None, commit=None, artifact_id=None):
                 .replace("__CONTENTS__", "".join(contents)))
     digest = hashlib.sha256((packed + dashboard + explorer).encode())
     for name in ("explorer.js", "explorer.css", "graph.js", "graph.css", "style.css", "live.js", "activity.js", "artifact.js"):
-        digest.update((assets / name).read_bytes())
-        atomic(output / name, (assets / name).read_bytes())
+        data = (assets / name).read_bytes()
+        digest.update(data)
+        atomic(output / name, data)
     version = digest.hexdigest()
     payload["revision"] = version
     packed = json.dumps(payload, ensure_ascii=False).replace("<", r"\u003c")
@@ -4175,15 +4180,18 @@ def build(root, *, ci_receipt=None, commit=None, artifact_id=None):
                  .replace("__READER_HIDDEN__", "hidden" if home else "")
                  .replace("__REVISION__", version).replace("__BASE__", base))
         atomic(directory / "index.html", shell.replace("__DATA__", packed).encode())
-    shutil.copytree(assets / "dagre", output / "dagre", dirs_exist_ok=True)
-    shutil.copytree(assets / "katex", output / "katex", dirs_exist_ok=True)
+    for bundle in ("dagre", "katex"):
+        for source in (assets / bundle).rglob("*"):
+            if source.is_file():
+                dest = output / source.relative_to(assets)
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                atomic(dest, source.read_bytes())
     watch = f'<script src="live.js" data-revision="{version}" defer></script>'
     atomic(output / "preview-status.json", b'{}')
     if not (output / "activity.json").exists():
         atomic(output / "activity.json", b'{"runs":[]}')
     atomic(output / "progress.html", page("Proof progress", mast, dashboard, watch + '<script src="activity.js" defer></script><script src="artifact.js" defer></script>'))
     atomic(output / "manuscript.pdf", pdf)
-    shutil.copyfile(Path(__file__).resolve().parents[1] / "assets/style.css", output / "style.css")
     atomic(output / "inventory.json", json.dumps(claims, ensure_ascii=False, indent=2).encode())
     atomic(output / "checkpoint.json", json.dumps(dict(revision=version,evidence_commit=ci["commit"] if ci else None,artifact_id=artifact_id)).encode())
     print(f"{len(claims)} claims | {output / 'progress.html'}")
