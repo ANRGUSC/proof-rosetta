@@ -1,0 +1,711 @@
+{
+  "inputs": "3d67f09b733614c1cca0e8da563afc139b8865a28139ca2117cc367e2e46ec01",
+  "readings": "50a1a78c8c97c0b6a4a627bddf02be09cea3b79b9fdd93905c4cd8168789a0f8",
+  "source": "c447fe24eb25fca15073a030dab5271e60be0541cb1b57955d3f0a3a6a637fec",
+  "runs": [
+    {
+      "repeat": -1,
+      "lanes": 2,
+      "metrics": {
+        "workers_requested": 2,
+        "workers": 2,
+        "backend": "shared",
+        "cpus": 9,
+        "budget_mb": 2285,
+        "available_mb": 3047,
+        "threads": 8,
+        "batched": true,
+        "draft_heartbeats": 10000,
+        "batches": 3,
+        "retries": 0,
+        "peak_busy": 2,
+        "pressure_events": 0,
+        "starts": 1,
+        "sent_bytes": 57361,
+        "received_bytes": 201110,
+        "context_hits": 1,
+        "import_s": 4.855704963,
+        "startup_s": 6.56052026800171,
+        "rpc_s": 22.96386066299965,
+        "rpc_other_s": 0.06218273299965028,
+        "context_bytes_reused": 2026,
+        "body_s": 22.406139262,
+        "context_s": 0.495538668,
+        "search_s": 23.004275031998986,
+        "independent_s": 10.793025964001572
+      },
+      "assembly": "62e2297e7e484ade2bd9bdd9e719db1ce6e65170d3258af8c73cdf4e66d67353",
+      "checked": 23,
+      "parent": true,
+      "errors": [
+        "markov_snoc",
+        "markov_path",
+        "markov_marginal",
+        "markov_pole",
+        "markov_threshold",
+        "tina_innovations"
+      ],
+      "through_fresh_s": 33.798381652999524,
+      "through_reference_s": 44.027696657998604,
+      "peaks": {
+        "whole": {
+          "samples": 410,
+          "rss_kib": 1865676,
+          "pss_kib": 1607838,
+          "processes": 5
+        }
+      }
+    },
+    {
+      "repeat": 0,
+      "lanes": 1,
+      "metrics": {
+        "workers_requested": 1,
+        "workers": 1,
+        "backend": "shared",
+        "cpus": 9,
+        "budget_mb": 1486,
+        "available_mb": 1982,
+        "threads": 8,
+        "batched": true,
+        "draft_heartbeats": 10000,
+        "batches": 2,
+        "retries": 0,
+        "peak_busy": 1,
+        "pressure_events": 0,
+        "starts": 0,
+        "sent_bytes": 55134,
+        "received_bytes": 200705,
+        "context_hits": 2,
+        "rpc_s": 24.421827718000714,
+        "rpc_other_s": 0.07629263500071379,
+        "context_bytes_reused": 2306,
+        "body_s": 24.333743530000003,
+        "context_s": 0.01179155300000001,
+        "search_s": 24.697995975002414,
+        "independent_s": 44.10536726499777
+      },
+      "assembly": "62e2297e7e484ade2bd9bdd9e719db1ce6e65170d3258af8c73cdf4e66d67353",
+      "checked": 23,
+      "parent": true,
+      "errors": [
+        "markov_snoc",
+        "markov_path",
+        "markov_marginal",
+        "markov_pole",
+        "markov_threshold",
+        "tina_innovations"
+      ],
+      "through_fresh_s": 68.81007829599912,
+      "through_reference_s": 93.9440059869994,
+      "peaks": {
+        "whole": {
+          "samples": 832,
+          "rss_kib": 1812996,
+          "pss_kib": 1532830,
+          "processes": 5
+        }
+      }
+    },
+    {
+      "repeat": 0,
+      "lanes": 4,
+      "metrics": {
+        "workers_requested": 4,
+        "workers": 4,
+        "backend": "shared",
+        "cpus": 9,
+        "budget_mb": 2407,
+        "available_mb": 3210,
+        "threads": 8,
+        "batched": true,
+        "draft_heartbeats": 10000,
+        "batches": 5,
+        "retries": 0,
+        "peak_busy": 4,
+        "pressure_events": 0,
+        "starts": 0,
+        "sent_bytes": 59454,
+        "received_bytes": 203331,
+        "context_hits": 4,
+        "rpc_s": 21.379873314999713,
+        "rpc_other_s": 0.04336744699971326,
+        "context_bytes_reused": 6358,
+        "body_s": 21.335319464999998,
+        "context_s": 0.001186402999999725,
+        "search_s": 12.250108382999315,
+        "independent_s": 1.1470542779970856
+      },
+      "assembly": "62e2297e7e484ade2bd9bdd9e719db1ce6e65170d3258af8c73cdf4e66d67353",
+      "checked": 23,
+      "parent": true,
+      "errors": [
+        "markov_snoc",
+        "markov_path",
+        "markov_marginal",
+        "markov_pole",
+        "markov_threshold",
+        "tina_innovations"
+      ],
+      "through_fresh_s": 13.39945600899955,
+      "through_reference_s": 14.58908818999771,
+      "peaks": {
+        "whole": {
+          "samples": 139,
+          "rss_kib": 2100256,
+          "pss_kib": 1608984,
+          "processes": 5
+        }
+      }
+    },
+    {
+      "repeat": 0,
+      "lanes": 8,
+      "metrics": {
+        "workers_requested": 8,
+        "workers": 8,
+        "backend": "shared",
+        "cpus": 9,
+        "budget_mb": 2447,
+        "available_mb": 3263,
+        "threads": 8,
+        "batched": true,
+        "draft_heartbeats": 10000,
+        "batches": 9,
+        "retries": 0,
+        "peak_busy": 8,
+        "pressure_events": 0,
+        "starts": 0,
+        "sent_bytes": 59500,
+        "received_bytes": 203770,
+        "context_hits": 4,
+        "rpc_s": 22.849882227004855,
+        "rpc_other_s": 0.044426859004854824,
+        "context_bytes_reused": 6358,
+        "body_s": 22.804584606000006,
+        "context_s": 0.0008707619999998029,
+        "search_s": 12.226150786998915,
+        "independent_s": 1.3101840339986666
+      },
+      "assembly": "62e2297e7e484ade2bd9bdd9e719db1ce6e65170d3258af8c73cdf4e66d67353",
+      "checked": 23,
+      "parent": true,
+      "errors": [
+        "markov_snoc",
+        "markov_path",
+        "markov_marginal",
+        "markov_pole",
+        "markov_threshold",
+        "tina_innovations"
+      ],
+      "through_fresh_s": 13.537681123998482,
+      "through_reference_s": 14.694734493001306,
+      "peaks": {
+        "whole": {
+          "samples": 135,
+          "rss_kib": 2141560,
+          "pss_kib": 1969110,
+          "processes": 5
+        }
+      }
+    },
+    {
+      "repeat": 1,
+      "lanes": 4,
+      "metrics": {
+        "workers_requested": 4,
+        "workers": 4,
+        "backend": "shared",
+        "cpus": 9,
+        "budget_mb": 2326,
+        "available_mb": 3102,
+        "threads": 8,
+        "batched": true,
+        "draft_heartbeats": 10000,
+        "batches": 5,
+        "retries": 0,
+        "peak_busy": 4,
+        "pressure_events": 0,
+        "starts": 0,
+        "sent_bytes": 59454,
+        "received_bytes": 203333,
+        "context_hits": 4,
+        "rpc_s": 22.426712743010285,
+        "rpc_other_s": 0.03292560201028477,
+        "context_bytes_reused": 6358,
+        "body_s": 22.391041878999985,
+        "context_s": 0.002745261999999804,
+        "search_s": 12.413587207000091,
+        "independent_s": 1.004779671002325
+      },
+      "assembly": "62e2297e7e484ade2bd9bdd9e719db1ce6e65170d3258af8c73cdf4e66d67353",
+      "checked": 23,
+      "parent": true,
+      "errors": [
+        "markov_snoc",
+        "markov_path",
+        "markov_marginal",
+        "markov_pole",
+        "markov_threshold",
+        "tina_innovations"
+      ],
+      "through_fresh_s": 13.419707566998113,
+      "through_reference_s": 14.571419840998715,
+      "peaks": {
+        "whole": {
+          "samples": 137,
+          "rss_kib": 2141656,
+          "pss_kib": 1649799,
+          "processes": 5
+        }
+      }
+    },
+    {
+      "repeat": 1,
+      "lanes": 8,
+      "metrics": {
+        "workers_requested": 8,
+        "workers": 8,
+        "backend": "shared",
+        "cpus": 9,
+        "budget_mb": 2324,
+        "available_mb": 3099,
+        "threads": 8,
+        "batched": true,
+        "draft_heartbeats": 10000,
+        "batches": 9,
+        "retries": 0,
+        "peak_busy": 8,
+        "pressure_events": 0,
+        "starts": 0,
+        "sent_bytes": 59500,
+        "received_bytes": 203775,
+        "context_hits": 4,
+        "rpc_s": 25.066897032997076,
+        "rpc_other_s": 0.04789659399707702,
+        "context_bytes_reused": 6358,
+        "body_s": 25.017316299000044,
+        "context_s": 0.0016841399999999451,
+        "search_s": 12.749812374000612,
+        "independent_s": 1.0338251359971764
+      },
+      "assembly": "62e2297e7e484ade2bd9bdd9e719db1ce6e65170d3258af8c73cdf4e66d67353",
+      "checked": 23,
+      "parent": true,
+      "errors": [
+        "markov_snoc",
+        "markov_path",
+        "markov_marginal",
+        "markov_pole",
+        "markov_threshold",
+        "tina_innovations"
+      ],
+      "through_fresh_s": 13.78440954999678,
+      "through_reference_s": 14.910553297999286,
+      "peaks": {
+        "whole": {
+          "samples": 135,
+          "rss_kib": 2153956,
+          "pss_kib": 1973316,
+          "processes": 5
+        }
+      }
+    },
+    {
+      "repeat": 1,
+      "lanes": 1,
+      "metrics": {
+        "workers_requested": 1,
+        "workers": 1,
+        "backend": "shared",
+        "cpus": 9,
+        "budget_mb": 2158,
+        "available_mb": 2878,
+        "threads": 8,
+        "batched": true,
+        "draft_heartbeats": 10000,
+        "batches": 2,
+        "retries": 0,
+        "peak_busy": 1,
+        "pressure_events": 0,
+        "starts": 0,
+        "sent_bytes": 55134,
+        "received_bytes": 200700,
+        "context_hits": 2,
+        "rpc_s": 21.17716519500391,
+        "rpc_other_s": 0.011431459003908073,
+        "context_bytes_reused": 2306,
+        "body_s": 21.165080784000025,
+        "context_s": 0.0006529519999999289,
+        "search_s": 21.325630010996974,
+        "independent_s": 0.9776011530011601
+      },
+      "assembly": "62e2297e7e484ade2bd9bdd9e719db1ce6e65170d3258af8c73cdf4e66d67353",
+      "checked": 23,
+      "parent": true,
+      "errors": [
+        "markov_snoc",
+        "markov_path",
+        "markov_marginal",
+        "markov_pole",
+        "markov_threshold",
+        "tina_innovations"
+      ],
+      "through_fresh_s": 22.30460401700111,
+      "through_reference_s": 23.245973067001614,
+      "peaks": {
+        "whole": {
+          "samples": 216,
+          "rss_kib": 2134456,
+          "pss_kib": 1985083,
+          "processes": 5
+        }
+      }
+    },
+    {
+      "repeat": 2,
+      "lanes": 8,
+      "metrics": {
+        "workers_requested": 8,
+        "workers": 8,
+        "backend": "shared",
+        "cpus": 9,
+        "budget_mb": 2324,
+        "available_mb": 3099,
+        "threads": 8,
+        "batched": true,
+        "draft_heartbeats": 10000,
+        "batches": 9,
+        "retries": 0,
+        "peak_busy": 8,
+        "pressure_events": 0,
+        "starts": 0,
+        "sent_bytes": 59510,
+        "received_bytes": 203779,
+        "context_hits": 4,
+        "rpc_s": 25.432084821004537,
+        "rpc_other_s": 0.08300765800453708,
+        "context_bytes_reused": 6358,
+        "body_s": 25.347745637999992,
+        "context_s": 0.0013315250000002221,
+        "search_s": 13.287140755001019,
+        "independent_s": 1.0761340019998897
+      },
+      "assembly": "62e2297e7e484ade2bd9bdd9e719db1ce6e65170d3258af8c73cdf4e66d67353",
+      "checked": 23,
+      "parent": true,
+      "errors": [
+        "markov_snoc",
+        "markov_path",
+        "markov_marginal",
+        "markov_pole",
+        "markov_threshold",
+        "tina_innovations"
+      ],
+      "through_fresh_s": 14.364222381998843,
+      "through_reference_s": 15.503211867999198,
+      "peaks": {
+        "whole": {
+          "samples": 137,
+          "rss_kib": 2148580,
+          "pss_kib": 1838626,
+          "processes": 5
+        }
+      }
+    },
+    {
+      "repeat": 2,
+      "lanes": 1,
+      "metrics": {
+        "workers_requested": 1,
+        "workers": 1,
+        "backend": "shared",
+        "cpus": 9,
+        "budget_mb": 2275,
+        "available_mb": 3034,
+        "threads": 8,
+        "batched": true,
+        "draft_heartbeats": 10000,
+        "batches": 2,
+        "retries": 0,
+        "peak_busy": 1,
+        "pressure_events": 0,
+        "starts": 0,
+        "sent_bytes": 55139,
+        "received_bytes": 200705,
+        "context_hits": 2,
+        "rpc_s": 18.69706948300518,
+        "rpc_other_s": 0.015277513005178933,
+        "context_bytes_reused": 2306,
+        "body_s": 18.68146769300003,
+        "context_s": 0.00032427700000003945,
+        "search_s": 18.750457468002423,
+        "independent_s": 0.9140913200026262
+      },
+      "assembly": "62e2297e7e484ade2bd9bdd9e719db1ce6e65170d3258af8c73cdf4e66d67353",
+      "checked": 23,
+      "parent": true,
+      "errors": [
+        "markov_snoc",
+        "markov_path",
+        "markov_marginal",
+        "markov_pole",
+        "markov_threshold",
+        "tina_innovations"
+      ],
+      "through_fresh_s": 19.668247538000287,
+      "through_reference_s": 20.807976157000667,
+      "peaks": {
+        "whole": {
+          "samples": 202,
+          "rss_kib": 2186772,
+          "pss_kib": 1725473,
+          "processes": 5
+        }
+      }
+    },
+    {
+      "repeat": 2,
+      "lanes": 4,
+      "metrics": {
+        "workers_requested": 4,
+        "workers": 4,
+        "backend": "shared",
+        "cpus": 9,
+        "budget_mb": 2247,
+        "available_mb": 2996,
+        "threads": 8,
+        "batched": true,
+        "draft_heartbeats": 10000,
+        "batches": 5,
+        "retries": 0,
+        "peak_busy": 4,
+        "pressure_events": 0,
+        "starts": 0,
+        "sent_bytes": 59469,
+        "received_bytes": 203347,
+        "context_hits": 4,
+        "rpc_s": 22.636026701002265,
+        "rpc_other_s": 0.039661568002265224,
+        "context_bytes_reused": 6358,
+        "body_s": 22.59540992799998,
+        "context_s": 0.0009552050000000145,
+        "search_s": 13.044134206000308,
+        "independent_s": 0.9853777749995061
+      },
+      "assembly": "62e2297e7e484ade2bd9bdd9e719db1ce6e65170d3258af8c73cdf4e66d67353",
+      "checked": 23,
+      "parent": true,
+      "errors": [
+        "markov_snoc",
+        "markov_path",
+        "markov_marginal",
+        "markov_pole",
+        "markov_threshold",
+        "tina_innovations"
+      ],
+      "through_fresh_s": 14.030210572000215,
+      "through_reference_s": 15.04971675699926,
+      "peaks": {
+        "whole": {
+          "samples": 140,
+          "rss_kib": 2118868,
+          "pss_kib": 1947743,
+          "processes": 5
+        }
+      }
+    }
+  ],
+  "index": "5a59020819d0a577fef024965fa5ab7e136fb7bd6aaa8a2706ab8e8c784fc5cf",
+  "version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "files": {
+    "proof_search.py": "5278395d04844e7d61267baf5622b81ef9bbaf66bbe17ccaef1417503a06cd34",
+    "audit_lean.py": "6820de3a9ed0fd94766435edff7c42d73206beaf0f79fdcfb618fd92262a690e",
+    "Portfolio.lean": "70cfe5ccfe30ecb40808e1ce0f3a76c8e1876e12ff2dce1d90b1029414fc65ec",
+    "search_view.py": "a0a59aaa7901a4f5edca2b11afeed9903d857af98882a21a6691fb5a97347e28",
+    "author_review.py": "5783940fd4fcd0d12b9101cf7c6c0caaab58d668fc45b8fe0d6c4898512bcaa1",
+    "hosting.py": "e21d3e0a1aa84e8871ec77be9655273b5488901c4c8c8e8bf04790d3ccdb30f1",
+    "Semantic.lean": "9eb2cf0b302fa834ce175d66cead36aaf40d3cad2ddd397e9a94255639a184c8",
+    "pool.py": "a5b0259914f0b67492025b31f973a118a99d06a790862abe2aa7657357530111",
+    "premises.py": "5a902d60946bca26243bebbd2d582f841717cf6753abfa95d75416b7c0f37e27",
+    "preview.py": "44987ce65adb46aedc536c8ad03b1785fa38fee90e8a8b3c6b3c968a3efc0556",
+    "alignment.py": "9f9ff99b24c06621af738773ed3e9d2f85d5302b540dacc98c28e65e20465f59",
+    "semantic.py": "fd5f356e473dcc277aca7b1e1c95692770440468f6ecdcbe08bfdde267b0373d",
+    "activity.py": "b0473d64f72692699d017491d649e652d45d900787f63f7cb372bb1cce99e894",
+    "correspond.py": "2d6eaaab3826ca4e2b02b418a94fafc0f857cbdf6f53a0e8b758bc0810b7df27",
+    "Pool.lean": "3c890b6b83625c39ace193ff788100dcb8af3e8133de76d8da408944b19ffc96",
+    "draft_lean.py": "e353d21522726006e582160a8ecf4544dbcd6346a2a8ac18d6d18f0adf95cd86",
+    "verify_ci.py": "7f301aa6a9f0dd0110c5f58a003bee4791c5523237eb8e5cc0eab49a4682b09e",
+    "atlas.py": "cb20528ddf346919dfd712dcd4512390753af14bc4ebbfcf8798d8d14aa2b4e0",
+    "check_lean.py": "0fde298aa84be63e1be292b12942edd47b7859e43dcf96b73914bf9ae154e5d0",
+    "manuscript_edits.py": "d74ea96932a18c12789daf547cdb7e5bc85b027ed97c182445c1f3512f9c7f25",
+    "review_web.py": "a007995b0af54eae84de306bc8adc59bee241487d38d7c280e7255299a984855",
+    "auto_prove.py": "42a0f3f44e87e747ed11c6a0d99a069f322aba95b690cb40bbcd56fc75ad617a",
+    "import_arxiv.py": "357a53956522f56ab2451728af2e6c11393ad7ad0fb1ecd05540aa5d758ff53c",
+    "SemanticExport.lean": "44650828785eafa072a1916137ec5ee378bed1cbc74f6a174c382f5a5882130b"
+  },
+  "assemblies": {
+    "62e2297e7e484ade2bd9bdd9e719db1ce6e65170d3258af8c73cdf4e66d67353": {
+      "source": "import Targets\ntheorem result1 : target1 := by\n  unfold target1; intros\n  grind\n\ntheorem result2 : target2 := by\n  unfold target2; intros\n  grind\n\ntheorem result3 : target3 := by\n  unfold target3; intros\n  grind\n\ntheorem result4 : target4 := by\n  unfold target4; intros\n  omega\n\ntheorem result7 : target7 := by\n  unfold target7; intros\n  grind\n\ntheorem result8 : target8 := by\n  unfold target8; intro A P H O f start iter step n before\n  induction n <;> grind\n\ntheorem result9 : target9 := by\n  unfold target9; intro A P H O agree n before\n  induction n <;> grind\n\ntheorem result12 : target12 := by\n  unfold target12; intro f d inc n\n  induction n <;> grind [Nat.succ_mul]\n\ntheorem result13 : target13 := by\n  unfold target13; intro f z d pos inc\n  induction z <;> grind\n\ntheorem result14 : target14 := by\n  unfold target14; intros\n  omega\n\ntheorem result15 : target15 := by\n  unfold target15; intros\n  omega\n\ntheorem result17 : target17 := by\n  unfold target17; intros\n  rw [← Int.pow_mul, Nat.mul_comm]\n\ntheorem result18 : target18 := by\n  unfold target18; intros\n  apply Nat.pow_le_pow_left <;> omega\n\ntheorem result19 : target19 := by\n  unfold target19; intros\n  omega\n\ntheorem result20 : target20 := by\n  unfold target20; intros\n  simp only [Int.pow_succ] <;> grind\n\ntheorem result21 : target21 := by\n  unfold target21; intros\n  exact Nat.exists_eq_add_of_le (by omega)\n\ntheorem result22 : target22 := by\n  unfold target22; intros\n  grind\n\ntheorem result23 : target23 := by\n  unfold target23; intros\n  grind\n\ntheorem result24 : target24 := by\n  unfold target24; intros\n  grind\n\ntheorem result25 : target25 := by\n  unfold target25; intros\n  apply Int.mul_pos <;> (repeat' first | omega | apply Int.mul_pos | apply Int.mul_nonneg | apply Int.add_pos_of_pos_of_nonneg | apply Int.add_nonneg)\n\ntheorem result27 : target27 := by\n  unfold target27; intros\n  grind\n\ntheorem result28 : target28 := by\n  unfold target28; intros\n  omega\n\ntheorem result26 : target26 := by\n  have pr0 := result24; have pr1 := result25; unfold target26; intros\n  apply Int.lt_of_sub_pos; rw [pr0]; apply pr1 <;> assumption\n",
+      "axioms": {
+        "result1": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "result2": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "result3": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "result4": [
+          "propext",
+          "Quot.sound"
+        ],
+        "result7": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "result8": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "result9": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "result12": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "result13": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "result14": [
+          "propext",
+          "Quot.sound"
+        ],
+        "result15": [
+          "propext",
+          "Quot.sound"
+        ],
+        "result17": [
+          "propext"
+        ],
+        "result18": [
+          "propext",
+          "Quot.sound"
+        ],
+        "result19": [
+          "propext",
+          "Quot.sound"
+        ],
+        "result20": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "result21": [
+          "propext"
+        ],
+        "result22": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "result23": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "result24": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "result25": [
+          "propext",
+          "Quot.sound"
+        ],
+        "result26": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "result27": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "result28": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "solved": [
+        "markov_word",
+        "markov_indicator",
+        "markov_tensor",
+        "markov_branch",
+        "markov_early",
+        "markov_orbit",
+        "markov_back",
+        "markov_drift",
+        "markov_cross",
+        "tina_time_step",
+        "tina_filtration",
+        "tina_weight",
+        "tina_moment",
+        "tina_floor",
+        "tina_grid",
+        "tina_tail",
+        "tina_grid_width",
+        "tina_aggregate",
+        "tina_factor",
+        "tina_product",
+        "tina_monotone",
+        "tina_optimizer",
+        "tina_gap"
+      ]
+    }
+  },
+  "llm_calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "model_cost_usd": 0,
+  "interventions": 0,
+  "cpu_s": 369.932185,
+  "elapsed_s": 271.7075262380022,
+  "summary": {
+    "1": {
+      "through_fresh_s": 22.30460401700111,
+      "through_reference_s": 23.245973067001614,
+      "checked": 23,
+      "search_s": 21.325630010996974
+    },
+    "4": {
+      "through_fresh_s": 13.419707566998113,
+      "through_reference_s": 14.58908818999771,
+      "checked": 23,
+      "search_s": 12.413587207000091
+    },
+    "8": {
+      "through_fresh_s": 13.78440954999678,
+      "through_reference_s": 14.910553297999286,
+      "checked": 23,
+      "search_s": 12.749812374000612
+    }
+  }
+}

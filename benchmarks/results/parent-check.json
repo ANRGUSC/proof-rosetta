@@ -1,0 +1,18 @@
+{
+    "e57146ae106b073d8a052e4d04c19f820c68dc913a5632568760cde3f312034a": {
+        "checked": 19,
+        "parent": "tina_monotone",
+        "dependencies": [
+            "tina_factor",
+            "tina_product"
+        ]
+    },
+    "62e2297e7e484ade2bd9bdd9e719db1ce6e65170d3258af8c73cdf4e66d67353": {
+        "checked": 23,
+        "parent": "tina_monotone",
+        "dependencies": [
+            "tina_factor",
+            "tina_product"
+        ]
+    }
+}

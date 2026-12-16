@@ -1,4 +1,6 @@
-# Proof Rosetta search experiments
+# Earlier Proof Rosetta search experiments
+
+See the [new development study](REPORT.md) for paired comparisons with this starting point, negative results, larger dependency graphs and the [frozen paper catalog](papers/). The original measurements below retain their own inputs, software revisions and denominators.
 
 These December 16, 2026 experiments measure **generation from fixed Lean statements**. They do not measure automatic translation of a whole paper or end-to-end LLM performance. The scripts generated tactic scripts without a model, submitted the assembled declarations to a fresh Lean process, checked their expected types and inspected each transitive axiom report. The atlas trial additionally ran the existing statement and proof audits. Only that trial exercises both audit gates. Historical Markov comparisons in the [project README](../README.md) remain separate.
 
@@ -73,6 +75,6 @@ python benchmarks/payloads.py > /tmp/payloads.jsonl
 node --experimental-transform-types --import ./benchmarks/resolve-ts.mjs benchmarks/count.mjs /absolute/path/to/gpt-tokenizer/src/encoding/o200k_base.ts < /tmp/payloads.jsonl
 ```
 
-## Next experiment
+## Historical proposal for the next experiment
 
-Freeze a corpus at the paper level before tuning. Remove solved descendants and analogous versions of the same manuscript from history, retrieval and agent context. Give each arm the identical independently audited statement modules. Run fixed-model, fixed-effort trials with a real token ledger and published pricing date. Record failures and censored time through audited parents, stratifying by field and prerequisite count. Measure cold and warm runs on isolated hardware, compare worker counts under a memory budget and report paired intervals across papers. Have independent readers assess faithfulness with the proof hidden, including explicit negative controls for quantifier swaps, vacuity, endpoint changes and totalized operations.
+The [prospective protocol](PROTOCOL.md) and [catalog freeze](papers/README.md) implement the first step of this proposal. Remove solved descendants and analogous versions of the same manuscript from history, retrieval and agent context. Give each arm the identical independently audited statement modules. Run fixed-model, fixed-effort trials with a real token ledger and published pricing date. Record failures and censored time through audited parents, stratifying by field and prerequisite count. Measure cold and warm runs on isolated hardware, compare worker counts under a memory budget and report paired intervals across papers. Have independent readers assess faithfulness with the proof hidden, including explicit negative controls for quantifier swaps, vacuity, endpoint changes and totalized operations.

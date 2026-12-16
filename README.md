@@ -4,7 +4,11 @@
 
 Proof Rosetta is a skill for turning a mathematics paper into a website where readers can follow a theorem from its manuscript statement to its Lean proof and inspect the evidence that the proof checked. The explorer and progress dashboard are available from the first build and update as the formalization advances. [Explore a finished atlas](https://anrgusc.github.io/markov-block-hierarchy-proof-atlas/).
 
-**Automated draft generation.** After statement locking, the agent can now [schedule proof obligations, batch tactic searches and check a proposed assembly](build-proof-atlas/references/search.md). The lightweight default uses Lean, Lake and the Python standard library. Drafts carry no approval or verification badge. See [reproducible experiments and limitations](benchmarks/README.md) for generation and replay results.
+**Automated draft generation.** After statement locking, the agent can now [schedule proof obligations, batch tactic searches and check a proposed assembly](build-proof-atlas/references/search.md). The lightweight default uses Lean, Lake and the Python standard library. Drafts carry no approval or verification badge. For larger batches, [try bounded search](build-proof-atlas/references/search.md#choosing-a-search-budget) and reuse [one Lean pool](build-proof-atlas/references/pool.md). An optional [elaborated premise index](build-proof-atlas/references/semantic.md) learns from approved upstream proofs.
+
+[**Development study and quantitative comparison**](benchmarks/REPORT.md) · [Paper splits and leakage controls](benchmarks/papers/) · [Four evaluation tracks](benchmarks/study/) · [Correspondence experiments](benchmarks/correspondence/) · [Earlier generation results](benchmarks/README.md)
+
+On 29 known paper-derived subgoals, the batched search verified 22, up from 14 with the starting sweep. Supplying two prerequisite edges let the shared pool verify a 23rd goal using both newly generated lemmas. Those tasks come from two related projects. The 195 reserved paper editions remain outside tuning and evaluation.
 
 - **Companion Auditor:** [**cLEANsheet**](https://anrgusc.github.io/cLEANsheet/) ([GitHub](https://github.com/ANRGUSC/cLEANsheet)) — deterministic, zero-LLM static hygiene & clean-room kernel auditor for Lean 4 repositories.
 - **Related Research:** **Moeller & Krishnamachari (2026)**, [*Lean Adoption in Engineering Research*](https://arxiv.org/abs/2612.09157) (arXiv:2612.09157) ([GitHub & Replication Archive](https://github.com/ANRGUSC/lean-engineering-study)).
