@@ -1,0 +1,278 @@
+{
+  "arm": "sequential",
+  "rows": [
+    {
+      "name": "engineering0",
+      "header": "theorem engineering0 (n t : Nat) (h : 8*n + 19 ≤ t) : n ≤ (t-19)/8",
+      "type": "∀ (n t : Nat) (h : 8*n + 19 ≤ t), n ≤ (t-19)/8",
+      "proof": [
+        "omega"
+      ],
+      "attempts": 5,
+      "sent_bytes": 2149,
+      "reply_bytes": 1570,
+      "seconds": 0.226453,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "probability0",
+      "header": "theorem probability0 (x y : Nat) (h : x+y ≤ 152) : 5*x + 5*y ≤ 760",
+      "type": "∀ (x y : Nat) (h : x+y ≤ 152), 5*x + 5*y ≤ 760",
+      "proof": [
+        "omega"
+      ],
+      "attempts": 5,
+      "sent_bytes": 2148,
+      "reply_bytes": 1578,
+      "seconds": 0.095548,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "information0",
+      "header": "theorem information0 (k : Nat) (h : k ≤ 8) : 2^k ≤ (2:Nat)^8",
+      "type": "∀ (k : Nat) (h : k ≤ 8), 2^k ≤ (2:Nat)^8",
+      "proof": null,
+      "attempts": 6,
+      "sent_bytes": 2565,
+      "reply_bytes": 3495,
+      "seconds": 0.153919
+    },
+    {
+      "name": "optimization0",
+      "header": "theorem optimization0 (x : Int) : 0 ≤ (x - 8)*(x - 8)",
+      "type": "∀ (x : Int), 0 ≤ (x - 8)*(x - 8)",
+      "proof": null,
+      "attempts": 6,
+      "sent_bytes": 2553,
+      "reply_bytes": 2716,
+      "seconds": 0.10368
+    },
+    {
+      "name": "algorithms0",
+      "header": "theorem algorithms0 (xs ys : List Nat) (h : xs.length = 19) : (xs ++ ys).length = 19 + ys.length",
+      "type": "∀ (xs ys : List Nat) (h : xs.length = 19), (xs ++ ys).length = 19 + ys.length",
+      "proof": [
+        "grind"
+      ],
+      "attempts": 6,
+      "sent_bytes": 2591,
+      "reply_bytes": 2174,
+      "seconds": 0.115446,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "distributed0",
+      "header": "theorem distributed0 (n f q : Nat) (hf : f ≤ 8) (hn : n=3*f+1) (hq : q=2*f+1) : n + f < 2*q",
+      "type": "∀ (n f q : Nat) (hf : f ≤ 8) (hn : n=3*f+1) (hq : q=2*f+1), n + f < 2*q",
+      "proof": [
+        "omega"
+      ],
+      "attempts": 5,
+      "sent_bytes": 2176,
+      "reply_bytes": 2161,
+      "seconds": 0.101603,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "engineering1",
+      "header": "theorem engineering1 (n t : Nat) (h : 4*n + 36 ≤ t) : n ≤ (t-36)/4",
+      "type": "∀ (n t : Nat) (h : 4*n + 36 ≤ t), n ≤ (t-36)/4",
+      "proof": [
+        "omega"
+      ],
+      "attempts": 5,
+      "sent_bytes": 2156,
+      "reply_bytes": 1575,
+      "seconds": 0.102142,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "probability1",
+      "header": "theorem probability1 (x y : Nat) (h : x+y ≤ 144) : 39*x + 39*y ≤ 5616",
+      "type": "∀ (x y : Nat) (h : x+y ≤ 144), 39*x + 39*y ≤ 5616",
+      "proof": [
+        "omega"
+      ],
+      "attempts": 5,
+      "sent_bytes": 2159,
+      "reply_bytes": 1593,
+      "seconds": 0.085878,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "information1",
+      "header": "theorem information1 (k : Nat) (h : k ≤ 4) : 2^k ≤ (2:Nat)^4",
+      "type": "∀ (k : Nat) (h : k ≤ 4), 2^k ≤ (2:Nat)^4",
+      "proof": null,
+      "attempts": 6,
+      "sent_bytes": 2565,
+      "reply_bytes": 3488,
+      "seconds": 0.098192
+    },
+    {
+      "name": "optimization1",
+      "header": "theorem optimization1 (x : Int) : 0 ≤ (x - 4)*(x - 4)",
+      "type": "∀ (x : Int), 0 ≤ (x - 4)*(x - 4)",
+      "proof": null,
+      "attempts": 6,
+      "sent_bytes": 2553,
+      "reply_bytes": 2716,
+      "seconds": 0.093699
+    },
+    {
+      "name": "algorithms1",
+      "header": "theorem algorithms1 (xs ys : List Nat) (h : xs.length = 36) : (xs ++ ys).length = 36 + ys.length",
+      "type": "∀ (xs ys : List Nat) (h : xs.length = 36), (xs ++ ys).length = 36 + ys.length",
+      "proof": [
+        "grind"
+      ],
+      "attempts": 6,
+      "sent_bytes": 2591,
+      "reply_bytes": 2174,
+      "seconds": 0.165129,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "distributed1",
+      "header": "theorem distributed1 (n f q : Nat) (hf : f ≤ 4) (hn : n=3*f+1) (hq : q=2*f+1) : n + f < 2*q",
+      "type": "∀ (n f q : Nat) (hf : f ≤ 4) (hn : n=3*f+1) (hq : q=2*f+1), n + f < 2*q",
+      "proof": [
+        "omega"
+      ],
+      "attempts": 5,
+      "sent_bytes": 2176,
+      "reply_bytes": 2161,
+      "seconds": 0.144179,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "engineering2",
+      "header": "theorem engineering2 (n t : Nat) (h : 13*n + 39 ≤ t) : n ≤ (t-39)/13",
+      "type": "∀ (n t : Nat) (h : 13*n + 39 ≤ t), n ≤ (t-39)/13",
+      "proof": [
+        "omega"
+      ],
+      "attempts": 5,
+      "sent_bytes": 2202,
+      "reply_bytes": 1581,
+      "seconds": 0.208366,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "probability2",
+      "header": "theorem probability2 (x y : Nat) (h : x+y ≤ 507) : 16*x + 16*y ≤ 8112",
+      "type": "∀ (x y : Nat) (h : x+y ≤ 507), 16*x + 16*y ≤ 8112",
+      "proof": [
+        "omega"
+      ],
+      "attempts": 5,
+      "sent_bytes": 2159,
+      "reply_bytes": 1593,
+      "seconds": 0.19695,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "information2",
+      "header": "theorem information2 (k : Nat) (h : k ≤ 13) : 2^k ≤ (2:Nat)^13",
+      "type": "∀ (k : Nat) (h : k ≤ 13), 2^k ≤ (2:Nat)^13",
+      "proof": null,
+      "attempts": 6,
+      "sent_bytes": 2567,
+      "reply_bytes": 3513,
+      "seconds": 0.286617
+    },
+    {
+      "name": "optimization2",
+      "header": "theorem optimization2 (x : Int) : 0 ≤ (x - 13)*(x - 13)",
+      "type": "∀ (x : Int), 0 ≤ (x - 13)*(x - 13)",
+      "proof": null,
+      "attempts": 6,
+      "sent_bytes": 2555,
+      "reply_bytes": 2733,
+      "seconds": 0.237894
+    },
+    {
+      "name": "algorithms2",
+      "header": "theorem algorithms2 (xs ys : List Nat) (h : xs.length = 39) : (xs ++ ys).length = 39 + ys.length",
+      "type": "∀ (xs ys : List Nat) (h : xs.length = 39), (xs ++ ys).length = 39 + ys.length",
+      "proof": [
+        "grind"
+      ],
+      "attempts": 6,
+      "sent_bytes": 2591,
+      "reply_bytes": 2174,
+      "seconds": 0.114083,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "distributed2",
+      "header": "theorem distributed2 (n f q : Nat) (hf : f ≤ 13) (hn : n=3*f+1) (hq : q=2*f+1) : n + f < 2*q",
+      "type": "∀ (n f q : Nat) (hf : f ≤ 13) (hn : n=3*f+1) (hq : q=2*f+1), n + f < 2*q",
+      "proof": [
+        "omega"
+      ],
+      "attempts": 5,
+      "sent_bytes": 2181,
+      "reply_bytes": 2164,
+      "seconds": 0.094165,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "sha256": "e76bccf52ab83e875942efd65f5c71dcb3750f70063e1c2e6294a3431e2db1ed",
+  "verified": 12,
+  "setup_s": 13.032187554999837,
+  "search_s": 2.626114086000598,
+  "check_s": 5.434781303003547,
+  "end_to_end_s": 21.168078070000774,
+  "median_s": 0.11476449999999999,
+  "cpu_s": 14.854349000000001,
+  "max_process_rss_kib": 658652,
+  "proof_bytes": 60,
+  "reply_bytes": 41159,
+  "llm_calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "model_cost_usd": 0,
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "python": "3.12.16",
+  "seed": 1319400693
+}

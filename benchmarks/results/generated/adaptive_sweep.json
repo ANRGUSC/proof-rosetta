@@ -1,0 +1,305 @@
+{
+  "arm": "adaptive_sweep",
+  "rows": [
+    {
+      "name": "engineering0",
+      "header": "theorem engineering0 (n t : Nat) (h : 8*n + 19 ≤ t) : n ≤ (t-19)/8",
+      "type": "∀ (n t : Nat) (h : 8*n + 19 ≤ t), n ≤ (t-19)/8",
+      "proof": [
+        "omega"
+      ],
+      "attempts": 1,
+      "sent_bytes": 9863,
+      "reply_bytes": 50,
+      "seconds": 0.034737,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "probability0",
+      "header": "theorem probability0 (x y : Nat) (h : x+y ≤ 152) : 5*x + 5*y ≤ 760",
+      "type": "∀ (x y : Nat) (h : x+y ≤ 152), 5*x + 5*y ≤ 760",
+      "proof": [
+        "omega"
+      ],
+      "attempts": 1,
+      "sent_bytes": 0,
+      "reply_bytes": 50,
+      "seconds": 0.034737,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "information0",
+      "header": "theorem information0 (k : Nat) (h : k ≤ 8) : 2^k ≤ (2:Nat)^8",
+      "type": "∀ (k : Nat) (h : k ≤ 8), 2^k ≤ (2:Nat)^8",
+      "proof": [
+        "apply Nat.pow_le_pow_right <;> omega"
+      ],
+      "attempts": 1,
+      "sent_bytes": 0,
+      "reply_bytes": 81,
+      "seconds": 0.034737,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "optimization0",
+      "header": "theorem optimization0 (x : Int) : 0 ≤ (x - 8)*(x - 8)",
+      "type": "∀ (x : Int), 0 ≤ (x - 8)*(x - 8)",
+      "proof": [
+        "apply (fun y : Int => show 0 ≤ y*y from by simpa only [Int.pow_succ, Int.pow_one, Int.pow_zero, Int.one_mul] using Int.sq_nonneg y)"
+      ],
+      "attempts": 1,
+      "sent_bytes": 0,
+      "reply_bytes": 178,
+      "seconds": 0.034737,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "algorithms0",
+      "header": "theorem algorithms0 (xs ys : List Nat) (h : xs.length = 19) : (xs ++ ys).length = 19 + ys.length",
+      "type": "∀ (xs ys : List Nat) (h : xs.length = 19), (xs ++ ys).length = 19 + ys.length",
+      "proof": [
+        "simp_all"
+      ],
+      "attempts": 1,
+      "sent_bytes": 0,
+      "reply_bytes": 53,
+      "seconds": 0.034737,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "distributed0",
+      "header": "theorem distributed0 (n f q : Nat) (hf : f ≤ 8) (hn : n=3*f+1) (hq : q=2*f+1) : n + f < 2*q",
+      "type": "∀ (n f q : Nat) (hf : f ≤ 8) (hn : n=3*f+1) (hq : q=2*f+1), n + f < 2*q",
+      "proof": [
+        "omega"
+      ],
+      "attempts": 2,
+      "sent_bytes": 0,
+      "reply_bytes": 50,
+      "seconds": 0.034737,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "engineering1",
+      "header": "theorem engineering1 (n t : Nat) (h : 4*n + 36 ≤ t) : n ≤ (t-36)/4",
+      "type": "∀ (n t : Nat) (h : 4*n + 36 ≤ t), n ≤ (t-36)/4",
+      "proof": [
+        "omega"
+      ],
+      "attempts": 1,
+      "sent_bytes": 0,
+      "reply_bytes": 50,
+      "seconds": 0.034737,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "probability1",
+      "header": "theorem probability1 (x y : Nat) (h : x+y ≤ 144) : 39*x + 39*y ≤ 5616",
+      "type": "∀ (x y : Nat) (h : x+y ≤ 144), 39*x + 39*y ≤ 5616",
+      "proof": [
+        "omega"
+      ],
+      "attempts": 1,
+      "sent_bytes": 0,
+      "reply_bytes": 50,
+      "seconds": 0.034737,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "information1",
+      "header": "theorem information1 (k : Nat) (h : k ≤ 4) : 2^k ≤ (2:Nat)^4",
+      "type": "∀ (k : Nat) (h : k ≤ 4), 2^k ≤ (2:Nat)^4",
+      "proof": [
+        "apply Nat.pow_le_pow_right <;> omega"
+      ],
+      "attempts": 1,
+      "sent_bytes": 0,
+      "reply_bytes": 81,
+      "seconds": 0.034737,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "optimization1",
+      "header": "theorem optimization1 (x : Int) : 0 ≤ (x - 4)*(x - 4)",
+      "type": "∀ (x : Int), 0 ≤ (x - 4)*(x - 4)",
+      "proof": [
+        "apply (fun y : Int => show 0 ≤ y*y from by simpa only [Int.pow_succ, Int.pow_one, Int.pow_zero, Int.one_mul] using Int.sq_nonneg y)"
+      ],
+      "attempts": 1,
+      "sent_bytes": 0,
+      "reply_bytes": 178,
+      "seconds": 0.034737,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "algorithms1",
+      "header": "theorem algorithms1 (xs ys : List Nat) (h : xs.length = 36) : (xs ++ ys).length = 36 + ys.length",
+      "type": "∀ (xs ys : List Nat) (h : xs.length = 36), (xs ++ ys).length = 36 + ys.length",
+      "proof": [
+        "simp_all"
+      ],
+      "attempts": 1,
+      "sent_bytes": 0,
+      "reply_bytes": 53,
+      "seconds": 0.034737,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "distributed1",
+      "header": "theorem distributed1 (n f q : Nat) (hf : f ≤ 4) (hn : n=3*f+1) (hq : q=2*f+1) : n + f < 2*q",
+      "type": "∀ (n f q : Nat) (hf : f ≤ 4) (hn : n=3*f+1) (hq : q=2*f+1), n + f < 2*q",
+      "proof": [
+        "omega"
+      ],
+      "attempts": 2,
+      "sent_bytes": 0,
+      "reply_bytes": 50,
+      "seconds": 0.034737,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "engineering2",
+      "header": "theorem engineering2 (n t : Nat) (h : 13*n + 39 ≤ t) : n ≤ (t-39)/13",
+      "type": "∀ (n t : Nat) (h : 13*n + 39 ≤ t), n ≤ (t-39)/13",
+      "proof": [
+        "omega"
+      ],
+      "attempts": 1,
+      "sent_bytes": 0,
+      "reply_bytes": 50,
+      "seconds": 0.034737,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "probability2",
+      "header": "theorem probability2 (x y : Nat) (h : x+y ≤ 507) : 16*x + 16*y ≤ 8112",
+      "type": "∀ (x y : Nat) (h : x+y ≤ 507), 16*x + 16*y ≤ 8112",
+      "proof": [
+        "omega"
+      ],
+      "attempts": 1,
+      "sent_bytes": 0,
+      "reply_bytes": 50,
+      "seconds": 0.034737,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "information2",
+      "header": "theorem information2 (k : Nat) (h : k ≤ 13) : 2^k ≤ (2:Nat)^13",
+      "type": "∀ (k : Nat) (h : k ≤ 13), 2^k ≤ (2:Nat)^13",
+      "proof": [
+        "apply Nat.pow_le_pow_right <;> omega"
+      ],
+      "attempts": 1,
+      "sent_bytes": 0,
+      "reply_bytes": 81,
+      "seconds": 0.034737,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "optimization2",
+      "header": "theorem optimization2 (x : Int) : 0 ≤ (x - 13)*(x - 13)",
+      "type": "∀ (x : Int), 0 ≤ (x - 13)*(x - 13)",
+      "proof": [
+        "apply (fun y : Int => show 0 ≤ y*y from by simpa only [Int.pow_succ, Int.pow_one, Int.pow_zero, Int.one_mul] using Int.sq_nonneg y)"
+      ],
+      "attempts": 1,
+      "sent_bytes": 0,
+      "reply_bytes": 178,
+      "seconds": 0.034737,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "algorithms2",
+      "header": "theorem algorithms2 (xs ys : List Nat) (h : xs.length = 39) : (xs ++ ys).length = 39 + ys.length",
+      "type": "∀ (xs ys : List Nat) (h : xs.length = 39), (xs ++ ys).length = 39 + ys.length",
+      "proof": [
+        "simp_all"
+      ],
+      "attempts": 1,
+      "sent_bytes": 0,
+      "reply_bytes": 53,
+      "seconds": 0.034737,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "distributed2",
+      "header": "theorem distributed2 (n f q : Nat) (hf : f ≤ 13) (hn : n=3*f+1) (hq : q=2*f+1) : n + f < 2*q",
+      "type": "∀ (n f q : Nat) (hf : f ≤ 13) (hn : n=3*f+1) (hq : q=2*f+1), n + f < 2*q",
+      "proof": [
+        "omega"
+      ],
+      "attempts": 2,
+      "sent_bytes": 0,
+      "reply_bytes": 50,
+      "seconds": 0.034737,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "sha256": "f9d25ece170fbdcc298a703028598fbcc488e40849a4843dfa6cb094273a66f4",
+  "verified": 18,
+  "setup_s": 1.7532825189991854,
+  "search_s": 0.6255488340029842,
+  "check_s": 1.8326050350005971,
+  "end_to_end_s": 4.390474183001061,
+  "median_s": 0.034737,
+  "cpu_s": 4.22733,
+  "max_process_rss_kib": 745844,
+  "proof_bytes": 576,
+  "reply_bytes": 1386,
+  "llm_calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "model_cost_usd": 0,
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "python": "3.12.16",
+  "seed": 1319400693
+}

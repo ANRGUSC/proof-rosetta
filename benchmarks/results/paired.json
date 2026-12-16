@@ -1,0 +1,1444 @@
+{
+  "seed": 4206987978,
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "python": "3.12.16",
+  "shared_setup_s": 6.280587599001592,
+  "summary": {
+    "sequential": {
+      "search_s": 2.3033528570013004,
+      "verify_s": 1.0051777820008283,
+      "warm_total_s": 3.4553427970022312,
+      "reply_bytes": 24180,
+      "sent_bytes": 25624,
+      "verified": 9,
+      "proof_bytes": 43
+    },
+    "basic": {
+      "search_s": 0.6098271640003077,
+      "verify_s": 1.217158465002285,
+      "warm_total_s": 2.001562682002259,
+      "reply_bytes": 1457,
+      "sent_bytes": 5752,
+      "verified": 9,
+      "proof_bytes": 43
+    },
+    "adaptive": {
+      "search_s": 0.3424065960025473,
+      "verify_s": 1.2853743019986723,
+      "warm_total_s": 2.0543356320013118,
+      "reply_bytes": 822,
+      "sent_bytes": 6552,
+      "verified": 12,
+      "proof_bytes": 258
+    }
+  },
+  "cpu_s": 25.233700999999996,
+  "max_process_rss_kib": 743916,
+  "llm_calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "model_cost_usd": 0,
+  "results": [
+    {
+      "arm": "sequential",
+      "verified": 9,
+      "rows": [
+        {
+          "name": "sampling",
+          "header": "theorem sampling (t n : Nat) (h : n*19 ≤ t) : n ≤ t / 19",
+          "type": "∀ (t n : Nat) (h : n*19 ≤ t), n ≤ t / 19",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 5,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "buffer",
+          "header": "theorem buffer (x y : Nat) (h : x + 21 ≤ y) : x ≤ y - 21",
+          "type": "∀ (x y : Nat) (h : x + 21 ≤ y), x ≤ y - 21",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 5,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "prob_mass",
+          "header": "theorem prob_mass (a b c : Nat) (h : a + b + c = 340) : a ≤ 340 ∧ b ≤ 340",
+          "type": "∀ (a b c : Nat) (h : a + b + c = 340), a ≤ 340 ∧ b ≤ 340",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 5,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "prob_cond",
+          "header": "theorem prob_cond (x y : Nat) (h : x ≤ y) (k : y ≤ 21) : x * 20 ≤ 420",
+          "type": "∀ (x y : Nat) (h : x ≤ y) (k : y ≤ 21), x * 20 ≤ 420",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 5,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "codebooks",
+          "header": "theorem codebooks (n m : Nat) (h : m + 19 ≤ n) : 20^m ≤ (20:Nat)^n",
+          "type": "∀ (n m : Nat) (h : m + 19 ≤ n), 20^m ≤ (20:Nat)^n",
+          "proof": null,
+          "attempts": 6
+        },
+        {
+          "name": "kraft",
+          "header": "theorem kraft (x y : Nat) (h : 2*x + y ≤ 2^19) : x ≤ 2^18",
+          "type": "∀ (x y : Nat) (h : 2*x + y ≤ 2^19), x ≤ 2^18",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 5,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "even_cost",
+          "header": "theorem even_cost (x : Int) : 0 ≤ (19*x - 21)^34",
+          "type": "∀ (x : Int), 0 ≤ (19*x - 21)^34",
+          "proof": null,
+          "attempts": 6
+        },
+        {
+          "name": "quad_cost",
+          "header": "theorem quad_cost (x y : Int) : 0 ≤ (x+y+17)*(x+y+17)",
+          "type": "∀ (x y : Int), 0 ≤ (x+y+17)*(x+y+17)",
+          "proof": null,
+          "attempts": 6
+        },
+        {
+          "name": "queue",
+          "header": "theorem queue (xs ys : List Nat) : ((19 :: xs) ++ ys).length = xs.length + ys.length + 1",
+          "type": "∀ (xs ys : List Nat), ((19 :: xs) ++ ys).length = xs.length + ys.length + 1",
+          "proof": [
+            "simp"
+          ],
+          "attempts": 3,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "reverse_map",
+          "header": "theorem reverse_map (xs : List Nat) : (xs.map (· + 19)).reverse = xs.reverse.map (· + 19)",
+          "type": "∀ (xs : List Nat), (xs.map (· + 19)).reverse = xs.reverse.map (· + 19)",
+          "proof": [
+            "simp"
+          ],
+          "attempts": 3,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "replicas",
+          "header": "theorem replicas (n f : Nat) (h : 2*f+21 ≤ n) : f < n - f",
+          "type": "∀ (n f : Nat) (h : 2*f+21 ≤ n), f < n - f",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 5,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "delivery",
+          "header": "theorem delivery (s r t : Nat) (h : r ≤ s + 20) (h' : t ≤ r + 19) : t ≤ s + 39",
+          "type": "∀ (s r t : Nat) (h : r ≤ s + 20) (h' : t ≤ r + 19), t ≤ s + 39",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 5,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "proof_bytes": 43,
+      "search_s": 2.1719482180014893,
+      "reply_bytes": 24143,
+      "sent_bytes": 25513,
+      "sha256": "28c3852cc43ecfc07e42aa03c67b447d09dcda71fde6319a48af7dfb9644d556",
+      "verify_s": 1.283394579000742,
+      "warm_total_s": 3.4553427970022312
+    },
+    {
+      "arm": "basic",
+      "verified": 9,
+      "rows": [
+        {
+          "name": "sampling",
+          "header": "theorem sampling (t n : Nat) (h : n*19 ≤ t) : n ≤ t / 19",
+          "type": "∀ (t n : Nat) (h : n*19 ≤ t), n ≤ t / 19",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "buffer",
+          "header": "theorem buffer (x y : Nat) (h : x + 21 ≤ y) : x ≤ y - 21",
+          "type": "∀ (x y : Nat) (h : x + 21 ≤ y), x ≤ y - 21",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "prob_mass",
+          "header": "theorem prob_mass (a b c : Nat) (h : a + b + c = 340) : a ≤ 340 ∧ b ≤ 340",
+          "type": "∀ (a b c : Nat) (h : a + b + c = 340), a ≤ 340 ∧ b ≤ 340",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "prob_cond",
+          "header": "theorem prob_cond (x y : Nat) (h : x ≤ y) (k : y ≤ 21) : x * 20 ≤ 420",
+          "type": "∀ (x y : Nat) (h : x ≤ y) (k : y ≤ 21), x * 20 ≤ 420",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "codebooks",
+          "header": "theorem codebooks (n m : Nat) (h : m + 19 ≤ n) : 20^m ≤ (20:Nat)^n",
+          "type": "∀ (n m : Nat) (h : m + 19 ≤ n), 20^m ≤ (20:Nat)^n",
+          "proof": null,
+          "attempts": 8
+        },
+        {
+          "name": "kraft",
+          "header": "theorem kraft (x y : Nat) (h : 2*x + y ≤ 2^19) : x ≤ 2^18",
+          "type": "∀ (x y : Nat) (h : 2*x + y ≤ 2^19), x ≤ 2^18",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "even_cost",
+          "header": "theorem even_cost (x : Int) : 0 ≤ (19*x - 21)^34",
+          "type": "∀ (x : Int), 0 ≤ (19*x - 21)^34",
+          "proof": null,
+          "attempts": 8
+        },
+        {
+          "name": "quad_cost",
+          "header": "theorem quad_cost (x y : Int) : 0 ≤ (x+y+17)*(x+y+17)",
+          "type": "∀ (x y : Int), 0 ≤ (x+y+17)*(x+y+17)",
+          "proof": null,
+          "attempts": 8
+        },
+        {
+          "name": "queue",
+          "header": "theorem queue (xs ys : List Nat) : ((19 :: xs) ++ ys).length = xs.length + ys.length + 1",
+          "type": "∀ (xs ys : List Nat), ((19 :: xs) ++ ys).length = xs.length + ys.length + 1",
+          "proof": [
+            "simp"
+          ],
+          "attempts": 2,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "reverse_map",
+          "header": "theorem reverse_map (xs : List Nat) : (xs.map (· + 19)).reverse = xs.reverse.map (· + 19)",
+          "type": "∀ (xs : List Nat), (xs.map (· + 19)).reverse = xs.reverse.map (· + 19)",
+          "proof": [
+            "simp"
+          ],
+          "attempts": 2,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "replicas",
+          "header": "theorem replicas (n f : Nat) (h : 2*f+21 ≤ n) : f < n - f",
+          "type": "∀ (n f : Nat) (h : 2*f+21 ≤ n), f < n - f",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "delivery",
+          "header": "theorem delivery (s r t : Nat) (h : r ≤ s + 20) (h' : t ≤ r + 19) : t ≤ s + 39",
+          "type": "∀ (s r t : Nat) (h : r ≤ s + 20) (h' : t ≤ r + 19), t ≤ s + 39",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "proof_bytes": 43,
+      "search_s": 0.6098271640003077,
+      "reply_bytes": 1457,
+      "sent_bytes": 5752,
+      "sha256": "28c3852cc43ecfc07e42aa03c67b447d09dcda71fde6319a48af7dfb9644d556",
+      "verify_s": 1.7935605669990764,
+      "warm_total_s": 2.403387730999384
+    },
+    {
+      "arm": "adaptive",
+      "verified": 12,
+      "rows": [
+        {
+          "name": "sampling",
+          "header": "theorem sampling (t n : Nat) (h : n*19 ≤ t) : n ≤ t / 19",
+          "type": "∀ (t n : Nat) (h : n*19 ≤ t), n ≤ t / 19",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "buffer",
+          "header": "theorem buffer (x y : Nat) (h : x + 21 ≤ y) : x ≤ y - 21",
+          "type": "∀ (x y : Nat) (h : x + 21 ≤ y), x ≤ y - 21",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "prob_mass",
+          "header": "theorem prob_mass (a b c : Nat) (h : a + b + c = 340) : a ≤ 340 ∧ b ≤ 340",
+          "type": "∀ (a b c : Nat) (h : a + b + c = 340), a ≤ 340 ∧ b ≤ 340",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "prob_cond",
+          "header": "theorem prob_cond (x y : Nat) (h : x ≤ y) (k : y ≤ 21) : x * 20 ≤ 420",
+          "type": "∀ (x y : Nat) (h : x ≤ y) (k : y ≤ 21), x * 20 ≤ 420",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "codebooks",
+          "header": "theorem codebooks (n m : Nat) (h : m + 19 ≤ n) : 20^m ≤ (20:Nat)^n",
+          "type": "∀ (n m : Nat) (h : m + 19 ≤ n), 20^m ≤ (20:Nat)^n",
+          "proof": [
+            "apply Nat.pow_le_pow_right <;> omega"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "kraft",
+          "header": "theorem kraft (x y : Nat) (h : 2*x + y ≤ 2^19) : x ≤ 2^18",
+          "type": "∀ (x y : Nat) (h : 2*x + y ≤ 2^19), x ≤ 2^18",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 3,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "even_cost",
+          "header": "theorem even_cost (x : Int) : 0 ≤ (19*x - 21)^34",
+          "type": "∀ (x : Int), 0 ≤ (19*x - 21)^34",
+          "proof": [
+            "apply Int.pow_nonneg_of_even <;> omega"
+          ],
+          "attempts": 2,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "quad_cost",
+          "header": "theorem quad_cost (x y : Int) : 0 ≤ (x+y+17)*(x+y+17)",
+          "type": "∀ (x y : Int), 0 ≤ (x+y+17)*(x+y+17)",
+          "proof": [
+            "apply (fun y : Int => show 0 ≤ y*y from by simpa only [Int.pow_succ, Int.pow_one, Int.pow_zero, Int.one_mul] using Int.sq_nonneg y)"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "queue",
+          "header": "theorem queue (xs ys : List Nat) : ((19 :: xs) ++ ys).length = xs.length + ys.length + 1",
+          "type": "∀ (xs ys : List Nat), ((19 :: xs) ++ ys).length = xs.length + ys.length + 1",
+          "proof": [
+            "simp_all"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "reverse_map",
+          "header": "theorem reverse_map (xs : List Nat) : (xs.map (· + 19)).reverse = xs.reverse.map (· + 19)",
+          "type": "∀ (xs : List Nat), (xs.map (· + 19)).reverse = xs.reverse.map (· + 19)",
+          "proof": [
+            "simp_all"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "replicas",
+          "header": "theorem replicas (n f : Nat) (h : 2*f+21 ≤ n) : f < n - f",
+          "type": "∀ (n f : Nat) (h : 2*f+21 ≤ n), f < n - f",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 2,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "delivery",
+          "header": "theorem delivery (s r t : Nat) (h : r ≤ s + 20) (h' : t ≤ r + 19) : t ≤ s + 39",
+          "type": "∀ (s r t : Nat) (h : r ≤ s + 20) (h' : t ≤ r + 19), t ≤ s + 39",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "proof_bytes": 258,
+      "search_s": 0.3424065960025473,
+      "reply_bytes": 822,
+      "sent_bytes": 6552,
+      "sha256": "49c0707322af533cc4484548283431a4c19c996944dc3b508ad86cf908d12398",
+      "verify_s": 1.7119290359987644,
+      "warm_total_s": 2.0543356320013118
+    },
+    {
+      "arm": "basic",
+      "verified": 9,
+      "rows": [
+        {
+          "name": "sampling",
+          "header": "theorem sampling (t n : Nat) (h : n*19 ≤ t) : n ≤ t / 19",
+          "type": "∀ (t n : Nat) (h : n*19 ≤ t), n ≤ t / 19",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "buffer",
+          "header": "theorem buffer (x y : Nat) (h : x + 21 ≤ y) : x ≤ y - 21",
+          "type": "∀ (x y : Nat) (h : x + 21 ≤ y), x ≤ y - 21",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "prob_mass",
+          "header": "theorem prob_mass (a b c : Nat) (h : a + b + c = 340) : a ≤ 340 ∧ b ≤ 340",
+          "type": "∀ (a b c : Nat) (h : a + b + c = 340), a ≤ 340 ∧ b ≤ 340",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "prob_cond",
+          "header": "theorem prob_cond (x y : Nat) (h : x ≤ y) (k : y ≤ 21) : x * 20 ≤ 420",
+          "type": "∀ (x y : Nat) (h : x ≤ y) (k : y ≤ 21), x * 20 ≤ 420",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "codebooks",
+          "header": "theorem codebooks (n m : Nat) (h : m + 19 ≤ n) : 20^m ≤ (20:Nat)^n",
+          "type": "∀ (n m : Nat) (h : m + 19 ≤ n), 20^m ≤ (20:Nat)^n",
+          "proof": null,
+          "attempts": 8
+        },
+        {
+          "name": "kraft",
+          "header": "theorem kraft (x y : Nat) (h : 2*x + y ≤ 2^19) : x ≤ 2^18",
+          "type": "∀ (x y : Nat) (h : 2*x + y ≤ 2^19), x ≤ 2^18",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "even_cost",
+          "header": "theorem even_cost (x : Int) : 0 ≤ (19*x - 21)^34",
+          "type": "∀ (x : Int), 0 ≤ (19*x - 21)^34",
+          "proof": null,
+          "attempts": 8
+        },
+        {
+          "name": "quad_cost",
+          "header": "theorem quad_cost (x y : Int) : 0 ≤ (x+y+17)*(x+y+17)",
+          "type": "∀ (x y : Int), 0 ≤ (x+y+17)*(x+y+17)",
+          "proof": null,
+          "attempts": 8
+        },
+        {
+          "name": "queue",
+          "header": "theorem queue (xs ys : List Nat) : ((19 :: xs) ++ ys).length = xs.length + ys.length + 1",
+          "type": "∀ (xs ys : List Nat), ((19 :: xs) ++ ys).length = xs.length + ys.length + 1",
+          "proof": [
+            "simp"
+          ],
+          "attempts": 2,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "reverse_map",
+          "header": "theorem reverse_map (xs : List Nat) : (xs.map (· + 19)).reverse = xs.reverse.map (· + 19)",
+          "type": "∀ (xs : List Nat), (xs.map (· + 19)).reverse = xs.reverse.map (· + 19)",
+          "proof": [
+            "simp"
+          ],
+          "attempts": 2,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "replicas",
+          "header": "theorem replicas (n f : Nat) (h : 2*f+21 ≤ n) : f < n - f",
+          "type": "∀ (n f : Nat) (h : 2*f+21 ≤ n), f < n - f",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "delivery",
+          "header": "theorem delivery (s r t : Nat) (h : r ≤ s + 20) (h' : t ≤ r + 19) : t ≤ s + 39",
+          "type": "∀ (s r t : Nat) (h : r ≤ s + 20) (h' : t ≤ r + 19), t ≤ s + 39",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "proof_bytes": 43,
+      "search_s": 0.34251100799883716,
+      "reply_bytes": 1457,
+      "sent_bytes": 5752,
+      "sha256": "28c3852cc43ecfc07e42aa03c67b447d09dcda71fde6319a48af7dfb9644d556",
+      "verify_s": 1.217158465002285,
+      "warm_total_s": 1.5596694730011222
+    },
+    {
+      "arm": "adaptive",
+      "verified": 12,
+      "rows": [
+        {
+          "name": "sampling",
+          "header": "theorem sampling (t n : Nat) (h : n*19 ≤ t) : n ≤ t / 19",
+          "type": "∀ (t n : Nat) (h : n*19 ≤ t), n ≤ t / 19",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "buffer",
+          "header": "theorem buffer (x y : Nat) (h : x + 21 ≤ y) : x ≤ y - 21",
+          "type": "∀ (x y : Nat) (h : x + 21 ≤ y), x ≤ y - 21",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "prob_mass",
+          "header": "theorem prob_mass (a b c : Nat) (h : a + b + c = 340) : a ≤ 340 ∧ b ≤ 340",
+          "type": "∀ (a b c : Nat) (h : a + b + c = 340), a ≤ 340 ∧ b ≤ 340",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "prob_cond",
+          "header": "theorem prob_cond (x y : Nat) (h : x ≤ y) (k : y ≤ 21) : x * 20 ≤ 420",
+          "type": "∀ (x y : Nat) (h : x ≤ y) (k : y ≤ 21), x * 20 ≤ 420",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "codebooks",
+          "header": "theorem codebooks (n m : Nat) (h : m + 19 ≤ n) : 20^m ≤ (20:Nat)^n",
+          "type": "∀ (n m : Nat) (h : m + 19 ≤ n), 20^m ≤ (20:Nat)^n",
+          "proof": [
+            "apply Nat.pow_le_pow_right <;> omega"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "kraft",
+          "header": "theorem kraft (x y : Nat) (h : 2*x + y ≤ 2^19) : x ≤ 2^18",
+          "type": "∀ (x y : Nat) (h : 2*x + y ≤ 2^19), x ≤ 2^18",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 3,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "even_cost",
+          "header": "theorem even_cost (x : Int) : 0 ≤ (19*x - 21)^34",
+          "type": "∀ (x : Int), 0 ≤ (19*x - 21)^34",
+          "proof": [
+            "apply Int.pow_nonneg_of_even <;> omega"
+          ],
+          "attempts": 2,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "quad_cost",
+          "header": "theorem quad_cost (x y : Int) : 0 ≤ (x+y+17)*(x+y+17)",
+          "type": "∀ (x y : Int), 0 ≤ (x+y+17)*(x+y+17)",
+          "proof": [
+            "apply (fun y : Int => show 0 ≤ y*y from by simpa only [Int.pow_succ, Int.pow_one, Int.pow_zero, Int.one_mul] using Int.sq_nonneg y)"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "queue",
+          "header": "theorem queue (xs ys : List Nat) : ((19 :: xs) ++ ys).length = xs.length + ys.length + 1",
+          "type": "∀ (xs ys : List Nat), ((19 :: xs) ++ ys).length = xs.length + ys.length + 1",
+          "proof": [
+            "simp_all"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "reverse_map",
+          "header": "theorem reverse_map (xs : List Nat) : (xs.map (· + 19)).reverse = xs.reverse.map (· + 19)",
+          "type": "∀ (xs : List Nat), (xs.map (· + 19)).reverse = xs.reverse.map (· + 19)",
+          "proof": [
+            "simp_all"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "replicas",
+          "header": "theorem replicas (n f : Nat) (h : 2*f+21 ≤ n) : f < n - f",
+          "type": "∀ (n f : Nat) (h : 2*f+21 ≤ n), f < n - f",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 2,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "delivery",
+          "header": "theorem delivery (s r t : Nat) (h : r ≤ s + 20) (h' : t ≤ r + 19) : t ≤ s + 39",
+          "type": "∀ (s r t : Nat) (h : r ≤ s + 20) (h' : t ≤ r + 19), t ≤ s + 39",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "proof_bytes": 258,
+      "search_s": 0.23773932800031616,
+      "reply_bytes": 822,
+      "sent_bytes": 6552,
+      "sha256": "49c0707322af533cc4484548283431a4c19c996944dc3b508ad86cf908d12398",
+      "verify_s": 1.2853743019986723,
+      "warm_total_s": 1.5231136299989885
+    },
+    {
+      "arm": "sequential",
+      "verified": 9,
+      "rows": [
+        {
+          "name": "sampling",
+          "header": "theorem sampling (t n : Nat) (h : n*19 ≤ t) : n ≤ t / 19",
+          "type": "∀ (t n : Nat) (h : n*19 ≤ t), n ≤ t / 19",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 5,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "buffer",
+          "header": "theorem buffer (x y : Nat) (h : x + 21 ≤ y) : x ≤ y - 21",
+          "type": "∀ (x y : Nat) (h : x + 21 ≤ y), x ≤ y - 21",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 5,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "prob_mass",
+          "header": "theorem prob_mass (a b c : Nat) (h : a + b + c = 340) : a ≤ 340 ∧ b ≤ 340",
+          "type": "∀ (a b c : Nat) (h : a + b + c = 340), a ≤ 340 ∧ b ≤ 340",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 5,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "prob_cond",
+          "header": "theorem prob_cond (x y : Nat) (h : x ≤ y) (k : y ≤ 21) : x * 20 ≤ 420",
+          "type": "∀ (x y : Nat) (h : x ≤ y) (k : y ≤ 21), x * 20 ≤ 420",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 5,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "codebooks",
+          "header": "theorem codebooks (n m : Nat) (h : m + 19 ≤ n) : 20^m ≤ (20:Nat)^n",
+          "type": "∀ (n m : Nat) (h : m + 19 ≤ n), 20^m ≤ (20:Nat)^n",
+          "proof": null,
+          "attempts": 6
+        },
+        {
+          "name": "kraft",
+          "header": "theorem kraft (x y : Nat) (h : 2*x + y ≤ 2^19) : x ≤ 2^18",
+          "type": "∀ (x y : Nat) (h : 2*x + y ≤ 2^19), x ≤ 2^18",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 5,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "even_cost",
+          "header": "theorem even_cost (x : Int) : 0 ≤ (19*x - 21)^34",
+          "type": "∀ (x : Int), 0 ≤ (19*x - 21)^34",
+          "proof": null,
+          "attempts": 6
+        },
+        {
+          "name": "quad_cost",
+          "header": "theorem quad_cost (x y : Int) : 0 ≤ (x+y+17)*(x+y+17)",
+          "type": "∀ (x y : Int), 0 ≤ (x+y+17)*(x+y+17)",
+          "proof": null,
+          "attempts": 6
+        },
+        {
+          "name": "queue",
+          "header": "theorem queue (xs ys : List Nat) : ((19 :: xs) ++ ys).length = xs.length + ys.length + 1",
+          "type": "∀ (xs ys : List Nat), ((19 :: xs) ++ ys).length = xs.length + ys.length + 1",
+          "proof": [
+            "simp"
+          ],
+          "attempts": 3,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "reverse_map",
+          "header": "theorem reverse_map (xs : List Nat) : (xs.map (· + 19)).reverse = xs.reverse.map (· + 19)",
+          "type": "∀ (xs : List Nat), (xs.map (· + 19)).reverse = xs.reverse.map (· + 19)",
+          "proof": [
+            "simp"
+          ],
+          "attempts": 3,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "replicas",
+          "header": "theorem replicas (n f : Nat) (h : 2*f+21 ≤ n) : f < n - f",
+          "type": "∀ (n f : Nat) (h : 2*f+21 ≤ n), f < n - f",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 5,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "delivery",
+          "header": "theorem delivery (s r t : Nat) (h : r ≤ s + 20) (h' : t ≤ r + 19) : t ≤ s + 39",
+          "type": "∀ (s r t : Nat) (h : r ≤ s + 20) (h' : t ≤ r + 19), t ≤ s + 39",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 5,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "proof_bytes": 43,
+      "search_s": 2.9481669849992613,
+      "reply_bytes": 24180,
+      "sent_bytes": 25624,
+      "sha256": "28c3852cc43ecfc07e42aa03c67b447d09dcda71fde6319a48af7dfb9644d556",
+      "verify_s": 0.9720747909996135,
+      "warm_total_s": 3.920241775998875
+    },
+    {
+      "arm": "adaptive",
+      "verified": 12,
+      "rows": [
+        {
+          "name": "sampling",
+          "header": "theorem sampling (t n : Nat) (h : n*19 ≤ t) : n ≤ t / 19",
+          "type": "∀ (t n : Nat) (h : n*19 ≤ t), n ≤ t / 19",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "buffer",
+          "header": "theorem buffer (x y : Nat) (h : x + 21 ≤ y) : x ≤ y - 21",
+          "type": "∀ (x y : Nat) (h : x + 21 ≤ y), x ≤ y - 21",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "prob_mass",
+          "header": "theorem prob_mass (a b c : Nat) (h : a + b + c = 340) : a ≤ 340 ∧ b ≤ 340",
+          "type": "∀ (a b c : Nat) (h : a + b + c = 340), a ≤ 340 ∧ b ≤ 340",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "prob_cond",
+          "header": "theorem prob_cond (x y : Nat) (h : x ≤ y) (k : y ≤ 21) : x * 20 ≤ 420",
+          "type": "∀ (x y : Nat) (h : x ≤ y) (k : y ≤ 21), x * 20 ≤ 420",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "codebooks",
+          "header": "theorem codebooks (n m : Nat) (h : m + 19 ≤ n) : 20^m ≤ (20:Nat)^n",
+          "type": "∀ (n m : Nat) (h : m + 19 ≤ n), 20^m ≤ (20:Nat)^n",
+          "proof": [
+            "apply Nat.pow_le_pow_right <;> omega"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "kraft",
+          "header": "theorem kraft (x y : Nat) (h : 2*x + y ≤ 2^19) : x ≤ 2^18",
+          "type": "∀ (x y : Nat) (h : 2*x + y ≤ 2^19), x ≤ 2^18",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 3,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "even_cost",
+          "header": "theorem even_cost (x : Int) : 0 ≤ (19*x - 21)^34",
+          "type": "∀ (x : Int), 0 ≤ (19*x - 21)^34",
+          "proof": [
+            "apply Int.pow_nonneg_of_even <;> omega"
+          ],
+          "attempts": 2,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "quad_cost",
+          "header": "theorem quad_cost (x y : Int) : 0 ≤ (x+y+17)*(x+y+17)",
+          "type": "∀ (x y : Int), 0 ≤ (x+y+17)*(x+y+17)",
+          "proof": [
+            "apply (fun y : Int => show 0 ≤ y*y from by simpa only [Int.pow_succ, Int.pow_one, Int.pow_zero, Int.one_mul] using Int.sq_nonneg y)"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "queue",
+          "header": "theorem queue (xs ys : List Nat) : ((19 :: xs) ++ ys).length = xs.length + ys.length + 1",
+          "type": "∀ (xs ys : List Nat), ((19 :: xs) ++ ys).length = xs.length + ys.length + 1",
+          "proof": [
+            "simp_all"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "reverse_map",
+          "header": "theorem reverse_map (xs : List Nat) : (xs.map (· + 19)).reverse = xs.reverse.map (· + 19)",
+          "type": "∀ (xs : List Nat), (xs.map (· + 19)).reverse = xs.reverse.map (· + 19)",
+          "proof": [
+            "simp_all"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "replicas",
+          "header": "theorem replicas (n f : Nat) (h : 2*f+21 ≤ n) : f < n - f",
+          "type": "∀ (n f : Nat) (h : 2*f+21 ≤ n), f < n - f",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 2,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "delivery",
+          "header": "theorem delivery (s r t : Nat) (h : r ≤ s + 20) (h' : t ≤ r + 19) : t ≤ s + 39",
+          "type": "∀ (s r t : Nat) (h : r ≤ s + 20) (h' : t ≤ r + 19), t ≤ s + 39",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "proof_bytes": 258,
+      "search_s": 1.143678643002204,
+      "reply_bytes": 822,
+      "sent_bytes": 6555,
+      "sha256": "49c0707322af533cc4484548283431a4c19c996944dc3b508ad86cf908d12398",
+      "verify_s": 1.202054199999111,
+      "warm_total_s": 2.345732843001315
+    },
+    {
+      "arm": "sequential",
+      "verified": 9,
+      "rows": [
+        {
+          "name": "sampling",
+          "header": "theorem sampling (t n : Nat) (h : n*19 ≤ t) : n ≤ t / 19",
+          "type": "∀ (t n : Nat) (h : n*19 ≤ t), n ≤ t / 19",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 5,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "buffer",
+          "header": "theorem buffer (x y : Nat) (h : x + 21 ≤ y) : x ≤ y - 21",
+          "type": "∀ (x y : Nat) (h : x + 21 ≤ y), x ≤ y - 21",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 5,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "prob_mass",
+          "header": "theorem prob_mass (a b c : Nat) (h : a + b + c = 340) : a ≤ 340 ∧ b ≤ 340",
+          "type": "∀ (a b c : Nat) (h : a + b + c = 340), a ≤ 340 ∧ b ≤ 340",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 5,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "prob_cond",
+          "header": "theorem prob_cond (x y : Nat) (h : x ≤ y) (k : y ≤ 21) : x * 20 ≤ 420",
+          "type": "∀ (x y : Nat) (h : x ≤ y) (k : y ≤ 21), x * 20 ≤ 420",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 5,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "codebooks",
+          "header": "theorem codebooks (n m : Nat) (h : m + 19 ≤ n) : 20^m ≤ (20:Nat)^n",
+          "type": "∀ (n m : Nat) (h : m + 19 ≤ n), 20^m ≤ (20:Nat)^n",
+          "proof": null,
+          "attempts": 6
+        },
+        {
+          "name": "kraft",
+          "header": "theorem kraft (x y : Nat) (h : 2*x + y ≤ 2^19) : x ≤ 2^18",
+          "type": "∀ (x y : Nat) (h : 2*x + y ≤ 2^19), x ≤ 2^18",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 5,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "even_cost",
+          "header": "theorem even_cost (x : Int) : 0 ≤ (19*x - 21)^34",
+          "type": "∀ (x : Int), 0 ≤ (19*x - 21)^34",
+          "proof": null,
+          "attempts": 6
+        },
+        {
+          "name": "quad_cost",
+          "header": "theorem quad_cost (x y : Int) : 0 ≤ (x+y+17)*(x+y+17)",
+          "type": "∀ (x y : Int), 0 ≤ (x+y+17)*(x+y+17)",
+          "proof": null,
+          "attempts": 6
+        },
+        {
+          "name": "queue",
+          "header": "theorem queue (xs ys : List Nat) : ((19 :: xs) ++ ys).length = xs.length + ys.length + 1",
+          "type": "∀ (xs ys : List Nat), ((19 :: xs) ++ ys).length = xs.length + ys.length + 1",
+          "proof": [
+            "simp"
+          ],
+          "attempts": 3,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "reverse_map",
+          "header": "theorem reverse_map (xs : List Nat) : (xs.map (· + 19)).reverse = xs.reverse.map (· + 19)",
+          "type": "∀ (xs : List Nat), (xs.map (· + 19)).reverse = xs.reverse.map (· + 19)",
+          "proof": [
+            "simp"
+          ],
+          "attempts": 3,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "replicas",
+          "header": "theorem replicas (n f : Nat) (h : 2*f+21 ≤ n) : f < n - f",
+          "type": "∀ (n f : Nat) (h : 2*f+21 ≤ n), f < n - f",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 5,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "delivery",
+          "header": "theorem delivery (s r t : Nat) (h : r ≤ s + 20) (h' : t ≤ r + 19) : t ≤ s + 39",
+          "type": "∀ (s r t : Nat) (h : r ≤ s + 20) (h' : t ≤ r + 19), t ≤ s + 39",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 5,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "proof_bytes": 43,
+      "search_s": 2.3033528570013004,
+      "reply_bytes": 24209,
+      "sent_bytes": 25710,
+      "sha256": "28c3852cc43ecfc07e42aa03c67b447d09dcda71fde6319a48af7dfb9644d556",
+      "verify_s": 1.0051777820008283,
+      "warm_total_s": 3.3085306390021287
+    },
+    {
+      "arm": "basic",
+      "verified": 9,
+      "rows": [
+        {
+          "name": "sampling",
+          "header": "theorem sampling (t n : Nat) (h : n*19 ≤ t) : n ≤ t / 19",
+          "type": "∀ (t n : Nat) (h : n*19 ≤ t), n ≤ t / 19",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "buffer",
+          "header": "theorem buffer (x y : Nat) (h : x + 21 ≤ y) : x ≤ y - 21",
+          "type": "∀ (x y : Nat) (h : x + 21 ≤ y), x ≤ y - 21",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "prob_mass",
+          "header": "theorem prob_mass (a b c : Nat) (h : a + b + c = 340) : a ≤ 340 ∧ b ≤ 340",
+          "type": "∀ (a b c : Nat) (h : a + b + c = 340), a ≤ 340 ∧ b ≤ 340",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "prob_cond",
+          "header": "theorem prob_cond (x y : Nat) (h : x ≤ y) (k : y ≤ 21) : x * 20 ≤ 420",
+          "type": "∀ (x y : Nat) (h : x ≤ y) (k : y ≤ 21), x * 20 ≤ 420",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "codebooks",
+          "header": "theorem codebooks (n m : Nat) (h : m + 19 ≤ n) : 20^m ≤ (20:Nat)^n",
+          "type": "∀ (n m : Nat) (h : m + 19 ≤ n), 20^m ≤ (20:Nat)^n",
+          "proof": null,
+          "attempts": 8
+        },
+        {
+          "name": "kraft",
+          "header": "theorem kraft (x y : Nat) (h : 2*x + y ≤ 2^19) : x ≤ 2^18",
+          "type": "∀ (x y : Nat) (h : 2*x + y ≤ 2^19), x ≤ 2^18",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "even_cost",
+          "header": "theorem even_cost (x : Int) : 0 ≤ (19*x - 21)^34",
+          "type": "∀ (x : Int), 0 ≤ (19*x - 21)^34",
+          "proof": null,
+          "attempts": 8
+        },
+        {
+          "name": "quad_cost",
+          "header": "theorem quad_cost (x y : Int) : 0 ≤ (x+y+17)*(x+y+17)",
+          "type": "∀ (x y : Int), 0 ≤ (x+y+17)*(x+y+17)",
+          "proof": null,
+          "attempts": 8
+        },
+        {
+          "name": "queue",
+          "header": "theorem queue (xs ys : List Nat) : ((19 :: xs) ++ ys).length = xs.length + ys.length + 1",
+          "type": "∀ (xs ys : List Nat), ((19 :: xs) ++ ys).length = xs.length + ys.length + 1",
+          "proof": [
+            "simp"
+          ],
+          "attempts": 2,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "reverse_map",
+          "header": "theorem reverse_map (xs : List Nat) : (xs.map (· + 19)).reverse = xs.reverse.map (· + 19)",
+          "type": "∀ (xs : List Nat), (xs.map (· + 19)).reverse = xs.reverse.map (· + 19)",
+          "proof": [
+            "simp"
+          ],
+          "attempts": 2,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "replicas",
+          "header": "theorem replicas (n f : Nat) (h : 2*f+21 ≤ n) : f < n - f",
+          "type": "∀ (n f : Nat) (h : 2*f+21 ≤ n), f < n - f",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "delivery",
+          "header": "theorem delivery (s r t : Nat) (h : r ≤ s + 20) (h' : t ≤ r + 19) : t ≤ s + 39",
+          "type": "∀ (s r t : Nat) (h : r ≤ s + 20) (h' : t ≤ r + 19), t ≤ s + 39",
+          "proof": [
+            "omega"
+          ],
+          "attempts": 1,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "proof_bytes": 43,
+      "search_s": 0.9769803070012131,
+      "reply_bytes": 1457,
+      "sent_bytes": 5755,
+      "sha256": "28c3852cc43ecfc07e42aa03c67b447d09dcda71fde6319a48af7dfb9644d556",
+      "verify_s": 1.0245823750010459,
+      "warm_total_s": 2.001562682002259
+    }
+  ]
+}

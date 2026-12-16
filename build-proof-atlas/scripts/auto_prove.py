@@ -10,6 +10,7 @@ import re
 import sqlite3
 import subprocess
 import sys
+import threading
 
 import atlas
 from alignment import risks, parse_reading, verbalize
@@ -119,7 +120,36 @@ def independent(package, source, declarations):
     return {name: axiom_report(proc.stdout, name) for name, _ in declarations}
 
 
+class LocalIndex:
+    """Delay the expensive initial scan until an inexpensive wave actually stalls."""
+    def __init__(self, package, path):
+        self.package, self.path = package, path
+        self.lock = threading.Lock()
+        self.ready = False
+
+    def get(self):
+        with self.lock:
+            if not self.ready:
+                roots = [self.package]
+                mathlib = self.package/".lake/packages/mathlib/Mathlib"
+                if mathlib.is_dir():
+                    roots.append(mathlib)
+                try:
+                    db = Index(self.path)
+                    db.refresh(roots)
+                    db.db.close()
+                except sqlite3.OperationalError as error:
+                    if "no such module" not in str(error):
+                        raise
+                    print("SQLite FTS5 unavailable. Continuing without retrieval.", file=sys.stderr)
+                    self.path = None
+                self.ready = True
+            return self.path
+
+
 def execute(plan_data, workers=1, history=None, index=None, readings=None, quick=False):
+    if not 1 <= workers <= 8:
+        raise ValueError("Expected 1–8 workers")
     tasks = plan_data["tasks"]
     packages = {t["package"] for t in tasks.values()}
     if len(packages) != 1:
@@ -133,6 +163,7 @@ def execute(plan_data, workers=1, history=None, index=None, readings=None, quick
         alignment = "\n".join(f'example : {tasks[cid]["expected"]} = ({parse_reading(text)}) := rfl'
                               for cid, text in readings.items())
         independent(package, imports + "\n" + alignment, [])
+
     def worker(session, ids):
         batch = {}
         for offset in range(0, len(ids), 64):
@@ -162,14 +193,16 @@ def execute(plan_data, workers=1, history=None, index=None, readings=None, quick
             # Negations are leads only. They require the separate Gate 1-bound refutation audit.
             fast = sweep(session, headers + negations, imports, context,
                          starts=starts + ["unfold " + tasks[k]["expected"] for k in chunk],
-                         hints=hints + hints)
+                         hints=hints + ["¬ (" + h + ")" for h in hints], history=history,
+                         scope=[tasks[k]["lock"] for k in chunk])
             for i, cid in enumerate(chunk):
                 result = fast[i]
                 if fast[len(chunk)+i]["proof"]:
                     result = dict(draft=True, proof=None, negation=fast[len(chunk)+i]["proof"])
                 elif not result["proof"] and not quick:
                     result = search(session, headers[i], imports, context, history=history,
-                                    index=index, start=starts[i], hint=hints[i], scope=tasks[cid]["lock"])
+                                    index=index.get() if isinstance(index, LocalIndex) else index,
+                                    start=starts[i], hint=hints[i], scope=tasks[cid]["lock"])
                 if result["proof"]:
                     result["source"] = headers[i] + " := by\n  " + "\n  ".join(result["proof"]) + "\n"
                 batch[cid] = result
@@ -198,7 +231,7 @@ def execute(plan_data, workers=1, history=None, index=None, readings=None, quick
     axioms = independent(package, source, declarations) if solved else {}
     if snapshot(package, None) != before:
         raise RuntimeError("Package changed during proof search. Discarding all drafts.")
-    return dict(draft=True, results=results, assembly=source, axioms=axioms,
+    return dict(draft=True, results={k: results[k] for k in tasks}, assembly=source, axioms=axioms,
                 locks={k: v["lock"] for k, v in tasks.items()}, requires_audit=True)
 
 
@@ -220,23 +253,10 @@ def main():
         package = Path(next(iter(initial["tasks"].values()))["package"])
         cache = package/".lake"/"rosetta"
         cache.mkdir(exist_ok=True, parents=True)
-        database = args.index or cache/"index.db"
-        roots = [package]
-        mathlib = package/".lake/packages/mathlib/Mathlib"
-        if mathlib.is_dir():
-            roots.append(mathlib)
-        if not args.index and not args.quick:
-            try:
-                db = Index(database)
-                db.refresh(roots)
-                db.db.close()
-            except sqlite3.OperationalError as error:
-                if "no such module" not in str(error):
-                    raise
-                print("SQLite FTS5 unavailable. Continuing without retrieval.", file=sys.stderr)
-                database = None
-        result = execute(initial, args.workers, args.history or cache/"history.db",
-                         database if database and database.exists() else None,
+        if args.index and not args.index.is_file():
+            cli.error("Build the specified index first with premises.py")
+        database = args.index or LocalIndex(package, cache/"index.db")
+        result = execute(initial, args.workers, args.history or cache/"history.db", database,
                          json.loads(args.readings.read_bytes()) if args.readings else None, args.quick)
         if plan(root, args.claims) != initial:
             raise RuntimeError("Statement lock or plan changed during search")

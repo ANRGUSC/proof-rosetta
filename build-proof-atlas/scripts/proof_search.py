@@ -47,6 +47,8 @@ class History:
             scope TEXT, goal TEXT, norm TEXT, shape TEXT, path TEXT, status TEXT,
             detail TEXT, us INTEGER, stamp DEFAULT CURRENT_TIMESTAMP);
           CREATE INDEX IF NOT EXISTS by_shape ON tries(scope,shape);
+          CREATE TABLE IF NOT EXISTS waves (
+            scope TEXT, goals INTEGER, total_us INTEGER, stamp DEFAULT CURRENT_TIMESTAMP);
         """)
 
     def rank(self, scope, goal, options):
@@ -58,7 +60,7 @@ class History:
             if not route or route[0] not in scores:
                 continue
             if status == "closed":
-                scores[route[0]] += (12 if norm == normalize(goal) else 4) / (1 + cost/100000)
+                scores[route[0]] += (12 if norm == normalize(goal) else 4) / (1 + (cost or 0)/100000)
             elif len(route) == 1 and status in ("unavailable", "cycle", "failed"):
                 scores[route[0]] -= 1
         return sorted(options, key=lambda t: -scores[t])
@@ -155,7 +157,7 @@ def routes(goal):
     return ts
 
 
-def sweep(session, headers, imports="import Std", context="", *, starts=None, hints=None, ranked=True, enhanced=True):
+def sweep(session, headers, imports="import Std", context="", *, starts=None, hints=None, ranked=True, enhanced=True, history=None, scope=""):
     """Try inexpensive bundled Lean tactics across independent obligations in one edit.
 
     No helper imports. Strictly separate examples so a failed earlier example cannot
@@ -167,6 +169,10 @@ def sweep(session, headers, imports="import Std", context="", *, starts=None, hi
     hints = hints or headers
     if len(starts) != len(headers) or len(hints) != len(headers):
         raise ValueError("Missing sweep prefixes or hints")
+    memory = History(history) if history and not isinstance(history, History) else history
+    if memory:
+        scope = digest(json.dumps([str(session.root), (session.root/"lean-toolchain").read_text(),
+                                   imports, context, scope]))
     basic = {"rfl", "simp", "assumption", "omega", "grind", "decide", "simp_all",
              "constructor <;> assumption", "intros <;> assumption", "simp [Nat.mul_comm]"}
     text = f"{imports}\n{context}\n"
@@ -180,6 +186,8 @@ def sweep(session, headers, imports="import Std", context="", *, starts=None, hi
         ts = [t for t in tactics(hints[i], ranked=ranked) if t in basic]
         if enhanced:
             ts = list(dict.fromkeys(routes(hints[i]) + ts))
+        if memory:
+            ts = memory.rank(scope, hints[i], ts)
         choices.append(ts)
         begin.append(text.count("\n"))
         text += example + " := by\n"
@@ -187,7 +195,9 @@ def sweep(session, headers, imports="import Std", context="", *, starts=None, hi
             text += "  " + starts[i] + "\n"
         text += "  first\n" + "".join(f'  | ({t}; done; trace "ATLAS_PICK {i} {j}")\n'
                                         for j, t in enumerate(ts))
+    start_ns = time.monotonic_ns()
     report = session.check(text)
+    total_us = (time.monotonic_ns() - start_ns)//1000
     results = [dict(draft=True, proof=None, attempts=len(ts)) for ts in choices]
     failed = set()
     for d in report["diagnostics"]:
@@ -203,4 +213,17 @@ def sweep(session, headers, imports="import Std", context="", *, starts=None, hi
             results[idx].update(attempts=j+1, proof=([starts[idx]] if starts[idx] else []) + [choices[idx][j]])
     for idx in failed:
         results[idx]["proof"] = None
+    if memory:
+        # Lean's first combinator discloses the selected index. Per-tactic latency
+        # cannot be inferred here. Keep the shared transaction time separately.
+        with memory.db:
+            memory.db.execute("INSERT INTO waves VALUES (?,?,?,CURRENT_TIMESTAMP)",
+                              (scope, len(headers), total_us))
+        for goal, ts, result in zip(hints, choices, results):
+            trace = []
+            for i, tactic in enumerate(ts[:result["attempts"]]):
+                won = result["proof"] and i+1 == result["attempts"]
+                trace.append(dict(path=[tactic], status="closed" if won else "failed", us=None,
+                                  detail=result.get("error", "") if i == len(ts)-1 else ""))
+            memory.record(scope, goal, trace)
     return results

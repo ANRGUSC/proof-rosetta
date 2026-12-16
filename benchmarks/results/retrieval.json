@@ -1,0 +1,57 @@
+{
+  "files": 10155,
+  "declarations": 283673,
+  "index_bytes": 181248000,
+  "cold_s": 129.42590837699754,
+  "refresh_s": 1.2479373130008753,
+  "refreshed": 0,
+  "probes": {
+    "Nat.add_comm": {
+      "seconds": 0.8277074700017693,
+      "candidates": [
+        "Nat.add_comm",
+        "Nat.succ_add",
+        "Nat.add_assoc",
+        "PNat.add_coe",
+        "Num.succ_to_nat"
+      ]
+    },
+    "BlockHierarchy.Recurrence.split_mass": {
+      "seconds": 0.039001319997623796,
+      "candidates": [
+        "BlockHierarchy.Recurrence.split_mass",
+        "BlockHierarchy.Recurrence.extension_tests",
+        "MeasureTheory.FiniteMeasure.mass_comap_le",
+        "MeasureTheory.FiniteMeasure.tendsto_zero_testAgainstNN_of_tendsto_zero_mass",
+        "BlockHierarchy.Four.parity_support"
+      ]
+    },
+    "Int.sq_nonneg": {
+      "seconds": 0.05162543099868344,
+      "candidates": [
+        "Int.sq_nonnneg",
+        "Int.sq_nonneg",
+        "Int.natAbs_le_self_sq",
+        "Int.natAbs_pow_two",
+        "Int.two_not_dvd_two_mul_add_one"
+      ]
+    },
+    "integral_radMeasure": {
+      "seconds": 0.019678584998473525,
+      "candidates": [
+        "TinaV2.NonVacuity.FiniteModels.integral_radMeasure",
+        "TinaV2.NonVacuity.FiniteModels.integral_rad2Measure"
+      ]
+    },
+    "Nat.pow_le_pow_right": {
+      "seconds": 0.09767997699964326,
+      "candidates": [
+        "Nat.pow_le_pow_right",
+        "ContDiffOn.pow",
+        "BitVec.ushiftRight_xor_distrib",
+        "Nat.shiftRight_xor_distrib",
+        "Submonoid.coe_powers"
+      ]
+    }
+  }
+}

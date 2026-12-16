@@ -40,12 +40,15 @@ def one(session, tasks, arm):
                 search_s=elapsed, reply_bytes=responses, sent_bytes=session.sent_bytes-sent)
 
 
-def run(root, seed):
+def run(root, seed, blocks=1):
     version = subprocess.check_output(["lean","--version"], text=True).strip()
     (root/"lean-toolchain").write_text("leanprover/lean4:v" + version.split()[2].strip(","))
     (root/"lakefile.toml").write_text('name = "Crossover"\n')
     subprocess.run(["lake","update"], cwd=root, check=True)
     tasks = transfer(seed)
+    if blocks > 1:
+        tasks = [(f"{name}_{i}", binders, claim) for i in range(blocks)
+                 for name, binders, claim in transfer(seed+i)]
     session = Session(root, "Trial", timeout=300)
     arms = ["sequential", "basic", "adaptive"]
     results = []
@@ -75,7 +78,7 @@ def run(root, seed):
         summary[arm] = {k: statistics.median(r[k] for r in group) for k in
                         ("search_s","verify_s","warm_total_s","reply_bytes","sent_bytes","verified","proof_bytes")}
     usage = [resource.getrusage(which) for which in (resource.RUSAGE_CHILDREN, resource.RUSAGE_SELF)]
-    return dict(seed=seed, lean=version, python=platform.python_version(), shared_setup_s=setup,
+    return dict(seed=seed, blocks=blocks, lean=version, python=platform.python_version(), shared_setup_s=setup,
                 summary=summary, cpu_s=sum(r.ru_utime+r.ru_stime for r in usage),
                 max_process_rss_kib=max(r.ru_maxrss for r in usage), llm_calls=0,
                 input_tokens=0, output_tokens=0, model_cost_usd=0, results=results)
@@ -85,12 +88,13 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("output", type=Path)
     p.add_argument("--seed", type=int, default=secrets.randbits(32))
+    p.add_argument("--blocks", type=int, choices=range(1, 11), default=1)
     args = p.parse_args()
     print("Seed", args.seed, flush=True)
     if args.output.exists():
         p.error("Choose a fresh output path")
     with tempfile.TemporaryDirectory() as tmp:
-        report = run(Path(tmp), args.seed)
+        report = run(Path(tmp), args.seed, args.blocks)
         with args.output.open("x") as file:
             print(json.dumps(report, ensure_ascii=False, indent=2), file=file)
         print(report["summary"])

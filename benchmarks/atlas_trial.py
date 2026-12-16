@@ -61,19 +61,27 @@ def trial(root, workers):
     print(json.dumps(result, ensure_ascii=False), file=sys.stderr, flush=True)
     if not result["results"]["FalseClaim"].get("negation"):
         raise ValueError("Failed to flag false claim")
-    (pkg/"Proofs/Main.lean").write_text(result["assembly"])
+    negative = "theorem rejectFalse : ¬ FalseClaim := by\n  " + "\n  ".join(
+        result["results"]["FalseClaim"]["negation"]) + "\n"
+    (pkg/"Proofs/Main.lean").write_text(result["assembly"] + negative)
     (pkg/"Contract.lean").write_text("import Proofs.Main\n")
     verify = [dict(contract="Contract.lean", expected=k, declaration=t["name"],
                    target=["Proofs.Main"], statements=["Statements"]) for k,t in tasks["tasks"].items()
               if k != "FalseClaim"]
+    verify.append(dict(contract="Contract.lean", expected="FalseClaim", declaration="rejectFalse",
+                       target=["Proofs.Main"], statements=["Statements"], refute=root/"FalseClaim.json"))
     proofs = audit_batch(pkg, verify)
+    if proofs[-1].get("refutation") != result["locks"]["FalseClaim"]:
+        raise ValueError("Negation was not checked against the original proposition")
     for item in proofs:
-        if item["statement"]["sha256"] != result["locks"][item["expected"]] or item["assumes"]:
+        if item["statement"]["sha256"] != result["locks"][item["expected"]] or item.get("assumes"):
             raise ValueError("Lost statement lock or introduced assumptions")
     stop = time.perf_counter()
     return dict(workers=workers, gate_s=locked-start, generation_and_check_s=generated-locked,
                 audit_s=stop-generated, total_s=stop-start, assembly=result["assembly"],
-                locks=result["locks"], verified={r["expected"]:r["axioms"] for r in proofs},
+                locks=result["locks"], verified={r["expected"]:r["axioms"] for r in proofs[:-1]},
+                used_by_parent=proofs[2].get("used_local_theorems"),
+                negation=negative, negation_axioms=proofs[-1]["axioms"],
                 negation_lead=result["results"]["FalseClaim"]["negation"], llm_calls=0)
 
 

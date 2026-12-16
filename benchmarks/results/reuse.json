@@ -1,0 +1,49 @@
+{
+  "rows": [
+    {
+      "name": "cold",
+      "header": "theorem cold (m n : Nat) (h : m < n) : m+1 \u2264 n",
+      "type": "\u2200 m n : Nat, m < n \u2192 m+1 \u2264 n",
+      "proof": [
+        "assumption"
+      ],
+      "attempts": 2,
+      "elapsed_ms": 99.81
+    },
+    {
+      "name": "learned",
+      "header": "theorem learned (a b : Nat) (h : a < b) : a+1 \u2264 b",
+      "type": "\u2200 a b : Nat, a < b \u2192 a+1 \u2264 b",
+      "proof": [
+        "assumption"
+      ],
+      "attempts": 1,
+      "elapsed_ms": 78.26
+    },
+    {
+      "name": "noIndex",
+      "header": "theorem noIndex (x : Int) : 0 \u2264 x^2",
+      "type": "\u2200 x : Int, 0 \u2264 x^2",
+      "proof": null,
+      "attempts": 16,
+      "elapsed_ms": 190.38
+    },
+    {
+      "name": "withIndex",
+      "header": "theorem withIndex (x : Int) : 0 \u2264 x^2",
+      "type": "\u2200 x : Int, 0 \u2264 x^2",
+      "proof": [
+        "apply Int.sq_nonneg"
+      ],
+      "attempts": 1,
+      "elapsed_ms": 350.5
+    }
+  ],
+  "axioms": {
+    "cold": [],
+    "learned": [],
+    "withIndex": [
+      "propext"
+    ]
+  }
+}

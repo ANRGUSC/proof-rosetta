@@ -9,6 +9,7 @@ import sqlite3
 
 from audit_lean import strip_lean_comments_and_strings
 
+
 def raise_io(error):
     raise error
 
@@ -25,6 +26,7 @@ NAME = re.compile(r"[A-Za-z_\u0080-\uffff][\w']*(?:\.[\w']+)*")
 
 def normalize(text, general=False):
     """Alpha and whitespace insensitive for simple explicit binders. Ranking only."""
+    text = re.sub(r"^\s*:\s*∀\s*(?=\()", "", text)
     binders = {}
     for group in BINDER.findall(text):
         for var in group.split():
@@ -60,7 +62,9 @@ def declarations(src):
                 stack.pop()
         elif name and NAME.fullmatch(name):
             body = text[match.end():hits[i+1].start() if i+1 < len(hits) else None]
-            head, _, proof = body.partition(":=")
+            # Equation compiler clauses start with a bar on a fresh line.
+            parts = re.split(r":=|\n[ \t]*\|(?=\s)", body, maxsplit=1)
+            head, proof = parts[0], parts[1] if len(parts) > 1 else ""
             signature = " ".join(head.split())[:1500]
             if not signature:
                 continue
@@ -93,7 +97,7 @@ class Index:
                     if file.endswith(".lean"):
                         p = Path(directory, file)
                         st = p.stat()
-                        files[str(p)] = str((2, st.st_mtime_ns, st.st_ctime_ns, st.st_size, st.st_ino))
+                        files[str(p)] = str((3, st.st_mtime_ns, st.st_ctime_ns, st.st_size, st.st_ino))
         changes = sorted(k for k in known.keys() | files.keys() if known.get(k) != files.get(k))
         with self.db:
             for path in changes:
@@ -138,6 +142,8 @@ class Index:
             (query, max(limit * 8, 60) + len(exclude)))
         target = normalize(goal, general=True).split()[:120]
         ranked = []
+        rows = list(rows)
+        by_name = {name: shape(sig) for name, sig, *_ in rows}
         for i, (name, sig, path, line, deps) in enumerate(rows):
             if name in exclude:
                 continue
@@ -145,6 +151,9 @@ class Index:
             similarity = SequenceMatcher(None, target, shape_tokens, autojunk=False).ratio()
             overlap = len(goal_words.intersection(features(sig))) / max(1, len(goal_words))
             score = 3 * similarity + overlap + 0.5 / (1 + i)
+            # Prefer a lemma over an alias which forwards to that same signature.
+            if any(by_name.get(dep) == by_name[name] for dep in deps.split()):
+                score -= 0.6
             ranked.append((-score, i, dict(name=name, signature=sig[:280],
                                             source=f"{path}:{line}", references=deps.split()[:4])))
         return [entry for _, _, entry in sorted(ranked)[:limit]]

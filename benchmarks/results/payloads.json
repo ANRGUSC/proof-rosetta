@@ -1,0 +1,12 @@
+{
+  "sequential": {
+    "requests": 59,
+    "requestTokens": 2605,
+    "replyTokens": 9276
+  },
+  "adaptive": {
+    "requests": 1,
+    "requestTokens": 380,
+    "replyTokens": 292
+  }
+}
