@@ -77,6 +77,14 @@ class Papers(unittest.TestCase):
         with self.assertRaises(ValueError):
             resolve(dict(sampled_records=[]), commits)
 
+    def test_date_quarantine_preserves_denominator(self):
+        rows = load()
+        ambiguous = [k for k, r in rows.items() if r.get("date_mismatch")]
+        self.assertEqual(Counter(rows[k]["split"] for k in ambiguous), dict(train=12, dev=4))
+        for k in ambiguous:
+            with self.assertRaises(ValueError):
+                validate_sources("markov", [k])
+
     def test_provenance(self):
         rows = load()
         train = next(k for k, v in rows.items() if v["split"] == "train")

@@ -42,6 +42,10 @@ def load():
         if key in rows or item["split"] not in ("train", "dev"):
             raise ValueError("Unexpected published record")
         item["url"] = "https://arxiv.org/abs/" + item["edition"]
+        # An arXiv ID can be assigned months after the Atom published date.
+        # Preserve membership and flag uncertain first circulation separately.
+        month = item["published"][2:7].replace("-", "")
+        item["date_mismatch"] = key[:4] != month
         rows[key] = item
     counts = manifest["counts"]
     if len(rows) != counts["train"] + counts["dev"]:
@@ -59,6 +63,8 @@ def validate_sources(target, sources):
     for key in sources:
         if not isinstance(key, str) or key not in rows or rows[key]["split"] != "train":
             raise ValueError("Unknown, development or embargoed source")
+        if rows[key]["date_mismatch"]:
+            raise ValueError("Uncertain circulation date for training source")
         if rows[key]["family"] == rows[target]["family"]:
             raise ValueError("Same-family source")
 

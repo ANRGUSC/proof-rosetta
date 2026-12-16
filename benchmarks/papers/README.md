@@ -82,6 +82,8 @@ Run `python -m benchmarks.papers.temporal 2026-08-31 2026-10-31 2026-11-15 2026-
 | 15 November | 0 | 9 | 0–195 |
 | 30 November | 0 | 0 | 0 |
 
+A post-freeze metadata audit detected **16 public records** where the arXiv identifier month trails the Atom submission month. Among 12 training records in this group, seven have October, two November and three December identifiers despite September submission timestamps. The four development anomalies have October identifiers. Preserve all 16 in the inventory and set `date_mismatch`. As a conservative exclusion, `validate_sources` rejects all 12 as learning inputs. That leaves **893 date-consistent training candidates** before further review. This is a metadata discrepancy, not evidence that any particular paper leaked.
+
 Even with an October cutoff, 62 exposed development records pass the same date test. Later publication cannot establish clean evaluation. The optional `temporal.classify` helper accepts the custodian's model revision, documented cutoff, independently reviewed first-circulation evidence and known overlap judgment. Known contamination excludes a record and missing evidence yields an uncertain status. Prospective private examples additionally require an earlier commitment and no-disclosure attestation. The custodian must authenticate all supporting evidence independently.
 
 ## Final release and replication
