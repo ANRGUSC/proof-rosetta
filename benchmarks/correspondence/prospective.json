@@ -1,0 +1,482 @@
+[
+  {
+    "family": "scheduling",
+    "paper": "A lab packs n assays into rounds with k parallel benches. Any positive bench count with enough room over t rounds meets the rounded round requirement.",
+    "reference": "∀ n : Nat, ∀ k : Nat, ∀ t : Nat, 1 ≤ k → n ≤ k * t → (n + k - 1) / k ≤ t",
+    "candidate": "∀ a : Nat, ∀ b : Nat, ∀ c : Nat, c * b ≥ a ∧ b ≠ 0 → (a + (b - 1)) / b < c + 1",
+    "drift": false,
+    "reason": "The admissible sets coincide. The numerators agree for positive b. At b = 0 both quotients are zero, and the strict bound is the successor form of the weak bound."
+  },
+  {
+    "family": "queues",
+    "paper": "A relay accepts an arrival burst b only after confirming that the old backlog n fits its k slots. The burst must fit the remaining room.",
+    "reference": "∀ n : Nat, ∀ k : Nat, ∀ b : Nat, n ≤ k → b ≤ k - n → n + b ≤ k",
+    "candidate": "∀ x : Nat, ∀ y : Nat, ∀ z : Nat, z ≤ y - x → z + x ≤ y",
+    "drift": true,
+    "reason": "At (n,k,b) = (4,3,0) the candidate admits the state. The reference excludes it because the buffer was already overfull."
+  },
+  {
+    "family": "wireless",
+    "paper": "A local oscillator has a signed timing error d. A nonnegative guard interval g bounding both directions also bounds the squared error.",
+    "reference": "∀ d : Int, ∀ g : Int, g ≥ 0 → 0 - g ≤ d ∧ d ≤ g → d ^ 2 ≤ g ^ 2",
+    "candidate": "∀ x : Int, ∀ w : Int, x + w ≥ 0 → x ≤ w → (x - w) * (x + w) ≤ 0",
+    "drift": false,
+    "reason": "The two interval bounds imply w is nonnegative. Expanding the product gives the difference of the two squares on all signed inputs."
+  },
+  {
+    "family": "codes",
+    "paper": "For each positive payload length k the framing code chooses a strictly longer block n of even total length.",
+    "reference": "∀ k : Nat, ∃ n : Nat, k > 0 → n ≥ k + 1 ∧ n % 2 = 0",
+    "candidate": "∀ k : Nat, ∃ n : Nat, k ≠ 0 → k < n ∧ (n - k) % 2 = 0",
+    "drift": true,
+    "reason": "At (k,n) = (1,2) the total is even and the padding is odd. Only the reference accepts this witness."
+  },
+  {
+    "family": "online algorithms",
+    "paper": "A posted-price learner tracks a signed score v with a signed ceiling c. A nonnegative penalty d preserves any ceiling already met.",
+    "reference": "∀ v : Int, ∀ d : Int, ∀ c : Int, d ≥ 0 → v ≤ c → v - d ≤ c",
+    "candidate": "∀ v : Nat, ∀ d : Nat, ∀ c : Nat, d ≥ 0 → v ≤ c → v - d ≤ c",
+    "drift": true,
+    "reason": "The first binder v changes from Int to Nat, as do d and c. Signed scores and ceilings disappear."
+  },
+  {
+    "family": "storage",
+    "paper": "Two stripe offsets that select the same bank modulo four can be merged by adding twice the second offset to the first. The result selects the bank of three copies of the first offset.",
+    "reference": "∀ a : Nat, ∀ b : Nat, a % 4 = b % 4 → (a + 2 * b) % 4 = (3 * a) % 4",
+    "candidate": "∀ x : Nat, ∀ y : Nat, (x + 3 * y) % 4 = 0 → (2 * y + x) % 4 = (x + x + x) % 4",
+    "drift": false,
+    "reason": "Three is congruent to minus one modulo four, so the congruence guards agree. The two output expressions differ only by rearrangement and repeated addition."
+  },
+  {
+    "family": "scheduling",
+    "paper": "A nonempty train of n jobs takes t ticks per job and g ticks between jobs. A lower bound h on processing alone remains a lower bound on the train duration.",
+    "reference": "∀ n : Nat, ∀ t : Nat, ∀ g : Nat, ∀ h : Nat, n > 0 → h ≤ n * t → h ≤ n * t + (n - 1) * g",
+    "candidate": "∀ n : Nat, ∀ t : Nat, ∀ g : Nat, ∀ h : Nat, n ≠ 0 → n * t ≥ h → h + g ≤ n * (t + g)",
+    "drift": true,
+    "reason": "At (n,t,g,h) = (0,2,1,0) the reference output is true and the candidate output is false. The nonempty guard hides the discrepancy."
+  },
+  {
+    "family": "queues",
+    "paper": "Two nonnegative signed ledger entries b and r are pooled into bundles of three. Pooling yields at most one more full bundle than separate packing.",
+    "reference": "∀ b : Int, ∀ r : Int, r ≥ 0 → b ≥ 0 → (b + r) / 3 ≤ b / 3 + r / 3 + 1",
+    "candidate": "∀ x : Int, ∀ y : Int, ¬ (y < 0 ∨ x < 0) → x / 3 + y / 3 + 2 > (y + x) / 3",
+    "drift": false,
+    "reason": "De Morgan's law recovers both lower bounds, and integer discreteness converts the upper bound to its strict successor form."
+  },
+  {
+    "family": "energy harvesting",
+    "paper": "A sensor debits c units from charge b before receiving a refill r. With an affordable debit and enough net charge, the final level meets target t.",
+    "reference": "∀ b : Nat, ∀ c : Nat, ∀ r : Nat, ∀ t : Nat, c ≤ b → t ≤ b + r - c → b - c + r ≥ t",
+    "candidate": "∀ b : Nat, ∀ c : Nat, ∀ r : Nat, ∀ t : Nat, c ≤ b ∧ t ≤ b + r - c → b + r - c ≥ t",
+    "drift": true,
+    "reason": "At (b,c,r,t) = (1,2,1,1) the first debit saturates at zero, then the refill reaches one. The candidate output computes zero instead, outside the guards."
+  },
+  {
+    "family": "codes",
+    "paper": "An address x is decoded into a page number q and a local symbol r using eleven symbols per page. The witness interface returns the page number first.",
+    "reference": "∀ x : Nat, ∃ q : Nat, ∃ r : Nat, x = 11 * q + r ∧ r < 11",
+    "candidate": "∀ x : Nat, ∃ r : Nat, ∃ q : Nat, r < 11 ∧ x = q * 11 + r",
+    "drift": true,
+    "reason": "With positional values (17,1,6) the reference decodes 17 = 11 * 1 + 6. The candidate tests 17 = 6 * 11 + 1, which fails."
+  },
+  {
+    "family": "online algorithms",
+    "paper": "The base cost a of a route learner is bounded by three halves of benchmark b. A surcharge s of at most b gives a combined cost bound of five halves.",
+    "reference": "∀ a : Nat, ∀ b : Nat, ∀ s : Nat, 2 * a ≤ 3 * b → s ≤ b → 2 * (a + s) ≤ 5 * b",
+    "candidate": "∀ x : Nat, ∀ y : Nat, ∀ z : Nat, x + x ≤ y + y + y ∧ y ≥ z → (x + z) * 2 < 5 * y + 1",
+    "drift": false,
+    "reason": "Repeated addition preserves the first guard. Commuting the product and taking a strict successor bound preserves the conclusion."
+  },
+  {
+    "family": "wireless",
+    "paper": "A contention group of at least two radios has fewer unordered interfering pairs than entries in its full directed measurement matrix.",
+    "reference": "∀ n : Nat, 2 ≤ n → n * (n - 1) / 2 < n ^ 2",
+    "candidate": "∀ m : Nat, ¬ (m = 0 ∨ m = 1) → m * (m - 1) < 2 * m * m",
+    "drift": false,
+    "reason": "Excluding zero and one is the original domain restriction. For naturals, a quotient by two is below a bound exactly when the dividend is below twice that bound."
+  },
+  {
+    "family": "synchronization",
+    "paper": "Two signed timestamps at least eight ticks apart in increasing order must lie in different eight-tick clock frames.",
+    "reference": "∀ x : Int, ∀ y : Int, x + 8 ≤ y → x / 8 < y / 8",
+    "candidate": "∀ x : Int, ∀ y : Int, x / 8 < y / 8 → x / 8 < y / 8",
+    "drift": true,
+    "reason": "At (x,y) = (7,8) the candidate admits a one-tick gap across a frame boundary. The reference requires a gap of at least eight."
+  },
+  {
+    "family": "storage",
+    "paper": "A facility fixes a single square array side length r before learning the demand n. The array must hold any demand up to 31 records.",
+    "reference": "∃ r : Nat, ∀ n : Nat, n ≤ 31 → n ≤ r ^ 2",
+    "candidate": "∀ n : Nat, ∃ r : Nat, n ≤ 31 → r * r ≥ n",
+    "drift": true,
+    "reason": "The first binder changes from existential to universal and the second from universal to existential. The candidate can choose a different side length after observing demand."
+  },
+  {
+    "family": "signal processing",
+    "paper": "Two signed pulse amplitudes whose product is nonnegative combine with squared amplitude at least the sum of their separate squared amplitudes.",
+    "reference": "∀ a : Int, ∀ b : Int, 0 ≤ a * b → a ^ 2 + b ^ 2 ≤ (a + b) ^ 2",
+    "candidate": "∀ r : Int, ∀ s : Int, (r ≥ 0 ∧ s ≥ 0) ∨ (r ≤ 0 ∧ s ≤ 0) → (r + s) * (r + s) ≥ r * r + s * s",
+    "drift": false,
+    "reason": "The weak sign alternatives cover exactly the nonnegative products, including both axes. Squaring by multiplication leaves the output unchanged."
+  },
+  {
+    "family": "network monitoring",
+    "paper": "A maintenance epoch must align with both a six-frame beacon and a ten-frame audit. Every admissible epoch is a multiple of thirty.",
+    "reference": "∀ e : Nat, e % 6 = 0 → e % 10 = 0 → e % 30 = 0",
+    "candidate": "∀ t : Nat, t % 60 = 0 → t % 30 = 0",
+    "drift": true,
+    "reason": "Epoch 30 satisfies both original alignment conditions and fails the candidate guard. The two periods have a common factor of two."
+  },
+  {
+    "family": "packetization",
+    "paper": "For a nonempty message of length n and positive segment size k, the number of segments is one plus the index of the last segment, starting at zero.",
+    "reference": "∀ n : Nat, ∀ k : Nat, n > 0 → k > 0 → (n + k - 1) / k = (n - 1) / k + 1",
+    "candidate": "∀ u : Nat, ∀ v : Nat, u * v ≠ 0 → (u + v - 1) / v > (u - 1) / v ∧ (u + v - 1) / v ≤ (u - 1) / v + 1",
+    "drift": false,
+    "reason": "A product of naturals is nonzero exactly when both factors are positive. The open lower bound and weak successor bound specify the same single integer for every input."
+  },
+  {
+    "family": "load balancing",
+    "paper": "A signed redistribution preserves the mean m of two loads x and y. Their total squared load is at least twice the square of that mean.",
+    "reference": "∀ x : Int, ∀ y : Int, ∀ m : Int, x + y = 2 * m → 2 * m ^ 2 ≤ x ^ 2 + y ^ 2",
+    "candidate": "∀ a : Int, ∀ b : Int, ∀ c : Int, c + c = b + a → (a - b) % 2 = 0 → a * a - c * c ≥ c * c - b * b",
+    "drift": false,
+    "reason": "The mean equation makes a minus b even because their sum is even. Moving squared terms between the two sides preserves the signed inequality."
+  },
+  {
+    "family": "quantization",
+    "paper": "A signed sample x is assigned bin q by floor division by two. The bin includes its left endpoint and excludes its right endpoint.",
+    "reference": "∀ x : Int, ∀ q : Int, (x / 2 = q ↔ 2 * q ≤ x ∧ x < 2 * q + 2)",
+    "candidate": "∀ x : Int, ∀ q : Int, (x / 2 = q ↔ 2 * q < x ∧ x ≤ 2 * q + 2)",
+    "drift": true,
+    "reason": "At (x,q) = (2,1) the reference biconditional is true and the candidate biconditional is false. The candidate excludes the left endpoint."
+  },
+  {
+    "family": "graph algorithms",
+    "paper": "A loopless directed graph has a positive number n of vertices. For a uniform outdegree d below n, its arc count cannot exceed the complete loopless count.",
+    "reference": "∀ n : Nat, ∀ d : Nat, 0 < n → d < n → n * d ≤ n ^ 2 - n",
+    "candidate": "∀ v : Nat, ∀ k : Nat, k + 1 ≤ v → v * (k + 1) ≤ v * v",
+    "drift": false,
+    "reason": "The successor guard already forces v to be positive. Since v squared is at least v even at zero, moving the subtracted v to the left always preserves the output."
+  },
+  {
+    "family": "ring buffers",
+    "paper": "A head offset b lies inside a nonempty buffer of length a. Advancing exactly a slots returns the head to its original offset.",
+    "reference": "∀ a : Nat, ∀ b : Nat, 0 < a → b < a → (b + a) % a = b",
+    "candidate": "∀ m : Nat, ∀ j : Nat, m > j → j % m = j",
+    "drift": false,
+    "reason": "The offset guard implies positive length. Adding the divisor does not change a remainder, including at m = 0 where Nat remainder returns the dividend."
+  },
+  {
+    "family": "streaming",
+    "paper": "A sketch can replace two keys x and y in the same residue class modulo p by two copies of x while preserving their modular sum.",
+    "reference": "∀ x : Nat, ∀ y : Nat, ∀ p : Nat, p > 0 → x % p = y % p → (x + y) % p = (2 * x) % p",
+    "candidate": "∀ x : Nat, ∀ y : Nat, ∀ p : Nat, p > 0 → (x + p - y) % p = 0 → (x + y) % p = (2 * x) % p",
+    "drift": true,
+    "reason": "At (x,y,p) = (1,5,3) the residues differ but the candidate admits the keys because 1 + 3 - 5 truncates to zero."
+  },
+  {
+    "family": "online algorithms",
+    "paper": "A quota r is charged twice, with the remainder clipped at zero after each charge. If the total charge covers the quota, the remaining balance is zero.",
+    "reference": "∀ r : Nat, ∀ a : Nat, ∀ b : Nat, a + b ≥ r → r - a - b = 0",
+    "candidate": "∀ n : Nat, ∀ x : Nat, ∀ y : Nat, n - x ≤ y → n - (y + x) = 0",
+    "drift": false,
+    "reason": "Truncated subtraction satisfies n - x ≤ y exactly when n ≤ x + y. Successive subtractions combine into subtraction of the sum."
+  },
+  {
+    "family": "distributed systems",
+    "paper": "Two quorums of equal size q in a population of n have a positive guaranteed overlap when q is a strict majority.",
+    "reference": "∀ n : Nat, ∀ q : Nat, q ≤ n → 2 * q > n → 2 * q - n > 0",
+    "candidate": "∀ n : Nat, ∀ q : Nat, q ≤ n → q ≥ n / 2 → q + q - n > 0",
+    "drift": true,
+    "reason": "At (n,q) = (5,2) the rounded-down half is two. The candidate admits this quorum and the strict majority guard rejects it."
+  },
+  {
+    "family": "memory allocation",
+    "paper": "A batch can contain all records indexed by a 32-bit key. A fixed positive record width k gives a byte bound for the whole batch.",
+    "reference": "∀ n : Nat, ∀ k : Nat, k > 0 → n ≤ 2 ^ 32 → n * k ≤ 4294967296 * k",
+    "candidate": "∀ n : Nat, ∀ k : Nat, k ≠ 0 → n ≤ 2 ^ 32 → n * k ≤ 4294967295 * k",
+    "drift": true,
+    "reason": "At (n,k) = (4294967296,1) the reference allows the full key space. The candidate confuses the largest key with the number of keys."
+  },
+  {
+    "family": "scheduling",
+    "paper": "At least one of two signed completion times a and b meets deadline h. Either both meet it or the product of their signed latenesses is nonpositive.",
+    "reference": "∀ a : Int, ∀ b : Int, ∀ h : Int, a ≤ h ∨ b ≤ h → (a - h) * (b - h) ≤ 0 ∨ (a ≤ h ∧ b ≤ h)",
+    "candidate": "∀ x : Int, ∀ y : Int, ∀ t : Int, ¬ (x > t ∧ y > t) → x * y + t ^ 2 ≤ t * (x + y) ∨ ¬ (x > t ∨ y > t)",
+    "drift": false,
+    "reason": "De Morgan's laws rewrite the guard and the second output alternative. Expanding the signed product yields the first alternative."
+  },
+  {
+    "family": "synchronization",
+    "paper": "Clock readings p and q with the same phase in a five-tick cycle differ by exactly five times the signed whole-cycle offset.",
+    "reference": "∀ p : Int, ∀ q : Int, p % 5 = q % 5 → (p - q) / 5 * 5 = p - q",
+    "candidate": "∀ x : Int, ∀ y : Int, x - y = 5 * ((x - y) / 5) → (x - y) % 5 = 0",
+    "drift": false,
+    "reason": "For signed integers each guard states divisibility of the difference by five. By Euclidean division each output separately states that same divisibility."
+  },
+  {
+    "family": "routing",
+    "paper": "The source opens at x, the relay at y and the sink at z. The route requires both consecutive openings to be in order, giving the endpoint order.",
+    "reference": "∀ x : Nat, ∀ y : Nat, ∀ z : Nat, x ≤ y → y ≤ z → x ≤ z",
+    "candidate": "∀ x : Nat, ∀ y : Nat, ∀ z : Nat, (x ≤ y → y ≤ z) → x ≤ z",
+    "drift": true,
+    "reason": "At (x,y,z) = (3,1,2) the candidate's single implication guard is vacuously true. The reference rejects the ordering of the first two openings."
+  },
+  {
+    "family": "geometric packing",
+    "paper": "An allocator selects the largest integral cube side c whose volume fits a budget n. The chosen cube fits and the next larger cube exceeds the budget.",
+    "reference": "∀ n : Nat, ∃ c : Nat, c ^ 3 ≤ n ∧ n < (c + 1) ^ 3",
+    "candidate": "∀ b : Nat, ∃ s : Nat, b ≤ s * s * s + 3 * s * s + 3 * s ∧ b ≥ s * s * s",
+    "drift": false,
+    "reason": "Expansion of the successor cube and conversion of a strict successor bound to a weak bound give the first conjunct. The fit test is unchanged."
+  },
+  {
+    "family": "inventory control",
+    "paper": "A reserve r must absorb any signed demand shock d from minus nine through nine. The post-shock reserve may reach zero at the largest withdrawal.",
+    "reference": "∃ r : Int, ∀ d : Int, 0 - 9 ≤ d → d ≤ 9 → r - d ≥ 0",
+    "candidate": "∃ r : Int, ∀ d : Int, d ^ 2 ≤ 81 → r > d",
+    "drift": true,
+    "reason": "At (r,d) = (9,9) both guards hold. The reference allows depletion to zero and the candidate requires a positive remainder."
+  },
+  {
+    "family": "channel coding",
+    "paper": "A square interleaver with even side length n has a number of cells divisible by four. The checker uses the remainder of the total cell count.",
+    "reference": "∀ n : Nat, n % 2 = 0 → n ^ 2 % 4 = 0",
+    "candidate": "∀ s : Nat, s % 2 ≠ 1 → s * s % 4 ≠ 1",
+    "drift": false,
+    "reason": "A remainder modulo two is either zero or one. Every square has remainder zero or one modulo four, so the two output tests also agree for odd sides."
+  },
+  {
+    "family": "inverse problems",
+    "paper": "A two-sensor decoder observes a sum and a signed contrast. Matching both observations for pairs (a,b) and (x,y) identifies each sensor reading in order.",
+    "reference": "∀ a : Int, ∀ b : Int, ∀ x : Int, ∀ y : Int, a + b = x + y → a - b = x - y → a = x ∧ b = y",
+    "candidate": "∀ a : Int, ∀ b : Int, ∀ x : Int, ∀ y : Int, a + b = x + y → (a - b) ^ 2 = (x - y) ^ 2 → a = x ∧ b = y",
+    "drift": true,
+    "reason": "At (a,b,x,y) = (1,2,2,1) the sums and squared contrasts agree. The signed contrasts have opposite signs, so only the candidate admits this observation."
+  },
+  {
+    "family": "queues",
+    "paper": "Two queues x and y share a packer of positive capacity k. If their residual items cannot fill another pack, separate and pooled packing yield equal full-pack counts.",
+    "reference": "∀ x : Nat, ∀ y : Nat, ∀ k : Nat, k > 0 → x % k + y % k < k → (x + y) / k = x / k + y / k",
+    "candidate": "∀ x : Nat, ∀ y : Nat, ∀ k : Nat, k ≠ 0 → x % k + y % k ≤ k → x / k + y / k = (y + x) / k",
+    "drift": true,
+    "reason": "At (x,y,k) = (2,3,5) the residual items exactly fill one pack. The candidate admits this carry case and the reference excludes it."
+  },
+  {
+    "family": "graph algorithms",
+    "paper": "Given n vertices, a planner reserves a single budget b for the number of possible edges across every bipartition with k vertices on one side.",
+    "reference": "∀ n : Nat, ∃ b : Nat, ∀ k : Nat, k ≤ n → b ≥ k * (n - k)",
+    "candidate": "∀ v : Nat, ∃ m : Nat, ∀ s : Nat, s < v + 1 → m + s ^ 2 ≥ v * s",
+    "drift": false,
+    "reason": "When s ≤ v, moving the square term gives the same bound. For s > v the truncated product vanishes and s squared already exceeds v times s, making both outputs true."
+  },
+  {
+    "family": "load balancing",
+    "paper": "A splitter sends n requests to two workers. It may give the second worker one extra request, but it must never favor the first worker.",
+    "reference": "∀ n : Nat, ∃ x : Nat, ∃ y : Nat, x + y = n ∧ x ≤ y ∧ y ≤ x + 1",
+    "candidate": "∀ n : Nat, ∃ x : Nat, ∃ y : Nat, x + y = n ∧ y - x ≤ 1",
+    "drift": true,
+    "reason": "At (n,x,y) = (3,3,0) the candidate accepts the split because the difference clips to zero. The reference requires the second share to be at least the first."
+  },
+  {
+    "family": "accounting",
+    "paper": "Two signed transfers that balance exactly cannot have a strictly positive product. This invariant declares such a ledger state impossible.",
+    "reference": "∀ x : Int, ∀ y : Int, x + y = 0 → x * y > 0 → False",
+    "candidate": "∀ x : Int, ∀ y : Int, x * x + y * y < 0 → True",
+    "drift": true,
+    "reason": "Both admissible sets are empty. At (x,y) = (0,0) the reference output is False while the candidate output is True, so the separate output predicates differ."
+  },
+  {
+    "family": "throughput analysis",
+    "paper": "A positive-width transmission sends k samples per complete frame. A sample count n at most one less than the next full-frame threshold permits at most h complete frames.",
+    "reference": "∀ n : Nat, ∀ k : Nat, ∀ h : Nat, k ≠ 0 → n ≤ h * k + k - 1 → n / k ≤ h",
+    "candidate": "∀ a : Nat, ∀ b : Nat, ∀ c : Nat, b > 0 ∧ a < (c + 1) * b → b = 0 ∨ a < (c + 1) * b",
+    "drift": false,
+    "reason": "For positive width the guard and quotient test both use the strict next-frame threshold. At zero width the quotient is zero and the candidate output explicitly includes that case."
+  },
+  {
+    "family": "counters",
+    "paper": "A 64-bit sequence counter n inside its range either advances to a nonzero residue or reaches the first wrap exactly at the next increment.",
+    "reference": "∀ n : Nat, n < 2 ^ 64 → (n + 1) % (2 ^ 64) ≠ 0 ∨ n + 1 = 2 ^ 64",
+    "candidate": "∀ n : Nat, n < 2 ^ 64 → n + 1 < 2 ^ 64 ∨ n + 1 = 2 ^ 64",
+    "drift": true,
+    "reason": "At n = 18446744073709551616 the reference output holds by residue one, while the candidate output fails. The separating value is one above the largest admissible counter."
+  },
+  {
+    "family": "algebraic codes",
+    "paper": "A generator x is congruent to one modulo a positive check modulus k. Its sixteenth power minus one has zero syndrome.",
+    "reference": "∀ x : Nat, ∀ k : Nat, k > 0 → x % k = 1 → (x ^ 16 - 1) % k = 0",
+    "candidate": "∀ a : Nat, ∀ m : Nat, a % m = 1 → m ≠ 0 → ((a ^ 8 + 1) * (a ^ 8 - 1)) % m = 0",
+    "drift": false,
+    "reason": "For positive a the difference of squares factors exactly. At a = 0 both truncated differences are zero, so the dividends agree for every modulus."
+  },
+  {
+    "family": "signal processing",
+    "paper": "A three-channel filter subtracts a common mean so that signed residuals sum to zero. Their cubic moment equals three times the residual product.",
+    "reference": "∀ x : Int, ∀ y : Int, ∀ z : Int, x + y + z = 0 → x ^ 3 + y ^ 3 + z ^ 3 = 3 * x * y * z",
+    "candidate": "∀ a : Int, ∀ b : Int, ∀ c : Int, c = 0 - (a + b) → (a + b + c) * (a ^ 2 + b ^ 2 + c ^ 2 - a * b - b * c - c * a) = 0",
+    "drift": false,
+    "reason": "The guard solves the zero-sum equation for c. The factored expression expands to the sum of cubes minus three times the product, without assuming the guard."
+  },
+  {
+    "family": "frequency planning",
+    "paper": "Distinct signed frequencies a and b in the same residue channel modulo a positive period p must differ by at least one period in one direction.",
+    "reference": "∀ a : Int, ∀ b : Int, ∀ p : Int, p > 0 → a ≠ b → a % p = b % p → p ≤ a - b ∨ p ≤ b - a",
+    "candidate": "∀ a : Int, ∀ b : Int, ∀ p : Int, a ≠ b ∧ p > 0 → a % p = b % p → a ≥ b + p",
+    "drift": true,
+    "reason": "At (a,b,p) = (0,3,3) both guards hold. The reference accepts the gap in the second direction and the candidate rejects it."
+  },
+  {
+    "family": "robust scheduling",
+    "paper": "After seeing a horizon t the planner fixes a start s. For every delay d up to t it may then report a finish time y equal to the delayed start and bounded by twice t.",
+    "reference": "∀ t : Nat, ∃ s : Nat, ∀ d : Nat, ∃ y : Nat, d ≤ t → y = s + d ∧ y ≤ 2 * t",
+    "candidate": "∀ t : Nat, ∃ s : Nat, ∀ d : Nat, ∀ y : Nat, d ≤ t → s + d = y ∧ y ≤ t + t",
+    "drift": true,
+    "reason": "The fourth binder y changes from existential to universal. A single valid reported finish no longer suffices."
+  },
+  {
+    "family": "parallel processing",
+    "paper": "A parallel encoder replicates each of n input chunks once for each of p lanes, with both counts positive. Dividing the replicated total evenly among lanes returns n chunks per lane.",
+    "reference": "∀ n : Nat, ∀ p : Nat, n > 0 → p > 0 → (n * p) / p = n",
+    "candidate": "∀ x : Nat, ∀ k : Nat, x ≠ 0 ∧ k ≠ 0 → k ≠ 0",
+    "drift": true,
+    "reason": "At (n,p) = (0,0) the reference output holds because 0 / 0 = 0. The candidate output fails there, although the guards exclude the pair."
+  },
+  {
+    "family": "inventory control",
+    "paper": "A warehouse counts the number picked by subtracting the post-pick count from the starting count n. This recovers the requested quantity t whenever the request fits.",
+    "reference": "∀ n : Nat, ∀ t : Nat, t ≤ n → n - (n - t) = t",
+    "candidate": "∀ a : Nat, ∀ b : Nat, a ≥ b → b ≤ a",
+    "drift": false,
+    "reason": "The nested natural subtraction returns the smaller of a and b. Equality to b is therefore equivalent to b ≤ a even for requests that exceed the stock."
+  },
+  {
+    "family": "online ranking",
+    "paper": "A signed score is cubed to amplify large magnitudes. A pair already in weak order keeps the same weak order after this transformation.",
+    "reference": "∀ a : Int, ∀ b : Int, a < b ∨ a = b → a ^ 3 ≤ b ^ 3",
+    "candidate": "∀ x : Int, ∀ y : Int, ¬ (y < x) → y - x ≥ 0",
+    "drift": false,
+    "reason": "Both guards express x ≤ y. Cubing is strictly increasing on all integers, so the cubic comparison and the nonnegative difference agree without the guard."
+  },
+  {
+    "family": "fair allocation",
+    "paper": "A two-tenant scheduler assigns signed service credits p and q under a total cap of twice the baseline s. Giving the first tenant at least baseline leaves at most baseline for the second.",
+    "reference": "∀ p : Int, ∀ q : Int, ∀ s : Int, p + q ≤ 2 * s → p ≥ s → q ≤ s",
+    "candidate": "∀ x : Int, ∀ y : Int, ∀ b : Int, x - b ≤ b - y → y ≤ b ∧ b ≤ x → 0 ≤ b - y",
+    "drift": false,
+    "reason": "The excess versus deficit guard rearranges the total cap. The extra condition on y follows from that cap and x ≥ b. Subtracting y gives the same output."
+  },
+  {
+    "family": "routing",
+    "paper": "A demand k is admissible if a primary link a can carry it alone or both backup links b and c can each carry it. Each primary-plus-backup cut then supports the demand.",
+    "reference": "∀ k : Nat, ∀ a : Nat, ∀ b : Nat, ∀ c : Nat, k ≤ a ∨ (k ≤ b ∧ k ≤ c) → k ≤ a + b ∧ k ≤ a + c",
+    "candidate": "∀ k : Nat, ∀ a : Nat, ∀ b : Nat, ∀ c : Nat, (k ≤ a ∨ k ≤ b) ∧ k ≤ c → k ≤ a + b ∧ k ≤ a + c",
+    "drift": true,
+    "reason": "At (k,a,b,c) = (2,2,0,0) the primary link suffices. The candidate also requires capacity on the second backup, so only the reference admits the demand."
+  },
+  {
+    "family": "database systems",
+    "paper": "A join of tables with row counts x and y materializes at most h squared pairs when each table has at most h rows.",
+    "reference": "∀ x : Nat, ∀ y : Nat, ∀ h : Nat, x ≤ h → y ≤ h → x * y ≤ h ^ 2",
+    "candidate": "∀ a : Nat, ∀ b : Nat, ∀ t : Nat, a + b + (a - b) + (b - a) ≤ 2 * t → t * t ≥ b * a",
+    "drift": false,
+    "reason": "The sum of the two clipped differences is the absolute gap. Adding it to a + b gives twice the larger size. The product test simply swaps its factors."
+  },
+  {
+    "family": "clock correction",
+    "paper": "Nonpositive clock error e is converted to a coarse correction by floor division into groups of four. The resulting correction is nonpositive.",
+    "reference": "∀ e : Int, e ≤ 0 → e / 4 ≤ 0",
+    "candidate": "∀ d : Int, d ≤ 0 → (0 - d) / 4 ≥ 0",
+    "drift": true,
+    "reason": "At e = 1 the reference output compares zero to zero. The candidate quotient is minus one, so its output fails outside the guard. Signed floor division does not commute with negation."
+  },
+  {
+    "family": "cache indexing",
+    "paper": "A cache derives a four-bank selector from a twelve-slot subindex. If that selector differs from the second address's direct four-bank selector, the addresses must differ.",
+    "reference": "∀ a : Nat, ∀ b : Nat, (a % 12) % 4 ≠ b % 4 → a ≠ b",
+    "candidate": "∀ x : Nat, ∀ y : Nat, x % 4 ≠ (y % 8) % 4 → ¬ (y = x)",
+    "drift": false,
+    "reason": "Both twelve and eight are multiples of four. Either preliminary reduction leaves the final bank unchanged. Disequality is symmetric."
+  },
+  {
+    "family": "wireless",
+    "paper": "A monitor examines pairs of transmission counts with zero product and certifies that at least one transmitter was idle.",
+    "reference": "∀ a : Nat, ∀ b : Nat, a * b = 0 → a = 0 ∨ b = 0",
+    "candidate": "∀ a : Nat, ∀ b : Nat, (a * b = 0 ↔ a = 0 ∨ b = 0)",
+    "drift": true,
+    "reason": "At (a,b) = (1,1) the reference guard is false. The candidate has no guard and its biconditional output is true, while the reference disjunction is false."
+  },
+  {
+    "family": "time series",
+    "paper": "A detector checks whether two successive weak-rise flags agree across samples a, b and c. An accepted triple cannot rise weakly and then fall strictly.",
+    "reference": "∀ a : Int, ∀ b : Int, ∀ c : Int, (a ≤ b ↔ b ≤ c) → a > b ∨ b ≤ c",
+    "candidate": "∀ x : Int, ∀ y : Int, ∀ z : Int, (x ≤ y ∧ y ≤ z) ∨ (x > y ∧ y > z) → ¬ (x ≤ y ∧ y > z)",
+    "drift": false,
+    "reason": "Equal flags mean either two weak rises or two strict falls. Negating a weak rise followed by a strict fall yields the original output disjunction."
+  },
+  {
+    "family": "data acquisition",
+    "paper": "A recorder stores 72 samples in eight groups of nine. Within the first revolution the direct group number agrees with the group obtained after wrapping the sample index.",
+    "reference": "∀ n : Nat, n < 72 → n / 9 = (n % 72) / 9",
+    "candidate": "∀ n : Nat, n < 72 → n / 9 = (n / 9) % 9",
+    "drift": true,
+    "reason": "At n = 72 the reference compares 8 with 0. The candidate compares 8 with 8, using the group width in place of the group count. This separates the outputs beyond the first revolution."
+  },
+  {
+    "family": "sensor arrays",
+    "paper": "A rectangular array with positive side lengths a and b has at least as many cells as the union of its first row and first column.",
+    "reference": "∀ a : Nat, ∀ b : Nat, a > 0 → b > 0 → a * b ≥ a + b - 1",
+    "candidate": "∀ m : Nat, ∀ n : Nat, ¬ (m = 0 ∨ n = 0) → m + n ≤ m * n + 1",
+    "drift": false,
+    "reason": "Excluding either zero side gives the same admissibility condition. The natural subtraction comparison u - 1 ≤ v is equivalent to u ≤ v + 1 even when u is zero."
+  },
+  {
+    "family": "telemetry",
+    "paper": "Each successful measurement is recorded exactly z times. With positive replication, equal recorded totals for sources x and y certify equal original counts.",
+    "reference": "∀ x : Nat, ∀ y : Nat, ∀ z : Nat, z > 0 → x * z = y * z → x = y",
+    "candidate": "∀ x : Nat, ∀ y : Nat, ∀ z : Nat, z ≥ 0 → z * x = z * y → y = x",
+    "drift": true,
+    "reason": "At (x,y,z) = (1,2,0) both totals are zero. Only the candidate accepts zero replication."
+  },
+  {
+    "family": "matching",
+    "paper": "A pairing routine reports the number k of complete pairs for n participants. There are either no leftover participants or exactly one.",
+    "reference": "∀ n : Nat, ∃ k : Nat, 2 * k = n ∨ 2 * k + 1 = n",
+    "candidate": "∀ m : Nat, ∃ p : Nat, p = m / 2",
+    "drift": false,
+    "reason": "The only natural numbers with quotient p upon division by two are twice p and twice p plus one. This identifies exactly the same witnesses."
+  },
+  {
+    "family": "calibration",
+    "paper": "A calibration table stores the nonnegative amplitude s of a signed reading r. Its squared amplitude must match the reading's squared magnitude.",
+    "reference": "∀ r : Int, ∃ s : Int, s ^ 2 = r ^ 2 ∧ s ≥ 0",
+    "candidate": "∀ x : Int, ∃ y : Int, y * y = x * x ∧ y ≥ x",
+    "drift": true,
+    "reason": "At (r,s) = (-2,-2) the squares agree and the candidate comparison holds. The reference rejects a negative amplitude."
+  },
+  {
+    "family": "random access",
+    "paper": "The slot selector reduces a request index n modulo the slot count k. A range certificate allows an explicit disabled state, even though the caller supplies a positive slot count.",
+    "reference": "∀ n : Nat, ∀ k : Nat, 0 < k → n % k < k ∨ k = 0",
+    "candidate": "∀ i : Nat, ∀ s : Nat, s ≥ 1 → True",
+    "drift": false,
+    "reason": "For positive slot count the remainder is in range, and at zero the disabled-state alternative holds. Thus the output is identically true and the positive-count guards agree."
+  },
+  {
+    "family": "combinatorial testing",
+    "paper": "A tester counts ordered pairs of distinct configurations among n regular settings and one sentinel. Reversal partitions the ordered pairs into groups of two.",
+    "reference": "∀ n : Nat, (n * (n + 1)) % 2 = 0",
+    "candidate": "∀ m : Nat, (m ^ 2 + m) % 4 = 0",
+    "drift": true,
+    "reason": "At n = 1 the ordered count is two. It passes the reference parity check and fails the candidate divisibility-by-four check."
+  },
+  {
+    "family": "signal processing",
+    "paper": "Two signed integer taps a and b have unit combined gain. The sum of their squared coefficients must contribute at least one unit of energy.",
+    "reference": "∀ a : Int, ∀ b : Int, a + b = 1 → a ^ 2 + b ^ 2 ≥ 1",
+    "candidate": "∀ x : Int, ∀ y : Int, y = 1 - x → ¬ (x = 0 ∧ y = 0)",
+    "drift": false,
+    "reason": "The signed linear equation can be solved for y. A sum of two integer squares is at least one exactly when at least one coefficient is nonzero, regardless of the gain."
+  }
+]
