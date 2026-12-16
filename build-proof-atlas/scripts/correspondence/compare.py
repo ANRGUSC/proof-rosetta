@@ -102,6 +102,70 @@ def roots(left, right):
                             yield tuple(env)
 
 
+def convergents(d):
+    """Rational approximations to sqrt(d), including Pell solutions when affordable."""
+    a = root = isqrt(d)
+    if a*a == d:
+        return
+    m, q = 0, 1
+    p0, p1, q0, q1 = 0, 1, 1, 0
+    for _ in range(96):
+        p0, p1 = p1, a*p1 + p0
+        q0, q1 = q1, a*q1 + q0
+        if p1.bit_length() > 120:
+            return
+        yield p1, q1
+        m = a*q - m
+        q = (d - m*m)//q
+        a = (root + m)//q
+
+
+def quadratic_forms(left, right):
+    """Lift close rational approximants through affine squares, solving two coordinates by gcd."""
+    from math import gcd
+    n = len(left.slots)
+    if n < 2:
+        return
+    terms = set(t for c in (left,right) for t in nodes(("∧", c.guard, c.output)))
+    squares = sorted(t[1] for t in terms if t[0] == "^" and t[2] == ("num",2))
+    scales = set()
+    for t in terms:
+        if t[0] == "*":
+            for a,b in ((t[1], t[2]), (t[2], t[1])):
+                if (a[0] == "num" and b[0] == "^" and b[1][0] == "var"
+                        and b[2] == ("num",2)):
+                    scales.add((a[1],b[1][1]))
+    for d, z in sorted(scales):
+        for s in squares:
+            if ("var",z) in set(nodes(s)) or any(t[0] in ("^","/","%") for t in nodes(s)):
+                continue
+            # Probes are proposals only. The original terms are evaluated on every candidate.
+            offset = evaluate(s, [0]*n, left.domain)
+            coeff = [evaluate(s, [int(i == j) for i in range(n)], left.domain)-offset for j in range(n)]
+            for p,q in convergents(d):
+                for i,a in enumerate(coeff):
+                    if a <= 0:
+                        continue
+                    for j,b in enumerate(coeff):
+                        if j == z or i == j or b < 0:
+                            continue
+                        g = gcd(a,b)
+                        if (p-offset) % g:
+                            continue
+                        modulus = a//g
+                        y = (((p-offset)//g) * pow(b//g, -1, modulus)) % modulus if modulus > 1 else 0
+                        x = (p-offset-b*y)//a
+                        if x < 0 and left.domain == "Nat":
+                            continue
+                        e = [0]*n
+                        e[i],e[j],e[z] = x,y,q
+                        yield tuple(e)
+                    if (p-offset) % a == 0 and (p >= offset or left.domain == "Int"):
+                        e = [0]*n
+                        e[i],e[z] = (p-offset)//a,q
+                        yield tuple(e)
+
+
 def solve(left, right, timeout):
     """Untrusted Z3 answers. Replay models with Lean arithmetic, including ediv/emod at zero."""
     import z3
@@ -242,6 +306,14 @@ def compare(left, right, *, budget=144, smt=False, timeout=200):
     if budget and not match and not found:
         for env in itertools.islice(roots(left, right), 2048):
             test(env, "integer root probe")
+            if found:
+                break
+    if budget and not match and not found:
+        for env in itertools.islice(quadratic_forms(left, right), 1024):
+            try:
+                test(env, "continued fraction and linear congruence")
+            except ValueError:
+                continue  # Only an optional probe exceeded the arithmetic budget.
             if found:
                 break
     if smt and (not match or len(report["feasible"]) < 2):

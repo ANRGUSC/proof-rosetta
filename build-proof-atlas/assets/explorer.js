@@ -221,6 +221,9 @@ function correspondencePanel(d) {
     different:"Discrepancy lead",identical:"Same structure, awaiting replay",
     normalized:"Normalized match, awaiting replay",unresolved:"Open interpretation"};
   box.append(el("strong",labels[d.status]),el("p",d.origin,"muted"));
+  if(d.text_witness) box.append(el("p", d.text_witness==="exact"
+    ? "Lean checked a grammar derivation for the exact extracted theorem body."
+    : "Lean checked the canonical English rendering. The step from manuscript wording to that rendering remains external."));
   if(d.controlled_match) box.append(el("p","Controlled text matched. Confirm that it includes all intended conventions."));
   const section=(name,body,open=false)=>{
     if(!body || !body.length) return;

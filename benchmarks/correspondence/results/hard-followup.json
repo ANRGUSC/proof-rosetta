@@ -1,0 +1,810 @@
+{
+  "split": "hard",
+  "count": 24,
+  "drift": 12,
+  "dataset_sha256": "5d9fc2742b82ce245292aefe5f95612ef244515256c3d7c2618466018a317a0e",
+  "checker_sha256": {
+    "Contract.lean": "c865f374ece499cb8fdc90e19d1824c02ee1ead5915b2b2cd8a0321ac360c1df",
+    "Controlled.lean": "64de58f837082790681e23671d93078dc7549a8930581347b862cc132aad352f",
+    "Scope.lean": "da5740f7004bd855a59150c69037162176fcf5c25986dcf55ffbe9466621f243",
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compare.py": "1979d1e2cc0b885033158acdb227659fea8b6f34cf38b9e822123e8b85aaefbe",
+    "context.py": "a5d6c9a92d2c0e6a9d5b3f799d5bcee0f8f9b360477ff9e653c6c7cbafb28661",
+    "document.py": "2b6ba5e0db5c224dd296e92dd90dd063a9f387d57784c1c526038f2a47c3abed",
+    "kernel.py": "3401e001391397ef7488390904ebf6aaa207700456371519df4cb92ceda9cd48",
+    "language.py": "83c24557011de01e82c53748436d93ff4fe58a60c7a91506c89e81dfd3a375f8",
+    "project.py": "f480460709a2691ca408a8eda55ab0fba734fc1fc539f484927acaefe53f5db1",
+    "readers.py": "93467d7d1c7e4cbfd3e13c642a37d09275e98065a1dfb91d1e5dd90e9e1ff206",
+    "repair.py": "f31c0e987d25a4748e9dc376ec1bee0b2301c4537df85f3a4a38d928c948552b",
+    "transport.py": "db2fe12e711023ea1094a5d033978d66bc47ee5becbae5ace4115076466e5e67",
+    "workflow.py": "9a8c7f80d5381a06fc0e55f4f22ffebb1a0569561c0ada59bcf34679c4c88065"
+  },
+  "smt": true,
+  "metrics": {
+    "text": {
+      "flagged_drift": 12,
+      "flagged_control": 12,
+      "passed_control": 0,
+      "passed_drift": 0,
+      "deferred_drift": 0,
+      "deferred_control": 0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "false_acceptance": 0.0,
+      "false_rejection": 1.0,
+      "control_coverage": 0.0,
+      "decided": 1.0,
+      "hypothetical_iid_fa_upper95": 0.2209221919455559
+    },
+    "alpha": {
+      "flagged_drift": 12,
+      "flagged_control": 12,
+      "passed_control": 0,
+      "passed_drift": 0,
+      "deferred_drift": 0,
+      "deferred_control": 0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "false_acceptance": 0.0,
+      "false_rejection": 1.0,
+      "control_coverage": 0.0,
+      "decided": 1.0,
+      "hypothetical_iid_fa_upper95": 0.2209221919455559
+    },
+    "shape": {
+      "flagged_drift": 12,
+      "flagged_control": 12,
+      "passed_control": 0,
+      "passed_drift": 0,
+      "deferred_drift": 0,
+      "deferred_control": 0,
+      "recall": 1.0,
+      "precision": 0.5,
+      "false_acceptance": 0.0,
+      "false_rejection": 1.0,
+      "control_coverage": 0.0,
+      "decided": 1.0,
+      "hypothetical_iid_fa_upper95": 0.2209221919455559
+    },
+    "search": {
+      "flagged_drift": 11,
+      "flagged_control": 0,
+      "passed_control": 0,
+      "passed_drift": 0,
+      "deferred_drift": 1,
+      "deferred_control": 12,
+      "recall": 0.9166666666666666,
+      "precision": 1.0,
+      "false_acceptance": 0.0,
+      "false_rejection": 0.0,
+      "control_coverage": 0.0,
+      "decided": 0.4583333333333333,
+      "hypothetical_iid_fa_upper95": 0.2209221919455559
+    },
+    "combined": {
+      "flagged_drift": 12,
+      "flagged_control": 0,
+      "passed_control": 0,
+      "passed_drift": 0,
+      "deferred_drift": 0,
+      "deferred_control": 12,
+      "recall": 1.0,
+      "precision": 1.0,
+      "false_acceptance": 0.0,
+      "false_rejection": 0.0,
+      "control_coverage": 0.0,
+      "decided": 0.5,
+      "hypothetical_iid_fa_upper95": 0.2209221919455559
+    },
+    "kernel": {
+      "flagged_drift": 12,
+      "flagged_control": 0,
+      "passed_control": 12,
+      "passed_drift": 0,
+      "deferred_drift": 0,
+      "deferred_control": 0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "false_acceptance": 0.0,
+      "false_rejection": 0.0,
+      "control_coverage": 1.0,
+      "decided": 1.0,
+      "hypothetical_iid_fa_upper95": 0.2209221919455559
+    }
+  },
+  "paired_vs_final": {
+    "text": {
+      "gains": 12,
+      "losses": 0,
+      "tied": 12
+    },
+    "alpha": {
+      "gains": 12,
+      "losses": 0,
+      "tied": 12
+    },
+    "shape": {
+      "gains": 12,
+      "losses": 0,
+      "tied": 12
+    },
+    "search": {
+      "gains": 13,
+      "losses": 0,
+      "tied": 11
+    },
+    "combined": {
+      "gains": 12,
+      "losses": 0,
+      "tied": 12
+    },
+    "kernel": {
+      "gains": 0,
+      "losses": 0,
+      "tied": 24
+    }
+  },
+  "exact_repairs": 12,
+  "spurious_repairs": 0,
+  "observations": [
+    {
+      "id": 0,
+      "family": "distributed_optimization",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 146
+    },
+    {
+      "id": 1,
+      "family": "distributed_optimization",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "zero divisor convention in (n % k)",
+          "zero divisor convention in ((a + b) / k)",
+          "truncated subtraction in ((2 * (n / k)) - 1)",
+          "zero divisor convention in (n / k)"
+        ],
+        "lean": [
+          "zero divisor convention in (m / s)",
+          "zero divisor convention in ((x + y) / s)"
+        ]
+      },
+      "tested": 147
+    },
+    {
+      "id": 2,
+      "family": "discrete_probability",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": [
+          "zero divisor convention in ((s - v) / d)",
+          "truncated subtraction in (s - v)",
+          "zero divisor convention in ((s - v) % d)",
+          "zero divisor convention in (s / d)"
+        ]
+      },
+      "tested": 146
+    },
+    {
+      "id": 3,
+      "family": "distributed_optimization",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            353263805,
+            4,
+            226153980
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "continued fraction and linear congruence"
+        }
+      ],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 1514
+    },
+    {
+      "id": 4,
+      "family": "distributed_optimization",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 147
+    },
+    {
+      "id": 5,
+      "family": "combinatorics",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 602
+    },
+    {
+      "id": 6,
+      "family": "discrete_probability",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            0,
+            0,
+            1
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        },
+        {
+          "role": "output",
+          "assignment": [
+            0,
+            2,
+            1
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "truncated subtraction in (d - p)",
+          "truncated subtraction in (d - q)"
+        ],
+        "lean": [
+          "truncated subtraction in ((a * b) - (n * ((a + b) - n)))",
+          "truncated subtraction in ((a + b) - n)",
+          "truncated subtraction in (n - a)",
+          "truncated subtraction in (n - b)"
+        ]
+      },
+      "tested": 126
+    },
+    {
+      "id": 7,
+      "family": "discrete_probability",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": [
+          "truncated subtraction in (m - 1)"
+        ]
+      },
+      "tested": 269
+    },
+    {
+      "id": 8,
+      "family": "number_theory",
+      "decision": "flag",
+      "examples": [],
+      "issues": [
+        "quantifier order, count or domain changed"
+      ],
+      "concerns": {
+        "paper": [
+          "zero divisor convention in (x % m)",
+          "zero divisor convention in (a % m)",
+          "zero divisor convention in (x % (m + 1))",
+          "zero divisor convention in (b % (m + 1))"
+        ],
+        "lean": [
+          "truncated subtraction in (((d ^ 2) + d) - 1)",
+          "zero divisor convention in (z % d)",
+          "zero divisor convention in (u % d)",
+          "zero divisor convention in (z % (d + 1))",
+          "zero divisor convention in (v % (d + 1))"
+        ]
+      },
+      "tested": 0
+    },
+    {
+      "id": 9,
+      "family": "combinatorics",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "truncated subtraction in (k - 1)",
+          "truncated subtraction in (n - 1)"
+        ],
+        "lean": [
+          "zero divisor convention in (v / s)",
+          "zero divisor convention in (((v ^ 2) - v) / ((s ^ 2) - s))",
+          "truncated subtraction in ((v ^ 2) - v)",
+          "truncated subtraction in ((s ^ 2) - s)"
+        ]
+      },
+      "tested": 248
+    },
+    {
+      "id": 10,
+      "family": "combinatorics",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        },
+        {
+          "role": "output",
+          "assignment": [
+            2,
+            3,
+            0,
+            2
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "truncated subtraction in (a - c)",
+          "truncated subtraction in (b - c)",
+          "truncated subtraction in (n - c)"
+        ],
+        "lean": [
+          "truncated subtraction in ((x + y) - z)"
+        ]
+      },
+      "tested": 148
+    },
+    {
+      "id": 11,
+      "family": "discrete_probability",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": [
+          "truncated subtraction in ((x + y) - m)",
+          "truncated subtraction in (x - z)",
+          "truncated subtraction in (m - y)"
+        ]
+      },
+      "tested": 147
+    },
+    {
+      "id": 12,
+      "family": "number_theory",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "inputs",
+          "assignment": [
+            3
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 50
+    },
+    {
+      "id": 13,
+      "family": "distributed_optimization",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": [
+          "zero divisor convention in (((s * u) + b) / (s + 1))"
+        ]
+      },
+      "tested": 273
+    },
+    {
+      "id": 14,
+      "family": "discrete_probability",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 146
+    },
+    {
+      "id": 15,
+      "family": "combinatorics",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            1,
+            0,
+            1
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": [
+          "truncated subtraction in (v - (4 * b))"
+        ]
+      },
+      "tested": 147
+    },
+    {
+      "id": 16,
+      "family": "combinatorics",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 284
+    },
+    {
+      "id": 17,
+      "family": "number_theory",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "zero divisor convention in (n % m)"
+        ],
+        "lean": [
+          "zero divisor convention in (((a + d) - 1) % d)",
+          "truncated subtraction in ((a + d) - 1)",
+          "truncated subtraction in (a - 1)"
+        ]
+      },
+      "tested": 390
+    },
+    {
+      "id": 18,
+      "family": "discrete_probability",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": [
+          "zero divisor convention in (s / (d * d))"
+        ]
+      },
+      "tested": 147
+    },
+    {
+      "id": 19,
+      "family": "distributed_optimization",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 410
+    },
+    {
+      "id": 20,
+      "family": "number_theory",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": [
+          "truncated subtraction in (x - y)"
+        ]
+      },
+      "tested": 405
+    },
+    {
+      "id": 21,
+      "family": "number_theory",
+      "decision": "defer",
+      "examples": [],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "zero divisor convention in ((((x ^ 2) + (x * y)) + (y ^ 2)) % m)",
+          "zero divisor convention in (((x ^ 3) - (y ^ 3)) % m)"
+        ],
+        "lean": [
+          "zero divisor convention in ((((a + (2 * b)) ^ 2) + (3 * (a ^ 2))) % (4 * d))",
+          "zero divisor convention in ((a ^ 3) % d)",
+          "zero divisor convention in ((b ^ 3) % d)"
+        ]
+      },
+      "tested": 806
+    },
+    {
+      "id": 22,
+      "family": "number_theory",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            0,
+            0,
+            0
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        },
+        {
+          "role": "output",
+          "assignment": [
+            0,
+            1,
+            1
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "zero divisor convention in (n % m)"
+        ],
+        "lean": [
+          "zero divisor convention in ((a + d) % d)",
+          "zero divisor convention in ((((a ^ 4) - 1) * ((a ^ 4) + 1)) / d)",
+          "truncated subtraction in ((a ^ 4) - 1)"
+        ]
+      },
+      "tested": 148
+    },
+    {
+      "id": 23,
+      "family": "combinatorics",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "inputs",
+          "assignment": [
+            5,
+            5,
+            5
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape",
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "truncated subtraction in (v - 1)",
+          "truncated subtraction in (v - 2)"
+        ],
+        "lean": [
+          "truncated subtraction in ((n ^ 2) - n)",
+          "truncated subtraction in (n - 2)",
+          "truncated subtraction in (n - 1)"
+        ]
+      },
+      "tested": 147
+    }
+  ],
+  "kernel_batches": [
+    {
+      "ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "sha256": "a74a0913837c38343d0ba2367b5de6b7b117b7c62d34e275563dce182c24bff3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "kernel_failures": {},
+  "mutant_proofs": 0,
+  "formal_pair_certificates": 24,
+  "compare_and_repair_s": 8.361314803001733,
+  "total_s": 21.731740361003176,
+  "median_pair_ms": 149.239002,
+  "p95_pair_ms": 553.106505,
+  "inference": {
+    "calls": 0,
+    "tokens": 0,
+    "model_fees_usd": 0
+  }
+}

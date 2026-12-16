@@ -8,6 +8,7 @@ import sys
 
 from audit_lean import axiom_report
 from check_lean import select_lake
+from . import document
 from .language import from_english, render
 
 THEORY = Path(__file__).with_name("Contract.lean").read_text(encoding="utf-8")
@@ -18,14 +19,14 @@ def program_digest(program):
     return hashlib.sha256(program.encode()).hexdigest()
 
 
-def header(modules=()):
+def header(modules=(), *, controlled=False):
     if not all(IDENT.fullmatch(m) for m in modules):
         raise ValueError("invalid module")
     return ("import Std\n" + "".join("import "+m+"\n" for m in sorted(set(modules))) +
-            THEORY + "\nopen RosettaContract\nset_option autoImplicit false\n")
+            THEORY + (document.THEORY if controlled else "") + "\nopen RosettaContract\nset_option autoImplicit false\n")
 
 
-def generate(i, left, right, report, expected=None, transport=None):
+def generate(i, left, right, report, expected=None, transport=None, *, controlled=False):
     """The checked readings come from re-parsing actual rendered sentences."""
     name = f"RCase{int(i)}"
     parts = [f"namespace {name}"]
@@ -41,6 +42,13 @@ def generate(i, left, right, report, expected=None, transport=None):
             raise ValueError("round trip changed contract")
         parts.append(f"def {key} : Spec := {c.spec()}")
         prove(key+"Reading", f"close {key} = ({reading.lean()})", "rfl")
+        if controlled:
+            parts.append("set_option maxRecDepth 4096")
+            rendered = document.theorem(c, key)
+            if rendered:
+                decl, proposition, proof = rendered
+                parts.append(decl)
+                prove(key+"Text", proposition, proof)
     if expected:
         if not IDENT.fullmatch(expected):
             raise ValueError("invalid locked target")
@@ -91,6 +99,16 @@ def generate(i, left, right, report, expected=None, transport=None):
                       "| (rw [productBound, Nat.pow_two]) | (rw [Nat.mul_sub, Nat.sub_le_iff_le_add]; grind) "
                       "| (rw [sqSub, Nat.mul_add, Nat.mul_one]) "
                       "| (rw [Nat.add_mul, Nat.one_mul]; omega) "
+                      "| (rw [natPowEq]; omega) | (rw [natPowLe]; omega) "
+                      "| (rw [intSqEq]; omega) | (rw [scaleSquare]; grind) "
+                      "| (rw [halfProduct]) | (rw [quotientFloor]) "
+                      "| (rw [squareSumOrder]) | (rw [balancedSquare]; omega) "
+                      "| (rw [lowerDiv]; grind) | (rw [quotientOffset]; split <;> omega) "
+                      "| (rw [Int.emod_eq_emod_iff_emod_sub_eq_zero]) "
+                      "| (rw [divisionPositive]; omega) | (rw [congruenceOne]; omega) "
+                      "| (rw [startFactor]; (repeat rw [doubleFactor]); "
+                      "apply positivePower; decide) "
+                      "| (apply and_congr <;> first | omega | (apply scaledCongruence <;> first | decide | grind)) "
                       "| grind | (simp only [Nat.mul_comm] <;> omega) "
                       "| (simp only [Nat.mul_add, twicePairs] <;> grind)")
             guard = "rfl" if left.guards == right.guards else "simp only [and_true] <;> ("+tactic+")"
@@ -121,7 +139,7 @@ def replay(program, checks, package=None, timeout=180):
     p = subprocess.run(cmd, cwd=package, input=program, text=True, env=env,
                        capture_output=True, timeout=timeout)
     output = p.stdout+p.stderr
-    if p.returncode or re.search(r"\b(?:error|warning):", output):
+    if p.returncode or re.search(r"\b(?:error|warning)(?:\([^)]*\))?:", output):
         raise Rejection(output)
     names = ["RosettaContract.sound", *checks]
     return dict(sha256=program_digest(program),

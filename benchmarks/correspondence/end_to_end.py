@@ -23,7 +23,9 @@ def trial(root):
     (pkg/"lakefile.toml").write_text('name = "Test"\n[[lean_lib]]\nname = "Statements"\n'
                                     '[[lean_lib]]\nname = "Proofs"\n')
     subprocess.run(["lake", "update"], cwd=pkg, check=True, stdout=sys.stderr)
-    tex = r"""\begin{theorem}\label{base}For every natural number n. Assume n is less than 4. Then n is at most 4.\end{theorem}
+    tex = r"""\begin{theorem}\label{base}For every natural number n.
+Assume (n is less than 4).
+Then (n is at most 4).\end{theorem}
 \begin{theorem}\label{child}$\forall n \in \mathbb{N}, n < 4 \implies n \le 5$.\end{theorem}
 """
     (root/"paper.tex").write_text(tex)
@@ -64,11 +66,14 @@ def trial(root):
     assert all(r["status"] == "aligned" for r in last.values())
     separation = workflow.histories(root,"base")[0]
     assert separation["status"] == "separated" and separation["binding"]["statement"] != drafts["locks"]["base"]
-    assert "kernel" in workflow.audit_project(root)["base"]
+    display = workflow.audit_project(root)
+    assert display["base"].get("text_witness") == "exact", display["base"].keys()
+    assert display["child"].get("text_witness") == "canonical"
+    assert all(display[k]["controlled_match"] for k in stale)
     return dict(original=original, blocked=before["blocked"], assignment=separation["counterexamples"],
                 rechecked=stale, assembly=drafts["assembly"], locks=drafts["locks"],
                 proof_axioms={r["expected"]:r["axioms"] for r in final},
-                final={cid:dict(status=r["status"], certificate=r["kernel"]["sha256"]) for cid,r in last.items()},
+                final={cid:dict(status=r["status"], text=r["text_witness"], certificate=r["kernel"]["sha256"]) for cid,r in last.items()},
                 seconds=time.monotonic()-start, llm_calls=0)
 
 

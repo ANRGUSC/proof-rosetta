@@ -95,6 +95,23 @@ def proposed(claim, attempts):
     return None, "unrestricted manuscript"
 
 
+def bound_kernel(saved, sources, audit, binding, left, right, transport):
+    """Reconstruct a receipt before display. This does not execute or independently verify it."""
+    try:
+        k = saved["kernel"]
+        snippet, names = kernel.generate(0, left, right, saved, audit["expected"], transport, controlled=True)
+        file = next(s["file"] for s in sources if s["name"] == audit["expected"])
+        program = kernel.header([file[:-5].replace("/", ".")], controlled=True)+snippet
+        relation = "separated" if any(".drift" in n for n in names) else "aligned"
+        if (k.get("sha256") == kernel.program_digest(program) and k.get("program") == program
+                and k.get("relation") == relation and k.get("toolchain") == binding["toolchain"]
+                and set(k.get("axioms",{})) == {"RosettaContract.sound", *names}):
+            return k
+    except (KeyError, StopIteration, TypeError, ValueError, AttributeError):
+        return None
+    return None
+
+
 def assess(root, project, claim, work, audit, *, sources=None, smt=False, command=None,
            check=False, save=False, phase="inspection"):
     cid = claim["id"]
@@ -162,6 +179,14 @@ def assess(root, project, claim, work, audit, *, sources=None, smt=False, comman
                         finding["kernel"] = evidence["kernel"]
                     else:
                         finding["kernel_error"] = evidence.get("kernel_error")
+                elif (not check and evidence.get("audit_sha256") == review.digest(audit)
+                      and evidence.get("transport") == transport):
+                    old = evidence.get("alternative_checks", {}).get(role, {})
+                    k = bound_kernel(old, sources, audit, binding, independent, right, transport)
+                    if k:
+                        finding.update(kernel=k, counterexamples=old["counterexamples"])
+                        if k["relation"] == "separated":
+                            finding["status"] = "different"
                 result["alternative_checks"][role] = finding
             except ValueError as e:
                 result["alternative_checks"][role] = {"unresolved": str(e)}
@@ -182,24 +207,17 @@ def assess(root, project, claim, work, audit, *, sources=None, smt=False, comman
                           e.get("reference") == left.lean() and e.get("candidate") == right.lean()
                           and e.get("audit_sha256") == review.digest(audit)), None)
             if saved:
-                k = saved["kernel"]
-                valid = False
-                try:
-                    snippet, names = kernel.generate(0, left, right, saved, audit["expected"], transport)
-                    file = next(s["file"] for s in sources if s["name"] == audit["expected"])
-                    program = kernel.header([file[:-5].replace("/", ".")])+snippet
-                    relation = "separated" if any(".drift" in n for n in names) else "aligned"
-                    valid = (k.get("sha256") == kernel.program_digest(program) and k.get("program") == program
-                             and k.get("relation") == relation and k.get("toolchain") == binding["toolchain"]
-                             and set(k.get("axioms",{})) == {"RosettaContract.sound", *names})
-                except (KeyError, StopIteration, TypeError, ValueError):
-                    pass
-                if valid:
-                    result.update(kernel=k, replay_phase=saved["phase"])
+                k = bound_kernel(saved, sources, audit, binding, left, right, transport)
+                if k:
+                    result.update(kernel=k, replay_phase=saved["phase"],
+                                  counterexamples=saved["counterexamples"])
                 else:
                     result["uncertainty"].append("Stored replay is stale or inconsistent.")
         if result.get("kernel"):
             result["status"] = result["kernel"]["relation"]
+            if "RCase0.paperText" in result["kernel"]["axioms"]:
+                result["text_witness"] = ("exact" if origin == "controlled manuscript"
+                                          and body(claim) == left.english() else "canonical")
     if audit and not result.get("alternative_checks") and attempts:
         result["uncertainty"].append("Independent prose assessments are advisory and have no arithmetic bridge.")
     if result.get("kernel") and result["status"] == "aligned":
@@ -231,8 +249,8 @@ def certify(root, work, audit, sources, left, right, comparison, transport=None)
     if (package/"lean-toolchain").read_text(encoding="utf-8-sig").strip() != audit["toolchain"]:
         raise ValueError("toolchain mismatch")
     try:
-        snippet, names = kernel.generate(0, left, right, comparison, audit["expected"], transport)
-        program = kernel.header([file[:-5].replace("/", ".")])+snippet
+        snippet, names = kernel.generate(0, left, right, comparison, audit["expected"], transport, controlled=True)
+        program = kernel.header([file[:-5].replace("/", ".")], controlled=True)+snippet
         receipt = kernel.replay(program, names, package=package)
     except (ValueError, subprocess.TimeoutExpired) as err:
         return dict(status="unresolved", kernel_error=str(err))

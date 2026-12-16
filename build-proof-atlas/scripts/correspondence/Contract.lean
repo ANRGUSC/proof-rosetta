@@ -167,6 +167,154 @@ theorem cubeOrder (x y : Int) : x^3 ≤ y^3 ↔ x ≤ y := by
     · have := cubeStrict y x (by omega)
       omega
 
+/- Rewrites for denominators, monotone embeddings and modular arithmetic. -/
+theorem lowerDiv (x y z : Nat) : x ≤ y / z ↔ (z = 0 ∧ x = 0) ∨ (0 < z ∧ x*z ≤ y) := by
+  by_cases h : z = 0
+  · simp [h]
+  · rw [Nat.le_div_iff_mul_le (by omega : 0 < z)]
+    omega
+
+theorem natPowEq (a b n : Nat) : a^n = b^n ↔ n = 0 ∨ a = b := by
+  by_cases hn : n = 0
+  · simp [hn]
+  · rw [Nat.pow_left_inj hn]
+    omega
+
+theorem natPowLe (a b n : Nat) : a^n ≤ b^n ↔ n = 0 ∨ a ≤ b := by
+  by_cases hn : n = 0
+  · simp [hn]
+  · rw [Nat.pow_le_pow_iff_left hn]
+    omega
+
+theorem intSqEq (a b : Int) : a^2 = b^2 ↔ a.natAbs = b.natAbs := by
+  have := squareOrder a b
+  have := squareOrder b a
+  omega
+
+theorem scaleSquare (a b x : Int) : a*x^2 ≤ b*x^2 ↔ x = 0 ∨ a ≤ b := by
+  by_cases e : x = 0
+  · simp [e]
+  · have h : 0 < x^2 := by
+      have := squareZero x
+      have := Int.sq_nonneg x
+      omega
+    exact ⟨fun hle => .inr (Int.le_of_mul_le_mul_right hle h),
+           fun hle => Int.mul_le_mul_of_nonneg_right (hle.resolve_left e) (Int.sq_nonneg _)⟩
+
+theorem halfProduct (a b n : Nat) : 4*a*b ≤ n^2 ↔ a*b ≤ (n/2)*((n+1)/2) := by
+  have h : n^2 = 4*((n/2)*((n+1)/2)) + n%2 := by
+    let k := n/2
+    have : n = 2*k ∨ n = 2*k+1 := by unfold k; omega
+    rcases this with h|h <;> rw [h]
+    · rw [show 2*k/2=k by omega, show (2*k+1)/2=k by omega, show 2*k%2=0 by omega]
+      grind
+    · rw [show (2*k+1)/2=k by omega, show (2*k+1+1)/2=k+1 by omega, show (2*k+1)%2=1 by omega]
+      grind
+  rw [Nat.mul_assoc, h]
+  omega
+
+theorem quotientInterval (n d q : Nat) :
+    q*d ≤ n ∧ n < (q+1)*d ↔ 0 < d ∧ q = n/d := by
+  by_cases h : d = 0
+  · simp [h]
+  · rw [Nat.add_mul, Nat.one_mul, eq_comm (a := q), Nat.div_eq_iff (by omega : 0 < d)]
+    omega
+
+theorem beforePos (n : Nat) : 0 < n * (n-1) ↔ 2 ≤ n := by
+  have := nonzeroProduct n (n-1)
+  omega
+
+theorem integerModScale (a b d : Int) : 0 < a → ((a*b) % (a*d) = 0 ↔ b % d = 0) := by
+  intro h
+  rw [Int.mul_emod_mul_of_pos _ _ h, Int.mul_eq_zero]
+  omega
+
+theorem offsetDivRem (x y z q : Nat) (h : 0 < z) :
+    (x ≥ y ∧ (x-y)/z = q ∧ (x-y)%z = 0) ↔ z*q + y = x := by
+  constructor
+  · rintro ⟨a,b,c⟩
+    have t := Nat.mod_add_div (x-y) z
+    rw [b, c] at t
+    omega
+  · intro hx
+    rw [← hx, Nat.add_sub_cancel, Nat.mul_div_cancel_left _ h, Nat.mul_mod_right]
+    omega
+
+theorem shiftModOne (n k : Nat) (hk : 1 < k) :
+    (n+k-1)%k = 0 ↔ n%k = 1 := by
+  cases n with
+  | zero =>
+    rw [Nat.zero_add, Nat.mod_eq_of_lt (by omega : k-1 < k), Nat.zero_mod]
+    omega
+  | succ m =>
+    rw [show m.succ+k-1 = m+k by omega, Nat.add_mod_right]
+    rw [Nat.mod_eq_iff, Nat.mod_eq_iff]
+    constructor
+    · rintro (h|⟨_, t, e⟩)
+      · omega
+      · exact .inr ⟨hk, t, by omega⟩
+    · rintro (h|⟨_, t, e⟩)
+      · omega
+      · exact .inr ⟨by omega, t, by omega⟩
+
+theorem quotientOffset (x y z q : Nat) :
+    (x ≥ y ∧ (x-y)/z = q ∧ (x-y)%z = 0) ↔
+    if z = 0 then x = y ∧ q = 0 else z*q + y = x := by
+  by_cases h : z = 0
+  · simp [h]; omega
+  · rw [ite_eq_right h, offsetDivRem x y z q (by omega)]
+
+theorem quotientFloor (n k q : Nat) :
+    q*k*(k-1) ≤ n*(n-1) ∧ n*(n-1) < (q+1)*k*(k-1) ↔
+    k ≥ 2 ∧ q = (n^2-n)/(k^2-k) := by
+  rw [Nat.mul_assoc, Nat.mul_assoc, quotientInterval, beforePos, prodBefore, prodBefore]
+
+theorem rebalance (a b : Nat) (h : b ≤ a) : (a+b)^2 = (a-b)^2 + 4*a*b := by
+  have hx := Nat.sub_add_cancel h
+  generalize a-b = d at *
+  rw [← hx]; grind
+
+theorem balancedSquare (a b z : Nat) :
+    (a ≥ b ∧ b ≥ 1) ∧ (a+b)^2 = (a-b)^2 + 4*z^2 ↔
+    (0 < b ∧ b ≤ a) ∧ a*b = z^2 := by
+  by_cases h : b ≤ a
+  · rw [rebalance _ _ h, Nat.mul_assoc]
+    omega
+  · omega
+
+theorem squareSumOrder (a b : Nat) : (a+2*b)^2 ≥ 16*b^2 ↔ a ≥ 2*b := by
+  have : 16*b^2 = (4*b)^2 := by grind
+  rw [this]
+  change (4*b)^2 ≤ (a+2*b)^2 ↔ _
+  rw [natPowLe]
+  omega
+
+theorem divisionPositive (n k : Nat) : n/k ≥ 1 ↔ 0 < k ∧ k ≤ n :=
+  Nat.div_pos_iff
+
+theorem congruenceOne (n k : Nat) :
+    k > 1 ∧ (n+k-1)%k = 0 ↔ k > 1 ∧ n%k = 1 :=
+  ⟨fun h => ⟨h.1, (shiftModOne _ _ h.1).mp h.2⟩,
+   fun h => ⟨h.1, (shiftModOne _ _ h.1).mpr h.2⟩⟩
+
+theorem startFactor (x : Nat) : (x-1)*(x+1) = x^2-1 := by
+  rw [Nat.mul_comm, neighbors, Nat.pow_two]
+
+theorem doubleFactor (x k : Nat) : (x^k-1)*(x^k+1) = x^(k+k)-1 := by
+  rw [Nat.mul_comm, powerDifference]
+
+theorem positivePower (x k z : Nat) (h : k ≠ 0) :
+    x^k = z+1 ↔ x > 0 ∧ x^k-1 = z := by
+  by_cases a : x = 0
+  · rw [a, Nat.zero_pow (by omega : 0 < k)]
+    omega
+  · have := Nat.pow_pos (n:=k) (show 0 < x by omega)
+    omega
+
+theorem scaledCongruence {a b m t : Int} (ht : 0 < t) (h : b = t*a) :
+    a%m = 0 ↔ b%(t*m) = 0 := by
+  rw [h, integerModScale _ _ _ ht]
+
 -- A provable statement can lose admissible inputs while preserving truth.
 example : ¬ aligned (.allN (fun x => .row [] (x = x)))
     (.allN (fun x => .row [0 < x] (x = x))) :=

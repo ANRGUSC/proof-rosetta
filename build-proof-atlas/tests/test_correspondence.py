@@ -232,3 +232,81 @@ namespace _ProofAtlasBatch_0_statement
         reading = workflow.describe(r["scope_tree"])
         for key in ("For every", "Assume", "There exists", "Define", "Both", "If and only if","Not"):
             self.assertIn(key, reading)
+
+
+class DocumentEvidence(unittest.TestCase):
+    def test_only_complete_canonical_text_receives_exact_label(self):
+        from correspondence import document
+        a = parse("∀ n : Nat, n = 4")
+        self.assertIn("Controlled.denotes", document.theorem(a,"paper")[1])
+        self.assertIsNone(document.encode(parse("∀ count : Nat, count = 4")))
+        self.assertIsNone(document.encode(parse("∀ _n : Nat, _n = 4")))
+        self.assertEqual(document.encode(from_english(a.english())),document.encode(a))
+
+    def test_changed_printed_form_loses_cache(self):
+        a = parse("∀ n : Nat, n ≤ 4")
+        d = compare(a,a)
+        lib = "Statements.T"
+        snippet, names = kernel.generate(0,a,a,d,"T",controlled=True)
+        p = kernel.header([lib],controlled=True) + snippet
+        d["kernel"] = dict(program=p,sha256=kernel.program_digest(p),toolchain="t",
+                           relation="aligned",axioms={k:[] for k in ["RosettaContract.sound",*names]})
+        def verify():
+            return workflow.bound_kernel(d,[dict(name="T",file="Statements/T.lean")],
+                                         dict(expected="T"),dict(toolchain="t"),a,a,None)
+        self.assertTrue(verify())
+        d["kernel"]["program"] = p.replace("is at most 4", "is at most 5")
+        d["kernel"]["sha256"] = kernel.program_digest(d["kernel"]["program"])
+        self.assertIsNone(verify())
+
+    def test_automatic_match_does_not_collapse_truth(self):
+        from unittest.mock import patch
+        c = dict(id="t",file="p",line=1,kind="theorem",
+                 excerpt=parse("∀ n k : Nat, 0 < k → n % k < k ∨ k = 0").english())
+        a = dict(expected="T",statement=dict(sha256="a"))
+        mock = dict(kernel=dict(relation="aligned",axioms={"RCase0.paperText":[]}))
+        with patch.object(workflow,"certify",return_value=mock):
+            r = workflow.assess(Path.cwd(),{},c,{},a,check=True,sources=[
+                dict(name="T",text="def T : Prop := ∀ n k : Nat, 0 < k → True")])
+        self.assertEqual(r["text_witness"],"exact")
+        self.assertEqual(r["status"],"aligned")
+        self.assertFalse(r["controlled_match"])
+
+    @unittest.skipUnless(os.getenv("ELAN_TOOLCHAIN"), "requires Lean")
+    def test_reject_word_or_interpretation_change(self):
+        contracts = [
+            "∀ n : Nat, ∃ m : Nat, m > n ∧ m = n+1",
+            "∀ i j : Int, i ≠ 0 → j / i ≤ (i + j) ↔ ¬ (i^2 < -j)",
+            "∀ n : Nat, (n%4 = 3 ∨ n=0) → n-2≥0",
+        ]
+        p, decls = kernel.header(controlled=True), []
+        for i,s in enumerate(contracts):
+            a = parse(s)
+            snippet,names = kernel.generate(i,a,a,compare(a,a),controlled=True)
+            p += snippet
+            decls.extend(names)
+        result = kernel.replay(p,decls)
+        self.assertEqual(result["axioms"]["RCase0.paperText"], [])
+        # First corruption edits only the English. Second edits both English and the
+        # document proposal, leaving an incompatible mathematical meaning.
+        wrong = p.replace("m is greater than n","m is less than n",1)
+        altered = wrong.replace(".cmp .gt",".cmp .lt",1)
+        self.assertNotEqual(wrong,p)
+        self.assertNotEqual(wrong,altered)
+        for corrupt in (wrong, altered):
+            with self.assertRaises(kernel.Rejection):
+                kernel.replay(corrupt,decls)
+
+    def test_affine_pell_lift(self):
+        from correspondence.compare import quadratic_forms
+        # A different form and discriminant. No witness coordinates occur as constants.
+        x = parse("∀ x y z : Int, (2*x + 3*y)^2 ≤ 13*z^2")
+        y = parse("∀ x y z : Int, (2*x + 3*y)^2 ≤ 13*z^2 + 1")
+        self.assertTrue(any((2*a+3*b)**2-13*c**2 == 1 and c > 0
+                            for a,b,c in quadratic_forms(x,y)))
+        x = parse("∀ x y z : Int, (5*x + 6*y)^2 ≤ 61*z^2")
+        y = parse("∀ x y z : Int, (5*x + 6*y)^2 ≤ 61*z^2 + 1")
+        evidence = compare(x,y)["counterexamples"][0]
+        self.assertIn("continued fraction",evidence["method"])
+        a,b,c = evidence["assignment"]
+        self.assertEqual((5*a+6*b)**2-61*c*c,1)
