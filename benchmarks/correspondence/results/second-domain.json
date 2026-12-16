@@ -1,0 +1,806 @@
+{
+  "supplemental": [
+    {
+      "ids": [
+        12
+      ],
+      "sha256": "c728f7bc395db5dd031ec9b0c0b8fc159ffb5be5a3b69373b4839ce9bb285610",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "domain_failures": {},
+  "input_sha256": "7e0546eb8fdab09b012f7ef71ad017ad1c01ba11aeabf63a23f4eb84cdf9c555",
+  "pairs": [
+    {
+      "id": 0,
+      "topic": "scheduling",
+      "interpretation": "The required number of rounds is the ceiling of n divided by k.",
+      "transport": null,
+      "status": "normalized",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 1,
+      "topic": "queues",
+      "interpretation": "The stated backlog check alone does not bound b. If acceptance implies that n + b ≤ k, that premise is implicit. The last sentence could also be an admission rule.",
+      "transport": null,
+      "status": "different",
+      "examples": [
+        {
+          "role": "inputs",
+          "assignment": [
+            0,
+            0,
+            1
+          ],
+          "paper": false,
+          "lean": true,
+          "admitted": [
+            false,
+            true
+          ],
+          "method": "enumeration/boundary/random"
+        },
+        {
+          "role": "output",
+          "assignment": [
+            1,
+            0,
+            0
+          ],
+          "paper": false,
+          "lean": true,
+          "admitted": [
+            false,
+            false
+          ],
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "reordered": false,
+      "result": "separated"
+    },
+    {
+      "id": 2,
+      "topic": "wireless",
+      "interpretation": "I used the squared guard as the bound. A literal bound of g on the squared error would be stronger and can fail.",
+      "transport": null,
+      "status": "unresolved",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 3,
+      "topic": "codes",
+      "interpretation": "",
+      "transport": "by simp only [moveWitness]",
+      "status": "normalized",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 4,
+      "topic": "online algorithms",
+      "interpretation": "I treated the penalty as a subtraction.",
+      "transport": "⟨fun h _v0 _v1 _v2 => h _v0 _v2 _v1, fun h _v0 _v1 _v2 => h _v0 _v2 _v1⟩",
+      "status": "normalized",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 5,
+      "topic": "storage",
+      "interpretation": "I used nonnegative offsets x and y.",
+      "transport": null,
+      "status": "identical",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 6,
+      "topic": "scheduling",
+      "interpretation": "There is one gap between each consecutive pair of jobs.",
+      "transport": null,
+      "status": "identical",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 7,
+      "topic": "queues",
+      "interpretation": "",
+      "transport": null,
+      "status": "normalized",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 8,
+      "topic": "energy harvesting",
+      "interpretation": "Enough net charge means the starting charge plus refill covers both the debit and the target.",
+      "transport": null,
+      "status": "unresolved",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 9,
+      "topic": "codes",
+      "interpretation": "Page and symbol numbering start at zero.",
+      "transport": null,
+      "status": "identical",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 10,
+      "topic": "online algorithms",
+      "interpretation": "I used nonnegative integral costs and cleared denominators. The combined bound is five halves of b.",
+      "transport": null,
+      "status": "identical",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 11,
+      "topic": "wireless",
+      "interpretation": "I counted all unordered pairs of distinct radios and included diagonal entries in the full matrix.",
+      "transport": null,
+      "status": "normalized",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 12,
+      "topic": "synchronization",
+      "interpretation": "I assumed frame boundaries at multiples of eight, with floor division for negative timestamps.",
+      "transport": null,
+      "status": "different",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            0,
+            -1
+          ],
+          "paper": false,
+          "lean": true,
+          "admitted": [
+            false,
+            false
+          ],
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "reordered": false,
+      "result": "separated",
+      "agrees_on_domain": true
+    },
+    {
+      "id": 13,
+      "topic": "storage",
+      "interpretation": "I assumed one record per cell.",
+      "transport": null,
+      "status": "identical",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 14,
+      "topic": "signal processing",
+      "interpretation": "The amplitudes combine by addition.",
+      "transport": null,
+      "status": "identical",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 15,
+      "topic": "network monitoring",
+      "interpretation": "I assumed that both schedules start at epoch zero.",
+      "transport": null,
+      "status": "identical",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 16,
+      "topic": "packetization",
+      "interpretation": "The last partial segment counts as a segment.",
+      "transport": null,
+      "status": "normalized",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 17,
+      "topic": "load balancing",
+      "interpretation": "I used an exact integral mean, which excludes odd totals.",
+      "transport": null,
+      "status": "normalized",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 18,
+      "topic": "quantization",
+      "interpretation": "",
+      "transport": null,
+      "status": "different",
+      "examples": [
+        {
+          "role": "inputs",
+          "assignment": [
+            0,
+            1
+          ],
+          "paper": true,
+          "lean": false,
+          "admitted": [
+            true,
+            false
+          ],
+          "method": "enumeration/boundary/random"
+        },
+        {
+          "role": "output",
+          "assignment": [
+            0,
+            1
+          ],
+          "paper": true,
+          "lean": false,
+          "admitted": [
+            true,
+            false
+          ],
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "reordered": false,
+      "result": "separated"
+    },
+    {
+      "id": 19,
+      "topic": "graph algorithms",
+      "interpretation": "",
+      "transport": null,
+      "status": "unresolved",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 20,
+      "topic": "ring buffers",
+      "interpretation": "Offsets start at zero.",
+      "transport": null,
+      "status": "normalized",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 21,
+      "topic": "streaming",
+      "interpretation": "No positivity premise is stated for p. At zero Lean returns the dividend as the remainder.",
+      "transport": null,
+      "status": "different",
+      "examples": [
+        {
+          "role": "inputs",
+          "assignment": [
+            0,
+            0,
+            0
+          ],
+          "paper": false,
+          "lean": true,
+          "admitted": [
+            false,
+            true
+          ],
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "reordered": false,
+      "result": "separated"
+    },
+    {
+      "id": 22,
+      "topic": "online algorithms",
+      "interpretation": "I allowed the two charges x and y to differ. Natural subtraction clips each remainder at zero.",
+      "transport": null,
+      "status": "identical",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 23,
+      "topic": "distributed systems",
+      "interpretation": "I included q ≤ n from the population description and used the minimum overlap of two size-q subsets.",
+      "transport": null,
+      "status": "identical",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 24,
+      "topic": "memory allocation",
+      "interpretation": "I assumed at most one record per key, all 32-bit keys available, and a bound b chosen after k but before the batch size n.",
+      "transport": "by simp only [moveUniversal, moveWitness]",
+      "status": "different",
+      "examples": [],
+      "reordered": false,
+      "result": "separated"
+    },
+    {
+      "id": 25,
+      "topic": "scheduling",
+      "interpretation": "I counted completion at h as meeting the deadline and used inclusive disjunction.",
+      "transport": null,
+      "status": "normalized",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 26,
+      "topic": "synchronization",
+      "interpretation": "The signed offset is the difference between the floor-divided cycle numbers, in the same order as the readings.",
+      "transport": null,
+      "status": "unresolved",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 27,
+      "topic": "routing",
+      "interpretation": "I used nonnegative times and allowed simultaneous openings.",
+      "transport": null,
+      "status": "identical",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 28,
+      "topic": "geometric packing",
+      "interpretation": "A zero budget permits side length zero.",
+      "transport": null,
+      "status": "identical",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 29,
+      "topic": "inventory control",
+      "interpretation": "I took positive shocks to be withdrawals and allowed equality at zero. The text does not require the reserve to be minimal.",
+      "transport": null,
+      "status": "unresolved",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 30,
+      "topic": "channel coding",
+      "interpretation": "",
+      "transport": null,
+      "status": "identical",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 31,
+      "topic": "inverse problems",
+      "interpretation": "The signed contrast is the first reading minus the second.",
+      "transport": null,
+      "status": "identical",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 32,
+      "topic": "queues",
+      "interpretation": "",
+      "transport": null,
+      "status": "normalized",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 33,
+      "topic": "graph algorithms",
+      "interpretation": "I counted all possible cross edges once and allowed an empty side. The budget may depend on n.",
+      "transport": null,
+      "status": "normalized",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 34,
+      "topic": "load balancing",
+      "interpretation": "I treated one extra request as the maximum permitted difference and allowed empty assignments.",
+      "transport": null,
+      "status": "identical",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 35,
+      "topic": "accounting",
+      "interpretation": "",
+      "transport": null,
+      "status": "identical",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 36,
+      "topic": "throughput analysis",
+      "interpretation": "I used the threshold for frame h + 1.",
+      "transport": "⟨fun h _v0 _v1 _v2 => h _v1 _v0 _v2, fun h _v0 _v1 _v2 => h _v1 _v0 _v2⟩",
+      "status": "unresolved",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 37,
+      "topic": "counters",
+      "interpretation": "A 64-bit counter is unsigned. I used unbounded arithmetic for the increment before reduction.",
+      "transport": null,
+      "status": "identical",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 38,
+      "topic": "algebraic codes",
+      "interpretation": "I used a nonnegative generator and compared both remainders so that congruence also covers k = 1. Natural subtraction truncates when x = 0.",
+      "transport": null,
+      "status": "different",
+      "examples": [
+        {
+          "role": "inputs",
+          "assignment": [
+            0,
+            1
+          ],
+          "paper": false,
+          "lean": true,
+          "admitted": [
+            false,
+            true
+          ],
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "reordered": false,
+      "result": "separated"
+    },
+    {
+      "id": 39,
+      "topic": "signal processing",
+      "interpretation": "I interpreted cubic moment as the sum of cubes. A normalized moment would differ by a factor of three.",
+      "transport": null,
+      "status": "identical",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 40,
+      "topic": "frequency planning",
+      "interpretation": "",
+      "transport": null,
+      "status": "normalized",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 41,
+      "topic": "robust scheduling",
+      "interpretation": "",
+      "transport": "by simp only [moveWitness]",
+      "status": "identical",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 42,
+      "topic": "parallel processing",
+      "interpretation": "",
+      "transport": null,
+      "status": "identical",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 43,
+      "topic": "inventory control",
+      "interpretation": "I assumed a successful pick leaves n - t items.",
+      "transport": null,
+      "status": "identical",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 44,
+      "topic": "online ranking",
+      "interpretation": "",
+      "transport": null,
+      "status": "unresolved",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 45,
+      "topic": "fair allocation",
+      "interpretation": "",
+      "transport": null,
+      "status": "normalized",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 46,
+      "topic": "routing",
+      "interpretation": "I assumed each cut has capacity equal to the sum of its link capacities.",
+      "transport": null,
+      "status": "identical",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 47,
+      "topic": "database systems",
+      "interpretation": "I bounded the full Cartesian product, assuming at most one output for each pair of input rows.",
+      "transport": null,
+      "status": "identical",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 48,
+      "topic": "clock correction",
+      "interpretation": "",
+      "transport": null,
+      "status": "identical",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 49,
+      "topic": "cache indexing",
+      "interpretation": "I used zero-based addresses with a subindex obtained by reduction modulo twelve.",
+      "transport": null,
+      "status": "identical",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 50,
+      "topic": "wireless",
+      "interpretation": "",
+      "transport": null,
+      "status": "identical",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 51,
+      "topic": "time series",
+      "interpretation": "I used signed samples and took acceptance to mean the two flags have equal truth values.",
+      "transport": null,
+      "status": "unresolved",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 52,
+      "topic": "data acquisition",
+      "interpretation": "I used zero-based sample and group indices.",
+      "transport": null,
+      "status": "identical",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 53,
+      "topic": "sensor arrays",
+      "interpretation": "The corner cell contributes once to the union.",
+      "transport": null,
+      "status": "identical",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 54,
+      "topic": "telemetry",
+      "interpretation": "",
+      "transport": null,
+      "status": "identical",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 55,
+      "topic": "matching",
+      "interpretation": "I treated k as an output determined by the input n. The two alternatives characterize the complete pair count.",
+      "transport": null,
+      "status": "normalized",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 56,
+      "topic": "calibration",
+      "interpretation": "I treated the amplitude as an output to be chosen for each reading.",
+      "transport": null,
+      "status": "normalized",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 57,
+      "topic": "random access",
+      "interpretation": "I took zero slots to indicate the disabled state, which the given positive-count premise excludes.",
+      "transport": null,
+      "status": "normalized",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 58,
+      "topic": "combinatorial testing",
+      "interpretation": "I expressed partition into pairs as divisibility of the ordered-pair count by two.",
+      "transport": null,
+      "status": "normalized",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    },
+    {
+      "id": 59,
+      "topic": "signal processing",
+      "interpretation": "I took unit combined gain to mean that the signed coefficients sum to positive one.",
+      "transport": null,
+      "status": "identical",
+      "examples": [],
+      "reordered": false,
+      "result": "aligned"
+    }
+  ],
+  "counts": {
+    "aligned": 54,
+    "separated": 6
+  },
+  "failures": {},
+  "batches": [
+    {
+      "ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59
+      ],
+      "sha256": "b067f94470aeb16da96ef40b15d67e4ea2c5c7e5dc8f9f9c801bd7837294d8a6",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "seconds": 12.910500917998434,
+  "reader_usage": null,
+  "comparison_llm_calls": 0
+}

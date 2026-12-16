@@ -10,7 +10,7 @@ import time
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]/"build-proof-atlas/scripts"))
 import atlas
 import audit_lean
-from auto_prove import plan, execute
+from auto_prove import plan, execute, recover_controlled
 from correspondence import project, workflow
 
 
@@ -43,9 +43,10 @@ Then (n is at most 4).\end{theorem}
     assert project.install(root, "lean", ["child"]) == ["child"]
     before = plan(root)
     assert not before["tasks"] and set(before["blocked"]) == {"base","child"}
-    stale = project.repair(root, "base")
+    tasks, repairs = recover_controlled(root, [], before)
+    assert len(repairs) == 1 and "rechecked" in repairs[0], repairs
+    stale = repairs[0]["rechecked"]
     assert stale == ["base", "child"]
-    tasks = plan(root)
     assert tasks["waves"] == [["base"], ["child"]], tasks
     drafts = execute(tasks, quick=True)
     assert all(drafts["results"][k].get("proof") for k in stale), drafts["results"]
