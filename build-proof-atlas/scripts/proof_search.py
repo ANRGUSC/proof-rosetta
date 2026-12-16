@@ -166,6 +166,34 @@ def agent_context(goal, hits, partial=None, limit=1800):
     return out
 
 
+def introduce_binders(goal):
+    """Retain usable induction names when unfolding a quantified statement constant."""
+    text = goal.lstrip()
+    if not text.startswith("∀"):
+        return "intros"
+    text = text[1:].lstrip()
+    names = []
+    while text.startswith("("):
+        level = 0
+        for stop, char in enumerate(text):
+            level += (char == "(") - (char == ")")
+            if not level:
+                break
+        if level:
+            return "intros"
+        block, colon, _ = text[1:stop].partition(":")
+        variables = block.split()
+        if not colon or not variables or any(
+            not re.fullmatch(r"[^\W\d][\w']*", v) or v == "_" or not usable(v) for v in variables
+        ):
+            return "intros"
+        names.extend(variables)
+        text = text[stop+1:].lstrip()
+    if not text.startswith(",") or not names or len(set(names)) != len(names) or len(names) > 64:
+        return "intros"
+    return "intro " + " ".join(names)
+
+
 def decomposition(goal):
     """Generate structural inductions and local case splits only for visible binders."""
     ts = []

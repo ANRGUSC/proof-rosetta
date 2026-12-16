@@ -1,0 +1,485 @@
+{
+  "inputs": "3d67f09b733614c1cca0e8da563afc139b8865a28139ca2117cc367e2e46ec01",
+  "readings": "50a1a78c8c97c0b6a4a627bddf02be09cea3b79b9fdd93905c4cd8168789a0f8",
+  "source": "c447fe24eb25fca15073a030dab5271e60be0541cb1b57955d3f0a3a6a637fec",
+  "runs": [
+    {
+      "repeat": -1,
+      "lanes": 2,
+      "metrics": {
+        "workers_requested": 2,
+        "workers": 2,
+        "backend": "shared",
+        "cpus": 9,
+        "budget_mb": 2205,
+        "available_mb": 2941,
+        "threads": 8,
+        "batched": true,
+        "draft_heartbeats": 10000,
+        "batches": 3,
+        "retries": 0,
+        "peak_busy": 2,
+        "pressure_events": 0,
+        "starts": 1,
+        "sent_bytes": 63098,
+        "received_bytes": 208082,
+        "context_hits": 1,
+        "import_s": 2.669655053,
+        "startup_s": 4.0891470839997055,
+        "rpc_s": 18.202424562998203,
+        "rpc_other_s": 0.026307927998203813,
+        "context_bytes_reused": 2026,
+        "body_s": 17.870011262000002,
+        "context_s": 0.306105373,
+        "search_s": 17.85807764600031,
+        "independent_s": 1.137420168997778
+      },
+      "assembly": "e57146ae106b073d8a052e4d04c19f820c68dc913a5632568760cde3f312034a",
+      "checked": 19,
+      "parent": true,
+      "errors": [
+        "markov_snoc",
+        "markov_path",
+        "markov_marginal",
+        "markov_orbit",
+        "markov_back",
+        "markov_pole",
+        "markov_threshold",
+        "markov_drift",
+        "markov_cross",
+        "tina_innovations"
+      ],
+      "through_fresh_s": 19.00188008799887,
+      "through_reference_s": 19.97320581799795,
+      "peaks": {
+        "whole": {
+          "samples": 167,
+          "rss_kib": 3007304,
+          "pss_kib": 1989920,
+          "processes": 5
+        }
+      }
+    },
+    {
+      "repeat": 0,
+      "lanes": 1,
+      "metrics": {
+        "workers_requested": 1,
+        "workers": 1,
+        "backend": "shared",
+        "cpus": 9,
+        "budget_mb": 2264,
+        "available_mb": 3019,
+        "threads": 8,
+        "batched": true,
+        "draft_heartbeats": 10000,
+        "batches": 2,
+        "retries": 0,
+        "peak_busy": 1,
+        "pressure_events": 0,
+        "starts": 0,
+        "sent_bytes": 60871,
+        "received_bytes": 207683,
+        "context_hits": 2,
+        "rpc_s": 20.346662916010246,
+        "rpc_other_s": 0.02209097101024555,
+        "context_bytes_reused": 2306,
+        "body_s": 20.324271443000004,
+        "context_s": 0.0003005019999999803,
+        "search_s": 20.475390534000326,
+        "independent_s": 1.1880215540004428
+      },
+      "assembly": "e57146ae106b073d8a052e4d04c19f820c68dc913a5632568760cde3f312034a",
+      "checked": 19,
+      "parent": true,
+      "errors": [
+        "markov_snoc",
+        "markov_path",
+        "markov_marginal",
+        "markov_orbit",
+        "markov_back",
+        "markov_pole",
+        "markov_threshold",
+        "markov_drift",
+        "markov_cross",
+        "tina_innovations"
+      ],
+      "through_fresh_s": 21.668075519999547,
+      "through_reference_s": 22.59700016199713,
+      "peaks": {
+        "whole": {
+          "samples": 169,
+          "rss_kib": 3028616,
+          "pss_kib": 2083832,
+          "processes": 5
+        }
+      }
+    },
+    {
+      "repeat": 0,
+      "lanes": 4,
+      "metrics": {
+        "workers_requested": 4,
+        "workers": 4,
+        "backend": "shared",
+        "cpus": 9,
+        "budget_mb": 2424,
+        "available_mb": 3233,
+        "threads": 8,
+        "batched": true,
+        "draft_heartbeats": 10000,
+        "batches": 5,
+        "retries": 0,
+        "peak_busy": 4,
+        "pressure_events": 0,
+        "starts": 0,
+        "sent_bytes": 67383,
+        "received_bytes": 210492,
+        "context_hits": 5,
+        "rpc_s": 19.661910174996592,
+        "rpc_other_s": 0.037738920996591666,
+        "context_bytes_reused": 8384,
+        "body_s": 19.623409618000004,
+        "context_s": 0.0007616360000000655,
+        "search_s": 11.062569342000643,
+        "independent_s": 1.2915593430006993
+      },
+      "assembly": "e57146ae106b073d8a052e4d04c19f820c68dc913a5632568760cde3f312034a",
+      "checked": 19,
+      "parent": true,
+      "errors": [
+        "markov_snoc",
+        "markov_path",
+        "markov_marginal",
+        "markov_orbit",
+        "markov_back",
+        "markov_pole",
+        "markov_threshold",
+        "markov_drift",
+        "markov_cross",
+        "tina_innovations"
+      ],
+      "through_fresh_s": 12.357276286998967,
+      "through_reference_s": 13.492212471999665,
+      "peaks": {
+        "whole": {
+          "samples": 109,
+          "rss_kib": 3041792,
+          "pss_kib": 2070361,
+          "processes": 5
+        }
+      }
+    },
+    {
+      "repeat": 0,
+      "lanes": 8,
+      "metrics": {
+        "workers_requested": 8,
+        "workers": 8,
+        "backend": "shared",
+        "cpus": 9,
+        "budget_mb": 2346,
+        "available_mb": 3128,
+        "threads": 8,
+        "batched": true,
+        "draft_heartbeats": 10000,
+        "batches": 9,
+        "retries": 0,
+        "peak_busy": 8,
+        "pressure_events": 0,
+        "starts": 0,
+        "sent_bytes": 69621,
+        "received_bytes": 211128,
+        "context_hits": 6,
+        "rpc_s": 20.605733787000645,
+        "rpc_other_s": 0.1042526320006451,
+        "context_bytes_reused": 10410,
+        "body_s": 20.500039441000006,
+        "context_s": 0.0014417139999999828,
+        "search_s": 9.793844842002727,
+        "independent_s": 0.8639298400012194
+      },
+      "assembly": "e57146ae106b073d8a052e4d04c19f820c68dc913a5632568760cde3f312034a",
+      "checked": 19,
+      "parent": true,
+      "errors": [
+        "markov_snoc",
+        "markov_path",
+        "markov_marginal",
+        "markov_orbit",
+        "markov_back",
+        "markov_pole",
+        "markov_threshold",
+        "markov_drift",
+        "markov_cross",
+        "tina_innovations"
+      ],
+      "through_fresh_s": 10.660583976001362,
+      "through_reference_s": 11.912563064001006,
+      "peaks": {
+        "whole": {
+          "samples": 95,
+          "rss_kib": 3110688,
+          "pss_kib": 2131002,
+          "processes": 5
+        }
+      }
+    },
+    {
+      "repeat": 1,
+      "lanes": 4,
+      "metrics": {
+        "workers_requested": 4,
+        "workers": 4,
+        "backend": "shared",
+        "cpus": 9,
+        "budget_mb": 2220,
+        "available_mb": 2960,
+        "threads": 8,
+        "batched": true,
+        "draft_heartbeats": 10000,
+        "batches": 5,
+        "retries": 0,
+        "peak_busy": 4,
+        "pressure_events": 0,
+        "starts": 0,
+        "sent_bytes": 67383,
+        "received_bytes": 210499,
+        "context_hits": 5,
+        "rpc_s": 21.033382611993147,
+        "rpc_other_s": 0.07119428899314664,
+        "context_bytes_reused": 8384,
+        "body_s": 20.95817376699999,
+        "context_s": 0.004014556000000058,
+        "search_s": 12.123369789998833,
+        "independent_s": 6.47058889100299
+      },
+      "assembly": "e57146ae106b073d8a052e4d04c19f820c68dc913a5632568760cde3f312034a",
+      "checked": 19,
+      "parent": true,
+      "errors": [
+        "markov_snoc",
+        "markov_path",
+        "markov_marginal",
+        "markov_orbit",
+        "markov_back",
+        "markov_pole",
+        "markov_threshold",
+        "markov_drift",
+        "markov_cross",
+        "tina_innovations"
+      ],
+      "through_fresh_s": 18.595382850999158,
+      "through_reference_s": 25.0873634769996,
+      "peaks": {
+        "whole": {
+          "samples": 228,
+          "rss_kib": 2130564,
+          "pss_kib": 1822733,
+          "processes": 5
+        }
+      }
+    },
+    {
+      "repeat": 1,
+      "lanes": 8,
+      "metrics": {
+        "workers_requested": 8,
+        "workers": 8,
+        "backend": "shared",
+        "cpus": 9,
+        "budget_mb": 1434,
+        "available_mb": 1913,
+        "threads": 8,
+        "batched": true,
+        "draft_heartbeats": 10000,
+        "batches": 9,
+        "retries": 0,
+        "peak_busy": 8,
+        "pressure_events": 0,
+        "starts": 0,
+        "sent_bytes": 69621,
+        "received_bytes": 211126,
+        "context_hits": 6,
+        "rpc_s": 18.848842977007735,
+        "rpc_other_s": 0.14315362400773474,
+        "context_bytes_reused": 10410,
+        "body_s": 18.699922540999992,
+        "context_s": 0.00576681200000001,
+        "search_s": 9.2477172910003,
+        "independent_s": 8.431817197997589
+      },
+      "assembly": "e57146ae106b073d8a052e4d04c19f820c68dc913a5632568760cde3f312034a",
+      "checked": 19,
+      "parent": true,
+      "errors": [
+        "markov_snoc",
+        "markov_path",
+        "markov_marginal",
+        "markov_orbit",
+        "markov_back",
+        "markov_pole",
+        "markov_threshold",
+        "markov_drift",
+        "markov_cross",
+        "tina_innovations"
+      ],
+      "through_fresh_s": 17.684258440996928,
+      "through_reference_s": 51.795907062998594,
+      "peaks": {
+        "whole": {
+          "samples": 467,
+          "rss_kib": 2020952,
+          "pss_kib": 1634612,
+          "processes": 5
+        }
+      }
+    }
+  ],
+  "index": "5a59020819d0a577fef024965fa5ab7e136fb7bd6aaa8a2706ab8e8c784fc5cf",
+  "version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "files": {
+    "proof_search.py": "9a4b9899ccd91ce72fe24dbc1aad001cc42c545d94698cb26568159c669de618",
+    "audit_lean.py": "6820de3a9ed0fd94766435edff7c42d73206beaf0f79fdcfb618fd92262a690e",
+    "Portfolio.lean": "70cfe5ccfe30ecb40808e1ce0f3a76c8e1876e12ff2dce1d90b1029414fc65ec",
+    "search_view.py": "a0a59aaa7901a4f5edca2b11afeed9903d857af98882a21a6691fb5a97347e28",
+    "author_review.py": "5783940fd4fcd0d12b9101cf7c6c0caaab58d668fc45b8fe0d6c4898512bcaa1",
+    "hosting.py": "e21d3e0a1aa84e8871ec77be9655273b5488901c4c8c8e8bf04790d3ccdb30f1",
+    "Semantic.lean": "9eb2cf0b302fa834ce175d66cead36aaf40d3cad2ddd397e9a94255639a184c8",
+    "pool.py": "a5b0259914f0b67492025b31f973a118a99d06a790862abe2aa7657357530111",
+    "premises.py": "5a902d60946bca26243bebbd2d582f841717cf6753abfa95d75416b7c0f37e27",
+    "preview.py": "44987ce65adb46aedc536c8ad03b1785fa38fee90e8a8b3c6b3c968a3efc0556",
+    "alignment.py": "9f9ff99b24c06621af738773ed3e9d2f85d5302b540dacc98c28e65e20465f59",
+    "semantic.py": "fd5f356e473dcc277aca7b1e1c95692770440468f6ecdcbe08bfdde267b0373d",
+    "activity.py": "b0473d64f72692699d017491d649e652d45d900787f63f7cb372bb1cce99e894",
+    "correspond.py": "2d6eaaab3826ca4e2b02b418a94fafc0f857cbdf6f53a0e8b758bc0810b7df27",
+    "Pool.lean": "3c890b6b83625c39ace193ff788100dcb8af3e8133de76d8da408944b19ffc96",
+    "draft_lean.py": "e353d21522726006e582160a8ecf4544dbcd6346a2a8ac18d6d18f0adf95cd86",
+    "verify_ci.py": "7f301aa6a9f0dd0110c5f58a003bee4791c5523237eb8e5cc0eab49a4682b09e",
+    "atlas.py": "cb20528ddf346919dfd712dcd4512390753af14bc4ebbfcf8798d8d14aa2b4e0",
+    "check_lean.py": "0fde298aa84be63e1be292b12942edd47b7859e43dcf96b73914bf9ae154e5d0",
+    "manuscript_edits.py": "d74ea96932a18c12789daf547cdb7e5bc85b027ed97c182445c1f3512f9c7f25",
+    "review_web.py": "a007995b0af54eae84de306bc8adc59bee241487d38d7c280e7255299a984855",
+    "auto_prove.py": "426e1a08c9600b4eaae0db8a7d4c18e8bf3dd45bc8878dcb6cfdb10a950e3ba0",
+    "import_arxiv.py": "357a53956522f56ab2451728af2e6c11393ad7ad0fb1ecd05540aa5d758ff53c",
+    "SemanticExport.lean": "44650828785eafa072a1916137ec5ee378bed1cbc74f6a174c382f5a5882130b"
+  },
+  "assemblies": {
+    "e57146ae106b073d8a052e4d04c19f820c68dc913a5632568760cde3f312034a": {
+      "source": "import Targets\ntheorem result1 : target1 := by\n  unfold target1; intros\n  grind\n\ntheorem result2 : target2 := by\n  unfold target2; intros\n  grind\n\ntheorem result3 : target3 := by\n  unfold target3; intros\n  grind\n\ntheorem result4 : target4 := by\n  unfold target4; intros\n  omega\n\ntheorem result7 : target7 := by\n  unfold target7; intros\n  grind\n\ntheorem result14 : target14 := by\n  unfold target14; intros\n  omega\n\ntheorem result15 : target15 := by\n  unfold target15; intros\n  omega\n\ntheorem result17 : target17 := by\n  unfold target17; intros\n  rw [← Int.pow_mul, Nat.mul_comm]\n\ntheorem result18 : target18 := by\n  unfold target18; intros\n  apply Nat.pow_le_pow_left <;> omega\n\ntheorem result19 : target19 := by\n  unfold target19; intros\n  omega\n\ntheorem result20 : target20 := by\n  unfold target20; intros\n  simp only [Int.pow_succ] <;> grind\n\ntheorem result21 : target21 := by\n  unfold target21; intros\n  exact Nat.exists_eq_add_of_le (by omega)\n\ntheorem result22 : target22 := by\n  unfold target22; intros\n  grind\n\ntheorem result23 : target23 := by\n  unfold target23; intros\n  grind\n\ntheorem result24 : target24 := by\n  unfold target24; intros\n  grind\n\ntheorem result25 : target25 := by\n  unfold target25; intros\n  apply Int.mul_pos <;> (repeat' first | omega | apply Int.mul_pos | apply Int.mul_nonneg | apply Int.add_pos_of_pos_of_nonneg | apply Int.add_nonneg)\n\ntheorem result27 : target27 := by\n  unfold target27; intros\n  grind\n\ntheorem result28 : target28 := by\n  unfold target28; intros\n  omega\n\ntheorem result26 : target26 := by\n  have pr0 := result24; have pr1 := result25; unfold target26; intros\n  apply Int.lt_of_sub_pos; rw [pr0]; apply pr1 <;> assumption\n",
+      "axioms": {
+        "result1": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "result2": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "result3": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "result4": [
+          "propext",
+          "Quot.sound"
+        ],
+        "result7": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "result14": [
+          "propext",
+          "Quot.sound"
+        ],
+        "result15": [
+          "propext",
+          "Quot.sound"
+        ],
+        "result17": [
+          "propext"
+        ],
+        "result18": [
+          "propext",
+          "Quot.sound"
+        ],
+        "result19": [
+          "propext",
+          "Quot.sound"
+        ],
+        "result20": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "result21": [
+          "propext"
+        ],
+        "result22": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "result23": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "result24": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "result25": [
+          "propext",
+          "Quot.sound"
+        ],
+        "result26": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "result27": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "result28": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "solved": [
+        "markov_word",
+        "markov_indicator",
+        "markov_tensor",
+        "markov_branch",
+        "markov_early",
+        "tina_time_step",
+        "tina_filtration",
+        "tina_weight",
+        "tina_moment",
+        "tina_floor",
+        "tina_grid",
+        "tina_tail",
+        "tina_grid_width",
+        "tina_aggregate",
+        "tina_factor",
+        "tina_product",
+        "tina_monotone",
+        "tina_optimizer",
+        "tina_gap"
+      ]
+    }
+  },
+  "llm_calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "model_cost_usd": 0,
+  "interventions": 0
+}

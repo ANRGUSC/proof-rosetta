@@ -271,14 +271,17 @@ def execute(plan_data, workers=1, history=None, index=None, readings=None, quick
                 retry.append(i)
             batch[cid] = result
         if retry:
-            from proof_search import batch_refine, refine
+            from proof_search import batch_refine, introduce_binders, refine
             method = batch_refine if batched else refine
             source = index.get if isinstance(index, LocalIndex) else index
             if not batched and isinstance(index, LocalIndex):
                 source = index.get()
             def select(items):
                 return [items[i] for i in retry]
-            refined = method(session, select(headers), imports, context, starts=select(starts),
+            # Anonymous intros hide the original induction variable from named tactics.
+            # Keep the cheap pass unchanged and name only explicit outer binders on retry.
+            prefixes = [starts[i].removesuffix("intros") + introduce_binders(hints[i]) for i in retry]
+            refined = method(session, select(headers), imports, context, starts=prefixes,
                              hints=select(hints), history=history, scopes=select(locks),
                              index=source, **({"heartbeats": draft_heartbeats} if batched else {}))
             for i, result in zip(retry, refined):

@@ -8,7 +8,7 @@ The [worker design and operational guide](../build-proof-atlas/references/pool.m
 
 These are **35 development goals on one dependency graph**. The setup converts named hypotheses to explicitly quantified binders with unused names prefixed by an underscore. Source hashes pin the generated benchmark inputs. This performance harness directly builds the graph, so these hashes do not constitute Gate 1 receipts. A separate [audit trial](results/pool_gate.json) exercises the real statement and proof gates. Neither workload is evidence of unseen-paper generalization or of manuscript correspondence.
 
-Shared and persistent LSP code was pinned by SHA-256 to `26933f9`. After three arms the run resumed from a matching immutable checkout to isolate concurrent development. The frozen prior revision is `cb65bc7`. It runs the same quick, batched generator with its original scheduling and server lifetime. Each call creates a new language server. The new shared driver uses a single Lean task service with the indicated number of lanes and the same number of native Lean threads requested with `-j`. The separate-server control uses incremental LSP sessions, one per lane. Each arm runs in a separate Python process. In the new arms the second generation retains the first run's pool. In all cases the independent checker starts afresh. Cold refers to the first service launch, without flushing the OS page cache. Preparation of the fixed input package is outside the timing window.
+Shared and persistent LSP code was pinned by SHA-256. The recorded local revision `26933f9` has the identical Git tree to [the published snapshot](https://github.com/ANRGUSC/proof-rosetta/commit/e98e43fa2f157bc2a9682e810292d066776b4d93). After three arms the run resumed from a matching immutable checkout to isolate concurrent development. The frozen prior revision is `cb65bc7`. It runs the same quick, batched generator with its original scheduling and server lifetime. Each call creates a new language server. The new shared driver uses a single Lean task service with the indicated number of lanes and the same number of native Lean threads requested with `-j`. The separate-server control uses incremental LSP sessions, one per lane. Each arm runs in a separate Python process. In the new arms the second generation retains the first run's pool. In all cases the independent checker starts afresh. Cold refers to the first service launch, without flushing the OS page cache. Preparation of the fixed input package is outside the timing window.
 
 The [earlier 23-goal pilot](results/pool_pilot.json) used only the first transfer block and unprefixed hypothesis names. The input definitions produced linter notices for unused hypothesis names. Both generations passed independent checking. Four shared lanes spent 13.11 s cold and 1.08 s warm in search. The fresh check increased from 6.63 to 10.60 s. We renamed those unused binders in the scaling harness, expanded the graph after the pilot saturated, and retained the original pilot separately.
 
@@ -58,7 +58,7 @@ From a checkout with the baseline and measured revision available, and the match
 
 ```sh
 LEAN_NUM_THREADS=2 LEAN_IMPORT_WORKERS=1 python benchmarks/pool_scaling.py /tmp/pool.json \
-  --blocks 2 --revision 26933f9 --repeats 2 \
+  --blocks 2 --revision e98e43fa2f157bc2a9682e810292d066776b4d93 --repeats 2 \
   --arms shared:4 shared:1 shared:8 shared:2 baseline:1 lsp:2
 python benchmarks/atlas_trial.py --workers 2
 ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0 python -m unittest discover -s build-proof-atlas/tests -p test_pool.py
@@ -70,5 +70,22 @@ The additional [thread crossover](pool_threads.py) keeps a single Lean process a
 
 ```sh
 LEAN_NUM_THREADS=2 LEAN_IMPORT_WORKERS=1 python benchmarks/pool_threads.py /tmp/threads.json \
-  --revision 6a80f02 --blocks 2 --threads 4 --pairs 2
+  --blocks 2 --threads 4 --pairs 3
+LEAN_NUM_THREADS=2 LEAN_IMPORT_WORKERS=1 python benchmarks/pool_threads.py /tmp/wide4.json \
+  --blocks 6 --threads 4 --pairs 3 --revision de1558bfed85d85d3a8047cbf8797e6114c25386
+LEAN_NUM_THREADS=2 LEAN_IMPORT_WORKERS=1 python benchmarks/pool_threads.py /tmp/wide8.json \
+  --blocks 6 --threads 8 --pairs 3 --revision de1558bfed85d85d3a8047cbf8797e6114c25386
 ```
+
+
+The first graph saturated at 35 checked scripts, so the next experiment increased the number of transfer draws from two to six. The 83-goal graph still has just 12 transfer templates, eight development subgoals and three parents. The two wider runs have the same final assembly hash. Each row below compares **one lane to N lanes in the same Lean process with N native threads**. Each entry is a median of three warm runs, with order alternated between pairs. The ratios use the medians of elapsed times, and the total is the median of per-run sums. The two 83-goal comparisons have their own single-lane controls. The 35-goal file records a workspace snapshot during development, without a unique source pin. The wider runs used the driver at the published revision in the commands above.
+
+| Goals | Threads | Search, 1 → N (s) | Speedup | Efficiency | Through fresh check, 1 → N (s) | Speedup | Peak draft PSS, 1 → N (MiB) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| [35](results/threads.json) | 4 | 3.302 → 1.056 | 3.13× | 78% | 4.150 → 2.018 | 2.06× | 1,371 → 1,360 |
+| [83](results/threads4_wide.json) | 4 | 8.289 → 2.566 | 3.23× | 81% | 9.622 → 3.790 | 2.54× | 1,756 → 1,801 |
+| [83](results/threads8.json) | 8 | 7.397 → 1.541 | 4.80× | 60% | 8.744 → 3.007 | 2.91× | 1,785 → 1,765 |
+
+After one priming generation per experiment there were zero server restarts across all 18 timed generations. Every parent and leaf passed in each run. Elapsed and CPU seconds for all seven generations including the prime were 24.82 and 40.89, 50.71 and 94.44, and 46.78 and 90.91 respectively. The draft PSS stayed similar when the same process accepted more concurrent requests. Its absolute value varied across experiments as mapped pages were shared with other host processes. These data do not establish a memory advantage over separate workers. In the eight-thread trial the slowest one-lane search took 8.214 s and the fastest eight-lane search took 1.345 s. Taking only those extremes would overstate the result.
+
+The [post-integration quorum trial](results/batched_gate.json) used two lanes with the trained database available, a limited first sweep and the current correspondence checks. Positive and negative cases were solved before any database query. It took 9.06 s for statement checks, 6.46 s for generation with independent checks, and 10.03 s for final auditing. Both named prerequisites appear in the parent proof. Its total of 25.55 s and the congested 283.48 s above came from different host conditions and code revisions. Their ratio is not an estimate of the effect of the new search.

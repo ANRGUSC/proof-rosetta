@@ -1,0 +1,706 @@
+{
+  "revision": "workspace",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "native_threads": 8,
+  "blocks": 6,
+  "statement_sha256": "e29df8008d1b6e27c97338cc5ae4e2650da5e9f622ab580941d741268e9c5a3d",
+  "tasks": 83,
+  "model_cost_usd": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "llm_calls": 0,
+  "runs": [
+    {
+      "prime": true,
+      "metrics": {
+        "workers_requested": 2,
+        "workers": 2,
+        "backend": "shared",
+        "cpus": 9,
+        "budget_mb": 3244,
+        "available_mb": 4326,
+        "threads": 8,
+        "batched": false,
+        "draft_heartbeats": null,
+        "batches": 5,
+        "retries": 0,
+        "peak_busy": 2,
+        "pressure_events": 0,
+        "starts": 1,
+        "sent_bytes": 94229,
+        "received_bytes": 75602,
+        "context_hits": 1,
+        "import_s": 3.112247127,
+        "startup_s": 4.392588107999472,
+        "rpc_s": 9.138376550999965,
+        "rpc_other_s": 0.01121424199996502,
+        "context_bytes_reused": 164,
+        "body_s": 9.016291844,
+        "context_s": 0.110870465,
+        "search_s": 9.492066375998547,
+        "independent_s": 1.5452891179993458
+      },
+      "solved": 83,
+      "sampled_search": {
+        "cpu_s": 16.29,
+        "major_faults": 0,
+        "minor_faults": 184705,
+        "read_bytes": 483328,
+        "syscr": 19620,
+        "syscw": 23
+      },
+      "peaks": {
+        "search": {
+          "samples": 84,
+          "rss_kib": 1868296,
+          "pss_kib": 1764058,
+          "processes": 3
+        },
+        "independent": {
+          "samples": 11,
+          "rss_kib": 2743992,
+          "pss_kib": 1857776,
+          "processes": 5
+        }
+      }
+    },
+    {
+      "prime": false,
+      "metrics": {
+        "workers_requested": 1,
+        "workers": 1,
+        "backend": "shared",
+        "cpus": 9,
+        "budget_mb": 2634,
+        "available_mb": 3512,
+        "threads": 8,
+        "batched": false,
+        "draft_heartbeats": null,
+        "batches": 6,
+        "retries": 0,
+        "peak_busy": 1,
+        "pressure_events": 0,
+        "starts": 0,
+        "sent_bytes": 94436,
+        "received_bytes": 75687,
+        "context_hits": 3,
+        "rpc_s": 8.200703397000325,
+        "rpc_other_s": 0.013182418000325102,
+        "context_bytes_reused": 964,
+        "body_s": 8.186935497999999,
+        "context_s": 0.0005854810000000127,
+        "search_s": 8.213929076999193,
+        "independent_s": 1.3090321509989735
+      },
+      "solved": 83,
+      "sampled_search": {
+        "cpu_s": 10.989999999999998,
+        "major_faults": 0,
+        "minor_faults": 8325,
+        "read_bytes": 0,
+        "syscr": 1706,
+        "syscw": 17
+      },
+      "peaks": {
+        "search": {
+          "samples": 76,
+          "rss_kib": 1889152,
+          "pss_kib": 1784490,
+          "processes": 4
+        },
+        "independent": {
+          "samples": 10,
+          "rss_kib": 2731112,
+          "pss_kib": 1814485,
+          "processes": 5
+        }
+      }
+    },
+    {
+      "prime": false,
+      "metrics": {
+        "workers_requested": 8,
+        "workers": 8,
+        "backend": "shared",
+        "cpus": 9,
+        "budget_mb": 2585,
+        "available_mb": 3447,
+        "threads": 8,
+        "batched": false,
+        "draft_heartbeats": null,
+        "batches": 11,
+        "retries": 0,
+        "peak_busy": 8,
+        "pressure_events": 0,
+        "starts": 0,
+        "sent_bytes": 93897,
+        "received_bytes": 76000,
+        "context_hits": 3,
+        "rpc_s": 10.12196509000205,
+        "rpc_other_s": 0.02541995100204989,
+        "context_bytes_reused": 964,
+        "body_s": 10.096269123999996,
+        "context_s": 0.00027601500000001833,
+        "search_s": 1.541270017001807,
+        "independent_s": 1.4659084759987309
+      },
+      "solved": 83,
+      "sampled_search": {
+        "cpu_s": 8.89,
+        "major_faults": 0,
+        "minor_faults": 9571,
+        "read_bytes": 0,
+        "syscr": 400,
+        "syscw": 36
+      },
+      "peaks": {
+        "search": {
+          "samples": 15,
+          "rss_kib": 2733216,
+          "pss_kib": 1793008,
+          "processes": 5
+        },
+        "independent": {
+          "samples": 11,
+          "rss_kib": 2772352,
+          "pss_kib": 1882973,
+          "processes": 5
+        }
+      }
+    },
+    {
+      "prime": false,
+      "metrics": {
+        "workers_requested": 8,
+        "workers": 8,
+        "backend": "shared",
+        "cpus": 9,
+        "budget_mb": 2653,
+        "available_mb": 3538,
+        "threads": 8,
+        "batched": false,
+        "draft_heartbeats": null,
+        "batches": 11,
+        "retries": 0,
+        "peak_busy": 8,
+        "pressure_events": 0,
+        "starts": 0,
+        "sent_bytes": 93897,
+        "received_bytes": 76007,
+        "context_hits": 3,
+        "rpc_s": 11.052855946003547,
+        "rpc_other_s": 0.050659253003546886,
+        "context_bytes_reused": 964,
+        "body_s": 11.001655237000008,
+        "context_s": 0.0005414559999999957,
+        "search_s": 1.818173839001247,
+        "independent_s": 1.4951194649984245
+      },
+      "solved": 83,
+      "sampled_search": {
+        "cpu_s": 10.089999999999996,
+        "major_faults": 0,
+        "minor_faults": 4967,
+        "read_bytes": 0,
+        "syscr": 401,
+        "syscw": 36
+      },
+      "peaks": {
+        "search": {
+          "samples": 16,
+          "rss_kib": 1901440,
+          "pss_kib": 1761559,
+          "processes": 3
+        },
+        "independent": {
+          "samples": 11,
+          "rss_kib": 2782760,
+          "pss_kib": 1901678,
+          "processes": 5
+        }
+      }
+    },
+    {
+      "prime": false,
+      "metrics": {
+        "workers_requested": 1,
+        "workers": 1,
+        "backend": "shared",
+        "cpus": 9,
+        "budget_mb": 2626,
+        "available_mb": 3502,
+        "threads": 8,
+        "batched": false,
+        "draft_heartbeats": null,
+        "batches": 6,
+        "retries": 0,
+        "peak_busy": 1,
+        "pressure_events": 0,
+        "starts": 0,
+        "sent_bytes": 94443,
+        "received_bytes": 75691,
+        "context_hits": 3,
+        "rpc_s": 7.382641925996722,
+        "rpc_other_s": 0.014639816996722677,
+        "context_bytes_reused": 964,
+        "body_s": 7.3675989829999935,
+        "context_s": 0.00040312599999998977,
+        "search_s": 7.397139877000882,
+        "independent_s": 1.3471633629997086
+      },
+      "solved": 83,
+      "sampled_search": {
+        "cpu_s": 9.709999999999994,
+        "major_faults": 0,
+        "minor_faults": 4877,
+        "read_bytes": 0,
+        "syscr": 1573,
+        "syscw": 16
+      },
+      "peaks": {
+        "search": {
+          "samples": 70,
+          "rss_kib": 1930056,
+          "pss_kib": 1819342,
+          "processes": 3
+        },
+        "independent": {
+          "samples": 10,
+          "rss_kib": 2780276,
+          "pss_kib": 1846203,
+          "processes": 5
+        }
+      }
+    },
+    {
+      "prime": false,
+      "metrics": {
+        "workers_requested": 1,
+        "workers": 1,
+        "backend": "shared",
+        "cpus": 9,
+        "budget_mb": 2414,
+        "available_mb": 3219,
+        "threads": 8,
+        "batched": false,
+        "draft_heartbeats": null,
+        "batches": 6,
+        "retries": 0,
+        "peak_busy": 1,
+        "pressure_events": 0,
+        "starts": 0,
+        "sent_bytes": 94445,
+        "received_bytes": 75693,
+        "context_hits": 3,
+        "rpc_s": 7.17142836900166,
+        "rpc_other_s": 0.030666626001659675,
+        "context_bytes_reused": 964,
+        "body_s": 7.140300320999998,
+        "context_s": 0.000461422000000003,
+        "search_s": 7.180093207000027,
+        "independent_s": 1.2325892350017966
+      },
+      "solved": 83,
+      "sampled_search": {
+        "cpu_s": 9.370000000000005,
+        "major_faults": 0,
+        "minor_faults": 10682,
+        "read_bytes": 0,
+        "syscr": 1553,
+        "syscw": 16
+      },
+      "peaks": {
+        "search": {
+          "samples": 70,
+          "rss_kib": 2778716,
+          "pss_kib": 1827336,
+          "processes": 5
+        },
+        "independent": {
+          "samples": 9,
+          "rss_kib": 2790504,
+          "pss_kib": 1905267,
+          "processes": 5
+        }
+      }
+    },
+    {
+      "prime": false,
+      "metrics": {
+        "workers_requested": 8,
+        "workers": 8,
+        "backend": "shared",
+        "cpus": 9,
+        "budget_mb": 2645,
+        "available_mb": 3527,
+        "threads": 8,
+        "batched": false,
+        "draft_heartbeats": null,
+        "batches": 11,
+        "retries": 0,
+        "peak_busy": 8,
+        "pressure_events": 0,
+        "starts": 0,
+        "sent_bytes": 93897,
+        "received_bytes": 76004,
+        "context_hits": 3,
+        "rpc_s": 9.304436230991996,
+        "rpc_other_s": 0.023232507991996137,
+        "context_bytes_reused": 964,
+        "body_s": 9.280649259000008,
+        "context_s": 0.0005544640000000045,
+        "search_s": 1.3454232289986976,
+        "independent_s": 1.0944172969975625
+      },
+      "solved": 83,
+      "sampled_search": {
+        "cpu_s": 8.540000000000006,
+        "major_faults": 0,
+        "minor_faults": 6948,
+        "read_bytes": 0,
+        "syscr": 372,
+        "syscw": 36
+      },
+      "peaks": {
+        "search": {
+          "samples": 14,
+          "rss_kib": 1907852,
+          "pss_kib": 1806982,
+          "processes": 3
+        },
+        "independent": {
+          "samples": 10,
+          "rss_kib": 2777988,
+          "pss_kib": 1560117,
+          "processes": 5
+        }
+      }
+    }
+  ],
+  "assembly_sha256": "9ac22b2faf7a073927d4ba882f9c3158a86841fbec1cc1ea9f063f0ad03097c9",
+  "last_assembly": "import Targets\ntheorem proof_markov_shift : markov_shift := by\n  unfold markov_shift; intros\n  omega\n\ntheorem proof_markov_weight : markov_weight := by\n  unfold markov_weight; intros\n  omega\n\ntheorem proof_markov_class : markov_class := by\n  unfold markov_class; intros\n  omega\n\ntheorem proof_markov_positive : markov_positive := by\n  unfold markov_positive; intros\n  apply Nat.mul_pos <;> omega\n\ntheorem proof_tina_time : tina_time := by\n  unfold tina_time; intros\n  omega\n\ntheorem proof_tina_pair : tina_pair := by\n  unfold tina_pair; intros\n  omega\n\ntheorem proof_tina_step : tina_step := by\n  unfold tina_step; intros\n  omega\n\ntheorem proof_tina_neg : tina_neg := by\n  unfold tina_neg; intros\n  omega\n\ntheorem proof_sampling_0 : sampling_0 := by\n  unfold sampling_0; intros\n  omega\n\ntheorem proof_buffer_0 : buffer_0 := by\n  unfold buffer_0; intros\n  omega\n\ntheorem proof_prob_mass_0 : prob_mass_0 := by\n  unfold prob_mass_0; intros\n  omega\n\ntheorem proof_prob_cond_0 : prob_cond_0 := by\n  unfold prob_cond_0; intros\n  omega\n\ntheorem proof_codebooks_0 : codebooks_0 := by\n  unfold codebooks_0; intros\n  apply Nat.pow_le_pow_right <;> omega\n\ntheorem proof_kraft_0 : kraft_0 := by\n  unfold kraft_0; intros\n  omega\n\ntheorem proof_even_cost_0 : even_cost_0 := by\n  unfold even_cost_0; intros\n  apply Int.pow_nonneg_of_even <;> omega\n\ntheorem proof_quad_cost_0 : quad_cost_0 := by\n  unfold quad_cost_0; intros\n  apply (fun y : Int => show 0 ≤ y*y from by simpa only [Int.pow_succ, Int.pow_one, Int.pow_zero, Int.one_mul] using Int.sq_nonneg y)\n\ntheorem proof_queue_0 : queue_0 := by\n  unfold queue_0; intros\n  simp_all\n\ntheorem proof_reverse_map_0 : reverse_map_0 := by\n  unfold reverse_map_0; intros\n  simp_all\n\ntheorem proof_replicas_0 : replicas_0 := by\n  unfold replicas_0; intros\n  omega\n\ntheorem proof_delivery_0 : delivery_0 := by\n  unfold delivery_0; intros\n  omega\n\ntheorem proof_sampling_1 : sampling_1 := by\n  unfold sampling_1; intros\n  omega\n\ntheorem proof_buffer_1 : buffer_1 := by\n  unfold buffer_1; intros\n  omega\n\ntheorem proof_prob_mass_1 : prob_mass_1 := by\n  unfold prob_mass_1; intros\n  omega\n\ntheorem proof_prob_cond_1 : prob_cond_1 := by\n  unfold prob_cond_1; intros\n  omega\n\ntheorem proof_codebooks_1 : codebooks_1 := by\n  unfold codebooks_1; intros\n  apply Nat.pow_le_pow_right <;> omega\n\ntheorem proof_kraft_1 : kraft_1 := by\n  unfold kraft_1; intros\n  omega\n\ntheorem proof_even_cost_1 : even_cost_1 := by\n  unfold even_cost_1; intros\n  apply Int.pow_nonneg_of_even <;> omega\n\ntheorem proof_quad_cost_1 : quad_cost_1 := by\n  unfold quad_cost_1; intros\n  apply (fun y : Int => show 0 ≤ y*y from by simpa only [Int.pow_succ, Int.pow_one, Int.pow_zero, Int.one_mul] using Int.sq_nonneg y)\n\ntheorem proof_queue_1 : queue_1 := by\n  unfold queue_1; intros\n  simp_all\n\ntheorem proof_reverse_map_1 : reverse_map_1 := by\n  unfold reverse_map_1; intros\n  simp_all\n\ntheorem proof_replicas_1 : replicas_1 := by\n  unfold replicas_1; intros\n  omega\n\ntheorem proof_delivery_1 : delivery_1 := by\n  unfold delivery_1; intros\n  omega\n\ntheorem proof_sampling_2 : sampling_2 := by\n  unfold sampling_2; intros\n  omega\n\ntheorem proof_buffer_2 : buffer_2 := by\n  unfold buffer_2; intros\n  omega\n\ntheorem proof_prob_mass_2 : prob_mass_2 := by\n  unfold prob_mass_2; intros\n  omega\n\ntheorem proof_prob_cond_2 : prob_cond_2 := by\n  unfold prob_cond_2; intros\n  omega\n\ntheorem proof_codebooks_2 : codebooks_2 := by\n  unfold codebooks_2; intros\n  apply Nat.pow_le_pow_right <;> omega\n\ntheorem proof_kraft_2 : kraft_2 := by\n  unfold kraft_2; intros\n  omega\n\ntheorem proof_even_cost_2 : even_cost_2 := by\n  unfold even_cost_2; intros\n  apply Int.pow_nonneg_of_even <;> omega\n\ntheorem proof_quad_cost_2 : quad_cost_2 := by\n  unfold quad_cost_2; intros\n  apply (fun y : Int => show 0 ≤ y*y from by simpa only [Int.pow_succ, Int.pow_one, Int.pow_zero, Int.one_mul] using Int.sq_nonneg y)\n\ntheorem proof_queue_2 : queue_2 := by\n  unfold queue_2; intros\n  simp_all\n\ntheorem proof_reverse_map_2 : reverse_map_2 := by\n  unfold reverse_map_2; intros\n  simp_all\n\ntheorem proof_replicas_2 : replicas_2 := by\n  unfold replicas_2; intros\n  omega\n\ntheorem proof_delivery_2 : delivery_2 := by\n  unfold delivery_2; intros\n  omega\n\ntheorem proof_sampling_3 : sampling_3 := by\n  unfold sampling_3; intros\n  omega\n\ntheorem proof_buffer_3 : buffer_3 := by\n  unfold buffer_3; intros\n  omega\n\ntheorem proof_prob_mass_3 : prob_mass_3 := by\n  unfold prob_mass_3; intros\n  omega\n\ntheorem proof_prob_cond_3 : prob_cond_3 := by\n  unfold prob_cond_3; intros\n  omega\n\ntheorem proof_codebooks_3 : codebooks_3 := by\n  unfold codebooks_3; intros\n  apply Nat.pow_le_pow_right <;> omega\n\ntheorem proof_kraft_3 : kraft_3 := by\n  unfold kraft_3; intros\n  omega\n\ntheorem proof_even_cost_3 : even_cost_3 := by\n  unfold even_cost_3; intros\n  apply Int.pow_nonneg_of_even <;> omega\n\ntheorem proof_quad_cost_3 : quad_cost_3 := by\n  unfold quad_cost_3; intros\n  apply (fun y : Int => show 0 ≤ y*y from by simpa only [Int.pow_succ, Int.pow_one, Int.pow_zero, Int.one_mul] using Int.sq_nonneg y)\n\ntheorem proof_queue_3 : queue_3 := by\n  unfold queue_3; intros\n  simp_all\n\ntheorem proof_reverse_map_3 : reverse_map_3 := by\n  unfold reverse_map_3; intros\n  simp_all\n\ntheorem proof_replicas_3 : replicas_3 := by\n  unfold replicas_3; intros\n  omega\n\ntheorem proof_delivery_3 : delivery_3 := by\n  unfold delivery_3; intros\n  omega\n\ntheorem proof_sampling_4 : sampling_4 := by\n  unfold sampling_4; intros\n  omega\n\ntheorem proof_buffer_4 : buffer_4 := by\n  unfold buffer_4; intros\n  omega\n\ntheorem proof_prob_mass_4 : prob_mass_4 := by\n  unfold prob_mass_4; intros\n  omega\n\ntheorem proof_prob_cond_4 : prob_cond_4 := by\n  unfold prob_cond_4; intros\n  omega\n\ntheorem proof_codebooks_4 : codebooks_4 := by\n  unfold codebooks_4; intros\n  apply Nat.pow_le_pow_right <;> omega\n\ntheorem proof_kraft_4 : kraft_4 := by\n  unfold kraft_4; intros\n  omega\n\ntheorem proof_even_cost_4 : even_cost_4 := by\n  unfold even_cost_4; intros\n  apply Int.pow_nonneg_of_even <;> omega\n\ntheorem proof_quad_cost_4 : quad_cost_4 := by\n  unfold quad_cost_4; intros\n  apply (fun y : Int => show 0 ≤ y*y from by simpa only [Int.pow_succ, Int.pow_one, Int.pow_zero, Int.one_mul] using Int.sq_nonneg y)\n\ntheorem proof_queue_4 : queue_4 := by\n  unfold queue_4; intros\n  simp_all\n\ntheorem proof_reverse_map_4 : reverse_map_4 := by\n  unfold reverse_map_4; intros\n  simp_all\n\ntheorem proof_replicas_4 : replicas_4 := by\n  unfold replicas_4; intros\n  omega\n\ntheorem proof_delivery_4 : delivery_4 := by\n  unfold delivery_4; intros\n  omega\n\ntheorem proof_sampling_5 : sampling_5 := by\n  unfold sampling_5; intros\n  omega\n\ntheorem proof_buffer_5 : buffer_5 := by\n  unfold buffer_5; intros\n  omega\n\ntheorem proof_prob_mass_5 : prob_mass_5 := by\n  unfold prob_mass_5; intros\n  omega\n\ntheorem proof_prob_cond_5 : prob_cond_5 := by\n  unfold prob_cond_5; intros\n  omega\n\ntheorem proof_codebooks_5 : codebooks_5 := by\n  unfold codebooks_5; intros\n  apply Nat.pow_le_pow_right <;> omega\n\ntheorem proof_kraft_5 : kraft_5 := by\n  unfold kraft_5; intros\n  omega\n\ntheorem proof_even_cost_5 : even_cost_5 := by\n  unfold even_cost_5; intros\n  apply Int.pow_nonneg_of_even <;> omega\n\ntheorem proof_quad_cost_5 : quad_cost_5 := by\n  unfold quad_cost_5; intros\n  apply (fun y : Int => show 0 ≤ y*y from by simpa only [Int.pow_succ, Int.pow_one, Int.pow_zero, Int.one_mul] using Int.sq_nonneg y)\n\ntheorem proof_queue_5 : queue_5 := by\n  unfold queue_5; intros\n  simp_all\n\ntheorem proof_reverse_map_5 : reverse_map_5 := by\n  unfold reverse_map_5; intros\n  simp_all\n\ntheorem proof_replicas_5 : replicas_5 := by\n  unfold replicas_5; intros\n  omega\n\ntheorem proof_delivery_5 : delivery_5 := by\n  unfold delivery_5; intros\n  omega\n\ntheorem proof_paperPair : paperPair := by\n  have pr0 := proof_markov_shift; have pr1 := proof_tina_time; unfold paperPair; intros\n  constructor <;> assumption\n\ntheorem proof_engPair : engPair := by\n  have pr0 := proof_replicas_0; have pr1 := proof_delivery_0; unfold engPair; intros\n  constructor <;> assumption\n\ntheorem proof_parent : parent := by\n  have pr0 := proof_paperPair; have pr1 := proof_engPair; unfold parent; intros\n  constructor <;> assumption\n",
+  "last_axioms": {
+    "proof_markov_shift": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_markov_weight": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_markov_class": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_markov_positive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_tina_time": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_tina_pair": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_tina_step": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_tina_neg": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_sampling_0": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_buffer_0": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_prob_mass_0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "proof_prob_cond_0": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_codebooks_0": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_kraft_0": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_even_cost_0": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_quad_cost_0": [
+      "propext"
+    ],
+    "proof_queue_0": [
+      "propext"
+    ],
+    "proof_reverse_map_0": [
+      "propext"
+    ],
+    "proof_replicas_0": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_delivery_0": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_sampling_1": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_buffer_1": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_prob_mass_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "proof_prob_cond_1": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_codebooks_1": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_kraft_1": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_even_cost_1": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_quad_cost_1": [
+      "propext"
+    ],
+    "proof_queue_1": [
+      "propext"
+    ],
+    "proof_reverse_map_1": [
+      "propext"
+    ],
+    "proof_replicas_1": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_delivery_1": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_sampling_2": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_buffer_2": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_prob_mass_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "proof_prob_cond_2": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_codebooks_2": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_kraft_2": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_even_cost_2": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_quad_cost_2": [
+      "propext"
+    ],
+    "proof_queue_2": [
+      "propext"
+    ],
+    "proof_reverse_map_2": [
+      "propext"
+    ],
+    "proof_replicas_2": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_delivery_2": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_sampling_3": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_buffer_3": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_prob_mass_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "proof_prob_cond_3": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_codebooks_3": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_kraft_3": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_even_cost_3": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_quad_cost_3": [
+      "propext"
+    ],
+    "proof_queue_3": [
+      "propext"
+    ],
+    "proof_reverse_map_3": [
+      "propext"
+    ],
+    "proof_replicas_3": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_delivery_3": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_sampling_4": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_buffer_4": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_prob_mass_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "proof_prob_cond_4": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_codebooks_4": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_kraft_4": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_even_cost_4": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_quad_cost_4": [
+      "propext"
+    ],
+    "proof_queue_4": [
+      "propext"
+    ],
+    "proof_reverse_map_4": [
+      "propext"
+    ],
+    "proof_replicas_4": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_delivery_4": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_sampling_5": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_buffer_5": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_prob_mass_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "proof_prob_cond_5": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_codebooks_5": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_kraft_5": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_even_cost_5": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_quad_cost_5": [
+      "propext"
+    ],
+    "proof_queue_5": [
+      "propext"
+    ],
+    "proof_reverse_map_5": [
+      "propext"
+    ],
+    "proof_replicas_5": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_delivery_5": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_paperPair": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_engPair": [
+      "propext",
+      "Quot.sound"
+    ],
+    "proof_parent": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "cpu_s": 90.910998,
+  "elapsed_s": 46.77829937699789
+}

@@ -12,7 +12,7 @@ from draft_lean import Session
 from auto_prove import independent
 from premises import Index
 from proof_search import (History, agent_context, family, open_index, premise_options,
-                          batch_refine, refine, search, sweep)
+                          batch_refine, introduce_binders, refine, search, sweep)
 
 
 class Refinement(unittest.TestCase):
@@ -56,6 +56,13 @@ class Refinement(unittest.TestCase):
             sweep(None, ["example : False"], menus=[["sorry"]])
         with self.assertRaises(ValueError):
             refine(None, ["example : False"], starts=["admit"])
+
+    def test_outer_binder_names_for_induction(self):
+        self.assertEqual(introduce_binders("∀ (x y : Nat) (h : ∀ k, f (k+1) = k), ∀ i, P x i"),
+                         "intro x y h")
+        for text in ("∀ (x : Nat) (x : Nat), True", "∀ (x : (Nat), True",
+                     "∀ (x; skip : Nat), True", "∀ {x : Nat}, True", "∀ (x : Nat) → True"):
+            self.assertEqual(introduce_binders(text), "intros")
 
     def test_batched_residuals_are_scattered_to_the_right_goals(self):
         session, db = MagicMock(), MagicMock()
