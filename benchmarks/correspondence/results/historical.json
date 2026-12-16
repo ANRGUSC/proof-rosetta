@@ -1,0 +1,578 @@
+{
+  "split": "historical",
+  "count": 20,
+  "drift": 10,
+  "dataset_sha256": "655198796fcabaf193711d1d643f65166b2f45ef597d8711ae509d01357fb2ec",
+  "checker_sha256": {
+    "Contract.lean": "cfb694b86d59b4180cc6261340c9f22d42e50f1755620cf12e506c3314d09667",
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compare.py": "f276b22191077571d567f4e988f9f08f6e050ebf30ed8d7cf6e935e59760cc3e",
+    "kernel.py": "881891fbb3f9f2e033711176239bfdb312f4d461956923199e1b1f2ee6ea6344",
+    "language.py": "e4b70f13320a6af0bc440b48b1d3cb5aa85cf47793914f2c480c766421fcb5e4",
+    "readers.py": "a765ef818787dfc6c73b1cee53576f5fe0609c3e89eeda0305066eb40b22a5ea",
+    "repair.py": "a636bf019dcd2cb93673d5cae886159398d435e10f68a4eb258048fe585f60bd",
+    "workflow.py": "c3ca930f91cde1a2564d09b96b7bc9bc6845e14f538fcf3f835e891882124686"
+  },
+  "smt": true,
+  "metrics": {
+    "text": {
+      "flagged_drift": 10,
+      "flagged_control": 0,
+      "passed_control": 10,
+      "passed_drift": 0,
+      "deferred_drift": 0,
+      "deferred_control": 0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "false_acceptance": 0.0,
+      "false_rejection": 0.0,
+      "control_coverage": 1.0,
+      "decided": 1.0,
+      "hypothetical_iid_fa_upper95": 0.2588655508930523
+    },
+    "alpha": {
+      "flagged_drift": 10,
+      "flagged_control": 0,
+      "passed_control": 10,
+      "passed_drift": 0,
+      "deferred_drift": 0,
+      "deferred_control": 0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "false_acceptance": 0.0,
+      "false_rejection": 0.0,
+      "control_coverage": 1.0,
+      "decided": 1.0,
+      "hypothetical_iid_fa_upper95": 0.2588655508930523
+    },
+    "shape": {
+      "flagged_drift": 10,
+      "flagged_control": 0,
+      "passed_control": 10,
+      "passed_drift": 0,
+      "deferred_drift": 0,
+      "deferred_control": 0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "false_acceptance": 0.0,
+      "false_rejection": 0.0,
+      "control_coverage": 1.0,
+      "decided": 1.0,
+      "hypothetical_iid_fa_upper95": 0.2588655508930523
+    },
+    "search": {
+      "flagged_drift": 10,
+      "flagged_control": 0,
+      "passed_control": 0,
+      "passed_drift": 0,
+      "deferred_drift": 0,
+      "deferred_control": 10,
+      "recall": 1.0,
+      "precision": 1.0,
+      "false_acceptance": 0.0,
+      "false_rejection": 0.0,
+      "control_coverage": 0.0,
+      "decided": 0.5,
+      "hypothetical_iid_fa_upper95": 0.2588655508930523
+    },
+    "combined": {
+      "flagged_drift": 10,
+      "flagged_control": 0,
+      "passed_control": 10,
+      "passed_drift": 0,
+      "deferred_drift": 0,
+      "deferred_control": 0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "false_acceptance": 0.0,
+      "false_rejection": 0.0,
+      "control_coverage": 1.0,
+      "decided": 1.0,
+      "hypothetical_iid_fa_upper95": 0.2588655508930523
+    },
+    "kernel": {
+      "flagged_drift": 10,
+      "flagged_control": 0,
+      "passed_control": 10,
+      "passed_drift": 0,
+      "deferred_drift": 0,
+      "deferred_control": 0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "false_acceptance": 0.0,
+      "false_rejection": 0.0,
+      "control_coverage": 1.0,
+      "decided": 1.0,
+      "hypothetical_iid_fa_upper95": 0.2588655508930523
+    }
+  },
+  "paired_vs_final": {
+    "text": {
+      "gains": 0,
+      "losses": 0,
+      "tied": 20
+    },
+    "alpha": {
+      "gains": 0,
+      "losses": 0,
+      "tied": 20
+    },
+    "shape": {
+      "gains": 0,
+      "losses": 0,
+      "tied": 20
+    },
+    "search": {
+      "gains": 10,
+      "losses": 0,
+      "tied": 10
+    },
+    "combined": {
+      "gains": 0,
+      "losses": 0,
+      "tied": 20
+    },
+    "kernel": {
+      "gains": 0,
+      "losses": 0,
+      "tied": 20
+    }
+  },
+  "exact_repairs": 10,
+  "spurious_repairs": 0,
+  "observations": [
+    {
+      "id": 0,
+      "family": "markov_shift",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            0,
+            0
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 61
+    },
+    {
+      "id": 1,
+      "family": "markov_shift",
+      "decision": "pass",
+      "examples": [],
+      "issues": [],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 1
+    },
+    {
+      "id": 2,
+      "family": "markov_weight",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "inputs",
+          "assignment": [
+            4
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 29
+    },
+    {
+      "id": 3,
+      "family": "markov_weight",
+      "decision": "pass",
+      "examples": [],
+      "issues": [],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 1
+    },
+    {
+      "id": 4,
+      "family": "markov_class",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            3
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 30
+    },
+    {
+      "id": 5,
+      "family": "markov_class",
+      "decision": "pass",
+      "examples": [],
+      "issues": [],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 1
+    },
+    {
+      "id": 6,
+      "family": "markov_positive",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "inputs",
+          "assignment": [
+            0,
+            1
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 62
+    },
+    {
+      "id": 7,
+      "family": "markov_positive",
+      "decision": "pass",
+      "examples": [],
+      "issues": [],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 2
+    },
+    {
+      "id": 8,
+      "family": "tina_time",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "inputs",
+          "assignment": [
+            0,
+            0,
+            0
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 147
+    },
+    {
+      "id": 9,
+      "family": "tina_time",
+      "decision": "pass",
+      "examples": [],
+      "issues": [],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 1
+    },
+    {
+      "id": 10,
+      "family": "tina_step",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            0,
+            0
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 61
+    },
+    {
+      "id": 11,
+      "family": "tina_step",
+      "decision": "pass",
+      "examples": [],
+      "issues": [],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 1
+    },
+    {
+      "id": 12,
+      "family": "mini_33",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "inputs",
+          "assignment": [
+            57
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": [
+          "no joint witness found"
+        ]
+      },
+      "tested": 39
+    },
+    {
+      "id": 13,
+      "family": "mini_33",
+      "decision": "pass",
+      "examples": [],
+      "issues": [],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 9
+    },
+    {
+      "id": 14,
+      "family": "mini_132",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 4
+    },
+    {
+      "id": 15,
+      "family": "mini_132",
+      "decision": "pass",
+      "examples": [],
+      "issues": [],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 1
+    },
+    {
+      "id": 16,
+      "family": "mini_335",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "inputs",
+          "assignment": [
+            3
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        },
+        {
+          "role": "inputs",
+          "assignment": [
+            5
+          ],
+          "paper": true,
+          "lean": false,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "inputs changed shape"
+      ],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 23
+    },
+    {
+      "id": 17,
+      "family": "mini_335",
+      "decision": "pass",
+      "examples": [],
+      "issues": [],
+      "concerns": {
+        "paper": [],
+        "lean": []
+      },
+      "tested": 6
+    },
+    {
+      "id": 18,
+      "family": "mini_780",
+      "decision": "flag",
+      "examples": [
+        {
+          "role": "output",
+          "assignment": [
+            0,
+            0
+          ],
+          "paper": false,
+          "lean": true,
+          "method": "enumeration/boundary/random"
+        }
+      ],
+      "issues": [
+        "output changed shape"
+      ],
+      "concerns": {
+        "paper": [
+          "zero divisor convention in ((6 * x) % m)",
+          "zero divisor convention in ((x - (6 ^ 2)) % m)",
+          "truncated subtraction in (x - (6 ^ 2))"
+        ],
+        "lean": [
+          "zero divisor convention in ((6 * x) % m)",
+          "zero divisor convention in ((x - (6 ^ 2)) % m)",
+          "truncated subtraction in (x - (6 ^ 2))"
+        ]
+      },
+      "tested": 147
+    },
+    {
+      "id": 19,
+      "family": "mini_780",
+      "decision": "pass",
+      "examples": [],
+      "issues": [],
+      "concerns": {
+        "paper": [
+          "zero divisor convention in ((6 * x) % m)",
+          "zero divisor convention in ((x - (6 ^ 2)) % m)",
+          "truncated subtraction in (x - (6 ^ 2))"
+        ],
+        "lean": [
+          "zero divisor convention in ((6 * x) % m)",
+          "zero divisor convention in ((x - (6 ^ 2)) % m)",
+          "truncated subtraction in (x - (6 ^ 2))"
+        ]
+      },
+      "tested": 89
+    }
+  ],
+  "kernel_batches": [
+    {
+      "ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "sha256": "c76bca44f51340408d343696175400b534e33901e51cc74ebe98ad33b9c27af3",
+      "axioms": [
+        "propext"
+      ]
+    }
+  ],
+  "kernel_failures": {},
+  "mutant_proofs": 0,
+  "formal_pair_certificates": 20,
+  "compare_and_repair_s": 0.3498728269987623,
+  "total_s": 9.323730906999117,
+  "median_pair_ms": 5.356422,
+  "p95_pair_ms": 130.286179,
+  "inference": {
+    "calls": 0,
+    "tokens": 0,
+    "model_fees_usd": 0
+  }
+}
