@@ -17,6 +17,31 @@ from correspondence.repair import converge
 
 
 class Language(unittest.TestCase):
+    def test_intermediate_readings(self):
+        from correspondence import cme
+        claim = dict(kind="theorem", excerpt=r"\[\forall n \in \mathbb{N}, n+1\leq 4 \implies n < 4\]")
+        item = cme.reading(claim, {"cme": "Then False."})
+        self.assertEqual(item["origin"], "manuscript")
+        self.assertIn(from_tex(claim["excerpt"]).lean(), cme.declaration(item, "Test", None))
+        claim["excerpt"] = "For finite sets under the earlier assumptions."
+        self.assertIsNone(cme.reading(claim, {}))
+        with self.assertRaises(ValueError):
+            cme.reading(claim, {"cme": 'x"\n#eval 1'})
+        text = "For every real x (x equals x)"
+        item = cme.reading(claim, {"cme": text})
+        self.assertEqual(item["origin"], "translation")
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            lock = root / "lake-manifest.json"
+            lock.write_text('{"packages":[]}')
+            with self.assertRaises(ValueError):
+                cme.declaration(item, "Test", root)
+            lock.write_text(json.dumps(dict(packages=[dict(name="rosettaMath", rev=cme.REV,
+                url="https://github.com/ANRGUSC/constrained-math-english.git")])))
+            program = cme.declaration(item, "Test", root)
+            self.assertIn('RosettaMath.normalize "' + text + '"', program)
+            self.assertIn(".get (by rfl)", program)
+
     def test_english(self):
         for expr in ["∀ n f : Nat, n = 3*f+1 → n+f < 2*(2*f+1)",
                      "∀ x : Int, ∃ y : Int, y = x + -1 ∧ y < x",

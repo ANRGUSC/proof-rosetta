@@ -88,6 +88,10 @@ def render(data,secret=None,notice=""):
                 '<section><h2>'+heading+'</h2><small>Mathematical reading of the audited Lean statement</small>'+para(view["lean_reading"] or "The agent has not supplied a current independent reading.")+
                 para(view["lean_refs"])+'</section></div>')
     body=f'<p>{esc(v["edition"])} · {cid}</p><h1>{esc(data["title"])}</h1>'
+    if v.get("cme"):
+        body += ('<section><h2>Constrained Math English</h2><pre>' + esc(v["cme"]["text"]) +
+                 '</pre><p>Approval includes this wording. Check its assumptions and conclusion '
+                 'against both the manuscript and the formal statement.</p></section>')
     if negation := data.get("refutation"):
         body += '<p><strong>Formal statement refuted in Lean</strong></p>'
         body += para(negation["declaration"] + " proves ¬ " + negation["expected"]) + para(negation["case"])

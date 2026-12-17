@@ -66,6 +66,9 @@ def review_url(cid):
 def bindings(project, claim, audit):
     paper = {k: project.get(k) for k in ("edition", "publication", "tex", "pdf")}
     paper.update({k: claim[k] for k in ("id", "file", "line", "excerpt")})
+    translation = project.get("work", {}).get(claim["id"], {}).get("cme")
+    if translation is not None:
+        paper["cme"] = translation
     statement = (audit or {}).get("statement", {})
     inputs = (audit or {}).get("checked_inputs", {})
     return dict(paper=digest(paper), statement=statement.get("sha256"),
@@ -184,6 +187,10 @@ def packet(root, project, claim, work, audit, comparison, events, checked, state
     comp = comparison if current else {}
     view = dict(bindings=keys, excerpt=claim["excerpt"], edition=project["edition"],
                 **{k:comp.get(k, "") for k in fields})
+    from correspondence.cme import reading
+    item = reading(claim, work)
+    if item:
+        view["cme"] = item
     if "analysis" in comp:
         validate_analysis(comp["analysis"], comp["result"])
         view.update(analysis=comp["analysis"], result=comp["result"])

@@ -8,7 +8,7 @@ import re
 import atlas
 import audit_lean
 import author_review as review
-from . import workflow
+from . import workflow, cme
 
 
 def store_lock(root, receipt, package):
@@ -32,17 +32,15 @@ def install(root, package, ids):
             w = p.setdefault("work", {}).get(cid, {})
             if w.get("statement_check") or w.get("closure") or w.get("refutation"):
                 continue
-            try:
-                contract = workflow.translate(workflow.body(claims[cid]))
-            except ValueError:
+            item = cme.reading(claims[cid], w)
+            if item is None:
                 if ids:
-                    raise
+                    raise ValueError(f"{cid}: supply work[label].cme or use independent formalization")
                 continue
             name = "Source"+review.digest(cid)[:16]
             module = "Statements."+name
             lock = "Lock"+name+".lean"
-            files[atlas.local(pkg, "Statements/"+name+".lean")] = (
-                f"import Std\nnamespace RosettaSource\ndef {name} : Prop := {contract.lean()}\nend RosettaSource\n")
+            files[atlas.local(pkg, "Statements/"+name+".lean")] = cme.declaration(item, name, pkg)
             files[atlas.local(pkg, lock)] = f"import {module}\n"
             specs[cid] = dict(contract=lock, target=[module], expected="RosettaSource."+name,
                               statement_only=True, statements=["Statements"], project_policy=p)

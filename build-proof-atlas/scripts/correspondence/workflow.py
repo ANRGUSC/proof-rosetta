@@ -119,6 +119,10 @@ def assess(root, project, claim, work, audit, *, sources=None, smt=False, comman
     if sources is None:
         sources = review.exact_sources(root, work, audit) if audit else []
     binding, deps = inputs(root, project, claim, work, audit, sources)
+    from .cme import reading
+    item = reading(claim, work)
+    if item and item["origin"] == "translation":
+        binding["cme"] = review.digest(item)
     prior = histories(root, cid)
     current = [e for e in prior if e.get("binding") == binding]
     evidence = next((e for e in reversed(current) if e.get("readers")), {})
@@ -126,6 +130,8 @@ def assess(root, project, claim, work, audit, *, sources=None, smt=False, comman
     if command and audit:
         attempts = readers.assess(command, make_packets(root, project, claim, audit, sources))
     left, origin = proposed(claim, attempts)
+    if item and item["profile"] == "arithmetic" and item["origin"] == "translation":
+        left, origin = from_english(item["text"]), "proposed translation"
     hint = read_candidate(sources, audit)
     result = dict(claim=cid, phase=phase, origin=origin, binding=binding,
                   status="unresolved", warnings=risks(body(claim), hint, (audit or {}).get("defaults")),
@@ -133,6 +139,10 @@ def assess(root, project, claim, work, audit, *, sources=None, smt=False, comman
                   reachable=[s["name"] for s in sources], defaults=(audit or {}).get("defaults", []),
                   readers=attempts, matrix=readers.matrix(attempts) if attempts else [],
                   uncertainty=["The intended meaning of prose, surrounding conventions and edition selection remain external."])
+    if item:
+        result["cme"] = item
+    elif work.get("cme_limit"):
+        result["cme_limit"] = str(work["cme_limit"])
     tree = ((audit or {}).get("statement") or {}).get("scope_tree")
     if tree:
         result["scope_tree"] = tree

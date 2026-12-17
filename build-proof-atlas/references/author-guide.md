@@ -4,6 +4,10 @@
 
 Install `build-proof-atlas` in your coding agent or supply its `SKILL.md`. Name a paper edition and the requested proof scope, such as one theorem or all stated results. The explorer and dashboard preserve progress across sessions.
 
+## Where do I review the translation?
+
+Plain English opens with the theorem summary and proof sketch. Choose Constrained Math English to compare the precise wording with the manuscript. In the local explorer select Review this wording to approve or flag a difference. Recheck the assumptions, definitions and quantifier order whenever the wording changes. Unsupported claims retain the paper and Lean views for direct review.
+
 ## Workflow settings
 
 **How would you like Proof Rosetta to work on this paper? Press Enter for option 1.**

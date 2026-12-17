@@ -22,7 +22,23 @@ For general Lean types, [Scope.lean](../scripts/correspondence/Scope.lean) runs 
 
 Lean now proves `Controlled.text_injective` and `Controlled.unambiguous`. Two valid arithmetic documents with the same text have identical syntax and the same structured specification. Each new text certificate requires the Lean decoder to recover the document, with exact regeneration and the structural checks. The intermediate decoder alone is permissive. A binder-free document uses natural numbers, eliminating an ambiguity where the same subtraction could be read as signed. Completeness of decoding for every preliminary well-formed arithmetic tree is open. Older derivation-only receipts need a new replay to earn this claim.
 
-The optional [Constrained Math English package](https://github.com/ANRGUSC/constrained-math-english/tree/a77d1fadf780d1f52fc0444b51970194776f908e) includes this arithmetic snapshot and a separate real profile with a structural parser round-trip theorem, compact layout and unique denotation. It supports real predicates and functions, limits, continuity, convergence, finite probability laws, expectations and constrained global extrema. Use the pinned package to verify and archive independent readings. These supplementary proofs do not set the arithmetic policy flag or replace statement locking, source review, axiom audit or final replay.
+### Default translation
+
+For new claims the agent first attempts Constrained Math English, stored outside the paper. Run `python <skill>/scripts/correspond.py PROJECT CLAIM --install lean` inside the trusted workflow. The installer reads a complete controlled arithmetic statement or supported TeX directly, renders canonical sentences and parses them to generate the target. It also recognizes compact typed real quantifiers. For ordinary prose the agent supplies a complete reading in project.json. For example, the following entry belongs under `work` for a claim with label `min`.
+
+```json
+{"min": {"cme": "For every function f (For every set S (For every real x ((x minimizes f on S) implies (x is in S))))"}}
+```
+
+For the real profile, prepare a compatible Lake package with the following dependency and update the dependency lock before installation.
+
+```lean
+require rosettaMath from git "https://github.com/ANRGUSC/constrained-math-english.git" @ "a77d1fadf780d1f52fc0444b51970194776f908e"
+```
+
+Lean must reduce the parser result to a successful reading to elaborate the generated definition. Compare an independent target using `check_iff` as in the companion examples. The explorer labels proposed wording separately from the Lean proof. Open **Review this wording** in the local explorer to approve the statement and its wording together. An edit invalidates the previous approval. The installer skips existing locks. Recheck edited readings against those targets before reapproval. If a complete reading is impossible, document the gap in `work[label].cme_limit` and use the usual independent comparison.
+
+The pinned [Constrained Math English package](https://github.com/ANRGUSC/constrained-math-english/tree/a77d1fadf780d1f52fc0444b51970194776f908e) includes this arithmetic snapshot and a separate real profile with a structural parser round-trip theorem, compact layout and unique denotation. It supports real predicates and functions, limits, continuity, convergence, finite probability laws, expectations and constrained global extrema. Use the pinned package to verify and archive independent readings. These supplementary proofs do not set the arithmetic policy flag or replace statement locking, source review, axiom audit or final replay.
 
 The implementation records two distinct cases.
 

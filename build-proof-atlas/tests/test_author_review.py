@@ -68,6 +68,26 @@ class StatementApproval(unittest.TestCase):
         record.update(updates)
         review.save_comparison(self.root,"t",record)
 
+    def test_cme_review_and_manuscript_integrity(self):
+        original = (self.root / "paper.tex").read_bytes()
+        path = self.root / "project.json"
+        work = self.project["work"]["t"]
+        work["cme"] = "Then (0 is less than 1)."
+        path.write_text(json.dumps(self.project))
+        self.compare()
+        packet = self.packet()
+        self.assertEqual(packet["view"]["cme"]["text"], work["cme"])
+        review.decide(self.root, "t", packet["token"], "approve", "Author")
+        self.assertTrue(self.packet()["approved"])
+        atlas.build(self.root)
+        for page in ("proofs/index.html", review.review_url("t")):
+            self.assertIn(work["cme"], (self.root / "dist" / page).read_text())
+        self.assertEqual(original, (self.root / "paper.tex").read_bytes())
+        work["cme"] = "Then (0 is less than 2)."
+        path.write_text(json.dumps(self.project))
+        self.assertFalse(self.packet()["approved"])
+        self.assertNotEqual(self.packet()["token"], packet["token"])
+
     def test_startup_choices_and_legacy_project_resume(self):
         for answer, depth, timing in (("", "thorough", "batched"), ("2", "thorough", "interactive"),
                                       ("3", "quick", "batched"), ("4", "quick", "interactive")):

@@ -1,7 +1,7 @@
 "use strict";
 const data = JSON.parse(document.querySelector("#atlas-data").textContent);
 const claims = new Map(data.claims.map(c => [c.id,c]));
-const views = {english:"Plain English", paper:"Paper", lamport:"Lamport proof", lean:"Lean"};
+const views = {english:"Plain English", cme:"Constrained Math English", paper:"Paper", lamport:"Lamport proof", lean:"Lean"};
 const pane = document.querySelector("#content");
 function el(tag, text, cls) {
   const node = document.createElement(tag);
@@ -108,6 +108,20 @@ function proofView(c,view) {
   if(view==="english") {
     pane.append(el("h3","What the claim says"),rich(c.summary || "An English summary is pending. The manuscript view contains the source statement."));
     if(!v.refutation) pane.append(el("h3",c.kind==="conjecture"?"Open question":"High-level proof sketch"),rich(c.sketch || (c.kind==="conjecture"?"The manuscript presents this as a conjecture.":"A proof sketch has yet to be recorded.")));
+  } else if(view==="cme"){
+    const d=c.correspondence_evidence;
+    const item=d?.cme;
+    if(item){
+      pane.append(el("h3",item.origin==="manuscript"?"Controlled manuscript reading":"Proposed translation"),
+        el("pre",item.text),el("p","Check the assumptions and conclusion against the original passage. Author review covers the intended meaning. A reading alone does not prove the theorem."));
+      if(item.profile==="arithmetic" && d.reference) pane.append(el("h3","Generated Lean proposition"),el("pre",d.reference));
+      if(item.profile==="real") pane.append(el("p","Real profile · proposed wording. Verify the exact reading against the locked target in Lean."));
+      if(v.review_url) pane.append(link("Review this wording",v.review_url));
+    } else {
+      if(d?.cme_limit) pane.append(el("p",d.cme_limit));
+      pane.append(el("p","No complete controlled reading is available. Use the paper and Lean views for direct comparison."));
+    }
+    pane.append(el("h3","Original manuscript passage"),el("pre",c.excerpt));
   } else if(view==="paper"){
     const url="manuscript.pdf"+(c.page?"#page="+c.page:"");
     pane.append(link(c.page?"Open PDF at page "+c.page:"Open manuscript PDF",url));
