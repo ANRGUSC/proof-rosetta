@@ -13,6 +13,8 @@ Proof Rosetta is a skill for turning a mathematics paper into a website where re
 
 [![The Markov paper’s Folio homepage, showing its featured variance-limit theorem, a manuscript figure, and the contents list with a Lean check badge.](docs/markov-folio.png)](https://anrgusc.github.io/markov-block-hierarchy-proof-atlas/)
 
+The [TINA and Markov benchmark](https://github.com/ANRGUSC/constrained-math-english/tree/b99a6cbacc415ca1620e2212a8cc8334a71fe363/papers) includes 21 manuscript claims. The optional [research profile](build-proof-atlas/references/semantic-checks.md#research-profile) supports derivatives, explicit functions, interval constraints and asymptotic bounds. Only complete readings are eligible for installation.
+
 ## Start here
 
 1. **Install and start.** Copy [build-proof-atlas](build-proof-atlas) into your agent’s skills directory or give it the path to `SKILL.md`. Say “Build a Proof Rosetta site for this paper and continue through all stated results.” Select a [workflow](#choose-a-workflow) or specify your preferences in the request.

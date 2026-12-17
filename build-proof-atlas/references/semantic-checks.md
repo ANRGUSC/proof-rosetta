@@ -136,3 +136,15 @@ Where a named permutation of the initial universal block or a guarded quantifier
 ### Independent replay in paranoid CI
 
 For toolchains with Lake's additional kernel checks, the verifier exports the named Solution theorems (or underlying proof declarations for a direct package) and their transitive dependencies. It fails on absent roots, a rejected export, an unsuccessful external checker, or a changed export. The receipt records the declarations, source modules and export digest. A successful replay is about the supplied declarations. Keep the separate challenge/solution audit and source bindings. The optional [standalone trial](../../benchmarks/correspondence/checker_trial.py) exercises representative correspondence certificates. It requires a host with working Bubblewrap for the multi-kernel tier.
+
+## Research profile
+
+Use the companion revision `b99a6cbacc415ca1620e2212a8cc8334a71fe363` in place of the real profile pin above for projects requiring the research vocabulary. It also supports the previous real grammar. Keep historical manifests unchanged. For example, add this entry to the work dictionary for a new claim.
+
+```json
+{"square": {"cme_profile": "research", "cme": "For every real x (Let f be (Map y to (square of y)) ((derivative of f at x) equals (2 times x)))"}}
+```
+
+Build `RosettaMath.Receipt` and run `python research.py TEXT --save Reading.lean` in the trusted companion checkout first. Check the canonical text it prints and compare the resulting target with an independent formulation. Use the same installer as above. It proposes a tree and requires Lean to check canonical spelling, tree validity and interpretation. Check domain assumptions explicitly, including differentiability and positivity. Recheck both before proof generation and after assembly. The exact text guarantee starts at the canonical spelling. Compact input is normalized by Python. A profile change invalidates author approval.
+
+[The TINA and Markov examples](https://github.com/ANRGUSC/constrained-math-english/tree/b99a6cbacc415ca1620e2212a8cc8334a71fe363/papers) separate closed readings from context-dependent formulas and reverse outlines. Only the first may enter this installer. Keep the others as clearly identified review evidence with the missing constructs recorded.

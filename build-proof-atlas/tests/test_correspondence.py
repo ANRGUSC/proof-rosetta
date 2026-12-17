@@ -17,6 +17,47 @@ from correspondence.repair import converge
 
 
 class Language(unittest.TestCase):
+    def test_research_profile(self):
+        from correspondence import cme
+        claim = dict(kind="theorem", excerpt="Use the previous model.")
+        text = "For every real x ((square of x) equals (x times x))"
+        item = cme.reading(claim, dict(cme=text, cme_profile="research"))
+        self.assertEqual(item["profile"], "research")
+        self.assertEqual(item["text"], "( For every real x ( ( square of x ) equals ( x times x ) ) )")
+        for malformed in [text+")", text[:-1], "x; run", 'x"']:
+            with self.assertRaises(ValueError):
+                cme.reading(claim, dict(cme=malformed, cme_profile="research"))
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            lock=root/"lake-manifest.json"
+            for rev in [cme.REV, cme.RESEARCH_REV]:
+                lock.write_text(json.dumps(dict(packages=[dict(name="rosettaMath",rev=rev,
+                    url="https://github.com/ANRGUSC/constrained-math-english.git")])))
+                if rev == cme.REV:
+                    with self.assertRaises(ValueError):
+                        cme.declaration(item,"Example",root)
+            program=cme.declaration(item,"Example",root)
+            self.assertIn("RosettaMath.Research.readExact",program)
+            with self.assertRaises(ValueError):
+                cme.declaration(dict(item,text=text),"Example",root)
+
+    @unittest.skipUnless(os.getenv("CME_ROOT"), "requires the built companion")
+    def test_research_lean(self):
+        import subprocess
+        from correspondence import cme
+        text = "For every real x (Let f be (Map y to (square of y)) ((derivative of f at x) equals (2 times x)))"
+        item = cme.reading(dict(kind="theorem", excerpt="Differentiate the square."),
+                           dict(cme=text, cme_profile="research"))
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root/"lake-manifest.json").write_text(json.dumps(dict(packages=[
+                dict(name="rosettaMath", rev=cme.RESEARCH_REV,
+                     url="https://github.com/ANRGUSC/constrained-math-english.git")])))
+            source = cme.declaration(item, "Square", root)
+            source += "\nexample : RosettaSource.Square = (∀ x : ℝ, deriv (fun y : ℝ => y^2) x = 2*x) := by rfl\n"
+            subprocess.run(["lake", "env", "lean", "--stdin"], input=source,
+                           text=True, check=True, cwd=os.environ["CME_ROOT"])
+
     def test_intermediate_readings(self):
         from correspondence import cme
         claim = dict(kind="theorem", excerpt=r"\[\forall n \in \mathbb{N}, n+1\leq 4 \implies n < 4\]")

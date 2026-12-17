@@ -69,6 +69,9 @@ def bindings(project, claim, audit):
     translation = project.get("work", {}).get(claim["id"], {}).get("cme")
     if translation is not None:
         paper["cme"] = translation
+    profile = project.get("work", {}).get(claim["id"], {}).get("cme_profile")
+    if profile is not None:
+        paper["cme_profile"] = profile
     statement = (audit or {}).get("statement", {})
     inputs = (audit or {}).get("checked_inputs", {})
     return dict(paper=digest(paper), statement=statement.get("sha256"),

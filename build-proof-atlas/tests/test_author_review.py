@@ -83,6 +83,10 @@ class StatementApproval(unittest.TestCase):
         for page in ("proofs/index.html", review.review_url("t")):
             self.assertIn(work["cme"], (self.root / "dist" / page).read_text())
         self.assertEqual(original, (self.root / "paper.tex").read_bytes())
+        work["cme_profile"] = "research"
+        path.write_text(json.dumps(self.project))
+        self.assertFalse(self.packet()["approved"])
+        del work["cme_profile"]
         work["cme"] = "Then (0 is less than 2)."
         path.write_text(json.dumps(self.project))
         self.assertFalse(self.packet()["approved"])
