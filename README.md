@@ -121,3 +121,7 @@ Moeller and Krishnamachari’s 2026 paper examines Lean adoption in engineering 
 ## Credits
 
 Scott Moeller (Independent Researcher) and Bhaskar Krishnamachari ([Autonomous Networks Research Group (ANRG)](https://anrg.usc.edu/), Viterbi School of Engineering, University of Southern California) created Proof Rosetta.
+
+## Contributing
+
+We welcome contributions, including AI-assisted work. See [CONTRIBUTING.md](CONTRIBUTING.md) for project-specific starting points and review guidelines.
