@@ -8,6 +8,22 @@ Install `build-proof-atlas` in your coding agent or supply its `SKILL.md`. Name 
 
 Plain English opens with the theorem summary and proof sketch. Choose Constrained Math English to compare the precise wording with the manuscript. In the local explorer select Review this wording to approve or flag a difference. Recheck the assumptions, definitions and quantifier order whenever the wording changes. Unsupported claims retain the paper and Lean views for direct review.
 
+## How can I share a claim with cLEANsheet?
+
+From the skill directory, replace `PROJECT` and `thm:main` with the atlas directory and a claim label. List more labels to include more claims.
+
+```sh
+python scripts/atlas.py evidence PROJECT thm:main > evidence.json
+```
+
+Give the JSON to a reviewer alongside the Lean project. With a cLEANsheet CLI that supports `--semantic-evidence`, run `node dist-cli/cleansheet-cli.mjs static LEAN_PROJECT --semantic-evidence evidence.json` from the built cLEANsheet checkout. The optional report leaves scores, approvals and published pages unchanged.
+
+A proof receipt and an author's statement review answer different questions. A conditional proof or a statement-only check has unknown proof status. An automated match alone leaves review status unknown. A recorded witness may still be a degenerate example. This command reads current review packets without running Lean. If a source changed, refresh the audit first.
+
+**Before sharing**, inspect the JSON. It contains manuscript locations, review details and Lean source snippets including local dependencies. The SHA-256 covers the exported UTF-8 text joined with blank lines. It does not authenticate the report or establish correspondence with a paper.
+
+If you have an independent `proof-rosetta.holdouts.v1` report, add `--holdout-report report.json` before redirection. Repeat for other claims. The exporter checks the review bindings and counts, then copies only aggregate test and mutation counts. Keep the private test inputs separately. Invalid mutations never count as detected.
+
 ## Workflow settings
 
 **How would you like Proof Rosetta to work on this paper? Press Enter for option 1.**
