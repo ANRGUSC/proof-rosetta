@@ -1,0 +1,27 @@
+name: Held-out statement tests
+on:
+  pull_request:
+    paths:
+      - "build-proof-atlas/scripts/holdouts.py"
+      - "build-proof-atlas/tests/test_holdouts.py"
+      - ".github/workflows/holdouts.yml"
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: python3 build-proof-atlas/tests/test_holdouts.py -v
+      - name: Install the benchmark Lean release for the local Gate 1 fixture
+        run: |
+          mkdir "$RUNNER_TEMP/lean"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst |
+            tar -I zstd --strip-components=1 -x -C "$RUNNER_TEMP/lean"
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+      - run: python3 build-proof-atlas/tests/test_holdouts.py Holdouts.test_live_cli -v
+        env:
+          ELAN_TOOLCHAIN: leanprover/lean4:v4.36.0
