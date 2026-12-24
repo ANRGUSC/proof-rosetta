@@ -1,0 +1,81 @@
+name: Semantic evidence round trip
+on:
+  push:
+    branches: ['checks/semantic-evidence-roundtrip']
+permissions:
+  contents: read
+jobs:
+  round-trip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 8b62e62e514f96f7f87768fa6263eb32e087ccc3
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: e402b413d45774bcadbc3ae790d2a2f9e5448ea9
+          path: held
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: ANRGUSC/cLEANsheet
+          ref: f386d27d3c92189c93599fedcd45b5a755d67473
+          path: clean
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: cd clean && npm ci && npm run build:cli
+      - run: |
+          cp held/build-proof-atlas/scripts/holdouts.py build-proof-atlas/scripts/
+          cp held/build-proof-atlas/tests/test_holdouts.py build-proof-atlas/tests/
+          python3 -m unittest discover -s build-proof-atlas/tests
+          mkdir "$RUNNER_TEMP/lean"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst |
+            tar -I zstd --strip-components=1 -x -C "$RUNNER_TEMP/lean"
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+      - name: Run live audited fixture through both PRs and compare original audit
+        env:
+          ELAN_TOOLCHAIN: leanprover/lean4:v4.36.0
+          PYTHONPATH: build-proof-atlas/tests
+        run: |
+          python3 - <<'PY'
+          import test_holdouts as t, json, subprocess, hashlib
+          a=t.Holdouts('test_live_cli')
+          a.setUp()
+          a.p.update(edition="Fixture 1", title="Integration check", schema_version=1,
+                     proof_work={"mode":"paper"}, hosting={"decision":"local"},
+                     pdf={"path":"paper.pdf","sha256":hashlib.sha256(b"demo").hexdigest()})
+          (a.root/'paper.pdf').write_bytes(b'demo')
+          a.save()
+          a.test_live_cli()
+          raw=subprocess.check_output(['python3',t.SCRIPTS/'holdouts.py','run',a.root,'frozen.json','private.json'],cwd=a.root)
+          (a.root/'report.json').write_bytes(raw)
+          out=subprocess.check_output(['python3',t.SCRIPTS/'atlas.py','evidence',a.root,'base','--holdout-report',a.root/'report.json'])
+          print(out.decode())
+          (a.root/'claims.json').write_bytes(out)
+          def check(*args):
+              r=subprocess.run(['node','clean/dist-cli/cleansheet-cli.mjs','static',a.pkg,*args],stdout=subprocess.PIPE)
+              assert r.returncode in [0,1], r.returncode
+              return json.loads(r.stdout),r.returncode
+          before,bcode=check()
+          after,acode=check('--semantic-evidence',a.root/'claims.json')
+          e=after.pop('semanticEvidence')
+          assert e['trust']=='self-reported' and e['reported']==json.loads(out)
+          assert e['checks']['suppliedStatementDigests']=='match'
+          print(e['checks'])
+          assert 'located' in json.dumps(e['checks']['declarations'])
+          c=e['reported']['claims'][0]
+          assert c['holdouts']=={'total':2,'passed':2}
+          assert c['mutations']=={'total':6,'detected':5,'invalid':0}
+          assert c['evidence'][0]['status']=='unknown'
+          print('Different ordinary fields', [k for k in before if before[k]!=after.get(k)])
+          assert bcode==acode and before['preGate']==after['preGate']
+          for k,v in before['report'].items():
+              if v!=after['report'].get(k):
+                  print('Changed field',k)
+                  assert k in ('timestamp','generatedAt','auditedAt','durationMs','generatedAtUtc')
+          print('PASS: same audit decision, matched statement, preserved counts and no proof upgrade')
+          PY
