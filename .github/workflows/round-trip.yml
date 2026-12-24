@@ -15,7 +15,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: e402b413d45774bcadbc3ae790d2a2f9e5448ea9
+          ref: c9957aa6ea5f0d1176792f10014d45ff70bda690
           path: held
           persist-credentials: false
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -79,3 +79,7 @@ jobs:
                   assert k in ('timestamp','generatedAt','auditedAt','durationMs','generatedAtUtc')
           print('PASS: same audit decision, matched statement, preserved counts and no proof upgrade')
           PY
+      - name: Combined regression suite with Lean enabled
+        env:
+          ELAN_TOOLCHAIN: leanprover/lean4:v4.36.0
+        run: python3 -m unittest discover -s build-proof-atlas/tests -v
