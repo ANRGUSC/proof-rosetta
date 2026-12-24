@@ -4221,11 +4221,13 @@ def build(root, *, ci_receipt=None, commit=None, artifact_id=None):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("operation", choices=["init", "configure", "build", "assemble", "challenge", "manifest", "handoff", "attempts", "release-check", "approve", "review", "review-inputs", "compare", "review-work", "minimality", "add-edit"])
+    parser.add_argument("operation", choices=["init", "configure", "build", "assemble", "challenge", "manifest", "handoff", "attempts", "release-check", "approve", "review", "review-inputs", "evidence", "compare", "review-work", "minimality", "add-edit"])
     parser.add_argument("project", type=Path)
     parser.add_argument("claims", nargs="*", help="approve: claim labels (default: every closed claim awaiting approval)")
     for option in ("lemma", "strategy", "goal", "lesson", "next-move"):
         parser.add_argument("--" + option, help="attempts: " + option)
+    parser.add_argument("--holdout-report", type=Path, action="append", default=[],
+                        help="evidence PROJECT CLAIM [CLAIM ...] prints JSON for cLEANsheet. Optionally attach a report per claim")
     parser.add_argument("--by", help="approve: the author approving the statements. Only the author runs approve")
     parser.add_argument("--tex", action="append", default=[], help="init: project-relative TeX file path (repeatable in manuscript order)")
     parser.add_argument("--pdf", help="init: project-relative PDF file path")
@@ -4267,6 +4269,8 @@ if __name__ == "__main__":
     parser.add_argument("--no-verify-original",action="store_true",help="add-edit: skip verifying that --edit-original appears verbatim in bound TeX sources")
     add_workflow_options(parser)
     args = parser.parse_args()
+    if args.holdout_report and args.operation != "evidence":
+        parser.error("--holdout-report applies only to evidence")
     if (args.lean_proof_generation or args.lean_proof_review) and args.operation not in ("init", "configure"):
         parser.error("Use init or configure to select proof generation and review settings")
     try:
@@ -4378,6 +4382,10 @@ if __name__ == "__main__":
             build_local(args.project.resolve())
         elif args.operation == "review":
             review_web.serve(args.project.resolve(),not args.no_open,args.port)
+        elif args.operation == "evidence":
+            import semantic_evidence
+            result = semantic_evidence.export(args.project.resolve(), args.claims, args.holdout_report)
+            print(json.dumps(result, indent=2))
         elif args.operation == "review-inputs":
             if len(args.claims) != 1:
                 raise ValueError("Choose one claim for independent readings")
