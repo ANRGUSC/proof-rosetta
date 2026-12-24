@@ -117,6 +117,15 @@ class Holdouts(unittest.TestCase):
         self.assertEqual(result["mutations"], dict(total=0, detected=0, invalid=0))
         self.assertEqual(replay.call_count, 1)
 
+    def test_mutations_preserve_the_readable_contract(self):
+        for expr in ["∀ n : Nat, (n = 1 → n < 3) ∧ n = 0",
+                     "∀ n : Int, n ^ 128 ≤ 999999999999999999999999"]:
+            for _, mutant in h.mutants(parse(expr)):
+                reading = parse(mutant.lean())
+                self.assertEqual(reading.prefix, mutant.prefix)
+                self.assertEqual(reading.guards, mutant.guards)
+                self.assertEqual(reading.output, mutant.output)
+
     def test_invalid_mutant_never_detected(self):
         def check(text, checks, pkg):
             if "namespace HeldOut1\n" in text:

@@ -93,11 +93,16 @@ def edits(term):
     if op in opposite:
         yield "change comparison", (opposite[op], *args)
     if op == "∧":
-        yield "drop right conjunct", args[0]
-        yield "drop left conjunct", args[1]
-    if op == "num":
+        # An exposed implication would be read back as a new premise.
+        if args[0][0] != "→":
+            yield "drop right conjunct", args[0]
+        if args[1][0] != "→":
+            yield "drop left conjunct", args[1]
+    if op == "num" and args[0] < 10**24 - 1:
         yield "increment constant", ("num", args[0] + 1)
     for i, child in enumerate(args):
+        if op == "^" and i == 1 and child == ("num", 128):
+            continue
         if isinstance(child, tuple):
             for label, new in edits(child):
                 yield label, (op, *args[:i], new, *args[i+1:])
@@ -160,7 +165,7 @@ def run(root, frozen, secret):
     baseline = kernel.replay(header + program, checks, package)
     total = len(tests["cases"])
     failed = total if any(f["field"] == "prefix" for f in failures) else len({f["case"] for f in failures})
-    results, pending, receipts = [], [], []
+    results, pending = [], []
     seen = {c.lean()}
     truncated = False
     if not failures:
@@ -193,7 +198,6 @@ def run(root, frozen, secret):
             else:
                 batch[0][0].update(status="invalid", error=str(exc)[:300])
             return
-        receipts.append(receipt["sha256"])
         for item, _, _, differences in batch:
             item.update(status="detected" if differences else "survived", replay=receipt["sha256"])
             if differences:
@@ -206,7 +210,7 @@ def run(root, frozen, secret):
     return dict(schema=SCHEMA, id=packet["id"], bindings=current["bindings"],
                 commitment=frozen["seal"]["commitment"], freeze_sha256=review.digest(frozen),
                 holdouts=dict(total=total, passed=total-failed), failures=failures,
-                baseline_replay=baseline["sha256"], mutation_replays=receipts,
+                baseline_replay=baseline["sha256"],
                 mutations=dict(total=len(results), detected=sum(m["status"] == "detected" for m in results),
                                invalid=sum(m["status"] == "invalid" for m in results)),
                 truncated=truncated, results=results)
